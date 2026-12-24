@@ -15,6 +15,7 @@ import { SpeciesSprites } from '../../common/types/species-sprites.js';
 import { SpeciesPortraits } from '../../common/types/species-portraits.js';
 import { Generation } from '../../common/types/generation.enum.js';
 import { GenderRate } from '../../common/types/gender-rate.enum.js';
+import { timestamps } from './columns.helpers.js';
 
 export const pokemonTypeEnum = pgEnum('pokemon_type', PokemonType);
 export const generationEnum = pgEnum('generation', Generation);
@@ -48,6 +49,7 @@ export const species = snakeCase.table(
     evolutionStage: smallint().notNull().default(1),
     wildMinLevel: smallint(),
     wildMaxLevel: smallint(),
+    ...timestamps,
   },
   (table) => [
     check(
