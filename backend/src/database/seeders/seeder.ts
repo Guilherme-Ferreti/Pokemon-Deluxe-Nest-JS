@@ -1,6 +1,7 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import databaseConfig from '../../config/database.config.js';
 import * as speciesSeeder from './species.seeder.js';
+import * as speciesEvolutionsSeeder from './species-evolutions.seeder.js';
 import * as evolutionItemsSeeder from './evolution-items.seeder.js';
 import * as pokeballsSeeder from './pokeballs.seeder.js';
 
@@ -11,6 +12,7 @@ try {
     await pokeballsSeeder.run(tx);
     await evolutionItemsSeeder.run(tx);
     await speciesSeeder.run(tx);
+    await speciesEvolutionsSeeder.run(tx);
   });
 
   console.log('Seeding complete.');

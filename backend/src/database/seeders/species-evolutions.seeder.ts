@@ -1,0 +1,90 @@
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import type { PokemonGender } from '../../common/types/pokemon-gender.enum.js';
+import { evolutionItems } from '../schema/evolutions-items.schema.js';
+import {
+  NewSpeciesEvolution,
+  speciesEvolutions,
+} from '../schema/species-evolutions.schema.js';
+import { species } from '../schema/species.schema.js';
+import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
+
+interface SpeciesJson {
+  id: string;
+  evolutions: {
+    evolves_into: string;
+    item: string | null;
+    min_level: number | null;
+    gender: string | null;
+  }[];
+}
+
+const GENERATIONS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
+const BATCH_SIZE = 500;
+
+export async function run(db: SeedDatabase) {
+  const records = await getJsonRecords();
+  const speciesIds = await getSpeciesIdsBySlug(db);
+  const evolutionItemIds = await getEvolutionItemIdsBySlug(db);
+
+  const rows = records.flatMap((record) =>
+    toRows(record, speciesIds, evolutionItemIds),
+  );
+
+  for (let i = 0; i < rows.length; i += BATCH_SIZE) {
+    await db.insert(speciesEvolutions).values(rows.slice(i, i + BATCH_SIZE));
+  }
+}
+
+async function getJsonRecords(): Promise<SpeciesJson[]> {
+  return (
+    await Promise.all(GENERATIONS.map(getJsonRecordsForGeneration))
+  ).flat();
+}
+
+async function getJsonRecordsForGeneration(
+  generation: string,
+): Promise<SpeciesJson[]> {
+  const content = await readFile(
+    join(DATA_DIR, `species/gen-${generation}.json`),
+    'utf8',
+  );
+
+  return Object.values(JSON.parse(content) as Record<string, SpeciesJson>);
+}
+
+async function getSpeciesIdsBySlug(
+  db: SeedDatabase,
+): Promise<Record<string, string>> {
+  const rows = await db
+    .select({ id: species.id, slug: species.slug })
+    .from(species);
+
+  return Object.fromEntries(rows.map(({ id, slug }) => [slug, id]));
+}
+
+async function getEvolutionItemIdsBySlug(
+  db: SeedDatabase,
+): Promise<Record<string, string>> {
+  const rows = await db
+    .select({ id: evolutionItems.id, slug: evolutionItems.slug })
+    .from(evolutionItems);
+
+  return Object.fromEntries(rows.map(({ id, slug }) => [slug, id]));
+}
+
+function toRows(
+  record: SpeciesJson,
+  speciesIds: Record<string, string>,
+  evolutionItemIds: Record<string, string>,
+): NewSpeciesEvolution[] {
+  return record.evolutions.map((evolution) => ({
+    fromSpeciesId: speciesIds[record.id] as string,
+    intoSpeciesId: speciesIds[evolution.evolves_into] as string,
+    evolutionItemId: evolution.item
+      ? (evolutionItemIds[evolution.item] as string)
+      : null,
+    minLevel: evolution.min_level,
+    gender: evolution.gender as PokemonGender | null,
+  }));
+}
