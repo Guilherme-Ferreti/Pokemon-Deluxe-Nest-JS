@@ -21,6 +21,9 @@ export const pokemonTypeEnum = pgEnum('pokemon_type', PokemonType);
 export const generationEnum = pgEnum('generation', Generation);
 export const genderRateEnum = pgEnum('gender_rate', GenderRate);
 
+export type Species = typeof species.$inferSelect;
+export type NewSpecies = typeof species.$inferInsert;
+
 export const species = snakeCase.table(
   'species',
   {
@@ -82,6 +85,3 @@ export const species = snakeCase.table(
     index('species_name_idx').on(table.name),
   ],
 );
-
-export type Species = typeof species.$inferSelect;
-export type NewSpecies = typeof species.$inferInsert;

@@ -1,11 +1,13 @@
 import { drizzle } from 'drizzle-orm/node-postgres';
 import databaseConfig from '../../config/database.config.js';
 import * as speciesSeeder from './species.seeder.js';
+import * as pokeballsSeeder from './pokeballs.seeder.js';
 
 const db = drizzle({ connection: databaseConfig().connection });
 
 try {
   await db.transaction(async (tx) => {
+    await pokeballsSeeder.run(tx);
     await speciesSeeder.run(tx);
   });
 
