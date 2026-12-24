@@ -4,13 +4,14 @@ import type { GenderRate } from '../../common/types/gender-rate.enum.js';
 import type { Generation } from '../../common/types/generation.enum.js';
 import type { PokemonType } from '../../common/types/pokemon-type.enum.js';
 import { NewSpecies, species } from '../schema/species.schema.js';
-import type { SeedDatabase } from './seeder.types.js';
+import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
 
 interface SpeciesJson {
   id: string;
   name: string;
   types: PokemonType[];
   pokedex_number: number;
+  pokedex_order: number;
   genus: string;
   flavor_text: string;
   sprites: {
@@ -39,38 +40,45 @@ interface SpeciesJson {
   wild_max_level: number | null;
 }
 
-const DATA_DIR = join(import.meta.dirname, 'data/species');
 const GENERATIONS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 const BATCH_SIZE = 500;
 
-export async function run(db: SeedDatabase): Promise<void> {
-  const records = (await Promise.all(GENERATIONS.map(readGeneration))).flat();
+export async function run(db: SeedDatabase) {
+  const records = await getJsonRecords();
 
   const rows = records
-    .sort((a, b) => a.pokedex_number - b.pokedex_number)
-    .map((record, index) => toRow(record, index + 1));
+    .sort((a, b) => a.pokedex_order - b.pokedex_order)
+    .map((record) => toRow(record));
 
   for (let i = 0; i < rows.length; i += BATCH_SIZE) {
     await db.insert(species).values(rows.slice(i, i + BATCH_SIZE));
   }
 }
 
-async function readGeneration(generation: string): Promise<SpeciesJson[]> {
+async function getJsonRecords(): Promise<SpeciesJson[]> {
+  return (
+    await Promise.all(GENERATIONS.map(getJsonRecordsForGeneration))
+  ).flat();
+}
+
+async function getJsonRecordsForGeneration(
+  generation: string,
+): Promise<SpeciesJson[]> {
   const content = await readFile(
-    join(DATA_DIR, `gen-${generation}.json`),
+    join(DATA_DIR, `species/gen-${generation}.json`),
     'utf8',
   );
 
   return Object.values(JSON.parse(content) as Record<string, SpeciesJson>);
 }
 
-function toRow(record: SpeciesJson, pokedexOrder: number): NewSpecies {
+function toRow(record: SpeciesJson): NewSpecies {
   return {
     slug: record.id,
     name: record.name,
     types: record.types,
     pokedexNumber: record.pokedex_number,
-    pokedexOrder,
+    pokedexOrder: record.pokedex_order,
     genus: record.genus,
     textEntry: record.flavor_text,
     sprites: {
