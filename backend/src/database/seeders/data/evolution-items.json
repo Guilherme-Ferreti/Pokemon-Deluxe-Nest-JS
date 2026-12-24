@@ -1,0 +1,1050 @@
+[
+  {
+    "id": "sun-stone",
+    "external_id": "sun-stone",
+    "name": "Sun Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sun-stone.png",
+    "description": "Evolves Gloom, Sunkern, Cottonee, Petilil and Helioptile.",
+    "price": 3000
+  },
+  {
+    "id": "moon-stone",
+    "external_id": "moon-stone",
+    "name": "Moon Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/moon-stone.png",
+    "description": "Evolves Nidorina, Nidorino, Clefairy, Jigglypuff, Skitty and Munna.",
+    "price": 3000
+  },
+  {
+    "id": "fire-stone",
+    "external_id": "fire-stone",
+    "name": "Fire Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/fire-stone.png",
+    "description": "Evolves Vulpix, Growlithe, Hisuian Growlithe, Eevee, Capsakid and Pansear.",
+    "price": 3000
+  },
+  {
+    "id": "thunder-stone",
+    "external_id": "thunder-stone",
+    "name": "Thunder Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/thunder-stone.png",
+    "description": "Evolves Pikachu, Magneton, Eevee, Nosepass, Tadbulb, Eelektrik and Charjabug.",
+    "price": 3000
+  },
+  {
+    "id": "water-stone",
+    "external_id": "water-stone",
+    "name": "Water Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/water-stone.png",
+    "description": "Evolves Poliwhirl, Shellder, Staryu, Eevee, Lombre and Panpour.",
+    "price": 3000
+  },
+  {
+    "id": "leaf-stone",
+    "external_id": "leaf-stone",
+    "name": "Leaf Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/leaf-stone.png",
+    "description": "Evolves Gloom, Weepinbell, Hisuian Voltorb, Exeggcute, Eevee, Nuzleaf and Pansage.",
+    "price": 3000
+  },
+  {
+    "id": "shiny-stone",
+    "external_id": "shiny-stone",
+    "name": "Shiny Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/shiny-stone.png",
+    "description": "Evolves Togetic, Roselia, Minccino and Floette.",
+    "price": 3000
+  },
+  {
+    "id": "dusk-stone",
+    "external_id": "dusk-stone",
+    "name": "Dusk Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dusk-stone.png",
+    "description": "Evolves Murkrow, Misdreavus, Lampent, Doublade, Rockruff and Galarian Yamask.",
+    "price": 3000
+  },
+  {
+    "id": "dawn-stone",
+    "external_id": "dawn-stone",
+    "name": "Dawn Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dawn-stone.png",
+    "description": "Evolves male Kirlia into Gallade and female Snorunt into Froslass.",
+    "price": 3000
+  },
+  {
+    "id": "oval-stone",
+    "external_id": "oval-stone",
+    "name": "Oval Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/oval-stone.png",
+    "description": "Evolves Happiny into Chansey.",
+    "price": 3000
+  },
+  {
+    "id": "ice-stone",
+    "external_id": "ice-stone",
+    "name": "Ice Stone",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ice-stone.png",
+    "description": "Evolves Eevee, Cetoddle, Crabrawler, Alolan Sandshrew, Alolan Vulpix and Galarian Darumaka (from level 35).",
+    "price": 3000
+  },
+  {
+    "id": "kings-rock",
+    "external_id": "kings-rock",
+    "name": "King’s Rock",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kings-rock.png",
+    "description": "Evolves Slowpoke into Slowking and Galarian Slowpoke into Galarian Slowking.",
+    "price": 3000
+  },
+  {
+    "id": "deep-sea-tooth",
+    "external_id": "deep-sea-tooth",
+    "name": "Deep Sea Tooth",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-tooth.png",
+    "description": "Evolves Clamperl into Huntail.",
+    "price": 3000
+  },
+  {
+    "id": "deep-sea-scale",
+    "external_id": "deep-sea-scale",
+    "name": "Deep Sea Scale",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/deep-sea-scale.png",
+    "description": "Evolves Clamperl into Gorebyss.",
+    "price": 3000
+  },
+  {
+    "id": "metal-coat",
+    "external_id": "metal-coat",
+    "name": "Metal Coat",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metal-coat.png",
+    "description": "Evolves Scyther into Scizor.",
+    "price": 3000
+  },
+  {
+    "id": "dragon-scale",
+    "external_id": "dragon-scale",
+    "name": "Dragon Scale",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dragon-scale.png",
+    "description": "Evolves Seadra into Kingdra.",
+    "price": 3000
+  },
+  {
+    "id": "up-grade",
+    "external_id": "up-grade",
+    "name": "Upgrade",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/up-grade.png",
+    "description": "Evolves Porygon into Porygon2.",
+    "price": 3000
+  },
+  {
+    "id": "protector",
+    "external_id": "protector",
+    "name": "Protector",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/protector.png",
+    "description": "Evolves Rhydon into Rhyperior.",
+    "price": 3000
+  },
+  {
+    "id": "electirizer",
+    "external_id": "electirizer",
+    "name": "Electirizer",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/electirizer.png",
+    "description": "Evolves Electabuzz into Electivire.",
+    "price": 3000
+  },
+  {
+    "id": "magmarizer",
+    "external_id": "magmarizer",
+    "name": "Magmarizer",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/magmarizer.png",
+    "description": "Evolves Magmar into Magmortar.",
+    "price": 3000
+  },
+  {
+    "id": "dubious-disc",
+    "external_id": "dubious-disc",
+    "name": "Dubious Disc",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/dubious-disc.png",
+    "description": "Evolves Porygon2 into Porygon-z.",
+    "price": 3000
+  },
+  {
+    "id": "reaper-cloth",
+    "external_id": "reaper-cloth",
+    "name": "Reaper Cloth",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/reaper-cloth.png",
+    "description": "Evolves Dusclops into Dusknoir.",
+    "price": 3000
+  },
+  {
+    "id": "razor-claw",
+    "external_id": "razor-claw",
+    "name": "Razor Claw",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/razor-claw.png",
+    "description": "Evolves Sneasel into Weavile and Hisuian Sneasel into Sneasler.",
+    "price": 3000
+  },
+  {
+    "id": "razor-fang",
+    "external_id": "razor-fang",
+    "name": "Razor Fang",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/razor-fang.png",
+    "description": "Evolves Gligar into Gliscor.",
+    "price": 3000
+  },
+  {
+    "id": "prism-scale",
+    "external_id": "prism-scale",
+    "name": "Prism Scale",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/prism-scale.png",
+    "description": "Evolves Feebas into Milotic.",
+    "price": 3000
+  },
+  {
+    "id": "whipped-dream",
+    "external_id": "whipped-dream",
+    "name": "Whipped Dream",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/whipped-dream.png",
+    "description": "Evolves Swirlix into Slurpuff.",
+    "price": 3000
+  },
+  {
+    "id": "sachet",
+    "external_id": "sachet",
+    "name": "Sachet",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sachet.png",
+    "description": "Evolves Spritzee into Aromatisse.",
+    "price": 3000
+  },
+  {
+    "id": "sweet-apple",
+    "external_id": "sweet-apple",
+    "name": "Sweet Apple",
+    "sprite": null,
+    "description": "Evolves Applin into Appletun.",
+    "price": 3000
+  },
+  {
+    "id": "tart-apple",
+    "external_id": "tart-apple",
+    "name": "Tart Apple",
+    "sprite": null,
+    "description": "Evolves Applin into Flapple.",
+    "price": 3000
+  },
+  {
+    "id": "cracked-pot",
+    "external_id": "cracked-pot",
+    "name": "Cracked Pot",
+    "sprite": null,
+    "description": "Evolves Phony Sinistea into Phony Polteageist.",
+    "price": 3000
+  },
+  {
+    "id": "scroll-of-darkness",
+    "external_id": "scroll-of-darkness",
+    "name": "Scroll of Darkness",
+    "sprite": null,
+    "description": "Evolves Kubfu into Urshifu (Single Strike).",
+    "price": 3000
+  },
+  {
+    "id": "scroll-of-waters",
+    "external_id": "scroll-of-waters",
+    "name": "Scroll of Waters",
+    "sprite": null,
+    "description": "Evolves Kubfu into Urshifu (Rapid Strike).",
+    "price": 3000
+  },
+  {
+    "id": "malicious-armor",
+    "external_id": "malicious-armor",
+    "name": "Malicious Armor",
+    "sprite": null,
+    "description": "Evolves Charcadet into Ceruledge.",
+    "price": 3000
+  },
+  {
+    "id": "auspicious-armor",
+    "external_id": "auspicious-armor",
+    "name": "Auspicious Armor",
+    "sprite": null,
+    "description": "Evolves Charcadet into Armarouge.",
+    "price": 3000
+  },
+  {
+    "id": "syrupy-apple",
+    "external_id": "syrupy-apple",
+    "name": "Syrupy Apple",
+    "sprite": null,
+    "description": "Evolves Applin into Dipplin.",
+    "price": 3000
+  },
+  {
+    "id": "unremarkable-teacup",
+    "external_id": "unremarkable-teacup",
+    "name": "Unremarkable Teacup",
+    "sprite": null,
+    "description": "Evolves Poltchageist (Counterfeit) into Sinistcha.",
+    "price": 3000
+  },
+  {
+    "id": "black-augurite",
+    "external_id": "black-augurite",
+    "name": "Black Augurite",
+    "sprite": null,
+    "description": "Evolves Scyther into Kleavor.",
+    "price": 3000
+  },
+  {
+    "id": "peat-block",
+    "external_id": "peat-block",
+    "name": "Peat Block",
+    "sprite": null,
+    "description": "Evolves Ursaring into Ursaluna.",
+    "price": 3000
+  },
+  {
+    "id": "metal-alloy",
+    "external_id": "metal-alloy",
+    "name": "Metal Alloy",
+    "sprite": null,
+    "description": "Evolves Duraludon into Archaludon.",
+    "price": 3000
+  },
+  {
+    "id": "gengarite",
+    "external_id": "gengarite",
+    "name": "Gengarite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gengarite.png",
+    "description": "Mega Evolves Gengar into Mega Gengar at level 100.",
+    "price": null
+  },
+  {
+    "id": "gardevoirite",
+    "external_id": "gardevoirite",
+    "name": "Gardevoirite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gardevoirite.png",
+    "description": "Mega Evolves Gardevoir into Mega Gardevoir at level 100.",
+    "price": null
+  },
+  {
+    "id": "ampharosite",
+    "external_id": "ampharosite",
+    "name": "Ampharosite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/ampharosite.png",
+    "description": "Mega Evolves Ampharos into Mega Ampharos at level 100.",
+    "price": null
+  },
+  {
+    "id": "venusaurite",
+    "external_id": "venusaurite",
+    "name": "Venusaurite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/venusaurite.png",
+    "description": "Mega Evolves Venusaur into Mega Venusaur at level 100.",
+    "price": null
+  },
+  {
+    "id": "charizardite-x",
+    "external_id": "charizardite-x",
+    "name": "Charizardite X",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-x.png",
+    "description": "Mega Evolves Charizard into Mega Charizard X at level 100.",
+    "price": null
+  },
+  {
+    "id": "blastoisinite",
+    "external_id": "blastoisinite",
+    "name": "Blastoisinite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/blastoisinite.png",
+    "description": "Mega Evolves Blastoise into Mega Blastoise at level 100.",
+    "price": null
+  },
+  {
+    "id": "mewtwonite-x",
+    "external_id": "mewtwonite-x",
+    "name": "Mewtwonite X",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mewtwonite-x.png",
+    "description": "Mega Evolves Mewtwo into Mega Mewtwo X at level 100.",
+    "price": null
+  },
+  {
+    "id": "mewtwonite-y",
+    "external_id": "mewtwonite-y",
+    "name": "Mewtwonite Y",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mewtwonite-y.png",
+    "description": "Mega Evolves Mewtwo into Mega Mewtwo Y at level 100.",
+    "price": null
+  },
+  {
+    "id": "blazikenite",
+    "external_id": "blazikenite",
+    "name": "Blazikenite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/blazikenite.png",
+    "description": "Mega Evolves Blaziken into Mega Blaziken at level 100.",
+    "price": null
+  },
+  {
+    "id": "medichamite",
+    "external_id": "medichamite",
+    "name": "Medichamite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/medichamite.png",
+    "description": "Mega Evolves Medicham into Mega Medicham at level 100.",
+    "price": null
+  },
+  {
+    "id": "houndoominite",
+    "external_id": "houndoominite",
+    "name": "Houndoominite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/houndoominite.png",
+    "description": "Mega Evolves Houndoom into Mega Houndoom at level 100.",
+    "price": null
+  },
+  {
+    "id": "aggronite",
+    "external_id": "aggronite",
+    "name": "Aggronite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/aggronite.png",
+    "description": "Mega Evolves Aggron into Mega Aggron at level 100.",
+    "price": null
+  },
+  {
+    "id": "banettite",
+    "external_id": "banettite",
+    "name": "Banettite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/banettite.png",
+    "description": "Mega Evolves Banette into Mega Banette at level 100.",
+    "price": null
+  },
+  {
+    "id": "tyranitarite",
+    "external_id": "tyranitarite",
+    "name": "Tyranitarite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/tyranitarite.png",
+    "description": "Mega Evolves Tyranitar into Mega Tyranitar at level 100.",
+    "price": null
+  },
+  {
+    "id": "scizorite",
+    "external_id": "scizorite",
+    "name": "Scizorite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/scizorite.png",
+    "description": "Mega Evolves Scizor into Mega Scizor at level 100.",
+    "price": null
+  },
+  {
+    "id": "pinsirite",
+    "external_id": "pinsirite",
+    "name": "Pinsirite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/pinsirite.png",
+    "description": "Mega Evolves Pinsir into Mega Pinsir at level 100.",
+    "price": null
+  },
+  {
+    "id": "aerodactylite",
+    "external_id": "aerodactylite",
+    "name": "Aerodactylite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/aerodactylite.png",
+    "description": "Mega Evolves Aerodactyl into Mega Aerodactyl at level 100.",
+    "price": null
+  },
+  {
+    "id": "lucarionite",
+    "external_id": "lucarionite",
+    "name": "Lucarionite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lucarionite.png",
+    "description": "Mega Evolves Lucario into Mega Lucario at level 100.",
+    "price": null
+  },
+  {
+    "id": "abomasite",
+    "external_id": "abomasite",
+    "name": "Abomasite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/abomasite.png",
+    "description": "Mega Evolves Abomasnow into Mega Abomasnow at level 100.",
+    "price": null
+  },
+  {
+    "id": "kangaskhanite",
+    "external_id": "kangaskhanite",
+    "name": "Kangaskhanite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/kangaskhanite.png",
+    "description": "Mega Evolves Kangaskhan into Mega Kangaskhan at level 100.",
+    "price": null
+  },
+  {
+    "id": "gyaradosite",
+    "external_id": "gyaradosite",
+    "name": "Gyaradosite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/gyaradosite.png",
+    "description": "Mega Evolves Gyarados into Mega Gyarados at level 100.",
+    "price": null
+  },
+  {
+    "id": "absolite",
+    "external_id": "absolite",
+    "name": "Absolite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/absolite.png",
+    "description": "Mega Evolves Absol into Mega Absol at level 100.",
+    "price": null
+  },
+  {
+    "id": "charizardite-y",
+    "external_id": "charizardite-y",
+    "name": "Charizardite Y",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/charizardite-y.png",
+    "description": "Mega Evolves Charizard into Mega Charizard Y at level 100.",
+    "price": null
+  },
+  {
+    "id": "alakazite",
+    "external_id": "alakazite",
+    "name": "Alakazite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/alakazite.png",
+    "description": "Mega Evolves Alakazam into Mega Alakazam at level 100.",
+    "price": null
+  },
+  {
+    "id": "heracronite",
+    "external_id": "heracronite",
+    "name": "Heracronite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/heracronite.png",
+    "description": "Mega Evolves Heracross into Mega Heracross at level 100.",
+    "price": null
+  },
+  {
+    "id": "mawilite",
+    "external_id": "mawilite",
+    "name": "Mawilite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/mawilite.png",
+    "description": "Mega Evolves Mawile into Mega Mawile at level 100.",
+    "price": null
+  },
+  {
+    "id": "manectite",
+    "external_id": "manectite",
+    "name": "Manectite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/manectite.png",
+    "description": "Mega Evolves Manectric into Mega Manectric at level 100.",
+    "price": null
+  },
+  {
+    "id": "garchompite",
+    "external_id": "garchompite",
+    "name": "Garchompite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/garchompite.png",
+    "description": "Mega Evolves Garchomp into Mega Garchomp at level 100.",
+    "price": null
+  },
+  {
+    "id": "latiasite",
+    "external_id": "latiasite",
+    "name": "Latiasite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/latiasite.png",
+    "description": "Mega Evolves Latias into Mega Latias at level 100.",
+    "price": null
+  },
+  {
+    "id": "latiosite",
+    "external_id": "latiosite",
+    "name": "Latiosite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/latiosite.png",
+    "description": "Mega Evolves Latios into Mega Latios at level 100.",
+    "price": null
+  },
+  {
+    "id": "swampertite",
+    "external_id": "swampertite",
+    "name": "Swampertite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/swampertite.png",
+    "description": "Mega Evolves Swampert into Mega Swampert at level 100.",
+    "price": null
+  },
+  {
+    "id": "sceptilite",
+    "external_id": "sceptilite",
+    "name": "Sceptilite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sceptilite.png",
+    "description": "Mega Evolves Sceptile into Mega Sceptile at level 100.",
+    "price": null
+  },
+  {
+    "id": "sablenite",
+    "external_id": "sablenite",
+    "name": "Sablenite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sablenite.png",
+    "description": "Mega Evolves Sableye into Mega Sableye at level 100.",
+    "price": null
+  },
+  {
+    "id": "altarianite",
+    "external_id": "altarianite",
+    "name": "Altarianite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/altarianite.png",
+    "description": "Mega Evolves Altaria into Mega Altaria at level 100.",
+    "price": null
+  },
+  {
+    "id": "galladite",
+    "external_id": "galladite",
+    "name": "Galladite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/galladite.png",
+    "description": "Mega Evolves Gallade into Mega Gallade at level 100.",
+    "price": null
+  },
+  {
+    "id": "audinite",
+    "external_id": "audinite",
+    "name": "Audinite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/audinite.png",
+    "description": "Mega Evolves Audino into Mega Audino at level 100.",
+    "price": null
+  },
+  {
+    "id": "metagrossite",
+    "external_id": "metagrossite",
+    "name": "Metagrossite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/metagrossite.png",
+    "description": "Mega Evolves Metagross into Mega Metagross at level 100.",
+    "price": null
+  },
+  {
+    "id": "sharpedonite",
+    "external_id": "sharpedonite",
+    "name": "Sharpedonite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/sharpedonite.png",
+    "description": "Mega Evolves Sharpedo into Mega Sharpedo at level 100.",
+    "price": null
+  },
+  {
+    "id": "slowbronite",
+    "external_id": "slowbronite",
+    "name": "Slowbronite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/slowbronite.png",
+    "description": "Mega Evolves Slowbro into Mega Slowbro at level 100.",
+    "price": null
+  },
+  {
+    "id": "steelixite",
+    "external_id": "steelixite",
+    "name": "Steelixite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/steelixite.png",
+    "description": "Mega Evolves Steelix into Mega Steelix at level 100.",
+    "price": null
+  },
+  {
+    "id": "pidgeotite",
+    "external_id": "pidgeotite",
+    "name": "Pidgeotite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/pidgeotite.png",
+    "description": "Mega Evolves Pidgeot into Mega Pidgeot at level 100.",
+    "price": null
+  },
+  {
+    "id": "glalitite",
+    "external_id": "glalitite",
+    "name": "Glalitite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/glalitite.png",
+    "description": "Mega Evolves Glalie into Mega Glalie at level 100.",
+    "price": null
+  },
+  {
+    "id": "diancite",
+    "external_id": "diancite",
+    "name": "Diancite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/diancite.png",
+    "description": "Mega Evolves Diancie into Mega Diancie at level 100.",
+    "price": null
+  },
+  {
+    "id": "cameruptite",
+    "external_id": "cameruptite",
+    "name": "Cameruptite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/cameruptite.png",
+    "description": "Mega Evolves Camerupt into Mega Camerupt at level 100.",
+    "price": null
+  },
+  {
+    "id": "lopunnite",
+    "external_id": "lopunnite",
+    "name": "Lopunnite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/lopunnite.png",
+    "description": "Mega Evolves Lopunny into Mega Lopunny at level 100.",
+    "price": null
+  },
+  {
+    "id": "salamencite",
+    "external_id": "salamencite",
+    "name": "Salamencite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/salamencite.png",
+    "description": "Mega Evolves Salamence into Mega Salamence at level 100.",
+    "price": null
+  },
+  {
+    "id": "beedrillite",
+    "external_id": "beedrillite",
+    "name": "Beedrillite",
+    "sprite": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/beedrillite.png",
+    "description": "Mega Evolves Beedrill into Mega Beedrill at level 100.",
+    "price": null
+  },
+  {
+    "id": "clefablite",
+    "external_id": "clefablite",
+    "name": "Clefablite",
+    "sprite": null,
+    "description": "Mega Evolves Clefable into Mega Clefable at level 100.",
+    "price": null
+  },
+  {
+    "id": "victreebelite",
+    "external_id": "victreebelite",
+    "name": "Victreebelite",
+    "sprite": null,
+    "description": "Mega Evolves Victreebel into Mega Victreebel at level 100.",
+    "price": null
+  },
+  {
+    "id": "starminite",
+    "external_id": "starminite",
+    "name": "Starminite",
+    "sprite": null,
+    "description": "Mega Evolves Starmie into Mega Starmie at level 100.",
+    "price": null
+  },
+  {
+    "id": "dragoninite",
+    "external_id": "dragoninite",
+    "name": "Dragoninite",
+    "sprite": null,
+    "description": "Mega Evolves Dragonite into Mega Dragonite at level 100.",
+    "price": null
+  },
+  {
+    "id": "meganiumite",
+    "external_id": "meganiumite",
+    "name": "Meganiumite",
+    "sprite": null,
+    "description": "Mega Evolves Meganium into Mega Meganium at level 100.",
+    "price": null
+  },
+  {
+    "id": "feraligite",
+    "external_id": "feraligite",
+    "name": "Feraligite",
+    "sprite": null,
+    "description": "Mega Evolves Feraligatr into Mega Feraligatr at level 100.",
+    "price": null
+  },
+  {
+    "id": "skarmorite",
+    "external_id": "skarmorite",
+    "name": "Skarmorite",
+    "sprite": null,
+    "description": "Mega Evolves Skarmory into Mega Skarmory at level 100.",
+    "price": null
+  },
+  {
+    "id": "froslassite",
+    "external_id": "froslassite",
+    "name": "Froslassite",
+    "sprite": null,
+    "description": "Mega Evolves Froslass into Mega Froslass at level 100.",
+    "price": null
+  },
+  {
+    "id": "heatranite",
+    "external_id": "heatranite",
+    "name": "Heatranite",
+    "sprite": null,
+    "description": "Mega Evolves Heatran into Mega Heatran at level 100.",
+    "price": null
+  },
+  {
+    "id": "darkranite",
+    "external_id": "darkranite",
+    "name": "Darkranite",
+    "sprite": null,
+    "description": "Mega Evolves Darkrai into Mega Darkrai at level 100.",
+    "price": null
+  },
+  {
+    "id": "emboarite",
+    "external_id": "emboarite",
+    "name": "Emboarite",
+    "sprite": null,
+    "description": "Mega Evolves Emboar into Mega Emboar at level 100.",
+    "price": null
+  },
+  {
+    "id": "excadrite",
+    "external_id": "excadrite",
+    "name": "Excadrite",
+    "sprite": null,
+    "description": "Mega Evolves Excadrill into Mega Excadrill at level 100.",
+    "price": null
+  },
+  {
+    "id": "scolipite",
+    "external_id": "scolipite",
+    "name": "Scolipite",
+    "sprite": null,
+    "description": "Mega Evolves Scolipede into Mega Scolipede at level 100.",
+    "price": null
+  },
+  {
+    "id": "scraftinite",
+    "external_id": "scraftinite",
+    "name": "Scraftinite",
+    "sprite": null,
+    "description": "Mega Evolves Scrafty into Mega Scrafty at level 100.",
+    "price": null
+  },
+  {
+    "id": "eelektrossite",
+    "external_id": "eelektrossite",
+    "name": "Eelektrossite",
+    "sprite": null,
+    "description": "Mega Evolves Eelektross into Mega Eelektross at level 100.",
+    "price": null
+  },
+  {
+    "id": "chandelurite",
+    "external_id": "chandelurite",
+    "name": "Chandelurite",
+    "sprite": null,
+    "description": "Mega Evolves Chandelure into Mega Chandelure at level 100.",
+    "price": null
+  },
+  {
+    "id": "chesnaughtite",
+    "external_id": "chesnaughtite",
+    "name": "Chesnaughtite",
+    "sprite": null,
+    "description": "Mega Evolves Chesnaught into Mega Chesnaught at level 100.",
+    "price": null
+  },
+  {
+    "id": "delphoxite",
+    "external_id": "delphoxite",
+    "name": "Delphoxite",
+    "sprite": null,
+    "description": "Mega Evolves Delphox into Mega Delphox at level 100.",
+    "price": null
+  },
+  {
+    "id": "greninjite",
+    "external_id": "greninjite",
+    "name": "Greninjite",
+    "sprite": null,
+    "description": "Mega Evolves Greninja into Mega Greninja at level 100.",
+    "price": null
+  },
+  {
+    "id": "pyroarite",
+    "external_id": "pyroarite",
+    "name": "Pyroarite",
+    "sprite": null,
+    "description": "Mega Evolves Pyroar into Mega Pyroar at level 100.",
+    "price": null
+  },
+  {
+    "id": "floettite",
+    "external_id": "floettite",
+    "name": "Floettite",
+    "sprite": null,
+    "description": "Mega Evolves Floette into Mega Floette at level 100.",
+    "price": null
+  },
+  {
+    "id": "malamarite",
+    "external_id": "malamarite",
+    "name": "Malamarite",
+    "sprite": null,
+    "description": "Mega Evolves Malamar into Mega Malamar at level 100.",
+    "price": null
+  },
+  {
+    "id": "barbaracite",
+    "external_id": "barbaracite",
+    "name": "Barbaracite",
+    "sprite": null,
+    "description": "Mega Evolves Barbaracle into Mega Barbaracle at level 100.",
+    "price": null
+  },
+  {
+    "id": "dragalgite",
+    "external_id": "dragalgite",
+    "name": "Dragalgite",
+    "sprite": null,
+    "description": "Mega Evolves Dragalge into Mega Dragalge at level 100.",
+    "price": null
+  },
+  {
+    "id": "hawluchanite",
+    "external_id": "hawluchanite",
+    "name": "Hawluchanite",
+    "sprite": null,
+    "description": "Mega Evolves Hawlucha into Mega Hawlucha at level 100.",
+    "price": null
+  },
+  {
+    "id": "zygardite",
+    "external_id": "zygardite",
+    "name": "Zygardite",
+    "sprite": null,
+    "description": "Mega Evolves Zygarde (Complete) into Mega Zygarde at level 100.",
+    "price": null
+  },
+  {
+    "id": "drampanite",
+    "external_id": "drampanite",
+    "name": "Drampanite",
+    "sprite": null,
+    "description": "Mega Evolves Drampa into Mega Drampa at level 100.",
+    "price": null
+  },
+  {
+    "id": "zeraorite",
+    "external_id": "zeraorite",
+    "name": "Zeraorite",
+    "sprite": null,
+    "description": "Mega Evolves Zeraora into Mega Zeraora at level 100.",
+    "price": null
+  },
+  {
+    "id": "falinksite",
+    "external_id": "falinksite",
+    "name": "Falinksite",
+    "sprite": null,
+    "description": "Mega Evolves Falinks into Mega Falinks at level 100.",
+    "price": null
+  },
+  {
+    "id": "raichunite-x",
+    "external_id": "raichunite-x",
+    "name": "Raichunite X",
+    "sprite": null,
+    "description": "Mega Evolves Raichu into Mega Raichu X at level 100.",
+    "price": null
+  },
+  {
+    "id": "raichunite-y",
+    "external_id": "raichunite-y",
+    "name": "Raichunite Y",
+    "sprite": null,
+    "description": "Mega Evolves Raichu into Mega Raichu Y at level 100.",
+    "price": null
+  },
+  {
+    "id": "chimechite",
+    "external_id": "chimechite",
+    "name": "Chimechite",
+    "sprite": null,
+    "description": "Mega Evolves Chimecho into Mega Chimecho at level 100.",
+    "price": null
+  },
+  {
+    "id": "absolite-z",
+    "external_id": "absolite-z",
+    "name": "Absolite Z",
+    "sprite": null,
+    "description": "Mega Evolves Absol into Mega Absol Z at level 100.",
+    "price": null
+  },
+  {
+    "id": "staraptite",
+    "external_id": "staraptite",
+    "name": "Staraptite",
+    "sprite": null,
+    "description": "Mega Evolves Staraptor into Mega Staraptor at level 100.",
+    "price": null
+  },
+  {
+    "id": "garchompite-z",
+    "external_id": "garchompite-z",
+    "name": "Garchompite Z",
+    "sprite": null,
+    "description": "Mega Evolves Garchomp into Mega Garchomp Z at level 100.",
+    "price": null
+  },
+  {
+    "id": "lucarionite-z",
+    "external_id": "lucarionite-z",
+    "name": "Lucarionite Z",
+    "sprite": null,
+    "description": "Mega Evolves Lucario into Mega Lucario Z at level 100.",
+    "price": null
+  },
+  {
+    "id": "golurkite",
+    "external_id": "golurkite",
+    "name": "Golurkite",
+    "sprite": null,
+    "description": "Mega Evolves Golurk into Mega Golurk at level 100.",
+    "price": null
+  },
+  {
+    "id": "meowsticite",
+    "external_id": "meowsticite",
+    "name": "Meowsticite",
+    "sprite": null,
+    "description": "Mega Evolves Meowstic into Mega Meowstic at level 100.",
+    "price": null
+  },
+  {
+    "id": "crabominite",
+    "external_id": "crabominite",
+    "name": "Crabominite",
+    "sprite": null,
+    "description": "Mega Evolves Crabominable into Mega Crabominable at level 100.",
+    "price": null
+  },
+  {
+    "id": "golisopite",
+    "external_id": "golisopite",
+    "name": "Golisopite",
+    "sprite": null,
+    "description": "Mega Evolves Golisopod into Mega Golisopod at level 100.",
+    "price": null
+  },
+  {
+    "id": "magearnite",
+    "external_id": "magearnite",
+    "name": "Magearnite",
+    "sprite": null,
+    "description": "Mega Evolves Magearna into Mega Magearna and Magearna (Original Color) into Mega Magearna (Original Color) at level 100.",
+    "price": null
+  },
+  {
+    "id": "scovillainite",
+    "external_id": "scovillainite",
+    "name": "Scovillainite",
+    "sprite": null,
+    "description": "Mega Evolves Scovillain into Mega Scovillain at level 100.",
+    "price": null
+  },
+  {
+    "id": "baxcalibrite",
+    "external_id": "baxcalibrite",
+    "name": "Baxcalibrite",
+    "sprite": null,
+    "description": "Mega Evolves Baxcalibur into Mega Baxcalibur at level 100.",
+    "price": null
+  },
+  {
+    "id": "tatsugirinite",
+    "external_id": "tatsugirinite",
+    "name": "Tatsugirinite",
+    "sprite": null,
+    "description": "Mega Evolves Tatsugiri (Curly), Tatsugiri (Droopy) and Tatsugiri (Stretchy) at level 100.",
+    "price": null
+  },
+  {
+    "id": "glimmoranite",
+    "external_id": "glimmoranite",
+    "name": "Glimmoranite",
+    "sprite": null,
+    "description": "Mega Evolves Glimmora into Mega Glimmora at level 100.",
+    "price": null
+  }
+]

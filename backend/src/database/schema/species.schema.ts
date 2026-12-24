@@ -7,7 +7,6 @@ import {
   pgEnum,
   smallint,
   snakeCase,
-  uuid,
   varchar,
 } from 'drizzle-orm/pg-core';
 import { PokemonType } from '../../common/types/pokemon-type.enum.js';
@@ -15,7 +14,7 @@ import { SpeciesSprites } from '../../common/types/species-sprites.js';
 import { SpeciesPortraits } from '../../common/types/species-portraits.js';
 import { Generation } from '../../common/types/generation.enum.js';
 import { GenderRate } from '../../common/types/gender-rate.enum.js';
-import { timestamps } from './columns.helpers.js';
+import { id, timestamps } from './columns.helpers.js';
 
 export const pokemonTypeEnum = pgEnum('pokemon_type', PokemonType);
 export const generationEnum = pgEnum('generation', Generation);
@@ -27,9 +26,7 @@ export type NewSpecies = typeof species.$inferInsert;
 export const species = snakeCase.table(
   'species',
   {
-    id: uuid()
-      .primaryKey()
-      .default(sql`uuidv7()`),
+    id,
     slug: varchar({ length: 50 }).notNull().unique(),
     name: varchar({ length: 50 }).notNull(),
     types: pokemonTypeEnum().array().notNull(),
