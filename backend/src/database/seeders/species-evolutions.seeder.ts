@@ -19,7 +19,6 @@ interface SpeciesJson {
   }[];
 }
 
-const GENERATIONS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'];
 const BATCH_SIZE = 500;
 
 export async function run(db: SeedDatabase) {
@@ -37,18 +36,23 @@ export async function run(db: SeedDatabase) {
 }
 
 async function getJsonRecords(): Promise<SpeciesJson[]> {
-  return (
-    await Promise.all(GENERATIONS.map(getJsonRecordsForGeneration))
-  ).flat();
+  const files = [
+    'species/gen-I.json',
+    'species/gen-II.json',
+    'species/gen-III.json',
+    'species/gen-IV.json',
+    'species/gen-V.json',
+    'species/gen-VI.json',
+    'species/gen-VII.json',
+    'species/gen-VIII.json',
+    'species/gen-IX.json',
+  ];
+
+  return (await Promise.all(files.map(getJsonRecordsFromFile))).flat();
 }
 
-async function getJsonRecordsForGeneration(
-  generation: string,
-): Promise<SpeciesJson[]> {
-  const content = await readFile(
-    join(DATA_DIR, `species/gen-${generation}.json`),
-    'utf8',
-  );
+async function getJsonRecordsFromFile(file: string): Promise<SpeciesJson[]> {
+  const content = await readFile(join(DATA_DIR, file), 'utf8');
 
   return Object.values(JSON.parse(content) as Record<string, SpeciesJson>);
 }
