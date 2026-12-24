@@ -1,0 +1,19 @@
+import { drizzle } from 'drizzle-orm/node-postgres';
+import databaseConfig from '../../config/database.config.js';
+import * as speciesSeeder from './species.seeder.js';
+
+const db = drizzle({ connection: databaseConfig().connection });
+
+try {
+  await db.transaction(async (tx) => {
+    await speciesSeeder.run(tx);
+  });
+
+  console.log('Seeding complete.');
+} catch (error) {
+  console.error('Seeding failed, all changes were rolled back.', error);
+
+  process.exitCode = 1;
+} finally {
+  await db.$client.end();
+}

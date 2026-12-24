@@ -1,0 +1,4106 @@
+{
+    "chespin": {
+        "id": "chespin",
+        "external_id": "chespin",
+        "name": "Chespin",
+        "types": [
+            "grass"
+        ],
+        "pokedex_number": 650,
+        "pokedex_order": 849,
+        "genus": "Spiny Nut Pokémon",
+        "flavor_text": "Such a thick shell of wood covers its head and back that even a direct hit from a truck wouldn’t faze it.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/650.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/650.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/650.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/650.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0650/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0650/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "quilladin",
+                "item": null,
+                "min_level": 16,
+                "gender": null
+            }
+        ]
+    },
+    "quilladin": {
+        "id": "quilladin",
+        "external_id": "quilladin",
+        "name": "Quilladin",
+        "types": [
+            "grass"
+        ],
+        "pokedex_number": 651,
+        "pokedex_order": 850,
+        "genus": "Spiny Armor Pokémon",
+        "flavor_text": "They strengthen their lower bodies by running into one another. They are very kind and won’t start fights.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/651.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/651.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/651.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/651.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0651/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0651/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 16,
+        "wild_max_level": 20,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "chesnaught",
+                "item": null,
+                "min_level": 36,
+                "gender": null
+            }
+        ]
+    },
+    "chesnaught": {
+        "id": "chesnaught",
+        "external_id": "chesnaught",
+        "name": "Chesnaught",
+        "types": [
+            "grass",
+            "fighting"
+        ],
+        "pokedex_number": 652,
+        "pokedex_order": 851,
+        "genus": "Spiny Armor Pokémon",
+        "flavor_text": "When it takes a defensive posture with its fists guarding its face, it could withstand a bomb blast.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/652.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/652.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/652.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/652.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0652/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0652/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 36,
+        "wild_max_level": 40,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-chesnaught",
+                "item": "chesnaughtite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-chesnaught": {
+        "id": "mega-chesnaught",
+        "external_id": "chesnaught-mega",
+        "name": "Mega Chesnaught",
+        "types": [
+            "grass",
+            "fighting"
+        ],
+        "pokedex_number": 652,
+        "pokedex_order": 852,
+        "genus": "Spiny Armor Pokémon",
+        "flavor_text": "When it takes a defensive posture with its fists guarding its face, it could withstand a bomb blast.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10292.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10292.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10292.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10292.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0652/0001/Normal.png",
+            "shiny": null
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 4,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "fennekin": {
+        "id": "fennekin",
+        "external_id": "fennekin",
+        "name": "Fennekin",
+        "types": [
+            "fire"
+        ],
+        "pokedex_number": 653,
+        "pokedex_order": 853,
+        "genus": "Fox Pokémon",
+        "flavor_text": "As it walks, it munches on a twig in place of a snack. It intimidates opponents by puffing hot air out of its ears.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/653.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/653.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/653.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/653.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0653/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0653/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "braixen",
+                "item": null,
+                "min_level": 16,
+                "gender": null
+            }
+        ]
+    },
+    "braixen": {
+        "id": "braixen",
+        "external_id": "braixen",
+        "name": "Braixen",
+        "types": [
+            "fire"
+        ],
+        "pokedex_number": 654,
+        "pokedex_order": 854,
+        "genus": "Fox Pokémon",
+        "flavor_text": "When the twig is plucked from its tail, friction sets the twig alight. The flame is used to send signals to its allies.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/654.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/654.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/654.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/654.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0654/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0654/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 16,
+        "wild_max_level": 20,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "delphox",
+                "item": null,
+                "min_level": 36,
+                "gender": null
+            }
+        ]
+    },
+    "delphox": {
+        "id": "delphox",
+        "external_id": "delphox",
+        "name": "Delphox",
+        "types": [
+            "fire",
+            "psychic"
+        ],
+        "pokedex_number": 655,
+        "pokedex_order": 855,
+        "genus": "Fox Pokémon",
+        "flavor_text": "Using psychic power, it generates a fiery vortex of 5,400 degrees Fahrenheit, incinerating foes swept into this whirl of flame.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/655.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/655.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/655.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/655.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0655/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0655/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 36,
+        "wild_max_level": 40,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-delphox",
+                "item": "delphoxite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-delphox": {
+        "id": "mega-delphox",
+        "external_id": "delphox-mega",
+        "name": "Mega Delphox",
+        "types": [
+            "fire",
+            "psychic"
+        ],
+        "pokedex_number": 655,
+        "pokedex_order": 856,
+        "genus": "Fox Pokémon",
+        "flavor_text": "Using psychic power, it generates a fiery vortex of 5,400 degrees Fahrenheit, incinerating foes swept into this whirl of flame.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10293.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10293.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10293.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10293.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0655/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0655/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 4,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "froakie": {
+        "id": "froakie",
+        "external_id": "froakie",
+        "name": "Froakie",
+        "types": [
+            "water"
+        ],
+        "pokedex_number": 656,
+        "pokedex_order": 857,
+        "genus": "Bubble Frog Pokémon",
+        "flavor_text": "It protects its skin by covering its body in delicate bubbles. Beneath its happy-go-lucky air, it keeps a watchful eye on its surroundings.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/656.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/656.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/656.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/656.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0656/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0656/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "frogadier",
+                "item": null,
+                "min_level": 16,
+                "gender": null
+            }
+        ]
+    },
+    "frogadier": {
+        "id": "frogadier",
+        "external_id": "frogadier",
+        "name": "Frogadier",
+        "types": [
+            "water"
+        ],
+        "pokedex_number": 657,
+        "pokedex_order": 858,
+        "genus": "Bubble Frog Pokémon",
+        "flavor_text": "Its swiftness is unparalleled. It can scale a tower of more than 2,000 feet in a minute’s time.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/657.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/657.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/657.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/657.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0657/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0657/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 16,
+        "wild_max_level": 20,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "greninja",
+                "item": null,
+                "min_level": 36,
+                "gender": null
+            }
+        ]
+    },
+    "greninja": {
+        "id": "greninja",
+        "external_id": "greninja",
+        "name": "Greninja",
+        "types": [
+            "water",
+            "dark"
+        ],
+        "pokedex_number": 658,
+        "pokedex_order": 859,
+        "genus": "Ninja Pokémon",
+        "flavor_text": "It appears and vanishes with a ninja’s grace. It toys with its enemies using swift movements, while slicing them with throwing stars of sharpest water.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/658.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/658.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/658.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/658.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0658/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0658/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 36,
+        "wild_max_level": 40,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-greninja",
+                "item": "greninjite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-greninja": {
+        "id": "mega-greninja",
+        "external_id": "greninja-mega",
+        "name": "Mega Greninja",
+        "types": [
+            "water",
+            "dark"
+        ],
+        "pokedex_number": 658,
+        "pokedex_order": 860,
+        "genus": "Ninja Pokémon",
+        "flavor_text": "It appears and vanishes with a ninja’s grace. It toys with its enemies using swift movements, while slicing them with throwing stars of sharpest water.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10294.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10294.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10294.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10294.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0658/0002/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0658/0002/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 4,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "bunnelby": {
+        "id": "bunnelby",
+        "external_id": "bunnelby",
+        "name": "Bunnelby",
+        "types": [
+            "normal"
+        ],
+        "pokedex_number": 659,
+        "pokedex_order": 861,
+        "genus": "Digging Pokémon",
+        "flavor_text": "It’s very sensitive to danger. The sound of Corviknight’s flapping will have Bunnelby digging a hole to hide underground in moments.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/659.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/659.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/659.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/659.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0659/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0659/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 255,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "diggersby",
+                "item": null,
+                "min_level": 20,
+                "gender": null
+            }
+        ]
+    },
+    "diggersby": {
+        "id": "diggersby",
+        "external_id": "diggersby",
+        "name": "Diggersby",
+        "types": [
+            "normal",
+            "ground"
+        ],
+        "pokedex_number": 660,
+        "pokedex_order": 862,
+        "genus": "Digging Pokémon",
+        "flavor_text": "The fur on its belly retains heat exceptionally well. People used to make heavy winter clothing from fur shed by this Pokémon.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/660.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/660.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/660.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/660.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0660/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0660/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 127,
+        "evolution_stage": 2,
+        "wild_min_level": 20,
+        "wild_max_level": 24,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "fletchling": {
+        "id": "fletchling",
+        "external_id": "fletchling",
+        "name": "Fletchling",
+        "types": [
+            "normal",
+            "flying"
+        ],
+        "pokedex_number": 661,
+        "pokedex_order": 863,
+        "genus": "Tiny Robin Pokémon",
+        "flavor_text": "When this Pokémon gets excited, its body temperature increases sharply. If you touch a Fletchling with bare hands, you might get burned.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/661.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/661.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/661.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/661.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0661/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0661/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 255,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "fletchinder",
+                "item": null,
+                "min_level": 17,
+                "gender": null
+            }
+        ]
+    },
+    "fletchinder": {
+        "id": "fletchinder",
+        "external_id": "fletchinder",
+        "name": "Fletchinder",
+        "types": [
+            "fire",
+            "flying"
+        ],
+        "pokedex_number": 662,
+        "pokedex_order": 864,
+        "genus": "Ember Pokémon",
+        "flavor_text": "Fletchinder are exceedingly territorial and aggressive. These Pokémon fight among themselves over feeding grounds.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/662.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/662.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/662.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/662.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0662/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0662/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 2,
+        "wild_min_level": 17,
+        "wild_max_level": 21,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "talonflame",
+                "item": null,
+                "min_level": 35,
+                "gender": null
+            }
+        ]
+    },
+    "talonflame": {
+        "id": "talonflame",
+        "external_id": "talonflame",
+        "name": "Talonflame",
+        "types": [
+            "fire",
+            "flying"
+        ],
+        "pokedex_number": 663,
+        "pokedex_order": 865,
+        "genus": "Scorching Pokémon",
+        "flavor_text": "Talonflame dives toward prey at speeds of up to 310 mph and assaults them with powerful kicks, giving the prey no chance to escape.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/663.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/663.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/663.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/663.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0663/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0663/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "scatterbug": {
+        "id": "scatterbug",
+        "external_id": "scatterbug",
+        "name": "Scatterbug",
+        "types": [
+            "bug"
+        ],
+        "pokedex_number": 664,
+        "pokedex_order": 866,
+        "genus": "Scatterdust Pokémon",
+        "flavor_text": "The powder that covers its body regulates its temperature, so it can live in any region or climate.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/664.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/664.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/664.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/664.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0664/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0664/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 255,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "spewpa",
+                "item": null,
+                "min_level": 9,
+                "gender": null
+            }
+        ]
+    },
+    "spewpa": {
+        "id": "spewpa",
+        "external_id": "spewpa",
+        "name": "Spewpa",
+        "types": [
+            "bug"
+        ],
+        "pokedex_number": 665,
+        "pokedex_order": 867,
+        "genus": "Scatterdust Pokémon",
+        "flavor_text": "The beaks of bird Pokémon can’t begin to scratch its stalwart body. To defend itself, it spews powder.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/665.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/665.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/665.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/665.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0665/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0665/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 2,
+        "wild_min_level": 9,
+        "wild_max_level": 13,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "vivillon",
+                "item": null,
+                "min_level": 12,
+                "gender": null
+            }
+        ]
+    },
+    "vivillon": {
+        "id": "vivillon",
+        "external_id": "vivillon",
+        "name": "Vivillon",
+        "types": [
+            "bug",
+            "flying"
+        ],
+        "pokedex_number": 666,
+        "pokedex_order": 868,
+        "genus": "Scale Pokémon",
+        "flavor_text": "The patterns on this Pokémon’s wings depend on the climate and topography of its habitat. It scatters colorful scales.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/666.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/666.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/666.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/666.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0666/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0666/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 12,
+        "wild_max_level": 16,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "litleo": {
+        "id": "litleo",
+        "external_id": "litleo",
+        "name": "Litleo",
+        "types": [
+            "fire",
+            "normal"
+        ],
+        "pokedex_number": 667,
+        "pokedex_order": 869,
+        "genus": "Lion Cub Pokémon",
+        "flavor_text": "This hot-blooded Pokémon is filled with curiosity. When it gets angry or starts fighting, its short mane gets hot.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/667.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/667.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/667.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/667.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0667/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0667/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 220,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 7,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "pyroar",
+                "item": null,
+                "min_level": 35,
+                "gender": null
+            }
+        ]
+    },
+    "pyroar": {
+        "id": "pyroar",
+        "external_id": "pyroar-male",
+        "name": "Pyroar",
+        "types": [
+            "fire",
+            "normal"
+        ],
+        "pokedex_number": 668,
+        "pokedex_order": 870,
+        "genus": "Royal Pokémon",
+        "flavor_text": "The temperature of its breath is over 10,000 degrees Fahrenheit, but Pyroar doesn’t use it on its prey. This Pokémon prefers to eat raw meat.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/668.png",
+            "back_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/female/668.png",
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/668.png",
+            "back_shiny_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/female/668.png",
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/668.png",
+            "front_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/668.png",
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/668.png",
+            "front_shiny_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/female/668.png"
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0668/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0668/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 65,
+        "evolution_stage": 2,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 7,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-pyroar",
+                "item": "pyroarite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-pyroar": {
+        "id": "mega-pyroar",
+        "external_id": "pyroar-mega",
+        "name": "Mega Pyroar",
+        "types": [
+            "fire",
+            "normal"
+        ],
+        "pokedex_number": 668,
+        "pokedex_order": 871,
+        "genus": "Royal Pokémon",
+        "flavor_text": "The temperature of its breath is over 10,000 degrees Fahrenheit, but Pyroar doesn’t use it on its prey. This Pokémon prefers to eat raw meat.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10295.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10295.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10295.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10295.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0668/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0668/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 7,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "flabebe": {
+        "id": "flabebe",
+        "external_id": "flabebe",
+        "name": "Flabébé",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 669,
+        "pokedex_order": 872,
+        "genus": "Single Bloom Pokémon",
+        "flavor_text": "Flabébé wears a crown made from pollen it’s collected from its flower. The crown has hidden healing properties.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/669.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/669.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/669.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/669.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0669/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0669/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 225,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 8,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "floette",
+                "item": null,
+                "min_level": 19,
+                "gender": null
+            }
+        ]
+    },
+    "floette": {
+        "id": "floette",
+        "external_id": "floette",
+        "name": "Floette",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 670,
+        "pokedex_order": 873,
+        "genus": "Single Bloom Pokémon",
+        "flavor_text": "It gives its own power to flowers, pouring its heart into caring for them. Floette never forgives anyone who messes up a flower bed.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/670.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/670.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/670.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/670.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 2,
+        "wild_min_level": 19,
+        "wild_max_level": 23,
+        "gender_rate": 8,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "florges",
+                "item": "shiny-stone",
+                "min_level": null,
+                "gender": null
+            },
+            {
+                "evolves_into": "mega-floette",
+                "item": "floettite",
+                "min_level": 100,
+                "gender": null
+            },
+            {
+                "evolves_into": "eternal-floette",
+                "item": null,
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "eternal-floette": {
+        "id": "eternal-floette",
+        "external_id": "floette-eternal",
+        "name": "Eternal Floette",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 670,
+        "pokedex_order": 874,
+        "genus": "Single Bloom Pokémon",
+        "flavor_text": "It gives its own power to flowers, pouring its heart into caring for them. Floette never forgives anyone who messes up a flower bed.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10061.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10061.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10061.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10061.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/0005/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/0005/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 3,
+        "wild_min_level": 100,
+        "wild_max_level": 100,
+        "gender_rate": 8,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "mega-floette": {
+        "id": "mega-floette",
+        "external_id": "floette-mega",
+        "name": "Mega Floette",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 670,
+        "pokedex_order": 875,
+        "genus": "Single Bloom Pokémon",
+        "flavor_text": "It gives its own power to flowers, pouring its heart into caring for them. Floette never forgives anyone who messes up a flower bed.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10296.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10296.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10296.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10296.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/0006/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0670/0006/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 8,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "florges": {
+        "id": "florges",
+        "external_id": "florges",
+        "name": "Florges",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 671,
+        "pokedex_order": 876,
+        "genus": "Garden Pokémon",
+        "flavor_text": "Its life can span several hundred years. It’s said to devote its entire life to protecting gardens.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/671.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/671.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/671.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/671.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0671/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0671/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 19,
+        "wild_max_level": 23,
+        "gender_rate": 8,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "skiddo": {
+        "id": "skiddo",
+        "external_id": "skiddo",
+        "name": "Skiddo",
+        "types": [
+            "grass"
+        ],
+        "pokedex_number": 672,
+        "pokedex_order": 877,
+        "genus": "Mount Pokémon",
+        "flavor_text": "If it has sunshine and water, it doesn’t need to eat, because it can generate energy from the leaves on its back.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/672.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/672.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/672.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/672.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0672/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0672/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 200,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "gogoat",
+                "item": null,
+                "min_level": 32,
+                "gender": null
+            }
+        ]
+    },
+    "gogoat": {
+        "id": "gogoat",
+        "external_id": "gogoat",
+        "name": "Gogoat",
+        "types": [
+            "grass"
+        ],
+        "pokedex_number": 673,
+        "pokedex_order": 878,
+        "genus": "Mount Pokémon",
+        "flavor_text": "They inhabit mountainous regions. The leader of the herd is decided by a battle of clashing horns.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/673.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/673.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/673.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/673.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0673/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0673/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 32,
+        "wild_max_level": 36,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "pancham": {
+        "id": "pancham",
+        "external_id": "pancham",
+        "name": "Pancham",
+        "types": [
+            "fighting"
+        ],
+        "pokedex_number": 674,
+        "pokedex_order": 879,
+        "genus": "Playful Pokémon",
+        "flavor_text": "Wanting to make sure it’s taken seriously, Pancham’s always giving others a glare. But if it’s not focusing, it ends up smiling.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/674.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/674.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/674.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/674.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0674/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0674/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 220,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "pangoro",
+                "item": null,
+                "min_level": 32,
+                "gender": null
+            }
+        ]
+    },
+    "pangoro": {
+        "id": "pangoro",
+        "external_id": "pangoro",
+        "name": "Pangoro",
+        "types": [
+            "fighting",
+            "dark"
+        ],
+        "pokedex_number": 675,
+        "pokedex_order": 880,
+        "genus": "Daunting Pokémon",
+        "flavor_text": "Using its leaf, Pangoro can predict the moves of its opponents. It strikes with punches that can turn a dump truck into scrap with just one hit.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/675.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/675.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/675.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/675.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0675/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0675/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 65,
+        "evolution_stage": 2,
+        "wild_min_level": 32,
+        "wild_max_level": 36,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "furfrou": {
+        "id": "furfrou",
+        "external_id": "furfrou",
+        "name": "Furfrou",
+        "types": [
+            "normal"
+        ],
+        "pokedex_number": 676,
+        "pokedex_order": 881,
+        "genus": "Poodle Pokémon",
+        "flavor_text": "Left alone, its fur will grow longer and longer, but it will only allow someone it trusts to cut it.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/676.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/676.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/676.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/676.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0676/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0676/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 160,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "espurr": {
+        "id": "espurr",
+        "external_id": "espurr",
+        "name": "Espurr",
+        "types": [
+            "psychic"
+        ],
+        "pokedex_number": 677,
+        "pokedex_order": 882,
+        "genus": "Restraint Pokémon",
+        "flavor_text": "There’s enough psychic power in Espurr to send a wrestler flying, but because this power can’t be controlled, Espurr finds it troublesome.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/677.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/677.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/677.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/677.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0677/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0677/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 190,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "meowstic",
+                "item": null,
+                "min_level": 25,
+                "gender": null
+            }
+        ]
+    },
+    "meowstic": {
+        "id": "meowstic",
+        "external_id": "meowstic-male",
+        "name": "Meowstic",
+        "types": [
+            "psychic"
+        ],
+        "pokedex_number": 678,
+        "pokedex_order": 883,
+        "genus": "Constraint Pokémon",
+        "flavor_text": "The defensive instinct of the males is strong. It’s when they’re protecting themselves or their partners that they unleash their full power.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/678.png",
+            "back_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/female/678.png",
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/678.png",
+            "back_shiny_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/female/678.png",
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/678.png",
+            "front_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/female/678.png",
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/678.png",
+            "front_shiny_female": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/female/678.png"
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0678/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0678/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 75,
+        "evolution_stage": 2,
+        "wild_min_level": 25,
+        "wild_max_level": 29,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-meowstic",
+                "item": "meowsticite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-meowstic": {
+        "id": "mega-meowstic",
+        "external_id": "meowstic-male-mega",
+        "name": "Mega Meowstic",
+        "types": [
+            "psychic"
+        ],
+        "pokedex_number": 678,
+        "pokedex_order": 884,
+        "genus": "Constraint Pokémon",
+        "flavor_text": "The defensive instinct of the males is strong. It’s when they’re protecting themselves or their partners that they unleash their full power.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10314.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10314.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10314.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10314.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0678/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0678/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "honedge": {
+        "id": "honedge",
+        "external_id": "honedge",
+        "name": "Honedge",
+        "types": [
+            "steel",
+            "ghost"
+        ],
+        "pokedex_number": 679,
+        "pokedex_order": 885,
+        "genus": "Sword Pokémon",
+        "flavor_text": "The blue eye on the sword’s handguard is the true body of Honedge. With its old cloth, it drains people’s lives away.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/679.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/679.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/679.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/679.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0679/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0679/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 180,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "doublade",
+                "item": null,
+                "min_level": 35,
+                "gender": null
+            }
+        ]
+    },
+    "doublade": {
+        "id": "doublade",
+        "external_id": "doublade",
+        "name": "Doublade",
+        "types": [
+            "steel",
+            "ghost"
+        ],
+        "pokedex_number": 680,
+        "pokedex_order": 886,
+        "genus": "Sword Pokémon",
+        "flavor_text": "The two swords employ a strategy of rapidly alternating between offense and defense to bring down their prey.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/680.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/680.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/680.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/680.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0680/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0680/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 90,
+        "evolution_stage": 2,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "aegislash-shield",
+                "item": "dusk-stone",
+                "min_level": null,
+                "gender": null
+            },
+            {
+                "evolves_into": "aegislash-blade",
+                "item": "dusk-stone",
+                "min_level": null,
+                "gender": null
+            }
+        ]
+    },
+    "aegislash-shield": {
+        "id": "aegislash-shield",
+        "external_id": "aegislash-shield",
+        "name": "Aegislash (Shield)",
+        "types": [
+            "steel",
+            "ghost"
+        ],
+        "pokedex_number": 681,
+        "pokedex_order": 887,
+        "genus": "Royal Sword Pokémon",
+        "flavor_text": "Its potent spectral powers allow it to manipulate others. It once used its powers to force people and Pokémon to build a kingdom to its liking.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/681.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/681.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/681.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/681.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0681/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0681/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "aegislash-blade": {
+        "id": "aegislash-blade",
+        "external_id": "aegislash-blade",
+        "name": "Aegislash (Blade)",
+        "types": [
+            "steel",
+            "ghost"
+        ],
+        "pokedex_number": 681,
+        "pokedex_order": 888,
+        "genus": "Royal Sword Pokémon",
+        "flavor_text": "Its potent spectral powers allow it to manipulate others. It once used its powers to force people and Pokémon to build a kingdom to its liking.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10026.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10026.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10026.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10026.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0681/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0681/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "spritzee": {
+        "id": "spritzee",
+        "external_id": "spritzee",
+        "name": "Spritzee",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 682,
+        "pokedex_order": 889,
+        "genus": "Perfume Pokémon",
+        "flavor_text": "The scent its body gives off enraptures those who smell it. Noble ladies had no shortage of love for Spritzee.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/682.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/682.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/682.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/682.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0682/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0682/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 200,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "aromatisse",
+                "item": "sachet",
+                "min_level": null,
+                "gender": null
+            }
+        ]
+    },
+    "aromatisse": {
+        "id": "aromatisse",
+        "external_id": "aromatisse",
+        "name": "Aromatisse",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 683,
+        "pokedex_order": 890,
+        "genus": "Fragrance Pokémon",
+        "flavor_text": "The scents Aromatisse can produce range from sweet smells that bolster allies to foul smells that sap an opponent’s will to fight.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/683.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/683.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/683.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/683.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0683/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0683/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 140,
+        "evolution_stage": 2,
+        "wild_min_level": 18,
+        "wild_max_level": 22,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "swirlix": {
+        "id": "swirlix",
+        "external_id": "swirlix",
+        "name": "Swirlix",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 684,
+        "pokedex_order": 891,
+        "genus": "Cotton Candy Pokémon",
+        "flavor_text": "The sweet smell of cotton candy perfumes Swirlix’s fluffy fur. This Pokémon spits out sticky string to tangle up its enemies.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/684.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/684.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/684.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/684.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0684/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0684/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 200,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "slurpuff",
+                "item": "whipped-dream",
+                "min_level": null,
+                "gender": null
+            }
+        ]
+    },
+    "slurpuff": {
+        "id": "slurpuff",
+        "external_id": "slurpuff",
+        "name": "Slurpuff",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 685,
+        "pokedex_order": 892,
+        "genus": "Meringue Pokémon",
+        "flavor_text": "Slurpuff’s fur contains a lot of air, making it soft to the touch and lighter than it looks.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/685.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/685.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/685.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/685.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0685/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0685/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 140,
+        "evolution_stage": 2,
+        "wild_min_level": 18,
+        "wild_max_level": 22,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "inkay": {
+        "id": "inkay",
+        "external_id": "inkay",
+        "name": "Inkay",
+        "types": [
+            "dark",
+            "psychic"
+        ],
+        "pokedex_number": 686,
+        "pokedex_order": 893,
+        "genus": "Revolving Pokémon",
+        "flavor_text": "By exposing foes to the blinking of its luminescent spots, Inkay demoralizes them, and then it seizes the chance to flee.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/686.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/686.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/686.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/686.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0686/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0686/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 190,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "malamar",
+                "item": null,
+                "min_level": 30,
+                "gender": null
+            }
+        ]
+    },
+    "malamar": {
+        "id": "malamar",
+        "external_id": "malamar",
+        "name": "Malamar",
+        "types": [
+            "dark",
+            "psychic"
+        ],
+        "pokedex_number": 687,
+        "pokedex_order": 894,
+        "genus": "Overturning Pokémon",
+        "flavor_text": "It’s said that Malamar’s hypnotic powers played a role in certain history-changing events.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/687.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/687.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/687.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/687.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0687/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0687/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 80,
+        "evolution_stage": 2,
+        "wild_min_level": 30,
+        "wild_max_level": 34,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-malamar",
+                "item": "malamarite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-malamar": {
+        "id": "mega-malamar",
+        "external_id": "malamar-mega",
+        "name": "Mega Malamar",
+        "types": [
+            "dark",
+            "psychic"
+        ],
+        "pokedex_number": 687,
+        "pokedex_order": 895,
+        "genus": "Overturning Pokémon",
+        "flavor_text": "It’s said that Malamar’s hypnotic powers played a role in certain history-changing events.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10297.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10297.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10297.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10297.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0687/0001/Normal.png",
+            "shiny": null
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "binacle": {
+        "id": "binacle",
+        "external_id": "binacle",
+        "name": "Binacle",
+        "types": [
+            "rock",
+            "water"
+        ],
+        "pokedex_number": 688,
+        "pokedex_order": 896,
+        "genus": "Two-Handed Pokémon",
+        "flavor_text": "If the two don’t work well together, both their offense and defense fall apart. Without good teamwork, they won’t survive.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/688.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/688.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/688.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/688.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0688/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0688/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "barbaracle",
+                "item": null,
+                "min_level": 39,
+                "gender": null
+            }
+        ]
+    },
+    "barbaracle": {
+        "id": "barbaracle",
+        "external_id": "barbaracle",
+        "name": "Barbaracle",
+        "types": [
+            "rock",
+            "water"
+        ],
+        "pokedex_number": 689,
+        "pokedex_order": 897,
+        "genus": "Collective Pokémon",
+        "flavor_text": "Having an eye on each palm allows it to keep watch in all directions. In a pinch, its limbs start to act on their own to ensure the enemy’s defeat.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/689.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/689.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/689.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/689.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0689/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0689/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 39,
+        "wild_max_level": 43,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-barbaracle",
+                "item": "barbaracite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-barbaracle": {
+        "id": "mega-barbaracle",
+        "external_id": "barbaracle-mega",
+        "name": "Mega Barbaracle",
+        "types": [
+            "rock",
+            "fighting"
+        ],
+        "pokedex_number": 689,
+        "pokedex_order": 898,
+        "genus": "Collective Pokémon",
+        "flavor_text": "Having an eye on each palm allows it to keep watch in all directions. In a pinch, its limbs start to act on their own to ensure the enemy’s defeat.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10298.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10298.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10298.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10298.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0689/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0689/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "skrelp": {
+        "id": "skrelp",
+        "external_id": "skrelp",
+        "name": "Skrelp",
+        "types": [
+            "poison",
+            "water"
+        ],
+        "pokedex_number": 690,
+        "pokedex_order": 899,
+        "genus": "Mock Kelp Pokémon",
+        "flavor_text": "Skrelp looks like a piece of rotten seaweed, so it can blend in with seaweed drifting on the ocean and avoid being detected by enemies.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/690.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/690.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/690.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/690.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0690/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0690/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 225,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "dragalge",
+                "item": null,
+                "min_level": 48,
+                "gender": null
+            }
+        ]
+    },
+    "dragalge": {
+        "id": "dragalge",
+        "external_id": "dragalge",
+        "name": "Dragalge",
+        "types": [
+            "poison",
+            "dragon"
+        ],
+        "pokedex_number": 691,
+        "pokedex_order": 900,
+        "genus": "Mock Kelp Pokémon",
+        "flavor_text": "Dragalge generates dragon energy by sticking the plume on its head out above the ocean’s surface and bathing it in sunlight.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/691.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/691.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/691.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/691.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0691/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0691/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 55,
+        "evolution_stage": 2,
+        "wild_min_level": 48,
+        "wild_max_level": 52,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-dragalge",
+                "item": "dragalgite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-dragalge": {
+        "id": "mega-dragalge",
+        "external_id": "dragalge-mega",
+        "name": "Mega Dragalge",
+        "types": [
+            "poison",
+            "dragon"
+        ],
+        "pokedex_number": 691,
+        "pokedex_order": 901,
+        "genus": "Mock Kelp Pokémon",
+        "flavor_text": "Dragalge generates dragon energy by sticking the plume on its head out above the ocean’s surface and bathing it in sunlight.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10299.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10299.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10299.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10299.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0691/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0691/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 3,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "clauncher": {
+        "id": "clauncher",
+        "external_id": "clauncher",
+        "name": "Clauncher",
+        "types": [
+            "water"
+        ],
+        "pokedex_number": 692,
+        "pokedex_order": 902,
+        "genus": "Water Gun Pokémon",
+        "flavor_text": "By detonating gas that accumulates in its right claw, this Pokémon launches water like a bullet. This is how Clauncher defeats its enemies.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/692.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/692.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/692.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/692.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0692/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0692/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 225,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "clawitzer",
+                "item": null,
+                "min_level": 37,
+                "gender": null
+            }
+        ]
+    },
+    "clawitzer": {
+        "id": "clawitzer",
+        "external_id": "clawitzer",
+        "name": "Clawitzer",
+        "types": [
+            "water"
+        ],
+        "pokedex_number": 693,
+        "pokedex_order": 903,
+        "genus": "Howitzer Pokémon",
+        "flavor_text": "Clawitzer’s right arm is a cannon that launches projectiles made of seawater. Shots from a Clawitzer’s cannon arm can sink a tanker.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/693.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/693.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/693.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/693.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0693/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0693/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 55,
+        "evolution_stage": 2,
+        "wild_min_level": 37,
+        "wild_max_level": 41,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "helioptile": {
+        "id": "helioptile",
+        "external_id": "helioptile",
+        "name": "Helioptile",
+        "types": [
+            "electric",
+            "normal"
+        ],
+        "pokedex_number": 694,
+        "pokedex_order": 904,
+        "genus": "Generator Pokémon",
+        "flavor_text": "The sun powers this Pokémon’s electricity generation. Interruption of that process stresses Helioptile to the point of weakness.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/694.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/694.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/694.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/694.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0694/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0694/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 190,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "heliolisk",
+                "item": "sun-stone",
+                "min_level": null,
+                "gender": null
+            }
+        ]
+    },
+    "heliolisk": {
+        "id": "heliolisk",
+        "external_id": "heliolisk",
+        "name": "Heliolisk",
+        "types": [
+            "electric",
+            "normal"
+        ],
+        "pokedex_number": 695,
+        "pokedex_order": 905,
+        "genus": "Generator Pokémon",
+        "flavor_text": "One Heliolisk basking in the sun with its frill outspread is all it would take to produce enough electricity to power a city.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/695.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/695.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/695.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/695.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0695/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0695/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 75,
+        "evolution_stage": 2,
+        "wild_min_level": 18,
+        "wild_max_level": 22,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "tyrunt": {
+        "id": "tyrunt",
+        "external_id": "tyrunt",
+        "name": "Tyrunt",
+        "types": [
+            "rock",
+            "dragon"
+        ],
+        "pokedex_number": 696,
+        "pokedex_order": 906,
+        "genus": "Royal Heir Pokémon",
+        "flavor_text": "This Pokémon is selfish and likes to be pampered. It can also inflict grievous wounds on its Trainer just by playing around.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/696.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/696.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/696.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/696.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0696/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0696/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "tyrantrum",
+                "item": null,
+                "min_level": 39,
+                "gender": null
+            }
+        ]
+    },
+    "tyrantrum": {
+        "id": "tyrantrum",
+        "external_id": "tyrantrum",
+        "name": "Tyrantrum",
+        "types": [
+            "rock",
+            "dragon"
+        ],
+        "pokedex_number": 697,
+        "pokedex_order": 907,
+        "genus": "Despot Pokémon",
+        "flavor_text": "A single bite of Tyrantrum’s massive jaws will demolish a car. This Pokémon was the king of the ancient world.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/697.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/697.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/697.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/697.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0697/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0697/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 39,
+        "wild_max_level": 43,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "amaura": {
+        "id": "amaura",
+        "external_id": "amaura",
+        "name": "Amaura",
+        "types": [
+            "rock",
+            "ice"
+        ],
+        "pokedex_number": 698,
+        "pokedex_order": 908,
+        "genus": "Tundra Pokémon",
+        "flavor_text": "Amaura is an ancient Pokémon that has gone extinct. Specimens of this species can sometimes be found frozen in ice.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/698.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/698.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/698.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/698.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0698/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0698/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "aurorus",
+                "item": null,
+                "min_level": 39,
+                "gender": null
+            }
+        ]
+    },
+    "aurorus": {
+        "id": "aurorus",
+        "external_id": "aurorus",
+        "name": "Aurorus",
+        "types": [
+            "rock",
+            "ice"
+        ],
+        "pokedex_number": 699,
+        "pokedex_order": 909,
+        "genus": "Tundra Pokémon",
+        "flavor_text": "When gripped by rage, Aurorus will emanate freezing air, covering everything around it in ice.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/699.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/699.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/699.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/699.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0699/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0699/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 39,
+        "wild_max_level": 43,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "sylveon": {
+        "id": "sylveon",
+        "external_id": "sylveon",
+        "name": "Sylveon",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 700,
+        "pokedex_order": 910,
+        "genus": "Intertwining Pokémon",
+        "flavor_text": "It emits a soothing aura from its ribbon-shaped organs. It wraps these appendages around quarrelers to instantly restore calm to the situation.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/700.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/700.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/700.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/700.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0700/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0700/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 30,
+        "wild_max_level": 34,
+        "gender_rate": 1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "hawlucha": {
+        "id": "hawlucha",
+        "external_id": "hawlucha",
+        "name": "Hawlucha",
+        "types": [
+            "fighting",
+            "flying"
+        ],
+        "pokedex_number": 701,
+        "pokedex_order": 911,
+        "genus": "Wrestling Pokémon",
+        "flavor_text": "It always strikes a pose before going for its finishing move. Sometimes opponents take advantage of that time to counterattack.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/701.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/701.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/701.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/701.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0701/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0701/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 100,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "mega-hawlucha",
+                "item": "hawluchanite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-hawlucha": {
+        "id": "mega-hawlucha",
+        "external_id": "hawlucha-mega",
+        "name": "Mega Hawlucha",
+        "types": [
+            "fighting",
+            "flying"
+        ],
+        "pokedex_number": 701,
+        "pokedex_order": 912,
+        "genus": "Wrestling Pokémon",
+        "flavor_text": "It always strikes a pose before going for its finishing move. Sometimes opponents take advantage of that time to counterattack.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10300.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10300.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10300.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10300.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0701/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0701/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 2,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "dedenne": {
+        "id": "dedenne",
+        "external_id": "dedenne",
+        "name": "Dedenne",
+        "types": [
+            "electric",
+            "fairy"
+        ],
+        "pokedex_number": 702,
+        "pokedex_order": 913,
+        "genus": "Antenna Pokémon",
+        "flavor_text": "Since Dedenne can’t generate much electricity on its own, it steals electricity from outlets or other electric Pokémon.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/702.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/702.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/702.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/702.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0702/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0702/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 180,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "carbink": {
+        "id": "carbink",
+        "external_id": "carbink",
+        "name": "Carbink",
+        "types": [
+            "rock",
+            "fairy"
+        ],
+        "pokedex_number": 703,
+        "pokedex_order": 914,
+        "genus": "Jewel Pokémon",
+        "flavor_text": "It’s said that somewhere in the world, there’s a mineral vein housing a large pack of slumbering Carbink. It’s also said that this pack has a queen.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/703.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/703.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/703.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/703.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0703/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0703/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 60,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "goomy": {
+        "id": "goomy",
+        "external_id": "goomy",
+        "name": "Goomy",
+        "types": [
+            "dragon"
+        ],
+        "pokedex_number": 704,
+        "pokedex_order": 915,
+        "genus": "Soft Tissue Pokémon",
+        "flavor_text": "Goomy hides away in the shade of trees, where it's nice and humid. If the slime coating its body dries out, the Pokémon instantly becomes lethargic.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/704.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/704.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/704.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/704.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0704/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0704/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "sliggoo",
+                "item": null,
+                "min_level": 40,
+                "gender": null
+            },
+            {
+                "evolves_into": "hisuian-sliggoo",
+                "item": null,
+                "min_level": 40,
+                "gender": null
+            }
+        ]
+    },
+    "sliggoo": {
+        "id": "sliggoo",
+        "external_id": "sliggoo",
+        "name": "Sliggoo",
+        "types": [
+            "dragon"
+        ],
+        "pokedex_number": 705,
+        "pokedex_order": 916,
+        "genus": "Soft Tissue Pokémon",
+        "flavor_text": "A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui's water.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/705.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/705.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/705.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/705.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0705/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0705/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 40,
+        "wild_max_level": 44,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "goodra",
+                "item": null,
+                "min_level": 50,
+                "gender": null
+            }
+        ]
+    },
+    "hisuian-sliggoo": {
+        "id": "hisuian-sliggoo",
+        "external_id": "sliggoo-hisui",
+        "name": "Hisuian Sliggoo",
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "pokedex_number": 705,
+        "pokedex_order": 917,
+        "genus": "Soft Tissue Pokémon",
+        "flavor_text": "A creature given to melancholy. I suspect its metallic shell developed as a result of the mucus on its skin reacting with the iron in Hisui's water.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10241.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10241.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10241.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10241.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0705/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0705/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 40,
+        "wild_max_level": 44,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "hisuian-goodra",
+                "item": null,
+                "min_level": 50,
+                "gender": null
+            }
+        ]
+    },
+    "goodra": {
+        "id": "goodra",
+        "external_id": "goodra",
+        "name": "Goodra",
+        "types": [
+            "dragon"
+        ],
+        "pokedex_number": 706,
+        "pokedex_order": 918,
+        "genus": "Dragon Pokémon",
+        "flavor_text": "Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/706.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/706.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/706.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/706.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0706/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0706/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 50,
+        "wild_max_level": 54,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "hisuian-goodra": {
+        "id": "hisuian-goodra",
+        "external_id": "goodra-hisui",
+        "name": "Hisuian Goodra",
+        "types": [
+            "steel",
+            "dragon"
+        ],
+        "pokedex_number": 706,
+        "pokedex_order": 919,
+        "genus": "Dragon Pokémon",
+        "flavor_text": "Able to freely control the hardness of its metallic shell. It loathes solitude and is extremely clingy—it will fume and run riot if those dearest to it ever leave its side.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10242.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10242.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10242.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10242.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0706/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0706/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 3,
+        "wild_min_level": 50,
+        "wild_max_level": 54,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "klefki": {
+        "id": "klefki",
+        "external_id": "klefki",
+        "name": "Klefki",
+        "types": [
+            "steel",
+            "fairy"
+        ],
+        "pokedex_number": 707,
+        "pokedex_order": 920,
+        "genus": "Key Ring Pokémon",
+        "flavor_text": "Klefki sucks in metal ions with the horn topping its head. It seems this Pokémon loves keys so much that its head needed to look like one, too.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/707.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/707.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/707.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/707.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0707/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0707/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 75,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "phantump": {
+        "id": "phantump",
+        "external_id": "phantump",
+        "name": "Phantump",
+        "types": [
+            "ghost",
+            "grass"
+        ],
+        "pokedex_number": 708,
+        "pokedex_order": 921,
+        "genus": "Stump Pokémon",
+        "flavor_text": "With a voice like a human child’s, it cries out to lure adults deep into the forest, getting them lost among the trees.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/708.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/708.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/708.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/708.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0708/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0708/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "trevenant",
+                "item": null,
+                "min_level": 35,
+                "gender": null
+            }
+        ]
+    },
+    "trevenant": {
+        "id": "trevenant",
+        "external_id": "trevenant",
+        "name": "Trevenant",
+        "types": [
+            "ghost",
+            "grass"
+        ],
+        "pokedex_number": 709,
+        "pokedex_order": 922,
+        "genus": "Elder Tree Pokémon",
+        "flavor_text": "Small roots that extend from the tips of this Pokémon’s feet can tie into the trees of the forest and give Trevenant control over them.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/709.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/709.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/709.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/709.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0709/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0709/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 60,
+        "evolution_stage": 2,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "pumpkaboo": {
+        "id": "pumpkaboo",
+        "external_id": "pumpkaboo-average",
+        "name": "Pumpkaboo",
+        "types": [
+            "ghost",
+            "grass"
+        ],
+        "pokedex_number": 710,
+        "pokedex_order": 923,
+        "genus": "Pumpkin Pokémon",
+        "flavor_text": "The light that streams out from the holes in the pumpkin can hypnotize and control the people and Pokémon that see it.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/710.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/710.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/710.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/710.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0710/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0710/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 120,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "gourgeist",
+                "item": null,
+                "min_level": 35,
+                "gender": null
+            }
+        ]
+    },
+    "gourgeist": {
+        "id": "gourgeist",
+        "external_id": "gourgeist-average",
+        "name": "Gourgeist",
+        "types": [
+            "ghost",
+            "grass"
+        ],
+        "pokedex_number": 711,
+        "pokedex_order": 924,
+        "genus": "Pumpkin Pokémon",
+        "flavor_text": "In the darkness of a new-moon night, Gourgeist will come knocking. Whoever answers the door will be swept off to the afterlife.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/711.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/711.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/711.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/711.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0711/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0711/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 60,
+        "evolution_stage": 2,
+        "wild_min_level": 35,
+        "wild_max_level": 39,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "bergmite": {
+        "id": "bergmite",
+        "external_id": "bergmite",
+        "name": "Bergmite",
+        "types": [
+            "ice"
+        ],
+        "pokedex_number": 712,
+        "pokedex_order": 925,
+        "genus": "Ice Chunk Pokémon",
+        "flavor_text": "Lives on mountains blanketed in perennial snow. It freezes water vapor in the air to make the ice helmet that it dons for defense.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/712.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/712.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/712.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/712.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0712/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0712/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 190,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "avalugg",
+                "item": null,
+                "min_level": 37,
+                "gender": null
+            },
+            {
+                "evolves_into": "hisuian-avalugg",
+                "item": null,
+                "min_level": 37,
+                "gender": null
+            }
+        ]
+    },
+    "avalugg": {
+        "id": "avalugg",
+        "external_id": "avalugg",
+        "name": "Avalugg",
+        "types": [
+            "ice"
+        ],
+        "pokedex_number": 713,
+        "pokedex_order": 926,
+        "genus": "Iceberg Pokémon",
+        "flavor_text": "The armor of ice covering its lower jaw puts steel to shame and can shatter rocks with ease. This Pokémon barrels along steep mountain paths, cleaving through the deep snow.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/713.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/713.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/713.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/713.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0713/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0713/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 55,
+        "evolution_stage": 2,
+        "wild_min_level": 37,
+        "wild_max_level": 41,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "hisuian-avalugg": {
+        "id": "hisuian-avalugg",
+        "external_id": "avalugg-hisui",
+        "name": "Hisuian Avalugg",
+        "types": [
+            "ice",
+            "rock"
+        ],
+        "pokedex_number": 713,
+        "pokedex_order": 927,
+        "genus": "Iceberg Pokémon",
+        "flavor_text": "The armor of ice covering its lower jaw puts steel to shame and can shatter rocks with ease. This Pokémon barrels along steep mountain paths, cleaving through the deep snow.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10243.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10243.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10243.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10243.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0713/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0713/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 55,
+        "evolution_stage": 2,
+        "wild_min_level": 37,
+        "wild_max_level": 41,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "noibat": {
+        "id": "noibat",
+        "external_id": "noibat",
+        "name": "Noibat",
+        "types": [
+            "flying",
+            "dragon"
+        ],
+        "pokedex_number": 714,
+        "pokedex_order": 928,
+        "genus": "Sound Wave Pokémon",
+        "flavor_text": "No wavelength of sound is beyond Noibat’s ability to produce. The ultrasonic waves it generates can overcome much larger Pokémon.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/714.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/714.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/714.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/714.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0714/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0714/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 190,
+        "evolution_stage": 1,
+        "wild_min_level": 2,
+        "wild_max_level": 12,
+        "gender_rate": 4,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "noivern",
+                "item": null,
+                "min_level": 48,
+                "gender": null
+            }
+        ]
+    },
+    "noivern": {
+        "id": "noivern",
+        "external_id": "noivern",
+        "name": "Noivern",
+        "types": [
+            "flying",
+            "dragon"
+        ],
+        "pokedex_number": 715,
+        "pokedex_order": 929,
+        "genus": "Sound Wave Pokémon",
+        "flavor_text": "Flying through the darkness, it weakens enemies with ultrasonic waves that could crush stone. Its fangs finish the fight.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/715.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/715.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/715.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/715.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0715/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0715/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 2,
+        "wild_min_level": 48,
+        "wild_max_level": 52,
+        "gender_rate": 4,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "xerneas": {
+        "id": "xerneas",
+        "external_id": "xerneas",
+        "name": "Xerneas",
+        "types": [
+            "fairy"
+        ],
+        "pokedex_number": 716,
+        "pokedex_order": 930,
+        "genus": "Life Pokémon",
+        "flavor_text": "When the horns on its head shine in seven colors, it is said to be sharing everlasting life.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/716.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/716.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/716.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/716.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0716/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0716/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "yveltal": {
+        "id": "yveltal",
+        "external_id": "yveltal",
+        "name": "Yveltal",
+        "types": [
+            "dark",
+            "flying"
+        ],
+        "pokedex_number": 717,
+        "pokedex_order": 931,
+        "genus": "Destruction Pokémon",
+        "flavor_text": "When its life comes to an end, it absorbs the life energy of every living thing and turns into a cocoon once more.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/717.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/717.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/717.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/717.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0717/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0717/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 45,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "zygarde-10": {
+        "id": "zygarde-10",
+        "external_id": "zygarde-10",
+        "name": "Zygarde (10%)",
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "pokedex_number": 718,
+        "pokedex_order": 932,
+        "genus": "Order Pokémon",
+        "flavor_text": "Some say it can change to an even more powerful form when battling those who threaten the ecosystem.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10181.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10181.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10181.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10181.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "zygarde-50",
+                "item": null,
+                "min_level": 50,
+                "gender": null
+            }
+        ]
+    },
+    "zygarde-50": {
+        "id": "zygarde-50",
+        "external_id": "zygarde-50",
+        "name": "Zygarde (50%)",
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "pokedex_number": 718,
+        "pokedex_order": 933,
+        "genus": "Order Pokémon",
+        "flavor_text": "Some say it can change to an even more powerful form when battling those who threaten the ecosystem.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/718.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/718.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/718.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/718.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 2,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "zygarde-complete",
+                "item": null,
+                "min_level": 90,
+                "gender": null
+            }
+        ]
+    },
+    "zygarde-complete": {
+        "id": "zygarde-complete",
+        "external_id": "zygarde-complete",
+        "name": "Zygarde (Complete)",
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "pokedex_number": 718,
+        "pokedex_order": 934,
+        "genus": "Order Pokémon",
+        "flavor_text": "Some say it can change to an even more powerful form when battling those who threaten the ecosystem.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10120.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10120.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10120.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10120.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0002/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0002/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 3,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": false,
+        "evolutions": [
+            {
+                "evolves_into": "mega-zygarde",
+                "item": "zygardite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-zygarde": {
+        "id": "mega-zygarde",
+        "external_id": "zygarde-mega",
+        "name": "Mega Zygarde",
+        "types": [
+            "dragon",
+            "ground"
+        ],
+        "pokedex_number": 718,
+        "pokedex_order": 935,
+        "genus": "Order Pokémon",
+        "flavor_text": "Some say it can change to an even more powerful form when battling those who threaten the ecosystem.",
+        "sprites": {
+            "back_default": null,
+            "back_female": null,
+            "back_shiny": null,
+            "back_shiny_female": null,
+            "front_default": null,
+            "front_female": null,
+            "front_shiny": null,
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0718/0005/Normal.png",
+            "shiny": null
+        },
+        "is_baby": false,
+        "is_legendary": true,
+        "is_mythical": false,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 4,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": -1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "diancie": {
+        "id": "diancie",
+        "external_id": "diancie",
+        "name": "Diancie",
+        "types": [
+            "rock",
+            "fairy"
+        ],
+        "pokedex_number": 719,
+        "pokedex_order": 936,
+        "genus": "Jewel Pokémon",
+        "flavor_text": "It can instantly create many diamonds by compressing the carbon in the air between its hands.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/719.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/719.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/719.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/719.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0719/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0719/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": true,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": [
+            {
+                "evolves_into": "mega-diancie",
+                "item": "diancite",
+                "min_level": 100,
+                "gender": null
+            }
+        ]
+    },
+    "mega-diancie": {
+        "id": "mega-diancie",
+        "external_id": "diancie-mega",
+        "name": "Mega Diancie",
+        "types": [
+            "rock",
+            "fairy"
+        ],
+        "pokedex_number": 719,
+        "pokedex_order": 937,
+        "genus": "Jewel Pokémon",
+        "flavor_text": "It can instantly create many diamonds by compressing the carbon in the air between its hands.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10075.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10075.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10075.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10075.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0719/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0719/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": true,
+        "is_mega": true,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": null,
+        "evolution_stage": 2,
+        "wild_min_level": null,
+        "wild_max_level": null,
+        "gender_rate": -1,
+        "egg_obtainable": false,
+        "evolutions": []
+    },
+    "hoopa-confined": {
+        "id": "hoopa-confined",
+        "external_id": "hoopa",
+        "name": "Hoopa (Confined)",
+        "types": [
+            "psychic",
+            "ghost"
+        ],
+        "pokedex_number": 720,
+        "pokedex_order": 938,
+        "genus": "Mischief Pokémon",
+        "flavor_text": "It is said to be able to seize anything it desires with its six rings and six huge arms. With its power sealed, it is transformed into a much smaller form.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/720.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/720.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/720.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/720.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0720/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0720/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": true,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "hoopa-unbound": {
+        "id": "hoopa-unbound",
+        "external_id": "hoopa-unbound",
+        "name": "Hoopa (Unbound)",
+        "types": [
+            "psychic",
+            "dark"
+        ],
+        "pokedex_number": 720,
+        "pokedex_order": 939,
+        "genus": "Mischief Pokémon",
+        "flavor_text": "It is said to be able to seize anything it desires with its six rings and six huge arms. With its power sealed, it is transformed into a much smaller form.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/10086.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/10086.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10086.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/10086.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0720/0001/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0720/0001/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": true,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    },
+    "volcanion": {
+        "id": "volcanion",
+        "external_id": "volcanion",
+        "name": "Volcanion",
+        "types": [
+            "fire",
+            "water"
+        ],
+        "pokedex_number": 721,
+        "pokedex_order": 940,
+        "genus": "Steam Pokémon",
+        "flavor_text": "It expels its internal steam from the arms on its back. It has enough power to blow away a mountain.",
+        "sprites": {
+            "back_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/721.png",
+            "back_female": null,
+            "back_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/back/shiny/721.png",
+            "back_shiny_female": null,
+            "front_default": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/721.png",
+            "front_female": null,
+            "front_shiny": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/shiny/721.png",
+            "front_shiny_female": null
+        },
+        "portraits": {
+            "regular": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0721/Normal.png",
+            "shiny": "https://raw.githubusercontent.com/PMDCollab/SpriteCollab/master/portrait/0721/0000/0001/Normal.png"
+        },
+        "is_baby": false,
+        "is_legendary": false,
+        "is_mythical": true,
+        "is_mega": false,
+        "is_gmax": false,
+        "is_ultra_beast": false,
+        "generation": 6,
+        "catch_rate": 3,
+        "evolution_stage": 1,
+        "wild_min_level": 50,
+        "wild_max_level": 70,
+        "gender_rate": -1,
+        "egg_obtainable": true,
+        "evolutions": []
+    }
+}

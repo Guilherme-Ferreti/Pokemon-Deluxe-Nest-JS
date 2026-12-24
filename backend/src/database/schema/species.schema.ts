@@ -82,3 +82,6 @@ export const species = snakeCase.table(
     index('species_name_idx').on(table.name),
   ],
 );
+
+export type Species = typeof species.$inferSelect;
+export type NewSpecies = typeof species.$inferInsert;
