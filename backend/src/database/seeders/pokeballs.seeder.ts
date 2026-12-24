@@ -11,7 +11,7 @@ interface PokeballJson {
   sprite: string | null;
   description: string;
   type: string;
-  catch_rate: string;
+  catch_rate: number;
   price: number | null;
 }
 
@@ -36,7 +36,7 @@ function toRow(record: PokeballJson): NewPokeball {
     sprite: record.sprite,
     description: record.description,
     type: record.type as PokeballType,
-    catchRate: record.catch_rate,
+    catchRateMultiplier: record.catch_rate,
     price: record.price,
   };
 }
