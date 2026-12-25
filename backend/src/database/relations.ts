@@ -4,9 +4,23 @@ import { speciesEvolutions } from './schemas/species-evolutions.schema.js';
 import { evolutionItems } from './schemas/evolutions-items.schema.js';
 import { moves } from './schemas/moves.schema.js';
 import { speciesBaseMoves } from './schemas/species-base-moves.schema.js';
+import { pokeballs } from './schemas/pokeballs.schema.js';
+import { pokemon } from './schemas/pokemon.schema.js';
+import { pokemonMoves } from './schemas/pokemon-moves.schema.js';
+import { users } from './schemas/users.schema.js';
 
 export const relations = defineRelations(
-  { species, speciesEvolutions, evolutionItems, moves, speciesBaseMoves },
+  {
+    species,
+    speciesEvolutions,
+    evolutionItems,
+    moves,
+    speciesBaseMoves,
+    pokeballs,
+    users,
+    pokemon,
+    pokemonMoves,
+  },
   (r) => ({
     species: {
       evolutions: r.many.speciesEvolutions({
@@ -43,6 +57,55 @@ export const relations = defineRelations(
         from: r.speciesEvolutions.evolutionItemId,
         to: r.evolutionItems.id,
         optional: true,
+      }),
+    },
+    users: {
+      pokemon: r.many.pokemon({
+        from: r.users.id,
+        to: r.pokemon.userId,
+      }),
+    },
+    pokemon: {
+      user: r.one.users({
+        from: r.pokemon.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      originalUser: r.one.users({
+        from: r.pokemon.originalUserId,
+        to: r.users.id,
+        optional: true,
+      }),
+      species: r.one.species({
+        from: r.pokemon.speciesId,
+        to: r.species.id,
+        optional: false,
+      }),
+      pokeball: r.one.pokeballs({
+        from: r.pokemon.pokeballId,
+        to: r.pokeballs.id,
+        optional: false,
+      }),
+      pokemonMoves: r.many.pokemonMoves({
+        from: r.pokemon.id,
+        to: r.pokemonMoves.pokemonId,
+      }),
+      activePokemonMoves: r.many.pokemonMoves({
+        from: r.pokemon.id,
+        to: r.pokemonMoves.pokemonId,
+        where: { slot: { isNotNull: true } },
+      }),
+    },
+    pokemonMoves: {
+      pokemon: r.one.pokemon({
+        from: r.pokemonMoves.pokemonId,
+        to: r.pokemon.id,
+        optional: false,
+      }),
+      move: r.one.moves({
+        from: r.pokemonMoves.moveId,
+        to: r.moves.id,
+        optional: false,
       }),
     },
   }),
