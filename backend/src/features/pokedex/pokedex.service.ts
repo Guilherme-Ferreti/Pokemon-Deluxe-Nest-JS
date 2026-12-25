@@ -7,27 +7,15 @@ import {
   arrayContains,
   asc,
   desc,
-  eq,
   ilike,
   inArray,
   sql,
 } from 'drizzle-orm';
-import type { PgColumn } from 'drizzle-orm/pg-core';
-import { SpeciesTrait } from '../../common/types/species-trait.enum.js';
 import {
   buildPaginationData,
   paginationOffset,
 } from '../../common/utils/pagination.js';
 import { species } from '../../database/schemas/species.schema.js';
-
-const TRAIT_COLUMNS = {
-  [SpeciesTrait.Baby]: species.isBaby,
-  [SpeciesTrait.Legendary]: species.isLegendary,
-  [SpeciesTrait.Mythical]: species.isMythical,
-  [SpeciesTrait.Mega]: species.isMega,
-  [SpeciesTrait.Gmax]: species.isGmax,
-  [SpeciesTrait.UltraBeast]: species.isUltraBeast,
-} satisfies Record<SpeciesTrait, PgColumn>;
 
 @Injectable()
 export class PokedexService {
@@ -42,7 +30,9 @@ export class PokedexService {
       query.generations?.length
         ? inArray(species.generation, query.generations)
         : undefined,
-      ...(query.traits ?? []).map((trait) => eq(TRAIT_COLUMNS[trait], true)),
+      query.traits?.length
+        ? arrayContains(species.traits, query.traits)
+        : undefined,
     );
 
     const direction = query.dir === 'desc' ? desc : asc;

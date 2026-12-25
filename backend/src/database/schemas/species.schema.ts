@@ -12,6 +12,7 @@ import {
 import { PokemonType } from '../../common/types/pokemon-type.enum.js';
 import { SpeciesSprites } from '../../common/types/species-sprites.js';
 import { SpeciesPortraits } from '../../common/types/species-portraits.js';
+import { SpeciesTrait } from '../../common/types/species-trait.enum.js';
 import { Generation } from '../../common/types/generation.enum.js';
 import { GenderRate } from '../../common/types/gender-rate.enum.js';
 import { id, timestamps } from './columns.helpers.js';
@@ -38,12 +39,7 @@ export const species = snakeCase.table(
     textEntry: varchar({ length: 255 }).notNull(),
     sprites: jsonb().$type<SpeciesSprites>().notNull(),
     portraits: jsonb().$type<SpeciesPortraits>().notNull(),
-    isBaby: boolean().notNull().default(false),
-    isLegendary: boolean().notNull().default(false),
-    isMythical: boolean().notNull().default(false),
-    isMega: boolean().notNull().default(false),
-    isGmax: boolean().notNull().default(false),
-    isUltraBeast: boolean().notNull().default(false),
+    traits: jsonb().$type<SpeciesTrait[]>().notNull().default([]),
     generation: generationEnum().notNull(),
     catchRate: smallint(),
     genderRate: genderRateEnum().notNull(),
@@ -100,4 +96,5 @@ export const speciesSchema = createSelectSchema(species, {
     regular: z.string().nullable(),
     shiny: z.string().nullable(),
   }),
+  traits: z.array(z.enum(SpeciesTrait)),
 });

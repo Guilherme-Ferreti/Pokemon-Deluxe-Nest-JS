@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/pokedex/species?page=1&search=chu"
+  url: "{{baseUrl}}/pokedex/species?page=1"
   params:
     - name: page
       value: "1"
@@ -13,6 +13,7 @@ http:
     - name: search
       value: chu
       type: query
+      disabled: true
     - name: types
       value: grass
       type: query

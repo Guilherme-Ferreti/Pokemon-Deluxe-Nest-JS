@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import type { GenderRate } from '../../common/types/gender-rate.enum.js';
 import type { Generation } from '../../common/types/generation.enum.js';
 import type { PokemonType } from '../../common/types/pokemon-type.enum.js';
+import { SpeciesTrait } from '../../common/types/species-trait.enum.js';
 import { NewSpecies, species } from '../schemas/species.schema.js';
 import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
 
@@ -96,12 +97,7 @@ function toRow(record: SpeciesJson): NewSpecies {
       frontShinyFemale: record.sprites.front_shiny_female,
     },
     portraits: record.portraits,
-    isBaby: record.is_baby,
-    isLegendary: record.is_legendary,
-    isMythical: record.is_mythical,
-    isMega: record.is_mega,
-    isGmax: record.is_gmax,
-    isUltraBeast: record.is_ultra_beast,
+    traits: toTraits(record),
     generation: String(record.generation) as Generation,
     catchRate: record.catch_rate,
     genderRate: String(record.gender_rate) as GenderRate,
@@ -110,4 +106,17 @@ function toRow(record: SpeciesJson): NewSpecies {
     wildMinLevel: record.wild_min_level,
     wildMaxLevel: record.wild_max_level,
   };
+}
+
+function toTraits(record: SpeciesJson): SpeciesTrait[] {
+  const flags: Record<SpeciesTrait, boolean> = {
+    [SpeciesTrait.Baby]: record.is_baby,
+    [SpeciesTrait.Legendary]: record.is_legendary,
+    [SpeciesTrait.Mythical]: record.is_mythical,
+    [SpeciesTrait.Mega]: record.is_mega,
+    [SpeciesTrait.Gmax]: record.is_gmax,
+    [SpeciesTrait.UltraBeast]: record.is_ultra_beast,
+  };
+
+  return Object.values(SpeciesTrait).filter((trait) => flags[trait]);
 }
