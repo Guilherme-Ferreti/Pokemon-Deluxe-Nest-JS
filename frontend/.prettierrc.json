@@ -4,5 +4,8 @@
   "singleQuote": true,
   "singleAttributePerLine": true,
   "htmlWhitespaceSensitivity": "css",
-  "printWidth": 80
+  "printWidth": 80,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "tailwindFunctions": ["clsx", "cn", "cva"],
+  "tailwindStylesheet": "./src/css/app.css"
 }

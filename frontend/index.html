@@ -1,18 +1,37 @@
 <!doctype html>
-<html lang="">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link
-      rel="icon"
-      href="/favicon.ico"
-    />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0"
     />
-    <title>Vite App</title>
+    <title>Pokémon Deluxe</title>
+    <meta
+      name="description"
+      content="A Pokémon game you play in your browser. Catch Pokémon, battle trainers and gyms, and trade with other players."
+    />
+    <link
+      rel="icon"
+      href="/favicon.ico"
+      sizes="any"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/apple-touch-icon.png"
+    />
+    <script>
+      const theme = localStorage.getItem('vueuse-color-scheme') || 'auto';
+      const preferDark = window.matchMedia(
+        '(prefers-color-scheme: dark)',
+      ).matches;
+
+      if (theme === 'dark' || (theme === 'auto' && preferDark)) {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
   </head>
-  <body>
+  <body class="font-sans antialiased">
     <div id="app"></div>
     <script
       type="module"
