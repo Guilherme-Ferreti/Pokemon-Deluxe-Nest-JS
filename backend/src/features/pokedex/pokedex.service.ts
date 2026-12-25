@@ -115,6 +115,9 @@ export class PokedexService {
             evolutionItem: true,
           },
         },
+        baseMoves: {
+          orderBy: { name: 'asc' },
+        },
       },
     });
 

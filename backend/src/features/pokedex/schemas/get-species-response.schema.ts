@@ -1,5 +1,6 @@
 import z from 'zod';
 import { evolutionItemSchema } from '../../../database/schemas/evolutions-items.schema.js';
+import { moveSchema } from '../../../database/schemas/moves.schema.js';
 import { speciesEvolutionSchema } from '../../../database/schemas/species-evolutions.schema.js';
 import { speciesSchema } from '../../../database/schemas/species.schema.js';
 
@@ -17,6 +18,20 @@ const evolutionSchema = speciesEvolutionSchema
       .pick({ name: true, sprite: true })
       .nullable(),
   });
+
+const baseMoveSchema = moveSchema.pick({
+  id: true,
+  name: true,
+  type: true,
+  category: true,
+  power: true,
+  accuracy: true,
+  ailment: true,
+  ailmentChance: true,
+  flinchChance: true,
+  isZMove: true,
+  isDynamaxMove: true,
+});
 
 export const getSpeciesResponseSchema = speciesSchema
   .pick({
@@ -46,6 +61,7 @@ export const getSpeciesResponseSchema = speciesSchema
     evolutions: z.array(
       evolutionSchema.extend({ into: evolutionSpeciesSchema }),
     ),
+    baseMoves: z.array(baseMoveSchema),
   })
   .transform(({ previousEvolutions, evolutions, ...rest }) => ({
     ...rest,
