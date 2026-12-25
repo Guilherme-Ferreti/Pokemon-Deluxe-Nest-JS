@@ -5,6 +5,7 @@ import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
 import gameConfig from './config/game.config.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
+import { AuthModule } from './features/auth/auth.module.js';
 
 @Module({
   imports: [
@@ -15,6 +16,7 @@ import { PokedexModule } from './features/pokedex/pokedex.module.js';
     }),
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
     PokedexModule,
+    AuthModule,
   ],
 })
 export class AppModule {}
