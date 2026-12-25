@@ -15,6 +15,7 @@ import { SpeciesPortraits } from '../../common/types/species-portraits.js';
 import { SpeciesTrait } from '../../common/types/species-trait.enum.js';
 import { Generation } from '../../common/types/generation.enum.js';
 import { GenderRate } from '../../common/types/gender-rate.enum.js';
+import gameConfig from '../../config/game.config.js';
 import { id, timestamps } from './columns.helpers.js';
 import { createSelectSchema } from 'drizzle-orm/zod';
 import z from 'zod';
@@ -22,6 +23,8 @@ import z from 'zod';
 export const pokemonTypeEnum = pgEnum('pokemon_type', PokemonType);
 export const generationEnum = pgEnum('generation', Generation);
 export const genderRateEnum = pgEnum('gender_rate', GenderRate);
+
+const { maxLevel } = gameConfig().pokemon;
 
 export type Species = typeof species.$inferSelect;
 export type NewSpecies = typeof species.$inferInsert;
@@ -63,11 +66,11 @@ export const species = snakeCase.table(
     check('species_evolution_stage_positive', sql`${table.evolutionStage} > 0`),
     check(
       'species_wild_min_level_range',
-      sql`${table.wildMinLevel} between 1 and 100`,
+      sql`${table.wildMinLevel} between 1 and ${sql.raw(String(maxLevel))}`,
     ),
     check(
       'species_wild_max_level_range',
-      sql`${table.wildMaxLevel} between 1 and 100`,
+      sql`${table.wildMaxLevel} between 1 and ${sql.raw(String(maxLevel))}`,
     ),
     check(
       'species_wild_levels_order',

@@ -10,7 +10,10 @@ import {
   uniqueIndex,
   varchar,
 } from 'drizzle-orm/pg-core';
+import gameConfig from '../../config/game.config.js';
 import { id, timestamps } from './columns.helpers.js';
+
+const { topFloor } = gameConfig().battleTower;
 
 export type User = typeof users.$inferSelect;
 export type NewUser = typeof users.$inferInsert;
@@ -41,8 +44,8 @@ export const users = snakeCase.table(
       sql`${table.missionStreak} >= 0`,
     ),
     check(
-      'users_best_tower_floor_not_negative',
-      sql`${table.bestTowerFloor} >= 0`,
+      'users_best_tower_floor_range',
+      sql`${table.bestTowerFloor} between 0 and ${sql.raw(String(topFloor))}`,
     ),
     check('users_battle_points_not_negative', sql`${table.battlePoints} >= 0`),
   ],
