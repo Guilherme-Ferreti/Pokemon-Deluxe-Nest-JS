@@ -1,0 +1,45 @@
+info:
+  name: List species
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/pokedex/species?page=1&search=chu"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: search
+      value: chu
+      type: query
+    - name: types
+      value: grass
+      type: query
+      disabled: true
+    - name: traits
+      value: baby
+      type: query
+      disabled: true
+    - name: generations
+      value: 4,5
+      type: query
+      disabled: true
+    - name: sort
+      value: name
+      type: query
+      description: pokedexOrder | name
+      disabled: true
+    - name: dir
+      value: desc
+      type: query
+      description: asc | desc
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

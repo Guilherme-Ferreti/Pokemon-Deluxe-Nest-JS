@@ -3,6 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import { DrizzleModule } from '@nestjs/drizzle';
 import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
+import { PokedexModule } from './features/pokedex/pokedex.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { envSchema } from './config/env.schema.js';
       validationSchema: envSchema,
     }),
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
+    PokedexModule,
   ],
 })
 export class AppModule {}

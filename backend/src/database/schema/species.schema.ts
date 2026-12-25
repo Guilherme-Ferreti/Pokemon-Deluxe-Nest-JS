@@ -15,6 +15,8 @@ import { SpeciesPortraits } from '../../common/types/species-portraits.js';
 import { Generation } from '../../common/types/generation.enum.js';
 import { GenderRate } from '../../common/types/gender-rate.enum.js';
 import { id, timestamps } from './columns.helpers.js';
+import { createSelectSchema } from 'drizzle-orm/zod';
+import z from 'zod';
 
 export const pokemonTypeEnum = pgEnum('pokemon_type', PokemonType);
 export const generationEnum = pgEnum('generation', Generation);
@@ -82,3 +84,20 @@ export const species = snakeCase.table(
     index('species_name_idx').on(table.name),
   ],
 );
+
+export const speciesSchema = createSelectSchema(species, {
+  sprites: z.object({
+    backDefault: z.string().nullable(),
+    backFemale: z.string().nullable(),
+    backShiny: z.string().nullable(),
+    backShinyFemale: z.string().nullable(),
+    frontDefault: z.string().nullable(),
+    frontFemale: z.string().nullable(),
+    frontShiny: z.string().nullable(),
+    frontShinyFemale: z.string().nullable(),
+  }),
+  portraits: z.object({
+    regular: z.string().nullable(),
+    shiny: z.string().nullable(),
+  }),
+});
