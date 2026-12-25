@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listSpeciesResponseSchema } from './list-species-response.schema.js';
+import { listSpeciesResponseSchema } from '../../../../../src/features/pokedex/schemas/list-species-response.schema.js';
 
 const page = {
   currentPage: 1,

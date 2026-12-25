@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getSpeciesResponseSchema } from './get-species-response.schema.js';
+import { getSpeciesResponseSchema } from '../../../../../src/features/pokedex/schemas/get-species-response.schema.js';
 
 const portraits = { regular: 'regular.png', shiny: null };
 

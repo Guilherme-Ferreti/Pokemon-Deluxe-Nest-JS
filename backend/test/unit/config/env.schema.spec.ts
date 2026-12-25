@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { envSchema } from './env.schema.js';
+import { envSchema } from '../../../src/config/env.schema.js';
 
 const valid = {
   NODE_ENV: 'test',

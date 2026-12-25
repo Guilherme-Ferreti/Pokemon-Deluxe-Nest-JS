@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import z from 'zod';
-import { paginated } from './paginated.schema.js';
+import { paginated } from '../../../../src/common/schemas/paginated.schema.js';
 
 const schema = paginated(z.object({ id: z.number() }));
 

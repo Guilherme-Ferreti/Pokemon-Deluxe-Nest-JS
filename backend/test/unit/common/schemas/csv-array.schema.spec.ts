@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import z from 'zod';
-import { csvArray } from './csv-array.schema.js';
+import { csvArray } from '../../../../src/common/schemas/csv-array.schema.js';
 
 const letters = z.enum(['a', 'b', 'c']);
 

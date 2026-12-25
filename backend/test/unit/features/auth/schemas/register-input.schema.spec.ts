@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { registerInputSchema } from './register-input.schema.js';
+import { registerInputSchema } from '../../../../../src/features/auth/schemas/register-input.schema.js';
 
 const valid = {
   name: 'Red_2 the-Champ',

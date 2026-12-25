@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { listSpeciesQuerySchema } from './list-species-query.schema.js';
+import { listSpeciesQuerySchema } from '../../../../../src/features/pokedex/schemas/list-species-query.schema.js';
 
 describe('listSpeciesQuerySchema', () => {
   it('applies the defaults', () => {
