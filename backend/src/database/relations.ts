@@ -8,6 +8,8 @@ import { pokeballs } from './schemas/pokeballs.schema.js';
 import { pokemon } from './schemas/pokemon.schema.js';
 import { pokemonMoves } from './schemas/pokemon-moves.schema.js';
 import { users } from './schemas/users.schema.js';
+import { inventoryItems } from './schemas/inventory-items.schema.js';
+import { specialItems } from './schemas/special-items.schema.js';
 
 export const relations = defineRelations(
   {
@@ -20,6 +22,8 @@ export const relations = defineRelations(
     users,
     pokemon,
     pokemonMoves,
+    inventoryItems,
+    specialItems,
   },
   (r) => ({
     species: {
@@ -64,6 +68,10 @@ export const relations = defineRelations(
         from: r.users.id,
         to: r.pokemon.userId,
       }),
+      inventoryItems: r.many.inventoryItems({
+        from: r.users.id,
+        to: r.inventoryItems.userId,
+      }),
     },
     pokemon: {
       user: r.one.users({
@@ -106,6 +114,33 @@ export const relations = defineRelations(
         from: r.pokemonMoves.moveId,
         to: r.moves.id,
         optional: false,
+      }),
+    },
+    inventoryItems: {
+      user: r.one.users({
+        from: r.inventoryItems.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      pokeball: r.one.pokeballs({
+        from: r.inventoryItems.itemId,
+        to: r.pokeballs.id,
+        optional: true,
+      }),
+      evolutionItem: r.one.evolutionItems({
+        from: r.inventoryItems.itemId,
+        to: r.evolutionItems.id,
+        optional: true,
+      }),
+      tm: r.one.moves({
+        from: r.inventoryItems.itemId,
+        to: r.moves.id,
+        optional: true,
+      }),
+      specialItem: r.one.specialItems({
+        from: r.inventoryItems.itemId,
+        to: r.specialItems.id,
+        optional: true,
       }),
     },
   }),

@@ -3,6 +3,7 @@ import databaseConfig from '../../config/database.config.js';
 import * as speciesSeeder from './species.seeder.js';
 import * as speciesEvolutionsSeeder from './species-evolutions.seeder.js';
 import * as evolutionItemsSeeder from './evolution-items.seeder.js';
+import * as specialItemsSeeder from './special-items.seeder.js';
 import * as pokeballsSeeder from './pokeballs.seeder.js';
 import * as movesSeeder from './moves.seeder.js';
 import * as speciesBaseMovesSeeder from './species-base-moves.seeder.js';
@@ -14,6 +15,7 @@ try {
     await pokeballsSeeder.run(tx);
     await movesSeeder.run(tx);
     await evolutionItemsSeeder.run(tx);
+    await specialItemsSeeder.run(tx);
     await speciesSeeder.run(tx);
     await speciesEvolutionsSeeder.run(tx);
     await speciesBaseMovesSeeder.run(tx);
