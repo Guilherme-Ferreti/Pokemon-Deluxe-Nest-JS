@@ -4,12 +4,14 @@ import * as speciesSeeder from './species.seeder.js';
 import * as speciesEvolutionsSeeder from './species-evolutions.seeder.js';
 import * as evolutionItemsSeeder from './evolution-items.seeder.js';
 import * as pokeballsSeeder from './pokeballs.seeder.js';
+import * as movesSeeder from './moves.seeder.js';
 
 const db = drizzle({ connection: databaseConfig().connection });
 
 try {
   await db.transaction(async (tx) => {
     await pokeballsSeeder.run(tx);
+    await movesSeeder.run(tx);
     await evolutionItemsSeeder.run(tx);
     await speciesSeeder.run(tx);
     await speciesEvolutionsSeeder.run(tx);
