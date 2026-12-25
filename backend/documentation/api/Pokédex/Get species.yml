@@ -1,5 +1,5 @@
 info:
-  name: Show species
+  name: Get species
   type: http
   seq: 2
 
@@ -8,7 +8,7 @@ http:
   url: "{{baseUrl}}/pokedex/species/:slug"
   params:
     - name: slug
-      value: ""
+      value: pikachu
       type: path
   auth: inherit
 

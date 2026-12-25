@@ -1,8 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { ListSpeciesQuery } from './schemas/list-species-query.schema.js';
 import type { Database } from '../../database/types.js';
-import { and, arrayContains, asc, desc, eq, ilike, inArray } from 'drizzle-orm';
+import {
+  and,
+  arrayContains,
+  asc,
+  desc,
+  eq,
+  ilike,
+  inArray,
+  sql,
+} from 'drizzle-orm';
 import type { PgColumn } from 'drizzle-orm/pg-core';
 import { SpeciesTrait } from '../../common/types/species-trait.enum.js';
 import {
@@ -68,5 +77,51 @@ export class PokedexService {
       total,
       rows,
     });
+  }
+
+  async getSpecies(slug: string) {
+    const record = await this.db.query.species.findFirst({
+      where: {
+        slug,
+      },
+      with: {
+        evolutions: {
+          orderBy: (evolution) =>
+            sql`(select ${species.pokedexOrder} from ${species} where ${species.id} = ${evolution.intoSpeciesId})`,
+          with: {
+            into: {
+              columns: {
+                id: true,
+                name: true,
+                slug: true,
+                portraits: true,
+              },
+            },
+            evolutionItem: true,
+          },
+        },
+        previousEvolutions: {
+          orderBy: (evolution) =>
+            sql`(select ${species.pokedexOrder} from ${species} where ${species.id} = ${evolution.fromSpeciesId})`,
+          with: {
+            from: {
+              columns: {
+                id: true,
+                name: true,
+                slug: true,
+                portraits: true,
+              },
+            },
+            evolutionItem: true,
+          },
+        },
+      },
+    });
+
+    if (!record) {
+      throw new NotFoundException();
+    }
+
+    return record;
   }
 }

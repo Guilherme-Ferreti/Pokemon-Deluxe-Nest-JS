@@ -1,4 +1,5 @@
 import { check, smallint, snakeCase, varchar } from 'drizzle-orm/pg-core';
+import { createSelectSchema } from 'drizzle-orm/zod';
 import { id, timestamps } from './columns.helpers.js';
 import { sql } from 'drizzle-orm';
 
@@ -18,3 +19,5 @@ export const evolutionItems = snakeCase.table(
   },
   (table) => [check('evolution_items_price_positive', sql`${table.price} > 0`)],
 );
+
+export const evolutionItemSchema = createSelectSchema(evolutionItems);
