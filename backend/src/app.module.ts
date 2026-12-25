@@ -3,12 +3,13 @@ import { ConfigModule } from '@nestjs/config';
 import { DrizzleModule } from '@nestjs/drizzle';
 import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
+import gameConfig from './config/game.config.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      load: [databaseConfig],
+      load: [databaseConfig, gameConfig],
       cache: process.env.NODE_ENV === 'production',
       validationSchema: envSchema,
     }),
