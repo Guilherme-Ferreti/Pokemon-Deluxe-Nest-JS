@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import {
   evolutionItems,
   NewEvolutionItem,
-} from '../schema/evolutions-items.schema.js';
+} from '../schemas/evolutions-items.schema.js';
 
 interface EvolutionItemJson {
   id: string;

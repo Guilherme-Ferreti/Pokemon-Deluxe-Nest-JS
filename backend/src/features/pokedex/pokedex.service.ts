@@ -9,7 +9,7 @@ import {
   buildPaginationData,
   paginationOffset,
 } from '../../common/utils/pagination.js';
-import { species } from '../../database/schema/species.schema.js';
+import { species } from '../../database/schemas/species.schema.js';
 
 const TRAIT_COLUMNS = {
   [SpeciesTrait.Baby]: species.isBaby,

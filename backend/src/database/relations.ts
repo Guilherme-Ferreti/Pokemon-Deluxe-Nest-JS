@@ -1,7 +1,7 @@
 import { defineRelations } from 'drizzle-orm';
-import { species } from './schema/species.schema.js';
-import { speciesEvolutions } from './schema/species-evolutions.schema.js';
-import { evolutionItems } from './schema/evolutions-items.schema.js';
+import { species } from './schemas/species.schema.js';
+import { speciesEvolutions } from './schemas/species-evolutions.schema.js';
+import { evolutionItems } from './schemas/evolutions-items.schema.js';
 
 export const relations = defineRelations(
   { species, speciesEvolutions, evolutionItems },

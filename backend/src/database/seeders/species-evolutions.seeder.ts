@@ -1,12 +1,12 @@
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import type { PokemonGender } from '../../common/types/pokemon-gender.enum.js';
-import { evolutionItems } from '../schema/evolutions-items.schema.js';
+import { evolutionItems } from '../schemas/evolutions-items.schema.js';
 import {
   NewSpeciesEvolution,
   speciesEvolutions,
-} from '../schema/species-evolutions.schema.js';
-import { species } from '../schema/species.schema.js';
+} from '../schemas/species-evolutions.schema.js';
+import { species } from '../schemas/species.schema.js';
 import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
 
 interface SpeciesJson {

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import type { GenderRate } from '../../common/types/gender-rate.enum.js';
 import type { Generation } from '../../common/types/generation.enum.js';
 import type { PokemonType } from '../../common/types/pokemon-type.enum.js';
-import { NewSpecies, species } from '../schema/species.schema.js';
+import { NewSpecies, species } from '../schemas/species.schema.js';
 import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
 
 interface SpeciesJson {

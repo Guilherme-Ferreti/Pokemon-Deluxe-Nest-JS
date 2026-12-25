@@ -1,7 +1,7 @@
 import { join } from 'node:path';
 import { DATA_DIR, SeedDatabase } from './seeder.types.js';
 import { readFile } from 'node:fs/promises';
-import { NewPokeball, pokeballs } from '../schema/pokeballs.schema.js';
+import { NewPokeball, pokeballs } from '../schemas/pokeballs.schema.js';
 import { PokeballType } from '../../common/types/pokeball-type.enum.js';
 
 interface PokeballJson {
