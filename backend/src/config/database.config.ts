@@ -1,6 +1,7 @@
 import { registerAs } from '@nestjs/config';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import type { DrizzleModuleFactoryOptions } from '@nestjs/drizzle';
+import { relations } from '../database/relations.js';
 
 export default registerAs(
   'database',
@@ -15,5 +16,6 @@ export default registerAs(
         database: process.env.POSTGRES_DB!,
         ssl: process.env.POSTGRES_SSL! === 'true',
       },
+      relations: relations,
     }) satisfies DrizzleModuleFactoryOptions<any, typeof drizzle>,
 );
