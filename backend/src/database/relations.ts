@@ -8,6 +8,7 @@ import { pokeballs } from './schemas/pokeballs.schema.js';
 import { pokemon } from './schemas/pokemon.schema.js';
 import { pokemonMoves } from './schemas/pokemon-moves.schema.js';
 import { users } from './schemas/users.schema.js';
+import { sessions } from './schemas/sessions.schema.js';
 import { inventoryItems } from './schemas/inventory-items.schema.js';
 import { specialItems } from './schemas/special-items.schema.js';
 
@@ -20,6 +21,7 @@ export const relations = defineRelations(
     speciesBaseMoves,
     pokeballs,
     users,
+    sessions,
     pokemon,
     pokemonMoves,
     inventoryItems,
@@ -71,6 +73,17 @@ export const relations = defineRelations(
       inventoryItems: r.many.inventoryItems({
         from: r.users.id,
         to: r.inventoryItems.userId,
+      }),
+      sessions: r.many.sessions({
+        from: r.users.id,
+        to: r.sessions.userId,
+      }),
+    },
+    sessions: {
+      user: r.one.users({
+        from: r.sessions.userId,
+        to: r.users.id,
+        optional: false,
       }),
     },
     pokemon: {

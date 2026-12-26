@@ -4,6 +4,7 @@ import gameConfig from '../../config/game.config.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { AuthController } from './auth.controller.js';
+import { DrizzleSessionStore } from './drizzle-session.store.js';
 import { RegistrationService } from './registration.service.js';
 import { SessionAuth } from './session-auth.provider.js';
 
@@ -14,6 +15,6 @@ import { SessionAuth } from './session-auth.provider.js';
     InventoryModule,
   ],
   controllers: [AuthController],
-  providers: [RegistrationService, SessionAuth],
+  providers: [RegistrationService, SessionAuth, DrizzleSessionStore],
 })
 export class AuthModule {}
