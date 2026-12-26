@@ -118,7 +118,7 @@ describe('Pokédex (e2e)', () => {
         types: 'shadow',
       }).expect(HttpStatus.UNPROCESSABLE_ENTITY);
 
-      expect(body.message).toEqual([expect.stringContaining('types')]);
+      expect(body.message).toHaveProperty(['types.0']);
     });
   });
 

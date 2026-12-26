@@ -1,5 +1,6 @@
 import { HttpStatus, StandardSchemaValidationPipe } from '@nestjs/common';
 import { FieldValidationException } from '../exceptions/field-validation.exception.js';
+import '../validation/zod-messages.js';
 
 export const schemaValidationPipe = new StandardSchemaValidationPipe({
   errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,

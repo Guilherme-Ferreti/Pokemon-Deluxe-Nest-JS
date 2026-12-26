@@ -1,8 +1,4 @@
-import {
-  HttpStatus,
-  type INestApplication,
-  StandardSchemaValidationPipe,
-} from '@nestjs/common';
+import type { INestApplication } from '@nestjs/common';
 import { getDrizzleToken } from '@nestjs/drizzle';
 import { Test } from '@nestjs/testing';
 import type { Server } from 'node:http';
@@ -19,12 +15,6 @@ export async function createApp() {
     logger: ['error', 'warn'],
     routeConflictPolicy: { duplicate: 'error', shadow: 'warn' },
   });
-
-  app.useGlobalPipes(
-    new StandardSchemaValidationPipe({
-      errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
-    }),
-  );
 
   await app.init();
 
