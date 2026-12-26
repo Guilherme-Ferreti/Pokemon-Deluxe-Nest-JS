@@ -5,6 +5,7 @@
   >
     <FieldLabel :for="selectId">Choose your starter</FieldLabel>
     <Select
+      v-model="model"
       name="starter"
       :disabled="isLoading || !!error"
     >
@@ -80,6 +81,8 @@ import { useStarterRegions } from '../../composables/useStarterRegions';
 defineProps<{
   errorMessage?: string;
 }>();
+
+const model = defineModel<string>();
 
 const { starterRegions, isLoading, error, retry } = useStarterRegions();
 
