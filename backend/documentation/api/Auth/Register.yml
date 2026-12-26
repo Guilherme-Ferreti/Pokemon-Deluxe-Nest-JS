@@ -10,8 +10,8 @@ http:
     type: json
     data: |-
       {
-        "name": "test1",
-        "email": "test1@example.com",
+        "name": "test",
+        "email": "test@example.com",
         "password": "password",
         "passwordConfirmation": "password",
         "starter": "chimchar"

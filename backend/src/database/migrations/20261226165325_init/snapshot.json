@@ -1,0 +1,3574 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "abd29215-033b-49eb-90b1-1fd1430d499f",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "inventory_item_type"
+      ],
+      "writes": [
+        "s|enum|public.inventory_item_type",
+        "n|enum|public.inventory_item_type",
+        "e|enum|public.inventory_item_type",
+        "n|type|public.inventory_item_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "ailment"
+      ],
+      "writes": [
+        "s|enum|public.ailment",
+        "n|enum|public.ailment",
+        "e|enum|public.ailment",
+        "n|type|public.ailment"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "move_category"
+      ],
+      "writes": [
+        "s|enum|public.move_category",
+        "n|enum|public.move_category",
+        "e|enum|public.move_category",
+        "n|type|public.move_category"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "move_damage_class"
+      ],
+      "writes": [
+        "s|enum|public.move_damage_class",
+        "n|enum|public.move_damage_class",
+        "e|enum|public.move_damage_class",
+        "n|type|public.move_damage_class"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "pokeball_type"
+      ],
+      "writes": [
+        "s|enum|public.pokeball_type",
+        "n|enum|public.pokeball_type",
+        "e|enum|public.pokeball_type",
+        "n|type|public.pokeball_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "special_item_category"
+      ],
+      "writes": [
+        "s|enum|public.special_item_category",
+        "n|enum|public.special_item_category",
+        "e|enum|public.special_item_category",
+        "n|type|public.special_item_category"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "pokemon_gender"
+      ],
+      "writes": [
+        "s|enum|public.pokemon_gender",
+        "n|enum|public.pokemon_gender",
+        "e|enum|public.pokemon_gender",
+        "n|type|public.pokemon_gender"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "gender_rate"
+      ],
+      "writes": [
+        "s|enum|public.gender_rate",
+        "n|enum|public.gender_rate",
+        "e|enum|public.gender_rate",
+        "n|type|public.gender_rate"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "generation"
+      ],
+      "writes": [
+        "s|enum|public.generation",
+        "n|enum|public.generation",
+        "e|enum|public.generation",
+        "n|type|public.generation"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "pokemon_type"
+      ],
+      "writes": [
+        "s|enum|public.pokemon_type",
+        "n|enum|public.pokemon_type",
+        "e|enum|public.pokemon_type",
+        "n|type|public.pokemon_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "evolution_items"
+      ],
+      "writes": [
+        "s|tbl|public.evolution_items",
+        "n|tbl|public.evolution_items",
+        "e|tbl|public.evolution_items",
+        "n|rel|public.evolution_items",
+        "n|type|public.evolution_items",
+        "n|rel|public.evolution_items_pkey",
+        "n|rel|public.evolution_items_slug_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "inventory_items"
+      ],
+      "writes": [
+        "s|tbl|public.inventory_items",
+        "n|tbl|public.inventory_items",
+        "e|tbl|public.inventory_items",
+        "n|rel|public.inventory_items",
+        "n|type|public.inventory_items",
+        "n|rel|public.inventory_items_pkey",
+        "n|rel|public.inventory_items_user_id_item_type_item_id_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.inventory_item_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "moves"
+      ],
+      "writes": [
+        "s|tbl|public.moves",
+        "n|tbl|public.moves",
+        "e|tbl|public.moves",
+        "n|rel|public.moves",
+        "n|type|public.moves",
+        "n|rel|public.moves_pkey",
+        "n|rel|public.moves_slug_key",
+        "n|rel|public.moves_tm_code_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_type",
+        "n|enum|public.move_category",
+        "n|enum|public.move_damage_class",
+        "n|enum|public.ailment",
+        "n|enum|public.generation"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokeballs"
+      ],
+      "writes": [
+        "s|tbl|public.pokeballs",
+        "n|tbl|public.pokeballs",
+        "e|tbl|public.pokeballs",
+        "n|rel|public.pokeballs",
+        "n|type|public.pokeballs",
+        "n|rel|public.pokeballs_pkey",
+        "n|rel|public.pokeballs_slug_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokeball_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon_moves"
+      ],
+      "writes": [
+        "s|tbl|public.pokemon_moves",
+        "n|tbl|public.pokemon_moves",
+        "e|tbl|public.pokemon_moves",
+        "n|rel|public.pokemon_moves",
+        "n|type|public.pokemon_moves",
+        "n|rel|public.pokemon_moves_pkey",
+        "n|rel|public.pokemon_moves_pokemon_id_slot_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon"
+      ],
+      "writes": [
+        "s|tbl|public.pokemon",
+        "n|tbl|public.pokemon",
+        "e|tbl|public.pokemon",
+        "n|rel|public.pokemon",
+        "n|type|public.pokemon",
+        "n|rel|public.pokemon_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_gender"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "special_items"
+      ],
+      "writes": [
+        "s|tbl|public.special_items",
+        "n|tbl|public.special_items",
+        "e|tbl|public.special_items",
+        "n|rel|public.special_items",
+        "n|type|public.special_items",
+        "n|rel|public.special_items_pkey",
+        "n|rel|public.special_items_slug_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.special_item_category"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_base_moves"
+      ],
+      "writes": [
+        "s|tbl|public.species_base_moves",
+        "n|tbl|public.species_base_moves",
+        "e|tbl|public.species_base_moves",
+        "n|rel|public.species_base_moves",
+        "n|type|public.species_base_moves",
+        "n|rel|public.species_base_moves_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_evolutions"
+      ],
+      "writes": [
+        "s|tbl|public.species_evolutions",
+        "n|tbl|public.species_evolutions",
+        "e|tbl|public.species_evolutions",
+        "n|rel|public.species_evolutions",
+        "n|type|public.species_evolutions",
+        "n|rel|public.species_evolutions_pkey",
+        "n|rel|public.species_evolutions_from_into_species_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_gender"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "species"
+      ],
+      "writes": [
+        "s|tbl|public.species",
+        "n|tbl|public.species",
+        "e|tbl|public.species",
+        "n|rel|public.species",
+        "n|type|public.species",
+        "n|rel|public.species_pkey",
+        "n|rel|public.species_slug_key",
+        "n|rel|public.species_pokedex_order_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_type",
+        "n|enum|public.generation",
+        "n|enum|public.gender_rate"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "users"
+      ],
+      "writes": [
+        "s|tbl|public.users",
+        "n|tbl|public.users",
+        "e|tbl|public.users",
+        "n|rel|public.users",
+        "n|type|public.users",
+        "n|rel|public.users_pkey",
+        "n|rel|public.users_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "inventory_items",
+        "inventory_items_item_type_item_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.inventory_items_item_type_item_id_idx",
+        "n|idx|public.inventory_items_item_type_item_id_idx",
+        "e|idx|public.inventory_items_item_type_item_id_idx",
+        "n|rel|public.inventory_items_item_type_item_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.inventory_items",
+        "n|sch|public",
+        "n|col|public.inventory_items.item_type",
+        "n|col|public.inventory_items.item_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "moves",
+        "moves_name_idx"
+      ],
+      "writes": [
+        "s|idx|public.moves_name_idx",
+        "n|idx|public.moves_name_idx",
+        "e|idx|public.moves_name_idx",
+        "n|rel|public.moves_name_idx"
+      ],
+      "reads": [
+        "n|tbl|public.moves",
+        "n|sch|public",
+        "n|col|public.moves.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pokemon_moves",
+        "pokemon_moves_move_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.pokemon_moves_move_id_idx",
+        "n|idx|public.pokemon_moves_move_id_idx",
+        "e|idx|public.pokemon_moves_move_id_idx",
+        "n|rel|public.pokemon_moves_move_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon_moves",
+        "n|sch|public",
+        "n|col|public.pokemon_moves.move_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pokemon",
+        "pokemon_user_id_in_party_party_position_idx"
+      ],
+      "writes": [
+        "s|idx|public.pokemon_user_id_in_party_party_position_idx",
+        "n|idx|public.pokemon_user_id_in_party_party_position_idx",
+        "e|idx|public.pokemon_user_id_in_party_party_position_idx",
+        "n|rel|public.pokemon_user_id_in_party_party_position_idx"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.pokemon.user_id",
+        "n|col|public.pokemon.in_party",
+        "n|col|public.pokemon.party_position"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pokemon",
+        "pokemon_user_id_species_id_is_shiny_idx"
+      ],
+      "writes": [
+        "s|idx|public.pokemon_user_id_species_id_is_shiny_idx",
+        "n|idx|public.pokemon_user_id_species_id_is_shiny_idx",
+        "e|idx|public.pokemon_user_id_species_id_is_shiny_idx",
+        "n|rel|public.pokemon_user_id_species_id_is_shiny_idx"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.pokemon.user_id",
+        "n|col|public.pokemon.species_id",
+        "n|col|public.pokemon.is_shiny"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pokemon",
+        "pokemon_species_id_is_shiny_idx"
+      ],
+      "writes": [
+        "s|idx|public.pokemon_species_id_is_shiny_idx",
+        "n|idx|public.pokemon_species_id_is_shiny_idx",
+        "e|idx|public.pokemon_species_id_is_shiny_idx",
+        "n|rel|public.pokemon_species_id_is_shiny_idx"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.pokemon.species_id",
+        "n|col|public.pokemon.is_shiny"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "pokemon",
+        "pokemon_original_user_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.pokemon_original_user_id_idx",
+        "n|idx|public.pokemon_original_user_id_idx",
+        "e|idx|public.pokemon_original_user_id_idx",
+        "n|rel|public.pokemon_original_user_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.pokemon.original_user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "species_base_moves",
+        "species_base_moves_move_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.species_base_moves_move_id_idx",
+        "n|idx|public.species_base_moves_move_id_idx",
+        "e|idx|public.species_base_moves_move_id_idx",
+        "n|rel|public.species_base_moves_move_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.species_base_moves",
+        "n|sch|public",
+        "n|col|public.species_base_moves.move_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "species_evolutions",
+        "species_evolutions_into_species_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.species_evolutions_into_species_id_idx",
+        "n|idx|public.species_evolutions_into_species_id_idx",
+        "e|idx|public.species_evolutions_into_species_id_idx",
+        "n|rel|public.species_evolutions_into_species_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.species_evolutions",
+        "n|sch|public",
+        "n|col|public.species_evolutions.into_species_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "species",
+        "species_name_idx"
+      ],
+      "writes": [
+        "s|idx|public.species_name_idx",
+        "n|idx|public.species_name_idx",
+        "e|idx|public.species_name_idx",
+        "n|rel|public.species_name_idx"
+      ],
+      "reads": [
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.species.name"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "users",
+        "users_name_lower_unique"
+      ],
+      "writes": [
+        "s|idx|public.users_name_lower_unique",
+        "n|idx|public.users_name_lower_unique",
+        "e|idx|public.users_name_lower_unique",
+        "n|rel|public.users_name_lower_unique"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "inventory_items"
+      ],
+      "writes": [
+        "s|fk|public.inventory_items.inventory_items_user_id_users_id_fkey",
+        "n|fk|public.inventory_items.inventory_items_user_id_users_id_fkey",
+        "e|fk|public.inventory_items.inventory_items_user_id_users_id_fkey",
+        "n|con|public.inventory_items.inventory_items_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.inventory_items",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.inventory_items.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon_moves"
+      ],
+      "writes": [
+        "s|fk|public.pokemon_moves.pokemon_moves_pokemon_id_pokemon_id_fkey",
+        "n|fk|public.pokemon_moves.pokemon_moves_pokemon_id_pokemon_id_fkey",
+        "e|fk|public.pokemon_moves.pokemon_moves_pokemon_id_pokemon_id_fkey",
+        "n|con|public.pokemon_moves.pokemon_moves_pokemon_id_pokemon_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon_moves",
+        "n|sch|public",
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.pokemon_moves.pokemon_id",
+        "n|col|public.pokemon.id",
+        "e|uniqueness|public.pokemon.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon_moves"
+      ],
+      "writes": [
+        "s|fk|public.pokemon_moves.pokemon_moves_move_id_moves_id_fkey",
+        "n|fk|public.pokemon_moves.pokemon_moves_move_id_moves_id_fkey",
+        "e|fk|public.pokemon_moves.pokemon_moves_move_id_moves_id_fkey",
+        "n|con|public.pokemon_moves.pokemon_moves_move_id_moves_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon_moves",
+        "n|sch|public",
+        "n|tbl|public.moves",
+        "n|sch|public",
+        "n|col|public.pokemon_moves.move_id",
+        "n|col|public.moves.id",
+        "e|uniqueness|public.moves.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon"
+      ],
+      "writes": [
+        "s|fk|public.pokemon.pokemon_user_id_users_id_fkey",
+        "n|fk|public.pokemon.pokemon_user_id_users_id_fkey",
+        "e|fk|public.pokemon.pokemon_user_id_users_id_fkey",
+        "n|con|public.pokemon.pokemon_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.pokemon.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon"
+      ],
+      "writes": [
+        "s|fk|public.pokemon.pokemon_original_user_id_users_id_fkey",
+        "n|fk|public.pokemon.pokemon_original_user_id_users_id_fkey",
+        "e|fk|public.pokemon.pokemon_original_user_id_users_id_fkey",
+        "n|con|public.pokemon.pokemon_original_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.pokemon.original_user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon"
+      ],
+      "writes": [
+        "s|fk|public.pokemon.pokemon_species_id_species_id_fkey",
+        "n|fk|public.pokemon.pokemon_species_id_species_id_fkey",
+        "e|fk|public.pokemon.pokemon_species_id_species_id_fkey",
+        "n|con|public.pokemon.pokemon_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.pokemon.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "pokemon"
+      ],
+      "writes": [
+        "s|fk|public.pokemon.pokemon_pokeball_id_pokeballs_id_fkey",
+        "n|fk|public.pokemon.pokemon_pokeball_id_pokeballs_id_fkey",
+        "e|fk|public.pokemon.pokemon_pokeball_id_pokeballs_id_fkey",
+        "n|con|public.pokemon.pokemon_pokeball_id_pokeballs_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|tbl|public.pokeballs",
+        "n|sch|public",
+        "n|col|public.pokemon.pokeball_id",
+        "n|col|public.pokeballs.id",
+        "e|uniqueness|public.pokeballs.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_base_moves"
+      ],
+      "writes": [
+        "s|fk|public.species_base_moves.species_base_moves_species_id_species_id_fkey",
+        "n|fk|public.species_base_moves.species_base_moves_species_id_species_id_fkey",
+        "e|fk|public.species_base_moves.species_base_moves_species_id_species_id_fkey",
+        "n|con|public.species_base_moves.species_base_moves_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.species_base_moves",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.species_base_moves.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_base_moves"
+      ],
+      "writes": [
+        "s|fk|public.species_base_moves.species_base_moves_move_id_moves_id_fkey",
+        "n|fk|public.species_base_moves.species_base_moves_move_id_moves_id_fkey",
+        "e|fk|public.species_base_moves.species_base_moves_move_id_moves_id_fkey",
+        "n|con|public.species_base_moves.species_base_moves_move_id_moves_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.species_base_moves",
+        "n|sch|public",
+        "n|tbl|public.moves",
+        "n|sch|public",
+        "n|col|public.species_base_moves.move_id",
+        "n|col|public.moves.id",
+        "e|uniqueness|public.moves.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_evolutions"
+      ],
+      "writes": [
+        "s|fk|public.species_evolutions.species_evolutions_from_species_id_species_id_fkey",
+        "n|fk|public.species_evolutions.species_evolutions_from_species_id_species_id_fkey",
+        "e|fk|public.species_evolutions.species_evolutions_from_species_id_species_id_fkey",
+        "n|con|public.species_evolutions.species_evolutions_from_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.species_evolutions",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.species_evolutions.from_species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_evolutions"
+      ],
+      "writes": [
+        "s|fk|public.species_evolutions.species_evolutions_into_species_id_species_id_fkey",
+        "n|fk|public.species_evolutions.species_evolutions_into_species_id_species_id_fkey",
+        "e|fk|public.species_evolutions.species_evolutions_into_species_id_species_id_fkey",
+        "n|con|public.species_evolutions.species_evolutions_into_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.species_evolutions",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.species_evolutions.into_species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "species_evolutions"
+      ],
+      "writes": [
+        "s|fk|public.species_evolutions.species_evolutions_evolution_item_id_evolution_items_id_fkey",
+        "n|fk|public.species_evolutions.species_evolutions_evolution_item_id_evolution_items_id_fkey",
+        "e|fk|public.species_evolutions.species_evolutions_evolution_item_id_evolution_items_id_fkey",
+        "n|con|public.species_evolutions.species_evolutions_evolution_item_id_evolution_items_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.species_evolutions",
+        "n|sch|public",
+        "n|tbl|public.evolution_items",
+        "n|sch|public",
+        "n|col|public.species_evolutions.evolution_item_id",
+        "n|col|public.evolution_items.id",
+        "e|uniqueness|public.evolution_items.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "evolution_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "inventory_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "moves",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "pokeballs",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "pokemon_moves",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "pokemon",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "special_items",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "species_base_moves",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "species_evolutions",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "species",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "users",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "inventory_item_type",
+      "values": [
+        "pokeball",
+        "evolution-item",
+        "tm",
+        "special-item"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "ailment",
+      "values": [
+        "burn",
+        "confusion",
+        "freeze",
+        "paralysis",
+        "poison",
+        "sleep",
+        "unknown"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "move_category",
+      "values": [
+        "damage",
+        "ailment",
+        "damage-ailment"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "move_damage_class",
+      "values": [
+        "physical",
+        "special",
+        "status"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "pokeball_type",
+      "values": [
+        "standard",
+        "special",
+        "apricorn"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "special_item_category",
+      "values": [
+        "boost-stone",
+        "key-item"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "pokemon_gender",
+      "values": [
+        "genderless",
+        "male",
+        "female"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "gender_rate",
+      "values": [
+        "-1",
+        "0",
+        "1",
+        "2",
+        "4",
+        "6",
+        "7",
+        "8"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "generation",
+      "values": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "pokemon_type",
+      "values": [
+        "normal",
+        "fire",
+        "water",
+        "electric",
+        "grass",
+        "ice",
+        "fighting",
+        "poison",
+        "ground",
+        "flying",
+        "psychic",
+        "bug",
+        "rock",
+        "ghost",
+        "dragon",
+        "dark",
+        "steel",
+        "fairy"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "slug",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "description",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "sprite",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "price",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "item_type",
+      "type": "inventory_item_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "item_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "quantity",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "slug",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "type",
+      "type": "pokemon_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "category",
+      "type": "move_category",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "damage_class",
+      "type": "move_damage_class",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "power",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "accuracy",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "pp",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "ailment",
+      "type": "ailment",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "ailment_chance",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "flinch_chance",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "min_hits",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "max_hits",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "is_z_move",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "is_dynamax_move",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "generation",
+      "type": "generation",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "tm_code",
+      "type": "varchar(5)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "slug",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "description",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "sprite",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "type",
+      "type": "pokeball_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "catch_rate_multiplier",
+      "type": "numeric(4,1)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "price",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "move_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "slot",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "original_user_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "species_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "level",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "experience",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "boost",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "in_party",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "party_position",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "is_shiny",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "is_locked",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "is_on_trade_hold",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "gender",
+      "type": "pokemon_gender",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokeball_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "caught_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "slug",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "description",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "sprite",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "category",
+      "type": "special_item_category",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "species_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "move_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "from_species_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "into_species_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "evolution_item_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "min_level",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "gender",
+      "type": "pokemon_gender",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "slug",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "name",
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "types",
+      "type": "pokemon_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "pokedex_number",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "pokedex_order",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "genus",
+      "type": "varchar(100)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "text_entry",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "sprites",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "portraits",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "traits",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "generation",
+      "type": "generation",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "catch_rate",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "gender_rate",
+      "type": "gender_rate",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "egg_obtainable",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "evolution_stage",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "wild_min_level",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "wild_max_level",
+      "type": "smallint",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "name",
+      "type": "varchar(20)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "email_verified_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "password",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "purchased_incubator_indexes",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "money",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "mission_streak",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "streak_last_completed_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "last_reroll_on",
+      "type": "date",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "is_xp_share_enabled",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "best_tower_floor",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "battle_points",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": "NULL",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "inventory_items_item_type_item_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "item_type",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "item_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_name_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_move_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "move_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_user_id_in_party_party_position_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "in_party",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "party_position",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_user_id_species_id_is_shiny_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "species_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "is_shiny",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_species_id_is_shiny_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "species_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "is_shiny",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_original_user_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "original_user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "species_base_moves_move_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "move_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_into_species_id_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "into_species_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_name_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "name",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_name_lower_unique",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "lower(\"name\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "inventory_items_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_pokemon_id_pokemon_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "pokemon_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pokemon",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_move_id_moves_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "move_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "moves",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_original_user_id_users_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "original_user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "users",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "SET NULL",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_species_id_species_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "species_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "species",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_pokeball_id_pokeballs_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "pokeball_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "pokeballs",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "species_base_moves_species_id_species_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "species_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "species",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "species_base_moves_move_id_moves_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "move_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "moves",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_from_species_id_species_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "from_species_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "species",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_into_species_id_species_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "into_species_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "species",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_evolution_item_id_evolution_items_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "evolution_item_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "evolution_items",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_pkey",
+      "columns": [
+        "pokemon_id",
+        "move_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "species_base_moves",
+      "name": "species_base_moves_pkey",
+      "columns": [
+        "species_id",
+        "move_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "evolution_items_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "inventory_items_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "pokeballs_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "special_items_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "inventory_items_user_id_item_type_item_id_unique",
+      "nameExplicit": true,
+      "columns": [
+        "user_id",
+        "item_type",
+        "item_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_pokemon_id_slot_unique",
+      "nameExplicit": true,
+      "columns": [
+        "pokemon_id",
+        "slot"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_from_into_species_unique",
+      "nameExplicit": true,
+      "columns": [
+        "from_species_id",
+        "into_species_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "evolution_items_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_tm_code_key",
+      "nameExplicit": false,
+      "columns": [
+        "tm_code"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "pokeballs_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "special_items",
+      "name": "special_items_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_slug_key",
+      "nameExplicit": false,
+      "columns": [
+        "slug"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_pokedex_order_key",
+      "nameExplicit": false,
+      "columns": [
+        "pokedex_order"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "evolution_items",
+      "name": "evolution_items_price_positive",
+      "value": "\"price\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "inventory_items",
+      "name": "inventory_items_quantity_range",
+      "value": "\"quantity\" between 0 and 9999",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_power_positive",
+      "value": "\"power\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_accuracy_range",
+      "value": "\"accuracy\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_pp_positive",
+      "value": "\"pp\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_ailment_chance_range",
+      "value": "\"ailment_chance\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_flinch_chance_range",
+      "value": "\"flinch_chance\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_min_hits_positive",
+      "value": "\"min_hits\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_hits_order",
+      "value": "\"min_hits\" <= \"max_hits\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "moves",
+      "name": "moves_hits_both_or_neither",
+      "value": "(\"min_hits\" is null) = (\"max_hits\" is null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "pokeballs_catch_rate_multiplier_positive",
+      "value": "\"catch_rate_multiplier\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokeballs",
+      "name": "pokeballs_price_positive",
+      "value": "\"price\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon_moves",
+      "name": "pokemon_moves_slot_range",
+      "value": "\"slot\" between 1 and 4",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_level_range",
+      "value": "\"level\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_experience_not_negative",
+      "value": "\"experience\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_boost_range",
+      "value": "\"boost\" between 0 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_party_position_range",
+      "value": "\"party_position\" between 1 and 6",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "pokemon",
+      "name": "pokemon_party_position_only_in_party",
+      "value": "\"in_party\" = (\"party_position\" is not null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species_evolutions",
+      "name": "species_evolutions_min_level_positive",
+      "value": "\"min_level\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_types_count",
+      "value": "cardinality(\"types\") between 1 and 2",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_pokedex_number_positive",
+      "value": "\"pokedex_number\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_pokedex_order_positive",
+      "value": "\"pokedex_order\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_catch_rate_range",
+      "value": "\"catch_rate\" between 1 and 255",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_evolution_stage_positive",
+      "value": "\"evolution_stage\" > 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_wild_min_level_range",
+      "value": "\"wild_min_level\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_wild_max_level_range",
+      "value": "\"wild_max_level\" between 1 and 100",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_wild_levels_order",
+      "value": "\"wild_min_level\" <= \"wild_max_level\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "species",
+      "name": "species_wild_levels_both_or_neither",
+      "value": "(\"wild_min_level\" is null) = (\"wild_max_level\" is null)",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_money_not_negative",
+      "value": "\"money\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_mission_streak_not_negative",
+      "value": "\"mission_streak\" >= 0",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_best_tower_floor_range",
+      "value": "\"best_tower_floor\" between 0 and 1000",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "users",
+      "name": "users_battle_points_not_negative",
+      "value": "\"battle_points\" >= 0",
+      "entityType": "checks"
+    }
+  ]
+}

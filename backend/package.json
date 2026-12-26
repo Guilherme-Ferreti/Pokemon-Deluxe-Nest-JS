@@ -24,8 +24,8 @@
     "db:migrate": "node --env-file=.env node_modules/drizzle-kit/bin.js migrate",
     "db:push": "node --env-file=.env node_modules/drizzle-kit/bin.js push",
     "db:drop": "node --env-file=.env scripts/db-drop.mjs",
-    "db:fresh": "npm run db:drop && npm run db:migrate",
-    "db:seed": "nest build && node --env-file=.env dist/database/seeders/seeder.js"
+    "db:seed": "nest build && node --env-file=.env dist/database/seeders/seeder.js",
+    "db:fresh": "npm run db:drop && npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@nestjs/authentication": "^1.1.0",
