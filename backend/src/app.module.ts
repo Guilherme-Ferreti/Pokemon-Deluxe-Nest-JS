@@ -10,11 +10,12 @@ import { APP_PIPE } from '@nestjs/core';
 import { schemaValidationPipe } from './common/pipes/schema-validation.pipe.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import authConfig from './config/auth.config.js';
+import corsConfig from './config/cors.config.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      load: [authConfig, databaseConfig, gameConfig],
+      load: [authConfig, corsConfig, databaseConfig, gameConfig],
       cache: process.env.NODE_ENV === 'production',
       validationSchema: envSchema,
     }),

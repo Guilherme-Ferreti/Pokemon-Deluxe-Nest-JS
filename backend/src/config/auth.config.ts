@@ -8,6 +8,7 @@ export default registerAs(
       session: {
         absoluteTtl: '14d',
         idleTtl: '3d',
+        trustedOrigins: [process.env.FRONTEND_URL!],
       },
     }) satisfies AuthenticationModuleForRootOptions,
 );

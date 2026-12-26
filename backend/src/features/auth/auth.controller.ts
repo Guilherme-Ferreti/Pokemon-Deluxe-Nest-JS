@@ -1,5 +1,6 @@
-import { Body, Controller, Post } from '@nestjs/common';
+import { Body, Controller, Get, Post } from '@nestjs/common';
 import { Public, SignInService } from '@nestjs/authentication';
+import { AuthPagesService } from './auth-pages.service.js';
 import { RegistrationService } from './registration.service.js';
 import { registerInputSchema } from './schemas/register-input.schema.js';
 import type { RegisterInput } from './schemas/register-input.schema.js';
@@ -7,9 +8,22 @@ import type { RegisterInput } from './schemas/register-input.schema.js';
 @Controller('auth')
 export class AuthController {
   constructor(
+    private readonly authPagesService: AuthPagesService,
     private readonly registrationService: RegistrationService,
     private readonly signInService: SignInService,
   ) {}
+
+  @Get('starters')
+  @Public()
+  listStarterRegions() {
+    return this.authPagesService.listStarterRegions();
+  }
+
+  @Get('layout-sprites')
+  @Public()
+  listLayoutSprites() {
+    return this.authPagesService.listLayoutSprites();
+  }
 
   @Post('register')
   @Public()

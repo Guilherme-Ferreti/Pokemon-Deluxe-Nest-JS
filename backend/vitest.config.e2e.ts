@@ -15,6 +15,7 @@ export default defineConfig({
     // The test files share one database, so they can't run at the same time.
     fileParallelism: false,
     env: {
+      FRONTEND_URL: 'http://localhost:5173',
       POSTGRES_DB: `${process.env.POSTGRES_DB}-e2e`,
     },
   },

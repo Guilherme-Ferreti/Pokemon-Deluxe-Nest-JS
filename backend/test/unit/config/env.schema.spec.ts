@@ -3,6 +3,7 @@ import { envSchema } from '../../../src/config/env.schema.js';
 
 const valid = {
   NODE_ENV: 'test',
+  FRONTEND_URL: 'http://localhost:5173',
   POSTGRES_HOST: 'localhost',
   POSTGRES_USER: 'user',
   POSTGRES_PASSWORD: 'secret',
@@ -28,6 +29,9 @@ describe('envSchema', () => {
 
   it.each([
     ['NODE_ENV', 'staging'],
+    ['FRONTEND_URL', undefined],
+    ['FRONTEND_URL', 'localhost:5173'],
+    ['FRONTEND_URL', 'https://pokemon-deluxe.com/'],
     ['POSTGRES_HOST', ''],
     ['POSTGRES_USER', ''],
     ['POSTGRES_PASSWORD', ''],
