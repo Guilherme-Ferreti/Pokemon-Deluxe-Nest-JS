@@ -1,17 +1,17 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { and, asc, count, eq, max } from 'drizzle-orm';
-import type { PokemonGender } from '../../common/types/pokemon-gender.enum.js';
-import gameConfig from '../../config/game.config.js';
-import { moves } from '../../database/schemas/moves.schema.js';
-import { pokemonMoves } from '../../database/schemas/pokemon-moves.schema.js';
-import { pokemon } from '../../database/schemas/pokemon.schema.js';
-import { speciesBaseMoves } from '../../database/schemas/species-base-moves.schema.js';
-import type { Species } from '../../database/schemas/species.schema.js';
-import { users } from '../../database/schemas/users.schema.js';
-import type { Transaction } from '../../database/types.js';
-import { BoxFullException } from './exceptions/box-full.exception.js';
-import { isGenderPossible } from './mechanics/gender.js';
+import type { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
+import gameConfig from '../../../config/game.config.js';
+import { moves } from '../../../database/schemas/moves.schema.js';
+import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
+import { pokemon } from '../../../database/schemas/pokemon.schema.js';
+import { speciesBaseMoves } from '../../../database/schemas/species-base-moves.schema.js';
+import type { Species } from '../../../database/schemas/species.schema.js';
+import { users } from '../../../database/schemas/users.schema.js';
+import type { Transaction } from '../../../database/types.js';
+import { BoxFullException } from '../exceptions/box-full.exception.js';
+import { isGenderPossible } from '../mechanics/gender.js';
 
 export interface CreatePokemonInput {
   ownerId: string;

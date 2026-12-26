@@ -1,7 +1,7 @@
 import { Body, Controller, Get, Post } from '@nestjs/common';
 import { Public, SignInService } from '@nestjs/authentication';
-import { AuthPagesService } from './auth-pages.service.js';
-import { RegistrationService } from './registration.service.js';
+import { AuthPagesService } from './services/auth-pages.service.js';
+import { RegistrationService } from './services/registration.service.js';
 import { registerInputSchema } from './schemas/register-input.schema.js';
 import type { RegisterInput } from './schemas/register-input.schema.js';
 

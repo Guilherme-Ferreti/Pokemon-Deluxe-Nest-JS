@@ -7,7 +7,7 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
-import { PokedexService } from './pokedex.service.js';
+import { PokedexService } from './services/pokedex.service.js';
 import { listSpeciesQuerySchema } from './schemas/list-species-query.schema.js';
 import type { ListSpeciesQuery } from './schemas/list-species-query.schema.js';
 import { listSpeciesResponseSchema } from './schemas/list-species-response.schema.js';

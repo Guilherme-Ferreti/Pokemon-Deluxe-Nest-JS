@@ -9,7 +9,7 @@ import type { Server } from 'node:http';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PokedexController } from '../../../../src/features/pokedex/pokedex.controller.js';
-import { PokedexService } from '../../../../src/features/pokedex/pokedex.service.js';
+import { PokedexService } from '../../../../src/features/pokedex/services/pokedex.service.js';
 
 const mew = {
   id: '01980000-0000-7000-8000-000000000001',

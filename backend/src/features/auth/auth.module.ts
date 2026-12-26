@@ -3,10 +3,10 @@ import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { AuthPagesService } from './auth-pages.service.js';
+import { AuthPagesService } from './services/auth-pages.service.js';
 import { AuthController } from './auth.controller.js';
 import { DrizzleSessionStore } from './drizzle-session.store.js';
-import { RegistrationService } from './registration.service.js';
+import { RegistrationService } from './services/registration.service.js';
 import { SessionAuth } from './session-auth.provider.js';
 
 @Module({

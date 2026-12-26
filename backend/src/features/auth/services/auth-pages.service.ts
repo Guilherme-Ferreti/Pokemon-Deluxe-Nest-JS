@@ -2,10 +2,10 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, asc, inArray, isNotNull, sql } from 'drizzle-orm';
-import { regionOf } from '../../common/utils/region.js';
-import gameConfig from '../../config/game.config.js';
-import { species } from '../../database/schemas/species.schema.js';
-import type { Database } from '../../database/types.js';
+import { regionOf } from '../../../common/utils/region.js';
+import gameConfig from '../../../config/game.config.js';
+import { species } from '../../../database/schemas/species.schema.js';
+import type { Database } from '../../../database/types.js';
 
 const LAYOUT_SPRITE_COUNT = 49;
 

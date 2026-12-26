@@ -1,7 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { ListSpeciesQuery } from './schemas/list-species-query.schema.js';
-import type { Database } from '../../database/types.js';
+import { ListSpeciesQuery } from '../schemas/list-species-query.schema.js';
+import type { Database } from '../../../database/types.js';
 import {
   and,
   arrayContains,
@@ -14,8 +14,8 @@ import {
 import {
   buildPaginationData,
   paginationOffset,
-} from '../../common/utils/pagination.js';
-import { species } from '../../database/schemas/species.schema.js';
+} from '../../../common/utils/pagination.js';
+import { species } from '../../../database/schemas/species.schema.js';
 
 @Injectable()
 export class PokedexService {

@@ -2,9 +2,9 @@ import { NotFoundException } from '@nestjs/common';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import type { Pool } from 'pg';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { relations } from '../../../../src/database/relations.js';
-import { PokedexService } from '../../../../src/features/pokedex/pokedex.service.js';
-import { listSpeciesQuerySchema } from '../../../../src/features/pokedex/schemas/list-species-query.schema.js';
+import { relations } from '../../../../../src/database/relations.js';
+import { PokedexService } from '../../../../../src/features/pokedex/services/pokedex.service.js';
+import { listSpeciesQuerySchema } from '../../../../../src/features/pokedex/schemas/list-species-query.schema.js';
 
 // Drizzle builds the real SQL; only the Postgres client is replaced.
 const query =
