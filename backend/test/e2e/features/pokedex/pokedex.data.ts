@@ -18,7 +18,7 @@ import type { Database } from '../../../../src/database/types.js';
 
 const FILLER_COUNT = 50;
 
-const buildSpecies = (
+export const buildSpecies = (
   name: string,
   pokedexNumber: number,
   attributes: Partial<NewSpecies> = {},

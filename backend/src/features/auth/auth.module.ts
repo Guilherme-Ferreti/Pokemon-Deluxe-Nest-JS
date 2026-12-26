@@ -1,9 +1,19 @@
 import { Module } from '@nestjs/common';
+import { ConfigModule } from '@nestjs/config';
+import gameConfig from '../../config/game.config.js';
+import { InventoryModule } from '../inventory/inventory.module.js';
+import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { AuthController } from './auth.controller.js';
-import { AuthService } from './auth.service.js';
+import { RegistrationService } from './registration.service.js';
+import { SessionAuth } from './session-auth.provider.js';
 
 @Module({
+  imports: [
+    ConfigModule.forFeature(gameConfig),
+    PokemonModule,
+    InventoryModule,
+  ],
   controllers: [AuthController],
-  providers: [AuthService]
+  providers: [RegistrationService, SessionAuth],
 })
 export class AuthModule {}

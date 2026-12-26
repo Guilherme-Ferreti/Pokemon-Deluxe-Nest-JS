@@ -1,0 +1,203 @@
+import { HttpStatus, type INestApplication } from '@nestjs/common';
+import { eq, inArray } from 'drizzle-orm';
+import type { Server } from 'node:http';
+import request from 'supertest';
+import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import { Generation } from '../../../../src/common/types/generation.enum.js';
+import { InventoryItemType } from '../../../../src/common/types/inventory-item-type.enum.js';
+import { MoveCategory } from '../../../../src/common/types/move-category.enum.js';
+import { MoveDamageClass } from '../../../../src/common/types/move-damage-class.enum.js';
+import { PokeballType } from '../../../../src/common/types/pokeball-type.enum.js';
+import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
+import { moves } from '../../../../src/database/schemas/moves.schema.js';
+import { pokeballs } from '../../../../src/database/schemas/pokeballs.schema.js';
+import { speciesBaseMoves } from '../../../../src/database/schemas/species-base-moves.schema.js';
+import { species } from '../../../../src/database/schemas/species.schema.js';
+import { users } from '../../../../src/database/schemas/users.schema.js';
+import type { Database } from '../../../../src/database/types.js';
+import { createApp } from '../../support/create-app.js';
+import { buildSpecies } from '../pokedex/pokedex.data.js';
+
+describe('POST /auth/register (e2e)', () => {
+  let app: INestApplication<Server>;
+  let db: Database;
+  let chimcharId: string;
+  let ballIds: Record<string, string>;
+  let moveIds: string[];
+
+  const register = (overrides: Record<string, string> = {}) =>
+    request(app.getHttpServer())
+      .post('/auth/register')
+      .send({
+        name: 'Ash',
+        email: 'ash@example.com',
+        password: 'Pallet-Town-1996',
+        passwordConfirmation: 'Pallet-Town-1996',
+        starter: 'chimchar',
+        ...overrides,
+      });
+
+  beforeAll(async () => {
+    ({ app, db } = await createApp());
+
+    const [chimchar] = await db
+      .insert(species)
+      .values(buildSpecies('Chimchar', 390))
+      .returning({ id: species.id });
+    chimcharId = chimchar.id;
+
+    const balls = await db
+      .insert(pokeballs)
+      .values(
+        ['poke-ball', 'great-ball'].map((slug) => ({
+          slug,
+          name: slug,
+          description: slug,
+          type: PokeballType.Standard,
+          catchRateMultiplier: 1,
+        })),
+      )
+      .returning({ id: pokeballs.id, slug: pokeballs.slug });
+    ballIds = Object.fromEntries(balls.map(({ slug, id }) => [slug, id]));
+
+    // One more than a Pokémon can have active.
+    const insertedMoves = await db
+      .insert(moves)
+      .values(
+        [1, 2, 3, 4, 5].map((number) => ({
+          slug: `starter-move-${number}`,
+          name: `Starter Move ${number}`,
+          type: PokemonType.Fire,
+          category: MoveCategory.Damage,
+          damageClass: MoveDamageClass.Physical,
+          power: 40,
+          accuracy: 100,
+          pp: 35,
+          generation: Generation.One,
+          tmCode: `TM90${number}`,
+        })),
+      )
+      .returning({ id: moves.id });
+    moveIds = insertedMoves.map(({ id }) => id);
+
+    await db
+      .insert(speciesBaseMoves)
+      .values(moveIds.map((moveId) => ({ speciesId: chimcharId, moveId })));
+  });
+
+  afterEach(async () => {
+    await db.delete(users);
+  });
+
+  // The other e2e files share this database.
+  afterAll(async () => {
+    await db.delete(species).where(eq(species.id, chimcharId));
+    await db.delete(moves).where(inArray(moves.id, moveIds));
+    await db
+      .delete(pokeballs)
+      .where(inArray(pokeballs.id, Object.values(ballIds)));
+    await app.close();
+  });
+
+  it('creates the user with a starter, the starting balls and money', async () => {
+    const { body } = await register().expect(HttpStatus.CREATED);
+
+    expect(body).toEqual({
+      id: expect.any(String),
+      name: 'Ash',
+      email: 'ash@example.com',
+    });
+
+    const user = await db.query.users.findFirst({
+      where: { id: body.id },
+      with: {
+        inventoryItems: true,
+        pokemon: { with: { pokemonMoves: true } },
+      },
+    });
+
+    expect(user!.money).toBe(2000);
+    expect(user!.password).not.toContain('Pallet-Town-1996');
+
+    expect(user!.pokemon).toHaveLength(1);
+    const [starter] = user!.pokemon;
+    expect(starter).toMatchObject({
+      speciesId: chimcharId,
+      originalUserId: body.id,
+      pokeballId: ballIds['poke-ball'],
+      level: 5,
+      experience: 5000,
+      isShiny: false,
+      inParty: true,
+      partyPosition: 1,
+    });
+    expect(
+      starter.pokemonMoves
+        .map(({ slot }) => slot)
+        .sort((a, b) => (a ?? 0) - (b ?? 0)),
+    ).toEqual([1, 2, 3, 4]);
+
+    expect(user!.inventoryItems).toHaveLength(2);
+    expect(user!.inventoryItems).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          itemType: InventoryItemType.Pokeball,
+          itemId: ballIds['poke-ball'],
+          quantity: 20,
+        }),
+        expect.objectContaining({
+          itemType: InventoryItemType.Pokeball,
+          itemId: ballIds['great-ball'],
+          quantity: 5,
+        }),
+      ]),
+    );
+  });
+
+  it('signs the new user in', async () => {
+    const response = await register().expect(HttpStatus.CREATED);
+    const [cookie] = response.headers['set-cookie'][0].split(';');
+
+    await request(app.getHttpServer())
+      .get('/pokedex/species')
+      .set('Cookie', cookie)
+      .expect(HttpStatus.OK);
+  });
+
+  it.each([
+    ['name, in any case', 'name', { name: 'ASH', email: 'gary@example.com' }],
+    ['e-mail', 'email', { name: 'Gary' }],
+  ])('rejects a taken %s', async (_, field, overrides) => {
+    await register().expect(HttpStatus.CREATED);
+
+    const { body } = await register(overrides).expect(
+      HttpStatus.UNPROCESSABLE_ENTITY,
+    );
+
+    expect(body.message).toEqual({ [field]: [expect.any(String)] });
+  });
+
+  it.each([
+    ['name', { email: 'gary@example.com' }],
+    ['email', { name: 'Gary' }],
+  ])(
+    'lets only one of two simultaneous sign-ups take the %s',
+    async (_, overrides) => {
+      const responses = await Promise.all([register(), register(overrides)]);
+
+      expect(
+        responses.map(({ status }) => status).sort((a, b) => a - b),
+      ).toEqual([HttpStatus.CREATED, HttpStatus.UNPROCESSABLE_ENTITY]);
+      expect(await db.$count(users)).toBe(1);
+    },
+  );
+
+  it('creates nothing when a later step fails', async () => {
+    // A valid starter whose species is not in the database.
+    await register({ starter: 'piplup' }).expect(
+      HttpStatus.INTERNAL_SERVER_ERROR,
+    );
+
+    expect(await db.$count(users)).toBe(0);
+  });
+});

@@ -1,23 +1,43 @@
 import { HttpStatus, type INestApplication } from '@nestjs/common';
 import type { Server } from 'node:http';
+import { eq } from 'drizzle-orm';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { users } from '../../../../src/database/schemas/users.schema.js';
+import type { Database } from '../../../../src/database/types.js';
 import { createApp } from '../../support/create-app.js';
+import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertPokedexData } from './pokedex.data.js';
 
 describe('Pokédex (e2e)', () => {
   let app: INestApplication<Server> | undefined;
+  let db: Database;
+  let signedIn: { userId: string; cookie: string };
 
   const get = (path: string, query: Record<string, string> = {}) =>
-    request(app!.getHttpServer()).get(path).query(query);
+    request(app!.getHttpServer())
+      .get(path)
+      .query(query)
+      .set('Cookie', signedIn.cookie);
 
   beforeAll(async () => {
     const created = await createApp();
     app = created.app;
-    await insertPokedexData(created.db);
+    db = created.db;
+    await insertPokedexData(db);
+    signedIn = await signInAsNewUser(app, db);
   });
 
-  afterAll(() => app?.close());
+  afterAll(async () => {
+    if (signedIn) await db.delete(users).where(eq(users.id, signedIn.userId));
+    await app?.close();
+  });
+
+  it('requires a signed-in user', async () => {
+    await request(app!.getHttpServer())
+      .get('/pokedex/species')
+      .expect(HttpStatus.UNAUTHORIZED);
+  });
 
   describe('GET /pokedex/species', () => {
     const listSlugs = async (query: Record<string, string>) => {

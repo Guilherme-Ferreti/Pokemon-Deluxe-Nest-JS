@@ -28,12 +28,7 @@ export const registerInputSchema = z
     email: z.string().trim().max(255).pipe(z.email()),
     password: passwordSchema,
     passwordConfirmation: z.string(),
-    starter: z.enum(starters, {
-      error: ({ input }) =>
-        input === undefined || input === null || input === ''
-          ? 'Choose a starter to continue.'
-          : 'Choose one of the starters shown.',
-    }),
+    starter: z.enum(starters),
   })
   .refine((data) => data.password === data.passwordConfirmation, {
     path: ['password'],
