@@ -10,6 +10,7 @@ import { pokemonMoves } from './schemas/pokemon-moves.schema.js';
 import { users } from './schemas/users.schema.js';
 import { sessions } from './schemas/sessions.schema.js';
 import { inventoryItems } from './schemas/inventory-items.schema.js';
+import { incubations } from './schemas/incubations.schema.js';
 import { specialItems } from './schemas/special-items.schema.js';
 
 export const relations = defineRelations(
@@ -26,6 +27,7 @@ export const relations = defineRelations(
     pokemonMoves,
     inventoryItems,
     specialItems,
+    incubations,
   },
   (r) => ({
     species: {
@@ -73,6 +75,10 @@ export const relations = defineRelations(
       inventoryItems: r.many.inventoryItems({
         from: r.users.id,
         to: r.inventoryItems.userId,
+      }),
+      incubations: r.many.incubations({
+        from: r.users.id,
+        to: r.incubations.userId,
       }),
       sessions: r.many.sessions({
         from: r.users.id,
@@ -154,6 +160,18 @@ export const relations = defineRelations(
         from: r.inventoryItems.itemId,
         to: r.specialItems.id,
         optional: true,
+      }),
+    },
+    incubations: {
+      user: r.one.users({
+        from: r.incubations.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      species: r.one.species({
+        from: r.incubations.speciesId,
+        to: r.species.id,
+        optional: false,
       }),
     },
   }),

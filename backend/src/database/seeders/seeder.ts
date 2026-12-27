@@ -7,6 +7,7 @@ import * as specialItemsSeeder from './special-items.seeder.js';
 import * as pokeballsSeeder from './pokeballs.seeder.js';
 import * as movesSeeder from './moves.seeder.js';
 import * as speciesBaseMovesSeeder from './species-base-moves.seeder.js';
+import * as usersSeeder from './users.seeder.js';
 
 const db = drizzle({ connection: databaseConfig().connection });
 
@@ -19,6 +20,8 @@ try {
     await speciesSeeder.run(tx);
     await speciesEvolutionsSeeder.run(tx);
     await speciesBaseMovesSeeder.run(tx);
+
+    if (process.env.NODE_ENV !== 'production') await usersSeeder.run(tx);
   });
 
   console.log('Seeding complete.');
