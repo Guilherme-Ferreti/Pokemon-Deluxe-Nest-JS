@@ -1,10 +1,10 @@
 import type {
-  Ailment,
   Generation,
   PokemonGender,
   PokemonType,
   SpeciesTrait,
 } from '@/shared/lib/labels';
+import type { Move } from '@/shared/types/move';
 
 export type SpeciesListItem = {
   id: string;
@@ -32,19 +32,6 @@ export type Evolution = {
   evolutionItem: { name: string; sprite: string | null } | null;
 };
 
-export type BaseMove = {
-  id: string;
-  name: string;
-  type: PokemonType;
-  power: number | null;
-  accuracy: number;
-  ailment: Ailment | null;
-  ailmentChance: number | null;
-  flinchChance: number | null;
-  isZMove: boolean;
-  isDynamaxMove: boolean;
-};
-
 type CatchCounts = { regular: number; shiny: number };
 
 export type SpeciesDetails = {
@@ -66,5 +53,5 @@ export type SpeciesDetails = {
   nextSpecies: SpeciesSummary | null;
   catchStatistics: { global: CatchCounts; currentUser: CatchCounts };
   evolutionChain: { previous: Evolution[]; into: Evolution[] };
-  baseMoves: BaseMove[];
+  baseMoves: Move[];
 };

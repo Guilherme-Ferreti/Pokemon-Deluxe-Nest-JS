@@ -57,6 +57,12 @@ const router = createRouter({
       component: () => import('@/app/pokedex/pages/species/index.vue'),
       meta: { title: 'Pokédex', authOnly: true },
     },
+    {
+      path: '/attackdex',
+      name: 'attackdex',
+      component: () => import('@/app/attackdex/pages/attackdex/index.vue'),
+      meta: { title: 'Attackdex', authOnly: true },
+    },
   ],
 });
 

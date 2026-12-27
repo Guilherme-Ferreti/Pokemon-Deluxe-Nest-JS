@@ -190,6 +190,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Attackdex',
+    to: { name: 'attackdex' },
     icon: IconSword,
   },
 ];
