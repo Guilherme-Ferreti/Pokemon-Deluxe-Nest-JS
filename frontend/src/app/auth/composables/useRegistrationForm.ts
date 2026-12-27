@@ -25,7 +25,5 @@ export function useRegistrationForm() {
     onSuccess: () => router.push({ name: 'home' }),
     validate: (values) => apiPost('/auth/register/validate', values),
     validateTogether: [['password', 'passwordConfirmation']],
-    resetOnError: ['password', 'passwordConfirmation'],
-    failureMessage: 'Your account could not be created. Please try again.',
   });
 }

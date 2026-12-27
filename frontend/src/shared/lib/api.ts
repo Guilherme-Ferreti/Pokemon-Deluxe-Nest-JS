@@ -1,3 +1,5 @@
+import { toast } from 'vue-sonner';
+
 export type ValidationErrors = Record<string, string[] | undefined>;
 
 export class ApiValidationError extends Error {
@@ -17,7 +19,7 @@ export class ApiError extends Error {
   }
 }
 
-async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
+async function sendRequest<T>(path: string, init: RequestInit): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
     ...init,
     credentials: 'include',
@@ -40,6 +42,36 @@ async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   if (response.status === 204) return undefined as T;
 
   return response.json();
+}
+
+function showErrorToast(error: unknown) {
+  if (error instanceof ApiError && error.status === 429) {
+    toast.error('Too many attempts', {
+      id: 'api-rate-limit-error',
+      description: 'Please wait a minute and try again.',
+    });
+  } else if (error instanceof TypeError) {
+    toast.error('Network error', {
+      id: 'api-network-error',
+      description: 'Please check your internet connection and try again.',
+    });
+  } else {
+    toast.error('Oops! Something went wrong', {
+      id: 'api-error',
+      description:
+        "We couldn't complete your request. Please try again in a moment.",
+    });
+  }
+}
+
+async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
+  try {
+    return await sendRequest<T>(path, init);
+  } catch (error) {
+    if (!(error instanceof ApiValidationError)) showErrorToast(error);
+
+    throw error;
+  }
 }
 
 export const apiGet = <T>(path: string) =>

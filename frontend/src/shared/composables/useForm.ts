@@ -1,9 +1,5 @@
 import { ref, type Ref } from 'vue';
-import {
-  ApiError,
-  ApiValidationError,
-  type ValidationErrors,
-} from '@/shared/lib/api';
+import { ApiValidationError, type ValidationErrors } from '@/shared/lib/api';
 
 type Field<Values> = Extract<keyof Values, string>;
 
@@ -14,7 +10,6 @@ type FormOptions<Values, Result> = {
   validate?: (values: Partial<Values>) => Promise<unknown>;
   validateTogether?: Field<Values>[][];
   resetOnError?: Field<Values>[];
-  failureMessage?: string;
 };
 
 export function useForm<Values extends object, Result = unknown>({
@@ -24,7 +19,6 @@ export function useForm<Values extends object, Result = unknown>({
   validate: sendValidation,
   validateTogether = [],
   resetOnError = [],
-  failureMessage = 'Something went wrong. Please try again.',
 }: FormOptions<Values, Result>) {
   type Name = Field<Values>;
 
@@ -84,24 +78,17 @@ export function useForm<Values extends object, Result = unknown>({
     }
   }
 
-  function showSubmitError(error: unknown) {
-    if (error instanceof ApiValidationError) {
-      for (const [name, messages] of Object.entries(error.errors)) {
-        if (name in initialValues) {
-          errors.value[name as Name] = messages?.[0];
-        } else {
-          formError.value ??= messages?.[0];
-        }
+  function showValidationErrors(validationErrors: ValidationErrors) {
+    for (const [name, messages] of Object.entries(validationErrors)) {
+      if (name in initialValues) {
+        errors.value[name as Name] = messages?.[0];
+      } else {
+        formError.value ??= messages?.[0];
       }
+    }
 
-      for (const name of resetOnError) {
-        values.value[name] = initialValues[name];
-      }
-    } else if (error instanceof ApiError && error.status === 429) {
-      formError.value =
-        'Too many attempts. Please wait a minute and try again.';
-    } else {
-      formError.value = failureMessage;
+    for (const name of resetOnError) {
+      values.value[name] = initialValues[name];
     }
   }
 
@@ -120,7 +107,10 @@ export function useForm<Values extends object, Result = unknown>({
       try {
         result = await sendForm(values.value);
       } catch (error) {
-        showSubmitError(error);
+        if (error instanceof ApiValidationError) {
+          showValidationErrors(error.errors);
+        }
+
         return;
       }
 
