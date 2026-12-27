@@ -1,4 +1,4 @@
-import { computed, ref, type Ref } from 'vue';
+import { computed, reactive, ref, type Ref } from 'vue';
 import { toast } from 'vue-sonner';
 import { ApiValidationError, type ValidationErrors } from '@/shared/lib/api';
 
@@ -129,7 +129,7 @@ export function useForm<Values extends object, Result = unknown>({
     }
   }
 
-  return {
+  return reactive({
     values,
     errors,
     hasErrors,
@@ -138,5 +138,5 @@ export function useForm<Values extends object, Result = unknown>({
     submit,
     validate,
     clearError,
-  };
+  });
 }

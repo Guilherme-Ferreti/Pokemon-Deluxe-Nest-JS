@@ -1,12 +1,23 @@
 import { useAsyncState } from '@vueuse/core';
+import { reactive } from 'vue';
 import { apiGet } from '@/shared/lib/api';
 import type { StarterRegion } from '../types/starter-region';
 
-export function useStarterRegions() {
-  const { state, isLoading, error, executeImmediate } = useAsyncState(
-    () => apiGet<StarterRegion[]>('/auth/starters'),
-    [],
-  );
+const request = useAsyncState(
+  () => apiGet<StarterRegion[]>('/auth/starters'),
+  [],
+  { immediate: false },
+);
 
-  return { starterRegions: state, isLoading, error, retry: executeImmediate };
+export function useStarterRegions() {
+  if (!request.isReady.value && !request.isLoading.value) {
+    void request.executeImmediate();
+  }
+
+  return reactive({
+    regions: request.state,
+    isLoading: request.isLoading,
+    error: request.error,
+    retry: request.executeImmediate,
+  });
 }

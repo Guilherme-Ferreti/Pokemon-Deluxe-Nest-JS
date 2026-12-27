@@ -2,7 +2,7 @@
   <AuthLayout>
     <form
       class="flex flex-col gap-6"
-      @submit.prevent="submit"
+      @submit.prevent="form.submit"
     >
       <FieldGroup>
         <AuthFormHeader
@@ -10,60 +10,60 @@
           description="Enter your details below to create your account"
         />
         <AppInput
-          v-model="values.name"
+          v-model="form.values.name"
           label="Name"
           type="text"
           name="name"
-          :error-message="errors.name"
-          :loading="isValidating('name')"
+          :error-message="form.errors.name"
+          :loading="form.isValidating('name')"
           placeholder="John Doe"
           required
-          @update:model-value="clearError('name')"
-          @blur="validate('name')"
+          @update:model-value="form.clearError('name')"
+          @blur="form.validate('name')"
         />
         <AppInput
-          v-model="values.email"
+          v-model="form.values.email"
           label="Email"
           type="email"
           name="email"
-          :error-message="errors.email"
-          :loading="isValidating('email')"
+          :error-message="form.errors.email"
+          :loading="form.isValidating('email')"
           placeholder="test@example.com"
           required
-          @update:model-value="clearError('email')"
-          @blur="validate('email')"
+          @update:model-value="form.clearError('email')"
+          @blur="form.validate('email')"
         />
         <AppInput
-          v-model="values.password"
+          v-model="form.values.password"
           label="Password"
           type="password"
           name="password"
-          :error-message="errors.password"
+          :error-message="form.errors.password"
           required
-          @update:model-value="clearError('password')"
-          @blur="validate('password')"
+          @update:model-value="form.clearError('password')"
+          @blur="form.validate('password')"
         />
         <AppInput
-          v-model="values.passwordConfirmation"
+          v-model="form.values.passwordConfirmation"
           label="Confirm Password"
           type="password"
           name="passwordConfirmation"
-          :error-message="errors.passwordConfirmation"
+          :error-message="form.errors.passwordConfirmation"
           required
-          @update:model-value="clearError('passwordConfirmation')"
-          @blur="validate('passwordConfirmation')"
+          @update:model-value="form.clearError('passwordConfirmation')"
+          @blur="form.validate('passwordConfirmation')"
         />
         <StarterSelect
-          v-model="values.starter"
-          :error-message="errors.starter"
-          @update:model-value="clearError('starter')"
+          v-model="form.values.starter"
+          :error-message="form.errors.starter"
+          @update:model-value="form.clearError('starter')"
         />
         <Button
           type="submit"
           data-test="auth-form__register-button"
-          :disabled="isSubmitting || hasErrors"
+          :disabled="form.isSubmitting || form.hasErrors"
         >
-          <Spinner v-if="isSubmitting" />
+          <Spinner v-if="form.isSubmitting" />
           Create account
         </Button>
         <FieldDescription class="text-center">
@@ -86,14 +86,5 @@ import { useRegistrationForm } from '../../composables/useRegistrationForm';
 import AuthLayout from '../../layouts/AuthLayout.vue';
 import StarterSelect from './StarterSelect.vue';
 
-const {
-  values,
-  errors,
-  hasErrors,
-  isSubmitting,
-  isValidating,
-  submit,
-  validate,
-  clearError,
-} = useRegistrationForm();
+const form = useRegistrationForm();
 </script>

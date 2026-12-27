@@ -7,7 +7,7 @@
     <Select
       v-model="model"
       name="starter"
-      :disabled="isLoading || !!error"
+      :disabled="starters.isLoading || !!starters.error"
     >
       <SelectTrigger
         :id="selectId"
@@ -16,12 +16,14 @@
         :aria-invalid="!!errorMessage"
       >
         <SelectValue
-          :placeholder="isLoading ? 'Loading starters...' : 'Choose a starter'"
+          :placeholder="
+            starters.isLoading ? 'Loading starters...' : 'Choose a starter'
+          "
         />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup
-          v-for="region in starterRegions"
+          v-for="region in starters.regions"
           :key="region.name"
         >
           <SelectLabel>{{ region.name }}</SelectLabel>
@@ -43,7 +45,7 @@
       </SelectContent>
     </Select>
     <FieldError
-      v-if="error"
+      v-if="starters.error"
       class="flex items-center justify-between gap-2"
       data-test="starter-select__load-error"
     >
@@ -53,7 +55,7 @@
         size="sm"
         variant="outline"
         data-test="starter-select__retry-button"
-        @click="retry()"
+        @click="starters.retry()"
       >
         Try again
       </Button>
@@ -84,7 +86,7 @@ defineProps<{
 
 const model = defineModel<string>();
 
-const { starterRegions, isLoading, error, retry } = useStarterRegions();
+const starters = useStarterRegions();
 
 const selectId = useId();
 </script>

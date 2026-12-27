@@ -2,7 +2,7 @@
   <AuthLayout>
     <form
       class="flex flex-col gap-6"
-      @submit.prevent="submit"
+      @submit.prevent="form.submit"
     >
       <FieldGroup>
         <AuthFormHeader
@@ -10,27 +10,27 @@
           description="Enter your email below to login to your account"
         />
         <AppInput
-          v-model="values.email"
+          v-model="form.values.email"
           label="Email"
           type="email"
           name="email"
-          :error-message="errors.email"
+          :error-message="form.errors.email"
           placeholder="test@example.com"
           required
-          @update:model-value="clearCredentialErrors"
+          @update:model-value="form.clearCredentialErrors"
         />
         <AppInput
-          v-model="values.password"
+          v-model="form.values.password"
           label="Password"
           type="password"
           name="password"
-          :error-message="errors.password"
+          :error-message="form.errors.password"
           required
-          @update:model-value="clearCredentialErrors"
+          @update:model-value="form.clearCredentialErrors"
         />
         <div class="flex justify-between gap-2">
           <AppCheckbox
-            v-model="values.remember"
+            v-model="form.values.remember"
             label="Remember me"
             name="remember"
             class="w-fit"
@@ -42,9 +42,9 @@
         <Button
           type="submit"
           data-test="auth-form__login-button"
-          :disabled="isSubmitting || hasErrors"
+          :disabled="form.isSubmitting || form.hasErrors"
         >
-          <Spinner v-if="isSubmitting" />
+          <Spinner v-if="form.isSubmitting" />
           Login
         </Button>
         <FieldDescription class="text-center">
@@ -67,12 +67,5 @@ import AuthFormHeader from '../../components/AuthFormHeader.vue';
 import { useLoginForm } from '../../composables/useLoginForm';
 import AuthLayout from '../../layouts/AuthLayout.vue';
 
-const {
-  values,
-  errors,
-  hasErrors,
-  isSubmitting,
-  submit,
-  clearCredentialErrors,
-} = useLoginForm();
+const form = useLoginForm();
 </script>
