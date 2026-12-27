@@ -6,25 +6,38 @@ import { envSchema } from './config/env.schema.js';
 import gameConfig from './config/game.config.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
-import { APP_PIPE } from '@nestjs/core';
+import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { schemaValidationPipe } from './common/pipes/schema-validation.pipe.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import authConfig from './config/auth.config.js';
 import corsConfig from './config/cors.config.js';
+import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
+import rateLimitConfig from './config/rate-limit.config.js';
 
 @Module({
   imports: [
     ConfigModule.forRoot({
-      load: [authConfig, corsConfig, databaseConfig, gameConfig],
+      load: [
+        authConfig,
+        corsConfig,
+        databaseConfig,
+        gameConfig,
+        rateLimitConfig,
+      ],
       cache: process.env.NODE_ENV === 'production',
       validationSchema: envSchema,
     }),
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
+    ThrottlerModule.forRootAsync(rateLimitConfig.asProvider()),
     AuthenticationModule.forRootAsync(authConfig.asProvider()),
     PokedexModule,
     AuthModule,
   ],
   providers: [
+    {
+      provide: APP_GUARD,
+      useClass: ThrottlerGuard,
+    },
     {
       provide: APP_PIPE,
       useValue: schemaValidationPipe,
