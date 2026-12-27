@@ -18,6 +18,7 @@
           :loading="isValidating('name')"
           placeholder="John Doe"
           required
+          @update:model-value="clearError('name')"
           @blur="validate('name')"
         />
         <AppInput
@@ -29,6 +30,7 @@
           :loading="isValidating('email')"
           placeholder="test@example.com"
           required
+          @update:model-value="clearError('email')"
           @blur="validate('email')"
         />
         <AppInput
@@ -38,6 +40,7 @@
           name="password"
           :error-message="errors.password"
           required
+          @update:model-value="clearError('password')"
           @blur="validate('password')"
         />
         <AppInput
@@ -47,6 +50,7 @@
           name="passwordConfirmation"
           :error-message="errors.passwordConfirmation"
           required
+          @update:model-value="clearError('passwordConfirmation')"
           @blur="validate('passwordConfirmation')"
         />
         <StarterSelect
@@ -54,12 +58,6 @@
           :error-message="errors.starter"
           @update:model-value="clearError('starter')"
         />
-        <FieldError
-          v-if="formError"
-          data-test="auth-form__error"
-        >
-          {{ formError }}
-        </FieldError>
         <Button
           type="submit"
           data-test="auth-form__register-button"
@@ -81,11 +79,7 @@
 import { RouterLink } from 'vue-router';
 import AppInput from '@/shared/components/form/AppInput.vue';
 import { Button } from '@/shared/components/ui/button';
-import {
-  FieldDescription,
-  FieldError,
-  FieldGroup,
-} from '@/shared/components/ui/field';
+import { FieldDescription, FieldGroup } from '@/shared/components/ui/field';
 import { Spinner } from '@/shared/components/ui/spinner';
 import AuthFormHeader from '../../components/AuthFormHeader.vue';
 import { useRegistrationForm } from '../../composables/useRegistrationForm';
@@ -96,7 +90,6 @@ const {
   values,
   errors,
   hasErrors,
-  formError,
   isSubmitting,
   isValidating,
   submit,

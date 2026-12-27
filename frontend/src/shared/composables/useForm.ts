@@ -1,4 +1,5 @@
 import { computed, ref, type Ref } from 'vue';
+import { toast } from 'vue-sonner';
 import { ApiValidationError, type ValidationErrors } from '@/shared/lib/api';
 
 type Field<Values> = Extract<keyof Values, string>;
@@ -25,7 +26,6 @@ export function useForm<Values extends object, Result = unknown>({
   const values = ref({ ...initialValues }) as Ref<Values>;
   const errors = ref({}) as Ref<Partial<Record<Name, string>>>;
   const hasErrors = computed(() => Object.values(errors.value).some(Boolean));
-  const formError = ref<string>();
   const isSubmitting = ref(false);
   const latestValidations = new Map<Name, symbol>();
   const runningValidations = ref(new Map<Name, symbol>());
@@ -80,12 +80,21 @@ export function useForm<Values extends object, Result = unknown>({
   }
 
   function showValidationErrors(validationErrors: ValidationErrors) {
+    let otherError: string | undefined;
+
     for (const [name, messages] of Object.entries(validationErrors)) {
       if (name in initialValues) {
         errors.value[name as Name] = messages?.[0];
       } else {
-        formError.value ??= messages?.[0];
+        otherError ??= messages?.[0];
       }
+    }
+
+    if (otherError) {
+      toast.error('Oops! Something went wrong', {
+        id: 'form-error',
+        description: otherError,
+      });
     }
 
     for (const name of resetOnError) {
@@ -100,7 +109,6 @@ export function useForm<Values extends object, Result = unknown>({
     latestValidations.clear();
     runningValidations.value.clear();
     errors.value = {};
-    formError.value = undefined;
 
     try {
       let result: Result;
@@ -125,7 +133,6 @@ export function useForm<Values extends object, Result = unknown>({
     values,
     errors,
     hasErrors,
-    formError,
     isSubmitting,
     isValidating,
     submit,
