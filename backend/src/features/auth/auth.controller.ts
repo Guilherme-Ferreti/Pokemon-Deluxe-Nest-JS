@@ -7,7 +7,12 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
-import { Authenticate, CurrentUser, Public } from '@nestjs/authentication';
+import {
+  Authenticate,
+  CurrentUser,
+  Public,
+  SignInService,
+} from '@nestjs/authentication';
 import type { Response } from 'express';
 import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
 import { GuestOnly } from './decorators/guest-only.decorator.js';
@@ -32,6 +37,7 @@ export class AuthController {
     private readonly authPagesService: AuthPagesService,
     private readonly loginService: LoginService,
     private readonly registrationService: RegistrationService,
+    private readonly signInService: SignInService,
   ) {}
 
   @Get('starters')
@@ -67,6 +73,13 @@ export class AuthController {
     await this.loginService.signIn(user.id, input.remember, response);
 
     return user;
+  }
+
+  @Post('logout')
+  @Public()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async logout() {
+    await this.signInService.signOut();
   }
 
   @Post('register')

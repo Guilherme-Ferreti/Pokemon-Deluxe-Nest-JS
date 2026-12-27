@@ -1,6 +1,8 @@
 import { useRouter } from 'vue-router';
 import { useForm } from '@/shared/composables/useForm';
 import { apiPost } from '@/shared/lib/api';
+import type { SessionUser } from '../types/session';
+import { useSession } from './useSession';
 
 type LoginValues = {
   email: string;
@@ -10,15 +12,20 @@ type LoginValues = {
 
 export function useLoginForm() {
   const router = useRouter();
+  const session = useSession();
 
-  const { clearError, ...form } = useForm<LoginValues>({
+  const { clearError, ...form } = useForm<LoginValues, SessionUser>({
     initialValues: {
       email: 'test@example.com',
       password: 'password',
       remember: true,
     },
     submit: (values) => apiPost('/auth/login', values),
-    onSuccess: () => router.push({ name: 'home' }),
+    onSuccess: (user) => {
+      session.setSessionUser(user);
+
+      return router.push({ name: 'home' });
+    },
     resetOnError: ['password'],
   });
 

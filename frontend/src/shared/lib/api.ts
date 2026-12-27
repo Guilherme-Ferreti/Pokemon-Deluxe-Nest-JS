@@ -1,4 +1,6 @@
 import { toast } from 'vue-sonner';
+import { useSession } from '@/app/auth/composables/useSession';
+import router from '@/router';
 
 export type ValidationErrors = Record<string, string[] | undefined>;
 
@@ -64,11 +66,28 @@ function showErrorToast(error: unknown) {
   }
 }
 
+async function handleUnauthenticated() {
+  const session = useSession();
+
+  session.setSessionUser(null);
+
+  await router.push({ name: 'login' });
+
+  toast.warning("You're not logged in", {
+    id: 'unauthenticated',
+    description: 'Your session has ended. Please log in to continue.',
+  });
+}
+
 async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   try {
     return await sendRequest<T>(path, init);
   } catch (error) {
-    if (!(error instanceof ApiValidationError)) showErrorToast(error);
+    if (error instanceof ApiError && error.status === 401) {
+      void handleUnauthenticated();
+    } else if (!(error instanceof ApiValidationError)) {
+      showErrorToast(error);
+    }
 
     throw error;
   }

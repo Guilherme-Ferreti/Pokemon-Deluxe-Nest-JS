@@ -16,33 +16,54 @@
           Pokémon Deluxe
         </RouterLink>
         <nav
-          class="ml-auto flex flex-wrap gap-2"
+          class="ml-auto flex flex-wrap items-center gap-2"
           aria-label="Account"
+          :class="{ invisible: session.isLoading }"
         >
-          <Button
-            as-child
-            size="lg"
-            variant="ghost"
-          >
-            <RouterLink
-              data-test="home__header-login-link"
-              to="/login"
+          <template v-if="session.user">
+            <span
+              class="px-2 font-medium"
+              data-test="home__header-user-name"
             >
-              Log in
-            </RouterLink>
-          </Button>
-          <Button
-            as-child
-            size="lg"
-            variant="outline"
-          >
-            <RouterLink
-              data-test="home__header-registration-link"
-              to="/registration"
+              {{ session.user.name }}
+            </span>
+            <Button
+              size="lg"
+              variant="outline"
+              data-test="home__header-logout-button"
+              :disabled="session.isLoggingOut"
+              @click="session.logout"
             >
-              Create an account
-            </RouterLink>
-          </Button>
+              <Spinner v-if="session.isLoggingOut" />
+              Log out
+            </Button>
+          </template>
+          <template v-else>
+            <Button
+              as-child
+              size="lg"
+              variant="ghost"
+            >
+              <RouterLink
+                data-test="home__header-login-link"
+                to="/login"
+              >
+                Log in
+              </RouterLink>
+            </Button>
+            <Button
+              as-child
+              size="lg"
+              variant="outline"
+            >
+              <RouterLink
+                data-test="home__header-registration-link"
+                to="/registration"
+              >
+                Create an account
+              </RouterLink>
+            </Button>
+          </template>
         </nav>
       </div>
     </header>
@@ -61,7 +82,11 @@
             <p class="max-w-md text-lg leading-relaxed text-muted-foreground">
               {{ description }}
             </p>
-            <div class="flex flex-wrap gap-3">
+            <div
+              v-if="!session.user"
+              class="flex flex-wrap gap-3"
+              :class="{ invisible: session.isLoading }"
+            >
               <Button
                 as-child
                 size="lg"
@@ -190,10 +215,14 @@ import {
   IconTrophy,
 } from '@tabler/icons-vue';
 import { RouterLink } from 'vue-router';
+import { useSession } from '@/app/auth/composables/useSession';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSectionHeading from '@/shared/components/content/AppSectionHeading.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
+import { Spinner } from '@/shared/components/ui/spinner';
+
+const session = useSession();
 
 const description =
   'A Pokémon game you play in your browser. Catch Pokémon, battle trainers and gyms, and trade with other players.';
