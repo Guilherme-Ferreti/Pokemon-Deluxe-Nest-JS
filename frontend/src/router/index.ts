@@ -36,6 +36,12 @@ const router = createRouter({
       component: () => import('@/app/dashboard/pages/dashboard/index.vue'),
       meta: { title: 'Dashboard', authOnly: true },
     },
+    {
+      path: '/box',
+      name: 'box',
+      component: () => import('@/app/box/pages/box/index.vue'),
+      meta: { title: 'Your Box', authOnly: true },
+    },
   ],
 });
 

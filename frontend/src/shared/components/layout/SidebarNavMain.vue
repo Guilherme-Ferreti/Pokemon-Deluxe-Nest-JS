@@ -136,6 +136,7 @@ const items: NavItem[] = [
       },
       {
         title: 'Box',
+        to: { name: 'box' },
         icon: IconArchive,
       },
       {

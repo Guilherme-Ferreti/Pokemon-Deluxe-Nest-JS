@@ -1,16 +1,12 @@
 import z from 'zod';
 import { csvArray } from '../../../common/schemas/csv-array.schema.js';
+import { searchText } from '../../../common/schemas/search-text.schema.js';
 import { Generation } from '../../../common/types/generation.enum.js';
 import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
 import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
 
 export const listSpeciesQuerySchema = z.object({
-  search: z
-    .string()
-    .trim()
-    .max(50)
-    .transform((value) => value.replace(/[\\%_]/g, '\\$&'))
-    .optional(),
+  search: searchText.optional(),
   types: csvArray(z.enum(PokemonType), { max: 2 }).optional(),
   traits: csvArray(z.enum(SpeciesTrait)).optional(),
   generations: csvArray(z.enum(Generation)).optional(),

@@ -1,0 +1,69 @@
+import type { FilterOption } from '@/shared/types/list';
+
+export const pokemonTypeLabels = {
+  bug: 'Bug',
+  dark: 'Dark',
+  dragon: 'Dragon',
+  electric: 'Electric',
+  fairy: 'Fairy',
+  fighting: 'Fighting',
+  fire: 'Fire',
+  flying: 'Flying',
+  ghost: 'Ghost',
+  grass: 'Grass',
+  ground: 'Ground',
+  ice: 'Ice',
+  normal: 'Normal',
+  poison: 'Poison',
+  psychic: 'Psychic',
+  rock: 'Rock',
+  steel: 'Steel',
+  water: 'Water',
+};
+
+export const speciesTraitLabels = {
+  baby: 'Baby',
+  legendary: 'Legendary',
+  mythical: 'Mythical',
+  mega: 'Mega',
+  gmax: 'G-Max',
+  'ultra-beast': 'Ultra Beast',
+};
+
+export const generationLabels = {
+  '1': 'Gen I',
+  '2': 'Gen II',
+  '3': 'Gen III',
+  '4': 'Gen IV',
+  '5': 'Gen V',
+  '6': 'Gen VI',
+  '7': 'Gen VII',
+  '8': 'Gen VIII',
+  '9': 'Gen IX',
+};
+
+export const pokemonGenderLabels = {
+  genderless: 'Genderless',
+  male: 'Male',
+  female: 'Female',
+};
+
+export const sortDirectionLabels = {
+  asc: 'Ascending',
+  desc: 'Descending',
+};
+
+export type PokemonType = keyof typeof pokemonTypeLabels;
+export type SpeciesTrait = keyof typeof speciesTraitLabels;
+export type Generation = `${keyof typeof generationLabels}`;
+export type PokemonGender = keyof typeof pokemonGenderLabels;
+export type SortDirection = keyof typeof sortDirectionLabels;
+
+export function toOptions<T extends string>(
+  labels: Record<T, string>,
+): FilterOption<T>[] {
+  return (Object.keys(labels) as T[]).map((value) => ({
+    value,
+    label: labels[value],
+  }));
+}

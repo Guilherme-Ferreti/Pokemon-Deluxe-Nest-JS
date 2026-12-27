@@ -9,6 +9,7 @@ import {
   timestamp,
   uuid,
 } from 'drizzle-orm/pg-core';
+import { createSelectSchema } from 'drizzle-orm/zod';
 import gameConfig from '../../config/game.config.js';
 import { id, timestamps } from './columns.helpers.js';
 import { pokeballs } from './pokeballs.schema.js';
@@ -86,3 +87,5 @@ export const pokemon = snakeCase.table(
     index('pokemon_original_user_id_idx').on(table.originalUserId),
   ],
 );
+
+export const pokemonSchema = createSelectSchema(pokemon);

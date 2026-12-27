@@ -1,0 +1,46 @@
+info:
+  name: List Pokémon
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseUrl}}/box?page=1"
+  params:
+    - name: page
+      value: "1"
+      type: query
+    - name: search
+      value: chu
+      type: query
+      disabled: true
+    - name: types
+      value: grass
+      type: query
+      disabled: true
+    - name: traits
+      value: shiny,baby
+      type: query
+      disabled: true
+    - name: generations
+      value: 4,5
+      type: query
+      disabled: true
+    - name: sort
+      value: level
+      type: query
+      description: caughtAt | experience | level | pokedexOrder
+      disabled: true
+    - name: dir
+      value: asc
+      type: query
+      description: asc | desc
+      disabled: true
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false
