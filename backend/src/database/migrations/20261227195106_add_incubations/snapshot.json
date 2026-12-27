@@ -1,0 +1,429 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0057832a-c7a8-40d9-9d2c-ab28dc572791",
+  "prevIds": [
+    "4cee4db6-6ba9-4c5c-818f-cd3c4863c0c4"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "incubations"
+      ],
+      "writes": [
+        "s|tbl|public.incubations",
+        "n|tbl|public.incubations",
+        "e|tbl|public.incubations",
+        "n|rel|public.incubations",
+        "n|type|public.incubations",
+        "n|rel|public.incubations_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_gender"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "incubations",
+        "incubations_user_id_incubator_index_idx"
+      ],
+      "writes": [
+        "s|idx|public.incubations_user_id_incubator_index_idx",
+        "n|idx|public.incubations_user_id_incubator_index_idx",
+        "e|idx|public.incubations_user_id_incubator_index_idx",
+        "n|rel|public.incubations_user_id_incubator_index_idx"
+      ],
+      "reads": [
+        "n|tbl|public.incubations",
+        "n|sch|public",
+        "n|col|public.incubations.user_id",
+        "n|col|public.incubations.incubator_index"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "incubations",
+        "incubations_user_id_incubator_index_active_unique"
+      ],
+      "writes": [
+        "s|idx|public.incubations_user_id_incubator_index_active_unique",
+        "n|idx|public.incubations_user_id_incubator_index_active_unique",
+        "e|idx|public.incubations_user_id_incubator_index_active_unique",
+        "n|rel|public.incubations_user_id_incubator_index_active_unique"
+      ],
+      "reads": [
+        "n|tbl|public.incubations",
+        "n|sch|public",
+        "n|col|public.incubations.user_id",
+        "n|col|public.incubations.incubator_index"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "incubations"
+      ],
+      "writes": [
+        "s|fk|public.incubations.incubations_user_id_users_id_fkey",
+        "n|fk|public.incubations.incubations_user_id_users_id_fkey",
+        "e|fk|public.incubations.incubations_user_id_users_id_fkey",
+        "n|con|public.incubations.incubations_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.incubations",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.incubations.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "incubations"
+      ],
+      "writes": [
+        "s|fk|public.incubations.incubations_species_id_species_id_fkey",
+        "n|fk|public.incubations.incubations_species_id_species_id_fkey",
+        "e|fk|public.incubations.incubations_species_id_species_id_fkey",
+        "n|con|public.incubations.incubations_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.incubations",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.incubations.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "incubations",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubator_index",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "species_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "gender",
+        "type": "pokemon_gender",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "is_shiny",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "ready_to_hatch_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "hatched_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "caught_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_user_id_incubator_index_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "incubator_index",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_user_id_incubator_index_active_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "incubator_index",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"caught_at\" is null",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_species_id_species_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "species_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "species",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "incubations",
+        "name": "incubations_incubator_index_range",
+        "value": "\"incubator_index\" between 1 and 10",
+        "entityType": "checks"
+      }
+    }
+  ]
+}
