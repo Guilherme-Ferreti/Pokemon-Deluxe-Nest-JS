@@ -1,4 +1,5 @@
 import { HttpStatus, type INestApplication } from '@nestjs/common';
+import type { RedisClientType } from '@keyv/redis';
 import { inArray } from 'drizzle-orm';
 import type { Server } from 'node:http';
 import request from 'supertest';
@@ -27,12 +28,13 @@ const frontSprites = (
 describe('Auth pages (e2e)', () => {
   let app: INestApplication<Server>;
   let db: Database;
+  let redis: RedisClientType;
   let speciesIds: string[];
 
   const get = (path: string) => request(app.getHttpServer()).get(path);
 
   beforeAll(async () => {
-    ({ app, db } = await createApp());
+    ({ app, db, redis } = await createApp());
 
     // Not in Pokédex order, to prove the starters are sorted.
     const inserted = await db
@@ -100,4 +102,52 @@ describe('Auth pages (e2e)', () => {
       ]),
     );
   });
+
+  it.each([
+    { page: 'starters', name: 'Squirtle', pokedexOrder: 7 },
+    { page: 'layout-sprites', name: 'Rattata', pokedexOrder: 19 },
+  ])(
+    'keeps the $page in Redis for a day',
+    async ({ page, name, pokedexOrder }) => {
+      await redis.flushDb();
+      await get(`/auth/${page}`).expect(HttpStatus.OK);
+
+      const [key] = await redis.keys(`*auth:${page}`);
+      const day = 24 * 60 * 60;
+      const ttl = await redis.ttl(key);
+      expect(ttl).toBeGreaterThan(day - 60);
+      expect(ttl).toBeLessThanOrEqual(day);
+
+      const slug = name.toLowerCase();
+      const [added] = await db
+        .insert(species)
+        .values(
+          buildSpecies(name, pokedexOrder, {
+            sprites: frontSprites(`${slug}.png`, `${slug}-shiny.png`),
+          }),
+        )
+        .returning({ id: species.id });
+      speciesIds.push(added.id);
+
+      const cached = await get(`/auth/${page}`).expect(HttpStatus.OK);
+      expect(cached.text).not.toContain(slug);
+
+      await redis.flushDb();
+      const fresh = await get(`/auth/${page}`).expect(HttpStatus.OK);
+      expect(fresh.text).toContain(slug);
+    },
+  );
+
+  it.each(['starters', 'layout-sprites'])(
+    'caches the %s even while there are none',
+    async (page) => {
+      await redis.flushDb();
+      await db.delete(species).where(inArray(species.id, speciesIds));
+
+      const { body } = await get(`/auth/${page}`).expect(HttpStatus.OK);
+
+      expect(body).toEqual([]);
+      expect(await redis.keys(`*auth:${page}`)).toHaveLength(1);
+    },
+  );
 });

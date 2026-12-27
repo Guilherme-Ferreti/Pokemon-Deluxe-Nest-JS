@@ -3,7 +3,7 @@ import { promisify } from 'node:util';
 import pg from 'pg';
 import type { TestProject } from 'vitest/node';
 
-const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1'];
+const LOCAL_HOSTS = ['localhost', '127.0.0.1', '::1', '[::1]'];
 
 /** Creates an empty database for the e2e run and drops it at the end. */
 export default async function setup(project: TestProject) {
@@ -13,6 +13,14 @@ export default async function setup(project: TestProject) {
   if (!database.endsWith('-e2e') || !LOCAL_HOSTS.includes(env.POSTGRES_HOST!)) {
     throw new Error(
       `Refusing to run: "${database}" on "${env.POSTGRES_HOST}" is not a local e2e database.`,
+    );
+  }
+
+  const redis = new URL(env.REDIS_URL!);
+
+  if (redis.pathname !== '/1' || !LOCAL_HOSTS.includes(redis.hostname)) {
+    throw new Error(
+      `Refusing to run: database "${redis.pathname}" on "${redis.hostname}" is not a local e2e Redis.`,
     );
   }
 

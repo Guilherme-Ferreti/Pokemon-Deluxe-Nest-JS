@@ -2,7 +2,7 @@ import { HttpStatus, type INestApplication } from '@nestjs/common';
 import type { Server } from 'node:http';
 import request from 'supertest';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { createApp } from '../../support/create-app.js';
+import { createApp, startApp } from '../../support/create-app.js';
 
 describe('Rate limits (e2e)', () => {
   let app: INestApplication<Server>;
@@ -37,6 +37,27 @@ describe('Rate limits (e2e)', () => {
       expect(headers['x-ratelimit-limit']).toBe('100');
     },
   );
+
+  it('keeps the limits after a restart', async () => {
+    const ip = '203.0.113.3';
+
+    for (let sent = 0; sent < 31; sent++) {
+      await post('/auth/register', ip);
+    }
+
+    // Not `createApp()`, which empties Redis.
+    const restarted = await startApp();
+
+    try {
+      await request(restarted.getHttpServer())
+        .post('/auth/register')
+        .set('X-Forwarded-For', ip)
+        .send({ name: 'A!' })
+        .expect(HttpStatus.TOO_MANY_REQUESTS);
+    } finally {
+      await restarted.close();
+    }
+  });
 
   it('limits the other routes to 100 requests per minute only', async () => {
     const get = () =>

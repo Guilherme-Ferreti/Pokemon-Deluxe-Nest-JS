@@ -10,6 +10,7 @@ const valid = {
   POSTGRES_DB: 'pokemon',
   POSTGRES_PORT: '5432',
   POSTGRES_SSL: 'false',
+  REDIS_URL: 'redis://localhost:6379',
 };
 
 describe('envSchema', () => {
@@ -38,6 +39,8 @@ describe('envSchema', () => {
     ['POSTGRES_DB', undefined],
     ['POSTGRES_PORT', 'abc'],
     ['POSTGRES_SSL', 'maybe'],
+    ['REDIS_URL', undefined],
+    ['REDIS_URL', 'http://localhost:6379'],
   ])('rejects %s set to "%s"', (key, value) => {
     const { error } = envSchema.safeParse({ ...valid, [key]: value });
 

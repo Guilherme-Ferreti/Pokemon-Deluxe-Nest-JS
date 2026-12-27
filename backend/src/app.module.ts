@@ -1,5 +1,5 @@
 import { Module } from '@nestjs/common';
-import { ConfigModule } from '@nestjs/config';
+import { ConfigModule, type ConfigType } from '@nestjs/config';
 import { DrizzleModule } from '@nestjs/drizzle';
 import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
@@ -13,6 +13,9 @@ import authConfig from './config/auth.config.js';
 import corsConfig from './config/cors.config.js';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import rateLimitConfig from './config/rate-limit.config.js';
+import redisConfig from './config/redis.config.js';
+import { AppCacheModule } from './cache/app-cache.module.js';
+import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
 
 @Module({
   imports: [
@@ -23,12 +26,21 @@ import rateLimitConfig from './config/rate-limit.config.js';
         databaseConfig,
         gameConfig,
         rateLimitConfig,
+        redisConfig,
       ],
       cache: process.env.NODE_ENV === 'production',
       validationSchema: envSchema,
     }),
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
-    ThrottlerModule.forRootAsync(rateLimitConfig.asProvider()),
+    AppCacheModule,
+    ThrottlerModule.forRootAsync({
+      imports: [ConfigModule.forFeature(rateLimitConfig)],
+      inject: [rateLimitConfig.KEY, RedisThrottlerStorage],
+      useFactory: (
+        config: ConfigType<typeof rateLimitConfig>,
+        storage: RedisThrottlerStorage,
+      ) => ({ ...config, storage }),
+    }),
     AuthenticationModule.forRootAsync(authConfig.asProvider()),
     PokedexModule,
     AuthModule,

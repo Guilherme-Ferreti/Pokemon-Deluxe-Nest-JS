@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := dev
 .PHONY: dev backend frontend db
 
-# Start the database, then both dev servers. Ctrl+C stops the servers.
+# Start Postgres and Redis, then both dev servers. Ctrl+C stops the servers.
 dev: db
 	@$(MAKE) --no-print-directory -j2 backend frontend
 
@@ -11,6 +11,6 @@ backend:
 frontend:
 	@cd frontend && npm run dev
 
-# Start Postgres and wait until it accepts connections.
+# Start Postgres and Redis and wait until they accept connections.
 db:
 	@cd backend && docker compose up -d --wait

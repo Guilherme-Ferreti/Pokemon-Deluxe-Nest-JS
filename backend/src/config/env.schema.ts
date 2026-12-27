@@ -16,4 +16,5 @@ export const envSchema = z.object({
   POSTGRES_DB: z.string().nonempty(),
   POSTGRES_PORT: z.coerce.number(),
   POSTGRES_SSL: z.stringbool(),
+  REDIS_URL: z.url({ protocol: /^rediss?$/ }),
 });
