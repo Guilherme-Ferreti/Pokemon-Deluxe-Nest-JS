@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router';
+import { guestOnly } from '@/app/auth/guards/guest-only';
 
 declare module 'vue-router' {
   interface RouteMeta {
@@ -21,12 +22,14 @@ const router = createRouter({
       name: 'login',
       component: () => import('@/app/auth/pages/login/index.vue'),
       meta: { title: 'Login' },
+      beforeEnter: guestOnly,
     },
     {
       path: '/registration',
       name: 'registration',
       component: () => import('@/app/auth/pages/registration/index.vue'),
       meta: { title: 'Registration' },
+      beforeEnter: guestOnly,
     },
   ],
 });

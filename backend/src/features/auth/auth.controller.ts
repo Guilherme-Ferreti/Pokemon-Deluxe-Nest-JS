@@ -7,9 +7,10 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
-import { Public } from '@nestjs/authentication';
+import { Authenticate, CurrentUser, Public } from '@nestjs/authentication';
 import type { Response } from 'express';
 import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
+import { GuestOnly } from './decorators/guest-only.decorator.js';
 import { LoginRateLimit } from './decorators/login-rate-limit.decorator.js';
 import { AuthPagesService } from './services/auth-pages.service.js';
 import { LoginService } from './services/login.service.js';
@@ -23,6 +24,7 @@ import {
   type LoginInput,
 } from './schemas/login-input.schema.js';
 import type { RegisterInput } from './schemas/register-input.schema.js';
+import type { AuthUser } from './session-auth.provider.js';
 
 @Controller('auth')
 export class AuthController {
@@ -44,8 +46,16 @@ export class AuthController {
     return this.authPagesService.listLayoutSprites();
   }
 
+  @Get('session')
+  @Authenticate({ optional: true })
+  getSession(@CurrentUser() user: AuthUser | null) {
+    return {
+      user: user && { id: user.id, name: user.name, email: user.email },
+    };
+  }
+
   @Post('login')
-  @Public()
+  @GuestOnly()
   @LoginRateLimit()
   @HttpCode(HttpStatus.OK)
   async login(
@@ -60,14 +70,14 @@ export class AuthController {
   }
 
   @Post('register')
-  @Public()
+  @GuestOnly()
   @StrictRateLimit()
   register(@Body(RegisterInputPipe) input: RegisterInput) {
     return this.registrationService.register(input);
   }
 
   @Post('register/validate')
-  @Public()
+  @GuestOnly()
   @StrictRateLimit()
   @HttpCode(HttpStatus.NO_CONTENT)
   validateRegistration(@Body(PartialRegisterInputPipe) _input: unknown) {
