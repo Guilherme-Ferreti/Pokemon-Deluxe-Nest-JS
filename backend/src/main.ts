@@ -1,13 +1,14 @@
 import { NestFactory } from '@nestjs/core';
+import type { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module.js';
-import corsConfig from './config/cors.config.js';
+import { configureApp } from './configure-app.js';
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     routeConflictPolicy: { duplicate: 'error', shadow: 'warn' },
   });
 
-  app.enableCors(app.get(corsConfig.KEY));
+  configureApp(app);
 
   await app.listen(process.env.PORT ?? 3000);
 }

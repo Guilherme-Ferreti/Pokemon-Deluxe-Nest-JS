@@ -2,7 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { eq, inArray, sql } from 'drizzle-orm';
+import { eq, inArray } from 'drizzle-orm';
 import { FieldValidationException } from '../../../common/exceptions/field-validation.exception.js';
 import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
 import { violatedUniqueConstraint } from '../../../common/utils/unique-violation.js';
@@ -16,17 +16,6 @@ import { rollGender } from '../../pokemon/mechanics/gender.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import type { RegisterInput } from '../schemas/register-input.schema.js';
 
-const STARTER_BALL = 'poke-ball';
-
-const nameTaken = () =>
-  FieldValidationException.field('name', 'That name is taken.');
-
-const emailTaken = () =>
-  FieldValidationException.field(
-    'email',
-    'The given e-mail address has already been taken.',
-  );
-
 @Injectable()
 export class RegistrationService {
   constructor(
@@ -39,9 +28,6 @@ export class RegistrationService {
   ) {}
 
   async register(input: RegisterInput) {
-    await this.ensureNameIsNotTaken(input.name);
-    await this.ensureEmailIsNotTaken(input.email);
-
     const password = await this.passwordHasher.hash(input.password);
 
     try {
@@ -56,9 +42,15 @@ export class RegistrationService {
     } catch (error) {
       switch (violatedUniqueConstraint(error)) {
         case 'users_name_lower_unique':
-          throw nameTaken();
+          throw FieldValidationException.field(
+            'name',
+            'The given name has already been taken.',
+          );
         case 'users_email_key':
-          throw emailTaken();
+          throw FieldValidationException.field(
+            'email',
+            'The given e-mail address has already been taken.',
+          );
         default:
           throw error;
       }
@@ -84,6 +76,8 @@ export class RegistrationService {
   }
 
   private async giveStarter(tx: Transaction, ownerId: string, slug: string) {
+    const STARTER_BALL = 'poke-ball';
+
     const [starter] = await tx
       .select({ id: species.id, genderRate: species.genderRate })
       .from(species)
@@ -128,20 +122,5 @@ export class RegistrationService {
         quantity: quantities[ball.slug],
       });
     }
-  }
-
-  private async ensureNameIsNotTaken(name: string) {
-    const count = await this.db.$count(
-      users,
-      eq(sql`lower(${users.name})`, name.toLowerCase()),
-    );
-
-    if (count > 0) throw nameTaken();
-  }
-
-  private async ensureEmailIsNotTaken(email: string) {
-    const count = await this.db.$count(users, eq(users.email, email));
-
-    if (count > 0) throw emailTaken();
   }
 }

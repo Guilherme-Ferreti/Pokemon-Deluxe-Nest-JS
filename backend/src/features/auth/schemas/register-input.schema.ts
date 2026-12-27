@@ -14,25 +14,45 @@ const passwordSchema =
         .regex(/[\p{Z}\p{S}\p{P}]/u, 'Use at least one symbol.')
     : z.string().min(8);
 
-export const registerInputSchema = z
-  .object({
-    name: z
-      .string()
-      .trim()
-      .min(3)
-      .max(20)
-      .regex(
-        /^[A-Za-z0-9 _-]+$/,
-        'Use only letters, numbers, spaces, - and _.',
-      ),
-    email: z.string().trim().max(255).pipe(z.email()),
-    password: passwordSchema,
-    passwordConfirmation: z.string(),
-    starter: z.enum(starters),
-  })
-  .refine((data) => data.password === data.passwordConfirmation, {
-    path: ['password'],
-    message: 'The passwords do not match.',
-  });
+export const registerFieldsSchema = z.object({
+  name: z
+    .string()
+    .trim()
+    .min(3)
+    .max(20)
+    .regex(/^[A-Za-z0-9 _-]+$/, 'Use only letters, numbers, spaces, - and _.'),
+  email: z.string().trim().max(255).pipe(z.email()),
+  password: passwordSchema,
+  passwordConfirmation: z.string(),
+  starter: z.enum(starters),
+});
+
+const passwordsMatch = (data: {
+  password?: string;
+  passwordConfirmation?: string;
+}) =>
+  data.password === undefined ||
+  data.passwordConfirmation === undefined ||
+  data.password === data.passwordConfirmation;
+
+const passwordsSchema = registerFieldsSchema
+  .pick({ password: true, passwordConfirmation: true })
+  .partial();
+
+const passwordsMatchOptions = {
+  path: ['password'],
+  message: 'The passwords do not match.',
+  when: ({ value }: { value: unknown }) =>
+    passwordsSchema.safeParse(value).success,
+};
+
+export const registerInputSchema = registerFieldsSchema.refine(
+  passwordsMatch,
+  passwordsMatchOptions,
+);
+
+export const partialRegisterInputSchema = registerFieldsSchema
+  .partial()
+  .refine(passwordsMatch, passwordsMatchOptions);
 
 export type RegisterInput = z.infer<typeof registerInputSchema>;

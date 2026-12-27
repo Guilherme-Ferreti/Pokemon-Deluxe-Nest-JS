@@ -1,7 +1,7 @@
 import { HttpStatus, UnprocessableEntityException } from '@nestjs/common';
 
 export class FieldValidationException extends UnprocessableEntityException {
-  constructor(errors: Record<string, string[]>) {
+  constructor(readonly errors: Record<string, string[]>) {
     super({
       message: errors,
       error: 'Unprocessable Entity',

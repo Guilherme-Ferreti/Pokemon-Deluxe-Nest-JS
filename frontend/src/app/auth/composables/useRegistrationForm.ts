@@ -1,12 +1,8 @@
-import { reactive, ref } from 'vue';
 import { useRouter } from 'vue-router';
-import {
-  ApiValidationError,
-  apiPost,
-  type ValidationErrors,
-} from '@/shared/lib/api';
+import { useForm } from '@/shared/composables/useForm';
+import { apiPost } from '@/shared/lib/api';
 
-type RegistrationForm = {
+type RegistrationValues = {
   name: string;
   email: string;
   password: string;
@@ -17,39 +13,19 @@ type RegistrationForm = {
 export function useRegistrationForm() {
   const router = useRouter();
 
-  const form = reactive<RegistrationForm>({
-    name: '',
-    email: '',
-    password: '',
-    passwordConfirmation: '',
-    starter: undefined,
+  return useForm<RegistrationValues>({
+    initialValues: {
+      name: '',
+      email: '',
+      password: '',
+      passwordConfirmation: '',
+      starter: undefined,
+    },
+    submit: (values) => apiPost('/auth/register', values),
+    onSuccess: () => router.push({ name: 'home' }),
+    validate: (values) => apiPost('/auth/register/validate', values),
+    validateTogether: [['password', 'passwordConfirmation']],
+    resetOnError: ['password', 'passwordConfirmation'],
+    failureMessage: 'Your account could not be created. Please try again.',
   });
-  const errors = ref<ValidationErrors>({});
-  const hasFailed = ref(false);
-  const isSubmitting = ref(false);
-
-  async function submit() {
-    if (isSubmitting.value) return;
-
-    isSubmitting.value = true;
-    errors.value = {};
-    hasFailed.value = false;
-
-    try {
-      await apiPost('/auth/register', form);
-      await router.push({ name: 'home' });
-    } catch (error) {
-      if (error instanceof ApiValidationError) {
-        errors.value = error.errors;
-        form.password = '';
-        form.passwordConfirmation = '';
-      } else {
-        hasFailed.value = true;
-      }
-    } finally {
-      isSubmitting.value = false;
-    }
-  }
-
-  return { form, errors, hasFailed, isSubmitting, submit };
 }

@@ -7,6 +7,16 @@ export class ApiValidationError extends Error {
   }
 }
 
+export class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly status: number,
+  ) {
+    super(message);
+    this.name = 'ApiError';
+  }
+}
+
 async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
     ...init,
@@ -21,10 +31,13 @@ async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   }
 
   if (!response.ok) {
-    throw new Error(
+    throw new ApiError(
       `${init.method} ${path} failed with status ${response.status}.`,
+      response.status,
     );
   }
+
+  if (response.status === 204) return undefined as T;
 
   return response.json();
 }

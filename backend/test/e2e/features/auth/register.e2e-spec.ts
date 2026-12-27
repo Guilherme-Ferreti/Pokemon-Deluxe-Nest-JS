@@ -2,7 +2,15 @@ import { HttpStatus, type INestApplication } from '@nestjs/common';
 import { eq, inArray } from 'drizzle-orm';
 import type { Server } from 'node:http';
 import request from 'supertest';
-import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
+import {
+  afterAll,
+  afterEach,
+  beforeAll,
+  beforeEach,
+  describe,
+  expect,
+  it,
+} from 'vitest';
 import { Generation } from '../../../../src/common/types/generation.enum.js';
 import { InventoryItemType } from '../../../../src/common/types/inventory-item-type.enum.js';
 import { MoveCategory } from '../../../../src/common/types/move-category.enum.js';
@@ -24,10 +32,15 @@ describe('POST /auth/register (e2e)', () => {
   let chimcharId: string;
   let ballIds: Record<string, string>;
   let moveIds: string[];
+  let testNumber = 0;
+
+  /** A different address in each test, so they don't share a rate limit. */
+  const ip = () => `203.0.113.${testNumber}`;
 
   const register = (overrides: Record<string, string> = {}) =>
     request(app.getHttpServer())
       .post('/auth/register')
+      .set('X-Forwarded-For', ip())
       .send({
         name: 'Ash',
         email: 'ash@example.com',
@@ -83,6 +96,10 @@ describe('POST /auth/register (e2e)', () => {
     await db
       .insert(speciesBaseMoves)
       .values(moveIds.map((moveId) => ({ speciesId: chimcharId, moveId })));
+  });
+
+  beforeEach(() => {
+    testNumber++;
   });
 
   afterEach(async () => {
@@ -177,6 +194,31 @@ describe('POST /auth/register (e2e)', () => {
     expect(body.message).toEqual({ [field]: [expect.any(String)] });
   });
 
+  it('reports a taken name and e-mail along with the other errors', async () => {
+    await register().expect(HttpStatus.CREATED);
+
+    const { body } = await register({
+      passwordConfirmation: 'different',
+      starter: 'pikachu',
+    }).expect(HttpStatus.UNPROCESSABLE_ENTITY);
+
+    expect(Object.keys(body.message).sort()).toEqual([
+      'email',
+      'name',
+      'password',
+      'starter',
+    ]);
+  });
+
+  it('rejects a request without a body', async () => {
+    const { body } = await request(app.getHttpServer())
+      .post('/auth/register')
+      .set('X-Forwarded-For', ip())
+      .expect(HttpStatus.UNPROCESSABLE_ENTITY);
+
+    expect(body.message).toEqual(expect.any(Object));
+  });
+
   it.each([
     ['name', { email: 'gary@example.com' }],
     ['email', { name: 'Gary' }],
@@ -199,5 +241,47 @@ describe('POST /auth/register (e2e)', () => {
     );
 
     expect(await db.$count(users)).toBe(0);
+  });
+
+  describe('POST /auth/register/validate', () => {
+    const validate = (data: Record<string, string>) =>
+      request(app.getHttpServer())
+        .post('/auth/register/validate')
+        .set('X-Forwarded-For', ip())
+        .send(data);
+
+    it('accepts a valid field without creating a user', async () => {
+      await validate({ name: 'Ash' }).expect(HttpStatus.NO_CONTENT);
+
+      expect(await db.$count(users)).toBe(0);
+    });
+
+    it.each([
+      ['invalid', { name: 'A!' }, 'name'],
+      ['taken', { name: 'ash' }, 'name'],
+      ['taken', { email: 'ash@example.com' }, 'email'],
+    ])('rejects an %s field: %o', async (_, data, field) => {
+      await register().expect(HttpStatus.CREATED);
+
+      const { body } = await validate(data).expect(
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+
+      expect(Object.keys(body.message)).toEqual([field]);
+    });
+
+    it('reports a taken name and e-mail together', async () => {
+      await register().expect(HttpStatus.CREATED);
+
+      const { body } = await validate({
+        name: 'Ash',
+        email: 'ash@example.com',
+      }).expect(HttpStatus.UNPROCESSABLE_ENTITY);
+
+      expect(body.message).toEqual({
+        name: [expect.any(String)],
+        email: [expect.any(String)],
+      });
+    });
   });
 });

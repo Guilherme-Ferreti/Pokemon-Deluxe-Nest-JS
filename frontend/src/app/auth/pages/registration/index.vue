@@ -10,48 +10,55 @@
           description="Enter your details below to create your account"
         />
         <AppInput
-          v-model="form.name"
+          v-model="values.name"
           label="Name"
           type="text"
           name="name"
-          :error-message="errors.name?.[0]"
+          :error-message="errors.name"
+          :loading="isValidating('name')"
           placeholder="John Doe"
           required
+          @blur="validate('name')"
         />
         <AppInput
-          v-model="form.email"
+          v-model="values.email"
           label="Email"
           type="email"
           name="email"
-          :error-message="errors.email?.[0]"
+          :error-message="errors.email"
+          :loading="isValidating('email')"
           placeholder="test@example.com"
           required
+          @blur="validate('email')"
         />
         <AppInput
-          v-model="form.password"
+          v-model="values.password"
           label="Password"
           type="password"
           name="password"
-          :error-message="errors.password?.[0]"
+          :error-message="errors.password"
           required
+          @blur="validate('password')"
         />
         <AppInput
-          v-model="form.passwordConfirmation"
+          v-model="values.passwordConfirmation"
           label="Confirm Password"
           type="password"
           name="passwordConfirmation"
-          :error-message="errors.passwordConfirmation?.[0]"
+          :error-message="errors.passwordConfirmation"
           required
+          @blur="validate('passwordConfirmation')"
         />
         <StarterSelect
-          v-model="form.starter"
-          :error-message="errors.starter?.[0]"
+          v-model="values.starter"
+          :error-message="errors.starter"
+          @update:model-value="clearError('starter')"
         />
         <FieldError
-          v-if="hasFailed"
+          v-if="formError"
           data-test="auth-form__error"
         >
-          Your account could not be created. Please try again.
+          {{ formError }}
         </FieldError>
         <Button
           type="submit"
@@ -85,5 +92,14 @@ import { useRegistrationForm } from '../../composables/useRegistrationForm';
 import AuthLayout from '../../layouts/AuthLayout.vue';
 import StarterSelect from './StarterSelect.vue';
 
-const { form, errors, hasFailed, isSubmitting, submit } = useRegistrationForm();
+const {
+  values,
+  errors,
+  formError,
+  isSubmitting,
+  isValidating,
+  submit,
+  validate,
+  clearError,
+} = useRegistrationForm();
 </script>

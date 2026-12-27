@@ -1,0 +1,24 @@
+info:
+  name: Validate registration
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/auth/register/validate"
+  body:
+    type: json
+    data: |-
+      {
+        "name": "test",
+        "email": "test@example.com",
+        "starter": "pikachu"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -21,6 +21,13 @@
       <InputGroupAddon v-if="icon">
         <component :is="icon" />
       </InputGroupAddon>
+      <InputGroupAddon
+        v-if="loading"
+        align="inline-end"
+        class="pointer-events-none absolute right-0 animate-in delay-300 fill-mode-backwards fade-in"
+      >
+        <Spinner />
+      </InputGroupAddon>
     </InputGroup>
     <FieldError
       v-if="errorMessage"
@@ -40,6 +47,7 @@ import {
   InputGroupAddon,
   InputGroupInput,
 } from '@/shared/components/ui/input-group';
+import { Spinner } from '@/shared/components/ui/spinner';
 
 interface AppInputProps {
   label?: string;
@@ -51,6 +59,7 @@ interface AppInputProps {
   placeholder?: HTMLInputElement['placeholder'];
   value?: HTMLInputElement['value'];
   errorMessage?: string;
+  loading?: boolean;
 }
 
 const props = withDefaults(defineProps<AppInputProps>(), {

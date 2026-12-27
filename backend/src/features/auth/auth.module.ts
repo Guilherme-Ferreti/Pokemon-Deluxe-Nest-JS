@@ -7,6 +7,7 @@ import { AuthPagesService } from './services/auth-pages.service.js';
 import { AuthController } from './auth.controller.js';
 import { DrizzleSessionStore } from './drizzle-session.store.js';
 import { RegistrationService } from './services/registration.service.js';
+import { RegistrationValidationService } from './services/registration-validation.service.js';
 import { SessionAuth } from './session-auth.provider.js';
 
 @Module({
@@ -19,6 +20,7 @@ import { SessionAuth } from './session-auth.provider.js';
   providers: [
     AuthPagesService,
     RegistrationService,
+    RegistrationValidationService,
     SessionAuth,
     DrizzleSessionStore,
   ],

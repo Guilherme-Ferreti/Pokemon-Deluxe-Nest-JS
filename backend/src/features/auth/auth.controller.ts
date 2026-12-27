@@ -1,8 +1,19 @@
-import { Body, Controller, Get, Post } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  Get,
+  HttpCode,
+  HttpStatus,
+  Post,
+} from '@nestjs/common';
 import { Public, SignInService } from '@nestjs/authentication';
+import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
 import { AuthPagesService } from './services/auth-pages.service.js';
 import { RegistrationService } from './services/registration.service.js';
-import { registerInputSchema } from './schemas/register-input.schema.js';
+import {
+  RegisterInputPipe,
+  PartialRegisterInputPipe,
+} from './pipes/register-input.pipe.js';
 import type { RegisterInput } from './schemas/register-input.schema.js';
 
 @Controller('auth')
@@ -27,11 +38,20 @@ export class AuthController {
 
   @Post('register')
   @Public()
-  async register(@Body({ schema: registerInputSchema }) input: RegisterInput) {
+  @StrictRateLimit()
+  async register(@Body(RegisterInputPipe) input: RegisterInput) {
     const user = await this.registrationService.register(input);
 
     await this.signInService.signIn(user.id, { method: 'password' });
 
     return user;
+  }
+
+  @Post('register/validate')
+  @Public()
+  @StrictRateLimit()
+  @HttpCode(HttpStatus.NO_CONTENT)
+  validateRegistration(@Body(PartialRegisterInputPipe) _input: unknown) {
+    //
   }
 }

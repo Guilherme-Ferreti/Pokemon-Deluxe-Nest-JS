@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { registerInputSchema } from '../../../../../src/features/auth/schemas/register-input.schema.js';
+import {
+  registerInputSchema,
+  partialRegisterInputSchema,
+} from '../../../../../src/features/auth/schemas/register-input.schema.js';
 
 const valid = {
   name: 'Red_2 the-Champ',
@@ -48,7 +51,39 @@ describe('registerInputSchema', () => {
     ]);
   });
 
+  it('reports passwords that do not match along with other errors', () => {
+    expect(
+      errorPaths({ name: 'Al', passwordConfirmation: 'different' }),
+    ).toEqual(['name', 'password']);
+  });
+
   it.each([undefined, 'pikachu'])('rejects the starter %s', (starter) => {
     expect(errorPaths({ starter })).toEqual(['starter']);
+  });
+});
+
+describe('partialRegisterInputSchema', () => {
+  const errorPaths = (data: object) =>
+    partialRegisterInputSchema
+      .safeParse(data)
+      .error?.issues.map((issue) => issue.path.join('.'));
+
+  it.each([
+    {},
+    { name: valid.name },
+    { password: valid.password },
+    { passwordConfirmation: 'different' },
+  ])('ignores the fields missing from %o', (data) => {
+    expect(errorPaths(data)).toBeUndefined();
+  });
+
+  it('applies the registration rules to the fields sent', () => {
+    expect(errorPaths({ name: 'Al', email: 'red' })).toEqual(['name', 'email']);
+  });
+
+  it('compares the passwords when both are sent', () => {
+    expect(
+      errorPaths({ password: 'password', passwordConfirmation: 'different' }),
+    ).toEqual(['password']);
   });
 });
