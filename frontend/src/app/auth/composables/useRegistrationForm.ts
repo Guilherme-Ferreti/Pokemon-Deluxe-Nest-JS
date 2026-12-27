@@ -1,4 +1,5 @@
 import { useRouter } from 'vue-router';
+import { toast } from 'vue-sonner';
 import { useForm } from '@/shared/composables/useForm';
 import { apiPost } from '@/shared/lib/api';
 
@@ -22,7 +23,14 @@ export function useRegistrationForm() {
       starter: undefined,
     },
     submit: (values) => apiPost('/auth/register', values),
-    onSuccess: () => router.push({ name: 'home' }),
+    onSuccess: async () => {
+      await router.push({ name: 'login' });
+
+      toast.success('Registration successful', {
+        description:
+          'Your account has been created. Please log in to continue.',
+      });
+    },
     validate: (values) => apiPost('/auth/register/validate', values),
     validateTogether: [['password', 'passwordConfirmation']],
   });

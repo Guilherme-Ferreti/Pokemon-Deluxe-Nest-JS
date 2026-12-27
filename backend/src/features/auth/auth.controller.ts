@@ -7,7 +7,7 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
-import { Public, SignInService } from '@nestjs/authentication';
+import { Public } from '@nestjs/authentication';
 import type { Response } from 'express';
 import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
 import { LoginRateLimit } from './decorators/login-rate-limit.decorator.js';
@@ -30,7 +30,6 @@ export class AuthController {
     private readonly authPagesService: AuthPagesService,
     private readonly loginService: LoginService,
     private readonly registrationService: RegistrationService,
-    private readonly signInService: SignInService,
   ) {}
 
   @Get('starters')
@@ -63,12 +62,8 @@ export class AuthController {
   @Post('register')
   @Public()
   @StrictRateLimit()
-  async register(@Body(RegisterInputPipe) input: RegisterInput) {
-    const user = await this.registrationService.register(input);
-
-    await this.signInService.signIn(user.id, { method: 'password' });
-
-    return user;
+  register(@Body(RegisterInputPipe) input: RegisterInput) {
+    return this.registrationService.register(input);
   }
 
   @Post('register/validate')

@@ -19,6 +19,7 @@ import { PokeballType } from '../../../../src/common/types/pokeball-type.enum.js
 import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
 import { moves } from '../../../../src/database/schemas/moves.schema.js';
 import { pokeballs } from '../../../../src/database/schemas/pokeballs.schema.js';
+import { sessions } from '../../../../src/database/schemas/sessions.schema.js';
 import { speciesBaseMoves } from '../../../../src/database/schemas/species-base-moves.schema.js';
 import { species } from '../../../../src/database/schemas/species.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
@@ -171,14 +172,11 @@ describe('POST /auth/register (e2e)', () => {
     );
   });
 
-  it('signs the new user in', async () => {
-    const response = await register().expect(HttpStatus.CREATED);
-    const [cookie] = response.headers['set-cookie'][0].split(';');
+  it('does not sign the new user in', async () => {
+    const { headers } = await register().expect(HttpStatus.CREATED);
 
-    await request(app.getHttpServer())
-      .get('/pokedex/species')
-      .set('Cookie', cookie)
-      .expect(HttpStatus.OK);
+    expect(headers['set-cookie']).toBeUndefined();
+    expect(await db.$count(sessions)).toBe(0);
   });
 
   it.each([
