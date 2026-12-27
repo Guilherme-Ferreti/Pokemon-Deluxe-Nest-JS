@@ -6,6 +6,7 @@ import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { AuthPagesService } from './services/auth-pages.service.js';
 import { AuthController } from './auth.controller.js';
 import { DrizzleSessionStore } from './drizzle-session.store.js';
+import { LoginService } from './services/login.service.js';
 import { RegistrationService } from './services/registration.service.js';
 import { RegistrationValidationService } from './services/registration-validation.service.js';
 import { SessionAuth } from './session-auth.provider.js';
@@ -19,6 +20,7 @@ import { SessionAuth } from './session-auth.provider.js';
   controllers: [AuthController],
   providers: [
     AuthPagesService,
+    LoginService,
     RegistrationService,
     RegistrationValidationService,
     SessionAuth,

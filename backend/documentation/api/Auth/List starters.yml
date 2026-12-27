@@ -1,7 +1,7 @@
 info:
   name: List starters
   type: http
-  seq: 2
+  seq: 4
 
 http:
   method: GET
