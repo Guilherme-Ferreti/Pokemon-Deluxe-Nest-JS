@@ -17,6 +17,8 @@ const bulbasaur = {
   types: ['grass', 'poison'],
   pokedexNumber: 1,
   generation: '1',
+  regularInBox: true,
+  shinyInBox: false,
 };
 
 describe('listSpeciesResponseSchema', () => {

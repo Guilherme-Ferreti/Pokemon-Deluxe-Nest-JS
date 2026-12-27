@@ -185,6 +185,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Pokédex',
+    to: { name: 'pokedex' },
     icon: IconBook,
   },
   {

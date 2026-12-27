@@ -33,7 +33,7 @@ const SORT_COLUMNS = {
 };
 
 @Injectable()
-export class BoxService {
+export class BoxListService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
   async listPokemon(userId: string, query: ListBoxQuery) {

@@ -54,12 +54,16 @@
                 <IconEye />
                 View
               </DropdownMenuItem>
-              <DropdownMenuItem
-                disabled
-                :data-test="`pokemon-${pokemon.id}-card__view-species-link`"
-              >
-                <IconBook />
-                Pokédex
+              <DropdownMenuItem as-child>
+                <AppNavLink
+                  title="Pokédex"
+                  :to="{
+                    name: 'pokedex-species',
+                    params: { slug: pokemon.species.slug },
+                  }"
+                  :icon="IconBook"
+                  :data-test="`pokemon-${pokemon.id}-card__view-species-link`"
+                />
               </DropdownMenuItem>
               <DropdownMenuSeparator />
               <DropdownMenuItem
@@ -151,6 +155,7 @@ import {
 import PokemonGenderIcon from '@/shared/components/game/PokemonGenderIcon.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
+import AppNavLink from '@/shared/components/layout/AppNavLink.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';

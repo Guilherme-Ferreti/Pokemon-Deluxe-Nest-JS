@@ -66,6 +66,12 @@ function showErrorToast(error: unknown) {
   }
 }
 
+function isMissingResource(error: unknown, init: RequestInit) {
+  return (
+    init.method === 'GET' && error instanceof ApiError && error.status === 404
+  );
+}
+
 async function handleUnauthenticated() {
   const session = useSession();
 
@@ -85,7 +91,10 @@ async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       void handleUnauthenticated();
-    } else if (!(error instanceof ApiValidationError)) {
+    } else if (
+      !(error instanceof ApiValidationError) &&
+      !isMissingResource(error, init)
+    ) {
       showErrorToast(error);
     }
 

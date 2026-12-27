@@ -14,18 +14,17 @@
       Try again
     </Button>
   </AppEmptyState>
-  <ul
+  <AppSkeletonGroup
     v-else-if="!box.list"
     class="grid grid-cols-[repeat(auto-fill,minmax(16.25rem,1fr))] gap-4"
-    aria-label="Loading your box"
+    label="Loading your box"
   >
-    <li
+    <Skeleton
       v-for="index in 12"
       :key="index"
-    >
-      <Skeleton class="h-52 rounded-xl" />
-    </li>
-  </ul>
+      class="h-52 rounded-xl"
+    />
+  </AppSkeletonGroup>
   <template v-else-if="box.list.data.length > 0">
     <ul
       class="grid grid-cols-[repeat(auto-fill,minmax(16.25rem,1fr))] gap-4 transition-opacity"
@@ -40,7 +39,10 @@
         <PokemonCard :pokemon="pokemon" />
       </li>
     </ul>
-    <AppPagination :list="box.list" />
+    <AppPagination
+      :list="box.list"
+      :scroll-to-top="true"
+    />
   </template>
   <AppEmptyState
     v-else
@@ -54,6 +56,7 @@
 <script setup lang="ts">
 import { IconPokeball } from '@tabler/icons-vue';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import AppPagination from '@/shared/components/list/AppPagination.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Skeleton } from '@/shared/components/ui/skeleton';

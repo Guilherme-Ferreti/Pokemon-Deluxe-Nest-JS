@@ -1,8 +1,10 @@
 import z from 'zod';
+import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
 import { evolutionItemSchema } from '../../../database/schemas/evolutions-items.schema.js';
 import { moveSchema } from '../../../database/schemas/moves.schema.js';
 import { speciesEvolutionSchema } from '../../../database/schemas/species-evolutions.schema.js';
 import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { speciesSummarySchema } from './species-summary.schema.js';
 
 const evolutionSpeciesSchema = speciesSchema
   .pick({ name: true, slug: true, portraits: true })
@@ -18,6 +20,8 @@ const evolutionSchema = speciesEvolutionSchema
       .pick({ name: true, sprite: true })
       .nullable(),
   });
+
+const catchCountsSchema = z.object({ regular: z.number(), shiny: z.number() });
 
 const baseMoveSchema = moveSchema.pick({
   id: true,
@@ -46,10 +50,17 @@ export const getSpeciesResponseSchema = speciesSchema
     portraits: true,
     traits: true,
     generation: true,
-    catchRate: true,
-    genderRate: true,
   })
   .extend({
+    catchRatePercentage: z.number().nullable(),
+    genderRatio: z.object({ male: z.number(), female: z.number() }).nullable(),
+    damageTaken: z.record(z.enum(PokemonType), z.number()),
+    previousSpecies: speciesSummarySchema.nullable(),
+    nextSpecies: speciesSummarySchema.nullable(),
+    catchStatistics: z.object({
+      global: catchCountsSchema,
+      currentUser: catchCountsSchema,
+    }),
     previousEvolutions: z.array(
       evolutionSchema.extend({ from: evolutionSpeciesSchema }),
     ),

@@ -8,8 +8,17 @@ import { Test } from '@nestjs/testing';
 import type { Server } from 'node:http';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
+import { damageTakenByType } from '../../../../src/features/pokemon/mechanics/type-effectiveness.js';
 import { PokedexController } from '../../../../src/features/pokedex/pokedex.controller.js';
-import { PokedexService } from '../../../../src/features/pokedex/services/pokedex.service.js';
+import { PokedexAutocompleteService } from '../../../../src/features/pokedex/services/pokedex-autocomplete.service.js';
+import { PokedexGetService } from '../../../../src/features/pokedex/services/pokedex-get.service.js';
+import { PokedexListService } from '../../../../src/features/pokedex/services/pokedex-list.service.js';
+
+const USER_ID = '01980000-0000-7000-8000-000000000009';
+
+// Where `@CurrentUser()` finds the user the authentication guard signed in.
+const AUTH_STATE = Symbol.for('nestjs.authentication.state');
 
 const mew = {
   id: '01980000-0000-7000-8000-000000000001',
@@ -20,22 +29,35 @@ const mew = {
   generation: '1',
 };
 
+const presence = { regularInBox: true, shinyInBox: false };
+
 const portraits = { regular: 'regular.png', shiny: 'shiny.png' };
 
+const damageTaken = damageTakenByType([PokemonType.Psychic]);
+
 describe('PokedexController', () => {
-  const pokedexService = { listSpecies: vi.fn(), getSpecies: vi.fn() };
+  const autocompleteService = { autocompleteSpecies: vi.fn() };
+  const getService = { getSpecies: vi.fn() };
+  const listService = { listSpecies: vi.fn() };
   let app: INestApplication<Server>;
 
   beforeEach(async () => {
-    pokedexService.listSpecies.mockReset();
-    pokedexService.getSpecies.mockReset();
+    vi.resetAllMocks();
 
     const module = await Test.createTestingModule({
       controllers: [PokedexController],
-      providers: [{ provide: PokedexService, useValue: pokedexService }],
+      providers: [
+        { provide: PokedexAutocompleteService, useValue: autocompleteService },
+        { provide: PokedexGetService, useValue: getService },
+        { provide: PokedexListService, useValue: listService },
+      ],
     }).compile();
 
     app = module.createNestApplication();
+    app.use((request: object, _: unknown, next: () => void) => {
+      Object.assign(request, { [AUTH_STATE]: { user: { id: USER_ID } } });
+      next();
+    });
     app.useGlobalPipes(
       new StandardSchemaValidationPipe({
         errorHttpStatusCode: HttpStatus.UNPROCESSABLE_ENTITY,
@@ -56,9 +78,9 @@ describe('PokedexController', () => {
         to: 51,
         total: 51,
       };
-      pokedexService.listSpecies.mockResolvedValue({
+      listService.listSpecies.mockResolvedValue({
         ...page,
-        data: [{ ...mew, portraits }],
+        data: [{ ...mew, ...presence, portraits }],
       });
 
       const response = await request(app.getHttpServer())
@@ -66,7 +88,7 @@ describe('PokedexController', () => {
         .query({ types: 'psychic,fairy', page: '2' })
         .expect(HttpStatus.OK);
 
-      expect(pokedexService.listSpecies).toHaveBeenCalledExactlyOnceWith({
+      expect(listService.listSpecies).toHaveBeenCalledExactlyOnceWith(USER_ID, {
         types: ['psychic', 'fairy'],
         sort: 'pokedexOrder',
         dir: 'asc',
@@ -74,7 +96,7 @@ describe('PokedexController', () => {
       });
       expect(response.body).toEqual({
         ...page,
-        data: [{ ...mew, portrait: 'regular.png' }],
+        data: [{ ...mew, ...presence, portrait: 'regular.png' }],
       });
     });
 
@@ -84,7 +106,7 @@ describe('PokedexController', () => {
         .query({ page: '0' })
         .expect(HttpStatus.UNPROCESSABLE_ENTITY);
 
-      expect(pokedexService.listSpecies).not.toHaveBeenCalled();
+      expect(listService.listSpecies).not.toHaveBeenCalled();
     });
   });
 
@@ -106,11 +128,18 @@ describe('PokedexController', () => {
         },
         portraits,
         traits: ['mythical'],
-        catchRate: 45,
-        genderRate: '-1',
+        catchRatePercentage: 17.65,
+        genderRatio: null,
+        damageTaken,
+        previousSpecies: null,
+        nextSpecies: null,
+        catchStatistics: {
+          global: { regular: 3, shiny: 1 },
+          currentUser: { regular: 1, shiny: 0 },
+        },
         baseMoves: [],
       };
-      pokedexService.getSpecies.mockResolvedValue({
+      getService.getSpecies.mockResolvedValue({
         ...details,
         pokedexOrder: 151,
         previousEvolutions: [],
@@ -121,7 +150,10 @@ describe('PokedexController', () => {
         .get('/pokedex/species/mew')
         .expect(HttpStatus.OK);
 
-      expect(pokedexService.getSpecies).toHaveBeenCalledExactlyOnceWith('mew');
+      expect(getService.getSpecies).toHaveBeenCalledExactlyOnceWith(
+        USER_ID,
+        'mew',
+      );
       expect(response.body).toEqual({
         ...details,
         evolutionChain: { previous: [], into: [] },
@@ -129,7 +161,7 @@ describe('PokedexController', () => {
     });
 
     it('responds with 404 when the species does not exist', async () => {
-      pokedexService.getSpecies.mockRejectedValue(new NotFoundException());
+      getService.getSpecies.mockRejectedValue(new NotFoundException());
 
       await request(app.getHttpServer())
         .get('/pokedex/species/missingno')

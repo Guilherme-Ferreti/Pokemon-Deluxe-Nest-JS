@@ -45,7 +45,8 @@
   </AppSearchFiltersDialog>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="Trait extends string">
+import { computed } from 'vue';
 import AppCheckbox from '@/shared/components/form/AppCheckbox.vue';
 import AppCheckboxGroup from '@/shared/components/form/AppCheckboxGroup.vue';
 import AppSearchFiltersDialog from '@/shared/components/list/AppSearchFiltersDialog.vue';
@@ -53,12 +54,14 @@ import {
   generationLabels,
   pokemonTypeLabels,
   toOptions,
+  type Generation,
+  type PokemonType,
 } from '@/shared/lib/labels';
 import { isTraitExcludedBySelection } from '@/shared/lib/traits';
-import { pokemonTraitLabels, type BoxFilters } from '../../types/box-filters';
 
-defineProps<{
+const props = defineProps<{
   activeFiltersCount: number;
+  traitLabels: Record<Trait, string>;
 }>();
 
 const emit = defineEmits<{
@@ -66,23 +69,17 @@ const emit = defineEmits<{
   close: [];
 }>();
 
-const selectedTypes = defineModel<BoxFilters['types']>('types', {
+const selectedTypes = defineModel<PokemonType[]>('types', { required: true });
+
+const selectedTraits = defineModel<Trait[]>('traits', { required: true });
+
+const selectedGenerations = defineModel<Generation[]>('generations', {
   required: true,
 });
-
-const selectedTraits = defineModel<BoxFilters['traits']>('traits', {
-  required: true,
-});
-
-const selectedGenerations = defineModel<BoxFilters['generations']>(
-  'generations',
-  { required: true },
-);
 
 const typeOptions = toOptions(pokemonTypeLabels);
-const traitOptions = toOptions(pokemonTraitLabels);
-const generationOptions =
-  toOptions<BoxFilters['generations'][number]>(generationLabels);
+const traitOptions = computed(() => toOptions(props.traitLabels));
+const generationOptions = toOptions<Generation>(generationLabels);
 
 function resetFilters() {
   selectedTypes.value = [];

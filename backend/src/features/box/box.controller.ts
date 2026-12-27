@@ -11,12 +11,12 @@ import type { AuthUser } from '../auth/session-auth.provider.js';
 import { listBoxQuerySchema } from './schemas/list-box-query.schema.js';
 import type { ListBoxQuery } from './schemas/list-box-query.schema.js';
 import { listBoxResponseSchema } from './schemas/list-box-response.schema.js';
-import { BoxService } from './services/box.service.js';
+import { BoxListService } from './services/box-list.service.js';
 
 @Controller('box')
 @UseInterceptors(StandardSchemaSerializerInterceptor)
 export class BoxController {
-  constructor(private readonly boxService: BoxService) {}
+  constructor(private readonly boxListService: BoxListService) {}
 
   @Get()
   @SerializeOptions({ schema: listBoxResponseSchema })
@@ -24,6 +24,6 @@ export class BoxController {
     @CurrentUser() user: AuthUser,
     @Query({ schema: listBoxQuerySchema }) query: ListBoxQuery,
   ) {
-    return this.boxService.listPokemon(user.id, query);
+    return this.boxListService.listPokemon(user.id, query);
   }
 }

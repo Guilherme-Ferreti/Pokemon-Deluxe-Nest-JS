@@ -8,11 +8,12 @@
         placeholder="Search by name..."
         :icon="IconSearch"
       />
-      <PokemonSearchFiltersDialog
+      <SpeciesFiltersDialog
         v-model:types="form.values.types"
         v-model:traits="form.values.traits"
         v-model:generations="form.values.generations"
         :active-filters-count="activeFiltersCount"
+        :trait-labels="pokemonTraitLabels"
         @apply="form.submit"
         @close="form.discardChanges"
       />
@@ -30,10 +31,11 @@
 import { IconSearch } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import AppInput from '@/shared/components/form/AppInput.vue';
+import SpeciesFiltersDialog from '@/shared/components/game/SpeciesFiltersDialog.vue';
 import { Card } from '@/shared/components/ui/card';
 import { useSearchForm } from '@/shared/composables/useSearchForm';
 import { useBoxFilters } from '../../composables/useBoxFilters';
-import PokemonSearchFiltersDialog from './PokemonSearchFiltersDialog.vue';
+import { pokemonTraitLabels } from '../../types/box-filters';
 import PokemonSortPopover from './PokemonSortPopover.vue';
 
 const filters = useBoxFilters();

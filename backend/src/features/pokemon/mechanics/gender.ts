@@ -32,3 +32,9 @@ export function isGenderPossible(rate: GenderRate, gender: PokemonGender) {
       return gender !== PokemonGender.Genderless;
   }
 }
+
+export function genderRatio(rate: GenderRate) {
+  if (rate === GenderRate.Genderless) return null;
+
+  return { male: MALE_PERCENTAGE[rate], female: 100 - MALE_PERCENTAGE[rate] };
+}

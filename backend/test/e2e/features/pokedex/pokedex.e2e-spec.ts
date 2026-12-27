@@ -7,11 +7,12 @@ import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
-import { insertPokedexData } from './pokedex.data.js';
+import { insertCaughtKirlia, insertPokedexData } from './pokedex.data.js';
 
 describe('Pokédex (e2e)', () => {
   let app: INestApplication<Server> | undefined;
   let db: Database;
+  let deleteCaughtPokemon: (() => Promise<void>) | undefined;
   let signedIn: { userId: string; cookie: string };
 
   const get = (path: string, query: Record<string, string> = {}) =>
@@ -26,9 +27,11 @@ describe('Pokédex (e2e)', () => {
     db = created.db;
     await insertPokedexData(db);
     signedIn = await signInAsNewUser(app, db);
+    deleteCaughtPokemon = await insertCaughtKirlia(db, signedIn.userId);
   });
 
   afterAll(async () => {
+    await deleteCaughtPokemon?.();
     if (signedIn) await db.delete(users).where(eq(users.id, signedIn.userId));
     await app?.close();
   });
@@ -69,6 +72,8 @@ describe('Pokédex (e2e)', () => {
         pokedexNumber: 151,
         generation: '1',
         portrait: 'mew.png',
+        regularInBox: false,
+        shinyInBox: false,
       });
       expect(body.data[1].slug).toBe('ralts');
     });
@@ -133,6 +138,15 @@ describe('Pokédex (e2e)', () => {
       expect(result.slugs).toEqual(slugs);
     });
 
+    it("tells which species are in the user's own box", async () => {
+      const { body } = await get('/pokedex/species', { search: 'kirlia' });
+
+      expect(body.data[0]).toMatchObject({
+        regularInBox: false,
+        shinyInBox: true,
+      });
+    });
+
     it('rejects an invalid query', async () => {
       const { body } = await get('/pokedex/species', {
         types: 'shadow',
@@ -169,8 +183,44 @@ describe('Pokédex (e2e)', () => {
         portraits: { regular: 'kirlia.png', shiny: 'kirlia-shiny.png' },
         traits: [],
         generation: '3',
-        catchRate: 45,
-        genderRate: '1',
+        catchRatePercentage: null,
+        genderRatio: { male: 87.5, female: 12.5 },
+        damageTaken: {
+          bug: 1,
+          dark: 1,
+          dragon: 0,
+          electric: 1,
+          fairy: 1,
+          fighting: 0.25,
+          fire: 1,
+          flying: 1,
+          ghost: 2,
+          grass: 1,
+          ground: 1,
+          ice: 1,
+          normal: 1,
+          poison: 2,
+          psychic: 0.5,
+          rock: 1,
+          steel: 2,
+          water: 1,
+        },
+        previousSpecies: {
+          name: 'Ralts',
+          slug: 'ralts',
+          pokedexNumber: 280,
+          portrait: 'ralts.png',
+        },
+        nextSpecies: {
+          name: 'Gardevoir',
+          slug: 'gardevoir',
+          pokedexNumber: 282,
+          portrait: 'gardevoir.png',
+        },
+        catchStatistics: {
+          global: { regular: 1, shiny: 2 },
+          currentUser: { regular: 0, shiny: 1 },
+        },
         evolutionChain: {
           previous: [
             {
@@ -241,8 +291,42 @@ describe('Pokédex (e2e)', () => {
       expect(body.baseMoves).toEqual([]);
     });
 
+    it('has no neighbour before the first and after the last species', async () => {
+      const first = await get('/pokedex/species/mew');
+      const last = await get('/pokedex/species/filler-50');
+
+      expect(first.body.previousSpecies).toBeNull();
+      expect(first.body.nextSpecies.slug).toBe('ralts');
+      expect(last.body.previousSpecies.slug).toBe('filler-49');
+      expect(last.body.nextSpecies).toBeNull();
+    });
+
     it('responds with 404 for an unknown species', async () => {
       await get('/pokedex/species/missingno').expect(HttpStatus.NOT_FOUND);
+    });
+  });
+
+  describe('GET /pokedex/autocomplete', () => {
+    const autocomplete = (search: string) =>
+      get('/pokedex/autocomplete', { search }).expect(HttpStatus.OK);
+
+    it('finds species by part of their name, in Pokédex order', async () => {
+      const { body } = await autocomplete('GA');
+
+      expect(body).toEqual([
+        {
+          name: 'Gardevoir',
+          slug: 'gardevoir',
+          pokedexNumber: 282,
+          portrait: 'gardevoir.png',
+        },
+        expect.objectContaining({ slug: 'gallade' }),
+      ]);
+    });
+
+    it('returns five options at most, and none without a search', async () => {
+      expect((await autocomplete('filler')).body).toHaveLength(5);
+      expect((await autocomplete(' ')).body).toEqual([]);
     });
   });
 });

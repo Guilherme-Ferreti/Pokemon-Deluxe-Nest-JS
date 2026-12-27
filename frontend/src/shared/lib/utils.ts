@@ -21,3 +21,7 @@ export function nameInitials(name: string): string {
     .slice(0, 2)
     .toUpperCase();
 }
+
+export function formatPokedexNumber(pokedexNumber: number): string {
+  return pokedexNumber.toString().padStart(4, '0');
+}

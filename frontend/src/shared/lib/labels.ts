@@ -48,6 +48,16 @@ export const pokemonGenderLabels = {
   female: 'Female',
 };
 
+export const ailmentLabels = {
+  burn: 'Burn',
+  confusion: 'Confusion',
+  freeze: 'Freeze',
+  paralysis: 'Paralysis',
+  poison: 'Poison',
+  sleep: 'Sleep',
+  unknown: 'Unknown',
+};
+
 export const sortDirectionLabels = {
   asc: 'Ascending',
   desc: 'Descending',
@@ -57,6 +67,7 @@ export type PokemonType = keyof typeof pokemonTypeLabels;
 export type SpeciesTrait = keyof typeof speciesTraitLabels;
 export type Generation = `${keyof typeof generationLabels}`;
 export type PokemonGender = keyof typeof pokemonGenderLabels;
+export type Ailment = keyof typeof ailmentLabels;
 export type SortDirection = keyof typeof sortDirectionLabels;
 
 export function toOptions<T extends string>(

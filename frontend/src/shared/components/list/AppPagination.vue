@@ -56,14 +56,17 @@ import {
 } from '@/shared/components/ui/pagination';
 import type { PaginatedList } from '@/shared/types/list';
 
-defineProps<{
+const props = defineProps<{
   list: PaginatedList<unknown>;
+  scrollToTop?: boolean;
 }>();
 
 const route = useRoute();
 const router = useRouter();
 
-function goToPage(page: number) {
-  void router.push({ query: { ...route.query, page } });
+async function goToPage(page: number) {
+  await router.push({ query: { ...route.query, page } });
+
+  if (props.scrollToTop) window.scrollTo({ top: 0 });
 }
 </script>

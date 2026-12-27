@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { PokemonType } from '../../../../../src/common/types/pokemon-type.enum.js';
+import { damageTakenByType } from '../../../../../src/features/pokemon/mechanics/type-effectiveness.js';
 import { getSpeciesResponseSchema } from '../../../../../src/features/pokedex/schemas/get-species-response.schema.js';
 
 const portraits = { regular: 'regular.png', shiny: null };
@@ -24,8 +26,13 @@ const ivysaur = {
   portraits,
   traits: [],
   generation: '1',
-  catchRate: 45,
-  genderRate: '1',
+  catchRatePercentage: 17.65,
+  genderRatio: { male: 87.5, female: 12.5 },
+  damageTaken: damageTakenByType([PokemonType.Grass, PokemonType.Poison]),
+  catchStatistics: {
+    global: { regular: 3, shiny: 1 },
+    currentUser: { regular: 1, shiny: 0 },
+  },
 };
 
 const tackle = {
@@ -45,6 +52,15 @@ const tackle = {
 const record = {
   ...ivysaur,
   pokedexOrder: 2,
+  catchRate: 45,
+  genderRate: '1',
+  previousSpecies: {
+    name: 'Bulbasaur',
+    slug: 'bulbasaur',
+    pokedexNumber: 1,
+    portraits,
+  },
+  nextSpecies: null,
   previousEvolutions: [
     {
       minLevel: 16,
@@ -68,6 +84,13 @@ describe('getSpeciesResponseSchema', () => {
   it('groups the evolutions into a chain and drops internal columns', () => {
     expect(getSpeciesResponseSchema.parse(record)).toEqual({
       ...ivysaur,
+      previousSpecies: {
+        name: 'Bulbasaur',
+        slug: 'bulbasaur',
+        pokedexNumber: 1,
+        portrait: 'regular.png',
+      },
+      nextSpecies: null,
       baseMoves: [tackle],
       evolutionChain: {
         previous: [

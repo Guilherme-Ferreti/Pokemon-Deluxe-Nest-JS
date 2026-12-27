@@ -1,3 +1,8 @@
+import { eq } from 'drizzle-orm';
+import { PokeballType } from '../../../../src/common/types/pokeball-type.enum.js';
+import { pokeballs } from '../../../../src/database/schemas/pokeballs.schema.js';
+import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
+import { users } from '../../../../src/database/schemas/users.schema.js';
 import { Ailment } from '../../../../src/common/types/ailment.enum.js';
 import { GenderRate } from '../../../../src/common/types/gender-rate.enum.js';
 import { Generation } from '../../../../src/common/types/generation.enum.js';
@@ -157,4 +162,54 @@ export async function insertPokedexData(db: Database) {
       moveId: id,
     })),
   );
+}
+
+/**
+ * The user owns a shiny Kirlia, and another user a regular and a shiny one.
+ * Returns a function that deletes everything but the given user.
+ */
+export async function insertCaughtKirlia(db: Database, userId: string) {
+  const [kirlia] = await db
+    .select({ id: species.id })
+    .from(species)
+    .where(eq(species.slug, 'kirlia'));
+
+  const [ball] = await db
+    .insert(pokeballs)
+    .values({
+      slug: 'pokedex-ball',
+      name: 'Pokédex Ball',
+      description: 'A ball.',
+      type: PokeballType.Standard,
+      catchRateMultiplier: 1,
+    })
+    .returning({ id: pokeballs.id });
+
+  const [otherUser] = await db
+    .insert(users)
+    .values({
+      name: 'Other Trainer',
+      email: 'other-trainer@example.com',
+      password: 'not-a-real-hash',
+    })
+    .returning({ id: users.id });
+
+  const caught = {
+    speciesId: kirlia.id,
+    pokeballId: ball.id,
+    gender: PokemonGender.Female,
+    caughtAt: new Date('2026-01-01'),
+  };
+
+  await db.insert(pokemon).values([
+    { ...caught, userId, isShiny: true },
+    { ...caught, userId: otherUser.id, isShiny: true },
+    { ...caught, userId: otherUser.id, isShiny: false },
+  ]);
+
+  return async () => {
+    await db.delete(pokemon).where(eq(pokemon.pokeballId, ball.id));
+    await db.delete(users).where(eq(users.id, otherUser.id));
+    await db.delete(pokeballs).where(eq(pokeballs.id, ball.id));
+  };
 }
