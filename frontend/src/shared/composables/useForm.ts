@@ -1,4 +1,4 @@
-import { ref, type Ref } from 'vue';
+import { computed, ref, type Ref } from 'vue';
 import { ApiValidationError, type ValidationErrors } from '@/shared/lib/api';
 
 type Field<Values> = Extract<keyof Values, string>;
@@ -24,6 +24,7 @@ export function useForm<Values extends object, Result = unknown>({
 
   const values = ref({ ...initialValues }) as Ref<Values>;
   const errors = ref({}) as Ref<Partial<Record<Name, string>>>;
+  const hasErrors = computed(() => Object.values(errors.value).some(Boolean));
   const formError = ref<string>();
   const isSubmitting = ref(false);
   const latestValidations = new Map<Name, symbol>();
@@ -123,6 +124,7 @@ export function useForm<Values extends object, Result = unknown>({
   return {
     values,
     errors,
+    hasErrors,
     formError,
     isSubmitting,
     isValidating,

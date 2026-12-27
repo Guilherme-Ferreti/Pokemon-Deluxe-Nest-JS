@@ -63,7 +63,7 @@
         <Button
           type="submit"
           data-test="auth-form__register-button"
-          :disabled="isSubmitting"
+          :disabled="isSubmitting || hasErrors"
         >
           <Spinner v-if="isSubmitting" />
           Create account
@@ -95,6 +95,7 @@ import StarterSelect from './StarterSelect.vue';
 const {
   values,
   errors,
+  hasErrors,
   formError,
   isSubmitting,
   isValidating,
