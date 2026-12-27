@@ -4,19 +4,21 @@ import { useSession } from './composables/useSession';
 export function setupAuth(router: Router) {
   const session = useSession();
 
-  const isBlocked = (route: RouteLocationNormalized) =>
-    !!route.meta.guestOnly && !!session.user;
+  function redirectFrom({ meta }: RouteLocationNormalized) {
+    if (meta.guestOnly && session.user) return { name: 'dashboard' };
+    if (meta.authOnly && !session.user) return { name: 'login' };
+  }
 
   router.beforeEach(async (to) => {
-    if (to.meta.guestOnly) await session.loadSession();
+    if (to.meta.guestOnly || to.meta.authOnly) await session.loadSession();
 
-    return isBlocked(to) ? { name: 'home' } : true;
+    return redirectFrom(to) ?? true;
   });
 
   session.syncSessionWithOtherTabs(() => {
-    if (isBlocked(router.currentRoute.value)) {
-      return router.push({ name: 'home' });
-    }
+    const redirect = redirectFrom(router.currentRoute.value);
+
+    if (redirect) return router.push(redirect);
   });
 
   void session.loadSession();

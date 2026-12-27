@@ -40,6 +40,7 @@ describe('POST /auth/login (e2e)', () => {
       .values({
         name: 'Ash',
         email: 'ash@example.com',
+        money: 1500,
         password: await app.get(PasswordHasher).hash('Pallet-Town-1996'),
       })
       .returning({ id: users.id });
@@ -64,6 +65,7 @@ describe('POST /auth/login (e2e)', () => {
       id: userId,
       name: 'Ash',
       email: 'ash@example.com',
+      money: 1500,
     });
 
     await request(app.getHttpServer())

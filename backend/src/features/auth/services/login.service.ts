@@ -20,7 +20,13 @@ export class LoginService {
   }: Pick<LoginInput, 'email' | 'password'>) {
     const found = await this.db.query.users.findFirst({
       where: { email },
-      columns: { id: true, name: true, email: true, password: true },
+      columns: {
+        id: true,
+        name: true,
+        email: true,
+        money: true,
+        password: true,
+      },
     });
 
     const isValid = await this.passwordHasher.verify(password, found?.password);
@@ -32,7 +38,12 @@ export class LoginService {
       );
     }
 
-    return { id: found.id, name: found.name, email: found.email };
+    return {
+      id: found.id,
+      name: found.name,
+      email: found.email,
+      money: found.money,
+    };
   }
 
   async signIn(userId: string, remember: boolean, response: Response) {

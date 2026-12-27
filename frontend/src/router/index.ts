@@ -4,6 +4,7 @@ declare module 'vue-router' {
   interface RouteMeta {
     title?: string;
     guestOnly?: boolean;
+    authOnly?: boolean;
   }
 }
 
@@ -28,6 +29,12 @@ const router = createRouter({
       name: 'registration',
       component: () => import('@/app/auth/pages/registration/index.vue'),
       meta: { title: 'Registration', guestOnly: true },
+    },
+    {
+      path: '/dashboard',
+      name: 'dashboard',
+      component: () => import('@/app/dashboard/pages/dashboard/index.vue'),
+      meta: { title: 'Dashboard', authOnly: true },
     },
   ],
 });

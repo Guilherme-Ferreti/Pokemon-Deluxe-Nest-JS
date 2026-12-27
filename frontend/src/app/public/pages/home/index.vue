@@ -83,33 +83,46 @@
               {{ description }}
             </p>
             <div
-              v-if="!session.user"
               class="flex flex-wrap gap-3"
               :class="{ invisible: session.isLoading }"
             >
               <Button
+                v-if="session.user"
                 as-child
                 size="lg"
               >
                 <RouterLink
-                  data-test="home__hero-registration-link"
-                  to="/registration"
+                  data-test="home__hero-dashboard-link"
+                  :to="{ name: 'dashboard' }"
                 >
-                  Create an account
+                  Go to dashboard
                 </RouterLink>
               </Button>
-              <Button
-                as-child
-                size="lg"
-                variant="outline"
-              >
-                <RouterLink
-                  data-test="home__hero-login-link"
-                  to="/login"
+              <template v-else>
+                <Button
+                  as-child
+                  size="lg"
                 >
-                  Log in
-                </RouterLink>
-              </Button>
+                  <RouterLink
+                    data-test="home__hero-registration-link"
+                    to="/registration"
+                  >
+                    Create an account
+                  </RouterLink>
+                </Button>
+                <Button
+                  as-child
+                  size="lg"
+                  variant="outline"
+                >
+                  <RouterLink
+                    data-test="home__hero-login-link"
+                    to="/login"
+                  >
+                    Log in
+                  </RouterLink>
+                </Button>
+              </template>
             </div>
           </div>
           <img

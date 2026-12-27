@@ -43,6 +43,7 @@ describe('Signed-in state (e2e)', () => {
           id: userId,
           name: 'Signed In',
           email: 'signed-in@example.com',
+          money: 0,
         },
       });
     });

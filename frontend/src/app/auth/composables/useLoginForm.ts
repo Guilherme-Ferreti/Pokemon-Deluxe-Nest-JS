@@ -32,7 +32,7 @@ export function useLoginForm() {
     onSuccess: (user) => {
       session.setSessionUser(user);
 
-      return router.push({ name: 'home' });
+      return router.push({ name: 'dashboard' });
     },
     resetOnError: ['password'],
   });

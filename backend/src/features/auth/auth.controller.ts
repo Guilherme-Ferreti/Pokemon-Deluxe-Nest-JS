@@ -56,7 +56,12 @@ export class AuthController {
   @Authenticate({ optional: true })
   getSession(@CurrentUser() user: AuthUser | null) {
     return {
-      user: user && { id: user.id, name: user.name, email: user.email },
+      user: user && {
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        money: user.money,
+      },
     };
   }
 
