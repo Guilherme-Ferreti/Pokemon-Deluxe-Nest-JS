@@ -13,9 +13,9 @@ export function useLoginForm() {
 
   const { clearError, ...form } = useForm<LoginValues>({
     initialValues: {
-      email: '',
-      password: '',
-      remember: false,
+      email: 'test@example.com',
+      password: 'password',
+      remember: true,
     },
     submit: (values) => apiPost('/auth/login', values),
     onSuccess: () => router.push({ name: 'home' }),
