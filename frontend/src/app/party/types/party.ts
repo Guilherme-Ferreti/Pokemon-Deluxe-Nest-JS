@@ -13,4 +13,5 @@ export type PartyMember = {
 export type Party = {
   members: PartyMember[];
   maxSize: number;
+  isBattleOngoing: boolean;
 };

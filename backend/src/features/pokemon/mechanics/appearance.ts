@@ -5,6 +5,20 @@ import type { SpeciesSprites } from '../../../common/types/species-sprites.js';
 export const displayName = (speciesName: string, isShiny: boolean) =>
   isShiny ? `Shiny ${speciesName}` : speciesName;
 
+export function displayBackSprite(
+  sprites: SpeciesSprites,
+  gender: PokemonGender,
+  isShiny: boolean,
+): string | null {
+  const isFemale = gender === PokemonGender.Female;
+
+  const backSprite = isShiny
+    ? ((isFemale ? sprites.backShinyFemale : null) ?? sprites.backShiny)
+    : ((isFemale ? sprites.backFemale : null) ?? sprites.backDefault);
+
+  return backSprite ?? displayFrontSprite(sprites, gender, isShiny);
+}
+
 export function displayFrontSprite(
   sprites: SpeciesSprites,
   gender: PokemonGender,

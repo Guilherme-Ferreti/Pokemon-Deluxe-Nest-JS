@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PokemonGender } from '../../../../../src/common/types/pokemon-gender.enum.js';
 import {
+  displayBackSprite,
   displayFrontSprite,
   displayName,
   displayPortrait,
@@ -23,6 +24,35 @@ describe('displayName', () => {
   it('marks shiny Pokémon', () => {
     expect(displayName('Mew', false)).toBe('Mew');
     expect(displayName('Mew', true)).toBe('Shiny Mew');
+  });
+});
+
+describe('displayBackSprite', () => {
+  const withBacks = {
+    ...sprites,
+    backDefault: 'back.png',
+    backFemale: 'back-female.png',
+    backShiny: 'back-shiny.png',
+    backShinyFemale: 'back-shiny-female.png',
+  };
+
+  it.each([
+    [Male, false, 'back.png'],
+    [Female, false, 'back-female.png'],
+    [Male, true, 'back-shiny.png'],
+    [Female, true, 'back-shiny-female.png'],
+  ])('picks the sprite of a %s with shiny %s', (gender, isShiny, sprite) => {
+    expect(displayBackSprite(withBacks, gender, isShiny)).toBe(sprite);
+  });
+
+  it('uses the shared back sprite when females look the same', () => {
+    expect(
+      displayBackSprite({ ...withBacks, backFemale: null }, Female, false),
+    ).toBe('back.png');
+  });
+
+  it('falls back to the front sprite', () => {
+    expect(displayBackSprite(sprites, Female, true)).toBe('shiny-female.png');
   });
 });
 

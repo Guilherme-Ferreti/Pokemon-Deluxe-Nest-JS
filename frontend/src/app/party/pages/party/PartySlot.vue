@@ -5,7 +5,7 @@
       isDragOver && 'border-primary ring-1 ring-primary',
       isDragged && 'opacity-50',
     ]"
-    draggable="true"
+    :draggable="canMove"
     :data-test="`party-${position}-slot`"
     @dragstart="startDragging"
     @dragend="stopDragging"
@@ -28,7 +28,7 @@
       Leads
     </Badge>
     <IconGripVertical
-      v-else
+      v-else-if="canMove"
       class="absolute top-2.5 right-2 hidden size-4 cursor-grab text-muted-foreground @md/party:block"
       aria-hidden="true"
     />
@@ -61,7 +61,7 @@
         size="icon-sm"
         :aria-label="`Move ${member.name} earlier`"
         :data-test="`party-${position}-slot__move-earlier-button`"
-        :disabled="position === 1"
+        :disabled="position === 1 || !canMove"
         @click="$emit('move-earlier')"
       >
         <IconArrowUp class="@md/party:hidden" />
@@ -73,7 +73,7 @@
         size="icon-sm"
         :aria-label="`Move ${member.name} later`"
         :data-test="`party-${position}-slot__move-later-button`"
-        :disabled="isLast"
+        :disabled="isLast || !canMove"
         @click="$emit('move-later')"
       >
         <IconArrowDown class="@md/party:hidden" />
@@ -104,6 +104,7 @@ const props = defineProps<{
   member: PartyMember;
   position: number;
   isLast: boolean;
+  canMove: boolean;
 }>();
 
 const emit = defineEmits<{

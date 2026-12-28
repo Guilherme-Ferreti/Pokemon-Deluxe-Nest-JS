@@ -5,6 +5,7 @@ import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../config/game.config.js';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../database/types.js';
+import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
 
 @Injectable()
 export class TradingListTradeablePokemonService {
@@ -12,21 +13,24 @@ export class TradingListTradeablePokemonService {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
+    private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
   /** Those that can't be traded now are listed too, with what prevents it. */
   async listTradeablePokemon(userId: string, search?: string) {
-    const [candidates, partySize] = await Promise.all([
+    const [candidates, partySize, idsInBattle] = await Promise.all([
       this.findCandidates(userId, search),
       this.db.$count(
         pokemon,
         and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
       ),
+      this.battleOngoingService.listPokemonIdsInBattle(this.db, userId),
     ]);
 
     return candidates.map(({ inParty, ...candidate }) => ({
       ...candidate,
       isLastInParty: inParty && partySize <= 1,
+      isInBattle: idsInBattle.includes(candidate.id),
     }));
   }
 

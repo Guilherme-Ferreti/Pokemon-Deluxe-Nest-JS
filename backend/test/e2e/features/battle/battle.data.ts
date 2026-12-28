@@ -60,10 +60,10 @@ export async function insertBattleData(db: Database) {
     .insert(speciesBaseMoves)
     .values(waveIds.map((moveId) => ({ speciesId: wildmon.id, moveId })));
 
-  const [ball, masterBall] = await db
+  const [ball, masterBall, quickBall] = await db
     .insert(pokeballs)
     .values(
-      ['Battle Ball', 'Master Ball'].map((name) => ({
+      ['Battle Ball', 'Master Ball', 'Quick Ball'].map((name) => ({
         slug: name.toLowerCase().replace(' ', '-'),
         name,
         description: 'A ball.',
@@ -80,6 +80,7 @@ export async function insertBattleData(db: Database) {
     waveIds,
     ballId: ball.id,
     masterBallId: masterBall.id,
+    quickBallId: quickBall.id,
     addBalls: (userId: string, itemId: string, quantity: number) =>
       db.insert(inventoryItems).values({
         userId,
@@ -118,7 +119,7 @@ export async function insertBattleData(db: Database) {
       await db.delete(pokemon).where(eq(pokemon.pokeballId, ball.id));
       await db
         .delete(pokeballs)
-        .where(inArray(pokeballs.id, [ball.id, masterBall.id]));
+        .where(inArray(pokeballs.id, [ball.id, masterBall.id, quickBall.id]));
       await db
         .delete(species)
         .where(inArray(species.id, [battlemon.id, wildmon.id]));

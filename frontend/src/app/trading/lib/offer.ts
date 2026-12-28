@@ -23,10 +23,12 @@ export const describeOffered = ({ pokemon, items }: OfferContents) =>
 export function untradeableReason({
   isLocked,
   isOnTradeHold,
+  isInBattle,
   isLastInParty,
 }: TradeablePokemon): string | null {
   if (isLocked) return 'Locked';
   if (isOnTradeHold) return 'In a trade';
+  if (isInBattle) return 'In a battle';
 
   return isLastInParty ? 'Last in party' : null;
 }

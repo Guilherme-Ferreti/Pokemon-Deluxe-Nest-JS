@@ -66,6 +66,7 @@ export type TradeablePokemon = PokemonToList & {
   isLocked: boolean;
   isOnTradeHold: boolean;
   isLastInParty: boolean;
+  isInBattle: boolean;
 };
 
 export type MarketListing = {

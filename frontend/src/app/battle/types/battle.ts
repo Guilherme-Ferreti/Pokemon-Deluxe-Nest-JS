@@ -1,0 +1,85 @@
+import type { Ailment, PokemonGender, PokemonType } from '@/shared/lib/labels';
+
+export type BattleStatus = 'ongoing' | 'won' | 'lost' | 'forfeited' | 'caught';
+
+export type BattleLogKind =
+  'move' | 'damage' | 'detail' | 'info' | 'event' | 'result';
+
+export type BattleAilment = Exclude<Ailment, 'confusion' | 'unknown'>;
+
+export type BattleMove = {
+  id: string;
+  slot: number;
+  name: string;
+  type: PokemonType;
+  power: number | null;
+  isZMove: boolean;
+  isDynamaxMove: boolean;
+};
+
+export type BattlePokemon = {
+  name: string;
+  gender: PokemonGender;
+  isShiny: boolean;
+  level: number;
+  portrait: string | null;
+  sprite: string | null;
+  types: PokemonType[];
+  ailment: BattleAilment | null;
+  currentHp: number;
+  maxHp: number;
+  isFainted: boolean;
+  statMultipliers: { hp: number; attack: number; damageTaken: number };
+  moves: BattleMove[];
+};
+
+export type BattleTeamMember = BattlePokemon & { isActive: boolean };
+
+export type BattleLogEntry = {
+  kind: BattleLogKind;
+  text: string;
+  moveName: string | null;
+};
+
+export type BattleLogTurn = {
+  turn: number;
+  isEnd: boolean;
+  entries: BattleLogEntry[];
+};
+
+export type BattlePokeball = {
+  id: string;
+  slug: string;
+  name: string;
+  sprite: string | null;
+  quantity: number;
+  multiplier: number;
+  isBoosted: boolean;
+};
+
+export type BattleExperienceGain = {
+  name: string;
+  portrait: string | null;
+  gender: PokemonGender;
+  earnedExperience: number;
+  levelBefore: number;
+  levelAfter: number;
+  isFromExperienceShare: boolean;
+  isAtMaxLevel: boolean;
+};
+
+export type Battle = {
+  status: BattleStatus;
+  turn: number;
+  isAwaitingSendOut: boolean;
+  log: BattleLogTurn[];
+  team: BattleTeamMember[];
+  opponent: BattlePokemon;
+  pokeballs: BattlePokeball[];
+  experienceGains: BattleExperienceGain[];
+  caughtPokemon: {
+    id: string;
+    inParty: boolean;
+    pokeballName: string;
+  } | null;
+};

@@ -31,4 +31,5 @@ export const getPartyResponseSchema = z.object({
       })),
   ),
   maxSize: z.number(),
+  isBattleOngoing: z.boolean(),
 });

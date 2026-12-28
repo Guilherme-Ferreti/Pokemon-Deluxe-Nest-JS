@@ -58,6 +58,12 @@ const router = createRouter({
       meta: { title: 'Your Box', authOnly: true },
     },
     {
+      path: '/battle',
+      name: 'battle',
+      component: () => import('@/app/battle/pages/battle/index.vue'),
+      meta: { title: 'Battle', authOnly: true },
+    },
+    {
       path: '/nursery',
       name: 'nursery',
       component: () => import('@/app/nursery/pages/nursery/index.vue'),

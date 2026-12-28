@@ -11,7 +11,7 @@ const { maxLevel, maxBoost, maxActiveMoves } = gameConfig().pokemon;
 const count = z.int().min(0);
 const level = z.int().min(1).max(maxLevel);
 
-const combatantSchema = z
+export const combatantSchema = z
   .object({
     pokemonId: z.string().nullable(),
     speciesId: z.string(),

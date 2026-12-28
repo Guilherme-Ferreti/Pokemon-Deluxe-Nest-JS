@@ -9,6 +9,8 @@ import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.
 import { BattleStartWildService } from './services/battle-start-wild.service.js';
 import { BattleSwitchPokemonService } from './services/battle-switch-pokemon.service.js';
 import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
+import { BattleCatchContextService } from './services/battle-catch-context.service.js';
+import { BattleGetService } from './services/battle-get.service.js';
 import { BattleDeleteEndedService } from './services/battle-delete-ended.service.js';
 import { BattleExperienceService } from './services/battle-experience.service.js';
 import { BattleOngoingService } from './services/battle-ongoing.service.js';
@@ -24,6 +26,8 @@ import { BattleService } from './services/battle.service.js';
   controllers: [BattleController],
   providers: [
     BattleService,
+    BattleGetService,
+    BattleCatchContextService,
     BattleStartWildService,
     BattleTakeTurnService,
     BattleSwitchPokemonService,

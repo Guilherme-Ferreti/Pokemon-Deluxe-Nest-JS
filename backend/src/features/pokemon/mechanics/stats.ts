@@ -22,26 +22,32 @@ function baseStats(level: number, { stats, maxLevel }: PokemonConfig) {
   };
 }
 
-/** The exact stats, to be used in calculations. */
-export function calculateStats(
-  { level, boost, isShiny }: PokemonStrength,
-  config: PokemonConfig,
+/** How much the boost and the shine change each stat. */
+export function statMultipliers(
+  { boost, isShiny }: Pick<PokemonStrength, 'boost' | 'isShiny'>,
+  { stats }: PokemonConfig,
 ) {
-  const base = baseStats(level, config);
   const multiplier = boostMultiplier(boost);
-  const {
-    shinyHpMultiplier,
-    shinyDamageDoneMultiplier,
-    shinyDamageTakenMultiplier,
-  } = config.stats;
 
   return {
-    hp: Math.round(base.hp * multiplier * (isShiny ? shinyHpMultiplier : 1)),
-    attack:
-      base.attack * multiplier * (isShiny ? shinyDamageDoneMultiplier : 1),
-    damageTaken:
-      (base.damageTaken / multiplier) *
-      (isShiny ? shinyDamageTakenMultiplier : 1),
+    hp: multiplier * (isShiny ? stats.shinyHpMultiplier : 1),
+    attack: multiplier * (isShiny ? stats.shinyDamageDoneMultiplier : 1),
+    damageTaken: (isShiny ? stats.shinyDamageTakenMultiplier : 1) / multiplier,
+  };
+}
+
+/** The exact stats, to be used in calculations. */
+export function calculateStats(
+  pokemon: PokemonStrength,
+  config: PokemonConfig,
+) {
+  const base = baseStats(pokemon.level, config);
+  const multipliers = statMultipliers(pokemon, config);
+
+  return {
+    hp: Math.round(base.hp * multipliers.hp),
+    attack: base.attack * multipliers.attack,
+    damageTaken: base.damageTaken * multipliers.damageTaken,
   };
 }
 
