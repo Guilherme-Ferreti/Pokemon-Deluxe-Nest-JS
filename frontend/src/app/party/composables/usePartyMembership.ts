@@ -78,7 +78,8 @@ export function usePartyMembership({ onChanged }: PartyMembershipOptions) {
 
   const swapPokemon = (joining: Pokemon, leaving: Pokemon) =>
     change(async () => {
-      await apiPost(`/party/pokemon/${joining.id}/swap`, {
+      await apiPost('/party/pokemon/swap', {
+        joiningPokemonId: joining.id,
         leavingPokemonId: leaving.id,
       });
 

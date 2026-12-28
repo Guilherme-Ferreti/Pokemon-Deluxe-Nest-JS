@@ -10,19 +10,11 @@ import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import type { Database } from '../../../database/types.js';
 import type { AuthUser } from '../../auth/session-auth.provider.js';
-import {
-  displayFrontSprite,
-  displayName,
-} from '../../pokemon/mechanics/appearance.js';
 import { incubatorPrice } from '../mechanics/incubator-price.js';
 import {
   IncubatorStatus,
   incubatorStatus,
 } from '../mechanics/incubator-status.js';
-
-type ActiveIncubation = Awaited<
-  ReturnType<NurseryGetService['listActiveIncubations']>
->[number];
 
 @Injectable()
 export class NurseryGetService {
@@ -65,7 +57,7 @@ export class NurseryGetService {
         readyToHatchAt: incubation?.readyToHatchAt ?? null,
         pokemon:
           incubation && status === IncubatorStatus.ReadyToCatch
-            ? this.revealPokemon(incubation)
+            ? incubation
             : null,
       };
     });
@@ -85,14 +77,6 @@ export class NurseryGetService {
       .from(incubations)
       .innerJoin(species, eq(species.id, incubations.speciesId))
       .where(and(eq(incubations.userId, userId), isNull(incubations.caughtAt)));
-  }
-
-  private revealPokemon({ species, gender, isShiny }: ActiveIncubation) {
-    return {
-      name: displayName(species.name, isShiny),
-      frontSprite: displayFrontSprite(species.sprites, gender, isShiny),
-      gender,
-    };
   }
 
   private listOwnedPokeballs(userId: string) {

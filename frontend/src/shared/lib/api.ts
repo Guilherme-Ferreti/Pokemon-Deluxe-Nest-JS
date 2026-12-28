@@ -123,12 +123,17 @@ async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
 export const apiGet = <T>(path: string) =>
   apiRequest<T>(path, { method: 'GET' });
 
+const jsonRequest = (method: string, data: unknown): RequestInit => ({
+  method,
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify(data),
+});
+
 export const apiPost = <T>(path: string, data: unknown) =>
-  apiRequest<T>(path, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(data),
-  });
+  apiRequest<T>(path, jsonRequest('POST', data));
+
+export const apiPut = <T>(path: string, data: unknown) =>
+  apiRequest<T>(path, jsonRequest('PUT', data));
 
 export const apiDelete = <T>(path: string) =>
   apiRequest<T>(path, { method: 'DELETE' });

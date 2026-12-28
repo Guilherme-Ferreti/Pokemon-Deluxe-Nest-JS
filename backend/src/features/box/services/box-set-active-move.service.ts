@@ -5,7 +5,6 @@ import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js'
 import type { Database, Transaction } from '../../../database/types.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { MoveNotKnownException } from '../exceptions/move-not-known.exception.js';
-import type { SetActiveMoveInput } from '../schemas/set-active-move-input.schema.js';
 
 @Injectable()
 export class BoxSetActiveMoveService {
@@ -14,11 +13,11 @@ export class BoxSetActiveMoveService {
     private readonly pokemonService: PokemonService,
   ) {}
 
-  /** The move that was in the slot takes the place of the new one. */
   async setActiveMove(
     userId: string,
     pokemonId: string,
-    { moveId, slot }: SetActiveMoveInput,
+    slot: number,
+    moveId: string,
   ) {
     await this.db.transaction(async (tx) => {
       const owned = await this.pokemonService.lockPokemonNotOnTradeHold(
@@ -26,7 +25,10 @@ export class BoxSetActiveMoveService {
         userId,
         pokemonId,
       );
-      const knownMoves = await this.listKnownMoves(tx, pokemonId);
+      const knownMoves = await this.pokemonService.listKnownMoves(
+        tx,
+        pokemonId,
+      );
       const chosen = knownMoves.find((move) => move.moveId === moveId);
       const replaced = knownMoves.find((move) => move.slot === slot);
 
@@ -41,13 +43,6 @@ export class BoxSetActiveMoveService {
 
       await this.setSlot(tx, pokemonId, moveId, slot);
     });
-  }
-
-  private listKnownMoves(tx: Transaction, pokemonId: string) {
-    return tx
-      .select({ moveId: pokemonMoves.moveId, slot: pokemonMoves.slot })
-      .from(pokemonMoves)
-      .where(eq(pokemonMoves.pokemonId, pokemonId));
   }
 
   private async setSlot(

@@ -4,7 +4,6 @@ import { and, eq, isNull, lte } from 'drizzle-orm';
 import { incubations } from '../../../database/schemas/incubations.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import type { Database } from '../../../database/types.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { EggNotReadyToHatchException } from '../exceptions/egg-not-ready-to-hatch.exception.js';
 
 @Injectable()
@@ -28,10 +27,13 @@ export class NurseryHatchEggService {
           isNull(incubations.caughtAt),
         ),
       )
-      .returning({ isShiny: incubations.isShiny, speciesName: species.name });
+      .returning({
+        isShiny: incubations.isShiny,
+        species: { name: species.name },
+      });
 
     if (!hatched) throw new EggNotReadyToHatchException(incubatorIndex);
 
-    return { name: displayName(hatched.speciesName, hatched.isShiny) };
+    return hatched;
   }
 }

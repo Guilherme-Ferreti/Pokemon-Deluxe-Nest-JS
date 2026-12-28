@@ -7,7 +7,6 @@ type PokemonActionOptions<Input, Result> = {
   onSuccess: (result: Result, input: Input) => unknown;
 };
 
-/** Sends a change to the Pokémon, then shows its current state. */
 export function usePokemonAction<Input = void, Result = void>({
   send,
   onSuccess,

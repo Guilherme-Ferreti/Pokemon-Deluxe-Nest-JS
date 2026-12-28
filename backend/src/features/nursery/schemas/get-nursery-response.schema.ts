@@ -1,5 +1,10 @@
 import z from 'zod';
 import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
+import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import {
+  displayFrontSprite,
+  displayName,
+} from '../../pokemon/mechanics/appearance.js';
 import { IncubatorStatus } from '../mechanics/incubator-status.js';
 
 export const getNurseryResponseSchema = z.object({
@@ -11,10 +16,15 @@ export const getNurseryResponseSchema = z.object({
       readyToHatchAt: z.date().nullable(),
       pokemon: z
         .object({
-          name: z.string(),
-          frontSprite: z.string().nullable(),
           gender: z.enum(PokemonGender),
+          isShiny: z.boolean(),
+          species: speciesSchema.pick({ name: true, sprites: true }),
         })
+        .transform(({ gender, isShiny, species }) => ({
+          name: displayName(species.name, isShiny),
+          frontSprite: displayFrontSprite(species.sprites, gender, isShiny),
+          gender,
+        }))
         .nullable(),
     }),
   ),

@@ -55,6 +55,15 @@ export class PartyController {
     await this.partyReorderService.reorderParty(user.id, input.pokemonIds);
   }
 
+  @Post('pokemon/swap')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async swapPokemon(
+    @CurrentUser() user: AuthUser,
+    @Body({ schema: swapPokemonInputSchema }) input: SwapPokemonInput,
+  ) {
+    await this.partySwapPokemonService.swapPokemon(user.id, input);
+  }
+
   @Post('pokemon/:pokemonId')
   @HttpCode(HttpStatus.NO_CONTENT)
   async addPokemon(
@@ -71,19 +80,5 @@ export class PartyController {
     @Param('pokemonId', pokemonIdPipe) pokemonId: string,
   ) {
     await this.partyRemovePokemonService.removePokemon(user.id, pokemonId);
-  }
-
-  @Post('pokemon/:pokemonId/swap')
-  @HttpCode(HttpStatus.NO_CONTENT)
-  async swapPokemon(
-    @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
-    @Body({ schema: swapPokemonInputSchema }) input: SwapPokemonInput,
-  ) {
-    await this.partySwapPokemonService.swapPokemon(
-      user.id,
-      pokemonId,
-      input.leavingPokemonId,
-    );
   }
 }

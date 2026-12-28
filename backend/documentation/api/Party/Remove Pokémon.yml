@@ -5,7 +5,11 @@ info:
 
 http:
   method: DELETE
-  url: "{{baseUrl}}/party/pokemon/01900000-0000-7000-8000-000000000000"
+  url: "{{baseUrl}}/party/pokemon/:pokemonId"
+  params:
+    - name: pokemonId
+      value: 01a2bce5-e564-78c7-b938-dd8e1dc32c5d
+      type: path
   auth: inherit
 
 settings:

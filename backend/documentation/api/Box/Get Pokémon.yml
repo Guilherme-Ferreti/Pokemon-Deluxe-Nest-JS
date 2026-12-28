@@ -5,7 +5,11 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/box/01900000-0000-7000-8000-000000000000"
+  url: "{{baseUrl}}/box/:pokemonId"
+  params:
+    - name: pokemonId
+      value: ""
+      type: path
   auth: inherit
 
 settings:

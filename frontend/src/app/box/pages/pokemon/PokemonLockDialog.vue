@@ -52,7 +52,6 @@
 <script setup lang="ts">
 import { IconLock, IconLockOpen } from '@tabler/icons-vue';
 import { ref } from 'vue';
-import { toast } from 'vue-sonner';
 import AppButton from '@/shared/components/form/AppButton.vue';
 import {
   AlertDialog,
@@ -65,8 +64,7 @@ import {
   AlertDialogTrigger,
 } from '@/shared/components/ui/alert-dialog';
 import { Button } from '@/shared/components/ui/button';
-import { apiPost } from '@/shared/lib/api';
-import { usePokemonAction } from '../../composables/usePokemonAction';
+import { useLockPokemon } from '../../composables/useLockPokemon';
 import type { PokemonDetails } from '../../types/pokemon-details';
 
 const props = defineProps<{
@@ -75,17 +73,7 @@ const props = defineProps<{
 
 const isOpen = ref(false);
 
-const lock = usePokemonAction({
-  send: (isLocked: boolean) =>
-    apiPost<void>(`/box/${props.pokemon.id}/lock`, { isLocked }),
-  onSuccess: (_, isLocked) => {
-    isOpen.value = false;
-
-    toast.success(isLocked ? 'Locked' : 'Unlocked', {
-      description: isLocked
-        ? `${props.pokemon.name} can't be released or traded until you unlock it.`
-        : `${props.pokemon.name} can be released and traded again.`,
-    });
-  },
+const lock = useLockPokemon(() => props.pokemon, {
+  onSuccess: () => (isOpen.value = false),
 });
 </script>

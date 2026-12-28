@@ -163,8 +163,7 @@ import {
 } from '@/shared/components/ui/dialog';
 import { FieldLegend, FieldSet } from '@/shared/components/ui/field';
 import { RadioGroup } from '@/shared/components/ui/radio-group';
-import { apiPost } from '@/shared/lib/api';
-import { usePokemonAction } from '../../composables/usePokemonAction';
+import { useBoostPokemon } from '../../composables/useBoostPokemon';
 import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
 import type { BoostResult, PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
@@ -197,9 +196,7 @@ const blockedReason = computed(() => {
   return isAtMaxBoost.value ? 'This Pokémon is at maximum boost level' : null;
 });
 
-const boost = usePokemonAction({
-  send: (input: { maxStones: number; targetBoost?: number }) =>
-    apiPost<BoostResult>(`/box/${props.pokemon.id}/boost`, input),
+const boost = useBoostPokemon(() => props.pokemon, {
   onSuccess: (result) => (boostResult.value = result),
 });
 

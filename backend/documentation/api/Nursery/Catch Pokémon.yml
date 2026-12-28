@@ -5,7 +5,11 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/nursery/incubators/5/catch-pokemon"
+  url: "{{baseUrl}}/nursery/incubators/:incubatorIndex/catch-pokemon"
+  params:
+    - name: incubatorIndex
+      value: "5"
+      type: path
   body:
     type: json
     data: |-

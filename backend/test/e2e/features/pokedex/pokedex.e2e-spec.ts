@@ -302,7 +302,11 @@ describe('Pokédex (e2e)', () => {
     });
 
     it('responds with 404 for an unknown species', async () => {
-      await get('/pokedex/species/missingno').expect(HttpStatus.NOT_FOUND);
+      const response = await get('/pokedex/species/missingno').expect(
+        HttpStatus.NOT_FOUND,
+      );
+
+      expect(response.body.message).toBe('Species not found.');
     });
   });
 

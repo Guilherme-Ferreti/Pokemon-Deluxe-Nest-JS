@@ -34,8 +34,8 @@ describe('Party (e2e)', () => {
     send('post', '/order', { pokemonIds });
   const add = (id: string) => send('post', `/pokemon/${id}`);
   const remove = (id: string) => send('delete', `/pokemon/${id}`);
-  const swap = (id: string, leavingPokemonId: string) =>
-    send('post', `/pokemon/${id}/swap`, { leavingPokemonId });
+  const swap = (joiningPokemonId: string, leavingPokemonId: string) =>
+    send('post', '/pokemon/swap', { joiningPokemonId, leavingPokemonId });
 
   const addToBox = (attributes = {}) =>
     data.addPokemon(signedIn.userId, null, attributes);
@@ -92,7 +92,7 @@ describe('Party (e2e)', () => {
     ['post', '/party/order'],
     ['post', `/party/pokemon/${crypto.randomUUID()}`],
     ['delete', `/party/pokemon/${crypto.randomUUID()}`],
-    ['post', `/party/pokemon/${crypto.randomUUID()}/swap`],
+    ['post', '/party/pokemon/swap'],
   ] as const)('requires a session to %s %s', async (method, path) => {
     await request(app!.getHttpServer())
       [method](path)
@@ -257,7 +257,7 @@ describe('Party (e2e)', () => {
     });
   });
 
-  describe('POST /party/pokemon/:id/swap', () => {
+  describe('POST /party/pokemon/swap', () => {
     it('puts the Pokémon in the place of the other', async () => {
       const party = await fillParty(6);
       const joining = await addToBox();
@@ -283,8 +283,11 @@ describe('Party (e2e)', () => {
       expect(await partyIds(data.otherUserId)).toEqual([others]);
     });
 
-    it('requires the Pokémon that leaves', async () => {
-      await swap(await addToBox(), '').expect(HttpStatus.UNPROCESSABLE_ENTITY);
+    it('requires both Pokémon', async () => {
+      const id = await addToBox();
+
+      await swap(id, '').expect(HttpStatus.UNPROCESSABLE_ENTITY);
+      await swap('', id).expect(HttpStatus.UNPROCESSABLE_ENTITY);
     });
   });
 });

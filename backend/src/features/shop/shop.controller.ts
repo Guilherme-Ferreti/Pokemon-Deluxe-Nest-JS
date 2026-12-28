@@ -15,6 +15,7 @@ import {
   buyItemInputSchema,
   type BuyItemInput,
 } from './schemas/buy-item-input.schema.js';
+import { buyItemResponseSchema } from './schemas/buy-item-response.schema.js';
 import { getShopResponseSchema } from './schemas/get-shop-response.schema.js';
 import { ShopBuyItemService } from './services/shop-buy-item.service.js';
 import { ShopGetService } from './services/shop-get.service.js';
@@ -35,6 +36,8 @@ export class ShopController {
 
   @Post('buy')
   @HttpCode(HttpStatus.OK)
+  @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: buyItemResponseSchema })
   buyItem(
     @CurrentUser() user: AuthUser,
     @Body({ schema: buyItemInputSchema }) input: BuyItemInput,

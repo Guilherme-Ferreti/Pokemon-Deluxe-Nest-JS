@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import type { Database } from '../../../database/types.js';
+import type { SwapPokemonInput } from '../schemas/swap-pokemon-input.schema.js';
 import { PartyService } from './party.service.js';
 
 @Injectable()
@@ -10,20 +11,22 @@ export class PartySwapPokemonService {
     private readonly partyService: PartyService,
   ) {}
 
-  /** The joining Pokémon takes the place of the leaving one. */
-  async swapPokemon(userId: string, joiningId: string, leavingId: string) {
+  async swapPokemon(
+    userId: string,
+    { joiningPokemonId, leavingPokemonId }: SwapPokemonInput,
+  ) {
     await this.db.transaction(async (tx) => {
       await this.partyService.lockMemberIds(tx, userId);
 
       const joining = await this.partyService.getJoiningPokemon(
         tx,
         userId,
-        joiningId,
+        joiningPokemonId,
       );
       const leaving = await this.partyService.getLeavingPokemon(
         tx,
         userId,
-        leavingId,
+        leavingPokemonId,
       );
 
       await this.partyService.setPosition(tx, leaving.id, null);

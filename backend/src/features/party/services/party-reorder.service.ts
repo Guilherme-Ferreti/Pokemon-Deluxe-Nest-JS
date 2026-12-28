@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
+import { haveSameIds } from '../../../common/utils/have-same-ids.js';
 import type { Database } from '../../../database/types.js';
 import { PartyOrderMismatchException } from '../exceptions/party-order-mismatch.exception.js';
 import { PartyService } from './party.service.js';
@@ -15,7 +16,7 @@ export class PartyReorderService {
     await this.db.transaction(async (tx) => {
       const memberIds = await this.partyService.lockMemberIds(tx, userId);
 
-      if (!this.haveSameIds(pokemonIds, memberIds)) {
+      if (!haveSameIds(pokemonIds, memberIds)) {
         throw new PartyOrderMismatchException();
       }
 
@@ -23,14 +24,5 @@ export class PartyReorderService {
         await this.partyService.setPosition(tx, pokemonId, index + 1);
       }
     });
-  }
-
-  private haveSameIds(pokemonIds: string[], memberIds: string[]) {
-    const ids = new Set(pokemonIds);
-
-    return (
-      pokemonIds.length === memberIds.length &&
-      memberIds.every((id) => ids.has(id))
-    );
   }
 }

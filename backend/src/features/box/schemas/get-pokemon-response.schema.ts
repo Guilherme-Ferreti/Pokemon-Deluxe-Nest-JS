@@ -3,6 +3,11 @@ import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
 import { moveSchema } from '../../../database/schemas/moves.schema.js';
 import { pokemonSchema } from '../../../database/schemas/pokemon.schema.js';
 import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import {
+  displayFrontSprite,
+  displayName,
+  displayPortrait,
+} from '../../pokemon/mechanics/appearance.js';
 
 const statSchema = z.object({
   value: z.number(),
@@ -33,13 +38,16 @@ export const getPokemonResponseSchema = pokemonSchema
     inParty: true,
   })
   .extend({
-    name: z.string(),
-    frontSprite: z.string().nullable(),
-    portrait: z.string().nullable(),
     experience: z
       .object({ current: z.number(), needed: z.number() })
       .nullable(),
-    species: speciesSchema.pick({ slug: true, types: true }),
+    species: speciesSchema.pick({
+      slug: true,
+      name: true,
+      types: true,
+      sprites: true,
+      portraits: true,
+    }),
     pokeball: z.object({ name: z.string(), sprite: z.string().nullable() }),
     stats: z.object({
       hp: statSchema,
@@ -56,8 +64,7 @@ export const getPokemonResponseSchema = pokemonSchema
     evolutionOptions: z.array(
       z.object({
         id: z.string(),
-        name: z.string(),
-        portrait: z.string().nullable(),
+        into: speciesSchema.pick({ name: true, portraits: true }),
         minLevel: z.number().nullable(),
         gender: z.enum(PokemonGender).nullable(),
         evolutionItem: z
@@ -79,4 +86,16 @@ export const getPokemonResponseSchema = pokemonSchema
       failureChance: z.number().nullable(),
       maxBoost: z.number(),
     }),
-  });
+  })
+  .transform(({ species, evolutionOptions, ...rest }) => ({
+    ...rest,
+    name: displayName(species.name, rest.isShiny),
+    frontSprite: displayFrontSprite(species.sprites, rest.gender, rest.isShiny),
+    portrait: displayPortrait(species.portraits, rest.isShiny),
+    species: { slug: species.slug, types: species.types },
+    evolutionOptions: evolutionOptions.map(({ into, ...option }) => ({
+      ...option,
+      name: displayName(into.name, rest.isShiny),
+      portrait: displayPortrait(into.portraits, rest.isShiny),
+    })),
+  }));

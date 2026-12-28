@@ -6,7 +6,6 @@ import { incubations } from '../../../database/schemas/incubations.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { EggNotReadyToCatchException } from '../exceptions/egg-not-ready-to-catch.exception.js';
 
@@ -44,7 +43,7 @@ export class NurseryCatchPokemonService {
         isShiny: hatched.isShiny,
       });
 
-      return { name: displayName(hatched.species.name, hatched.isShiny) };
+      return hatched;
     });
   }
 

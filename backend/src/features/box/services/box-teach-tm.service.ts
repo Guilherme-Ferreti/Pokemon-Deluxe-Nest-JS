@@ -6,7 +6,7 @@ import { InventoryItemType } from '../../../common/types/inventory-item-type.enu
 import gameConfig from '../../../config/game.config.js';
 import { moves } from '../../../database/schemas/moves.schema.js';
 import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
+import type { Database } from '../../../database/types.js';
 import { tmName } from '../../inventory/mechanics/tm.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
@@ -34,7 +34,10 @@ export class BoxTeachTmService {
         userId,
         pokemonId,
       );
-      const knownMoves = await this.listKnownMoves(tx, pokemonId);
+      const knownMoves = await this.pokemonService.listKnownMoves(
+        tx,
+        pokemonId,
+      );
 
       if (knownMoves.some((known) => known.moveId === moveId)) {
         throw new MoveAlreadyKnownException(owned.name, move.name);
@@ -73,13 +76,6 @@ export class BoxTeachTmService {
     if (!move) throw new NotFoundException('Move not found.');
 
     return move;
-  }
-
-  private listKnownMoves(tx: Transaction, pokemonId: string) {
-    return tx
-      .select({ moveId: pokemonMoves.moveId, slot: pokemonMoves.slot })
-      .from(pokemonMoves)
-      .where(eq(pokemonMoves.pokemonId, pokemonId));
   }
 
   private firstEmptySlot(takenSlots: (number | null)[]) {

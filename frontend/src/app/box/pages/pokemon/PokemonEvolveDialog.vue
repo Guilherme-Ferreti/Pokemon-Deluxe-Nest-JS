@@ -108,7 +108,6 @@
 <script setup lang="ts">
 import { IconSparkles } from '@tabler/icons-vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 import AppChoiceCard from '@/shared/components/form/AppChoiceCard.vue';
 import EvolutionRequirementText from '@/shared/components/game/EvolutionRequirementText.vue';
 import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
@@ -124,13 +123,9 @@ import {
   DialogTrigger,
 } from '@/shared/components/ui/dialog';
 import { RadioGroup } from '@/shared/components/ui/radio-group';
-import { apiPost } from '@/shared/lib/api';
-import { usePokemonAction } from '../../composables/usePokemonAction';
+import { useEvolvePokemon } from '../../composables/useEvolvePokemon';
 import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
-import type {
-  EvolutionOption,
-  PokemonDetails,
-} from '../../types/pokemon-details';
+import type { PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 import PokemonEvolveConfirmation from './PokemonEvolveConfirmation.vue';
 
@@ -160,18 +155,8 @@ const blockedReason = computed(() => {
     : null;
 });
 
-const evolve = usePokemonAction({
-  send: ({ id }: EvolutionOption) =>
-    apiPost<void>(`/box/${props.pokemon.id}/evolve`, {
-      speciesEvolutionId: id,
-    }),
-  onSuccess: (_, { name }) => {
-    isOpen.value = false;
-
-    toast.success('Evolved!', {
-      description: `Your ${props.pokemon.name} evolved into ${name}.`,
-    });
-  },
+const evolve = useEvolvePokemon(() => props.pokemon, {
+  onSuccess: () => (isOpen.value = false),
 });
 
 function resetDialog() {

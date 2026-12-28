@@ -5,11 +5,6 @@ import gameConfig from '../../../config/game.config.js';
 import type { Database } from '../../../database/types.js';
 import { tmName } from '../../inventory/mechanics/tm.js';
 import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
-import {
-  displayFrontSprite,
-  displayName,
-  displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
 import { boostFailureChance } from '../../pokemon/mechanics/boost-stones.js';
 import { unmetEvolutionRequirement } from '../../pokemon/mechanics/evolution.js';
 import { experienceProgress } from '../../pokemon/mechanics/experience.js';
@@ -47,13 +42,8 @@ export class BoxGetService {
 
     if (!record) throw new NotFoundException('Pokémon not found.');
 
-    const { species, gender, isShiny } = record;
-
     return {
       ...record,
-      name: displayName(species.name, isShiny),
-      frontSprite: displayFrontSprite(species.sprites, gender, isShiny),
-      portrait: displayPortrait(species.portraits, isShiny),
       experience: experienceProgress(record, this.game.pokemon),
       stats: describeStats(record, this.game.pokemon),
       knownMoves: this.listKnownMoves(record),
@@ -135,10 +125,8 @@ export class BoxGetService {
 
     return record.species.evolutions
       .toSorted((a, b) => a.into.name.localeCompare(b.into.name))
-      .map(({ into, ...evolution }) => ({
+      .map((evolution) => ({
         ...evolution,
-        name: displayName(into.name, record.isShiny),
-        portrait: displayPortrait(into.portraits, record.isShiny),
         isAllowed:
           unmetEvolutionRequirement(record, evolution, ownedItemIds) === null,
       }));

@@ -30,11 +30,16 @@ describe('Box Pokémon (e2e)', () => {
       .get(`/box/${id}`)
       .set('Cookie', signedIn.cookie);
 
-  const post = (path: string, body: object) =>
+  const send = (method: 'post' | 'put', path: string, body: object) =>
     request(app!.getHttpServer())
-      .post(`/box/${path}`)
+      [method](`/box/${path}`)
       .set('Cookie', signedIn.cookie)
       .send(body);
+
+  const post = (path: string, body: object) => send('post', path, body);
+
+  const setMove = (id: string, slot: number, moveId: string) =>
+    send('put', `${id}/active-moves/${slot}`, { moveId });
 
   const release = (id: string) =>
     request(app!.getHttpServer())
@@ -76,22 +81,14 @@ describe('Box Pokémon (e2e)', () => {
     await app?.close();
   });
 
-  const actions = () => {
-    const uuid = crypto.randomUUID();
-
-    return [
-      ['active-moves', { moveId: data.moveId('Alpha'), slot: 1 }],
-      ['active-moves/order', { moveIds: [data.moveId('Alpha')] }],
-      ['teach-tm', { moveId: data.moveId('Alpha') }],
-      ['boost', { maxStones: 1 }],
-      ['evolve', { speciesEvolutionId: data.evolutionIds.byLevel }],
-      ['lock', { isLocked: true }],
-    ].map(([path, body]) => ({
-      path: path as string,
-      body: body as object,
-      uuid,
-    }));
-  };
+  const actions = (): ['post' | 'put', string, object][] => [
+    ['put', 'active-moves/1', { moveId: data.moveId('Alpha') }],
+    ['post', 'active-moves/order', { moveIds: [data.moveId('Alpha')] }],
+    ['post', 'teach-tm', { moveId: data.moveId('Alpha') }],
+    ['post', 'boost', { maxStones: 1 }],
+    ['post', 'evolve', { speciesEvolutionId: data.evolutionIds.byLevel }],
+    ['post', 'lock', { isLocked: true }],
+  ];
 
   it('requires a session', async () => {
     const id = crypto.randomUUID();
@@ -100,9 +97,9 @@ describe('Box Pokémon (e2e)', () => {
     await request(server).get(`/box/${id}`).expect(HttpStatus.UNAUTHORIZED);
     await request(server).delete(`/box/${id}`).expect(HttpStatus.UNAUTHORIZED);
 
-    for (const { path, body } of actions()) {
+    for (const [method, path, body] of actions()) {
       await request(server)
-        .post(`/box/${id}/${path}`)
+        [method](`/box/${id}/${path}`)
         .send(body)
         .expect(HttpStatus.UNAUTHORIZED);
     }
@@ -115,8 +112,10 @@ describe('Box Pokémon (e2e)', () => {
     await get('nope').expect(HttpStatus.NOT_FOUND);
     await release(others).expect(HttpStatus.NOT_FOUND);
 
-    for (const { path, body } of actions()) {
-      await post(`${others}/${path}`, body).expect(HttpStatus.NOT_FOUND);
+    for (const [method, path, body] of actions()) {
+      await send(method, `${others}/${path}`, body).expect(
+        HttpStatus.NOT_FOUND,
+      );
     }
 
     expect(await find(others)).toMatchObject({ isLocked: false });
@@ -125,8 +124,10 @@ describe('Box Pokémon (e2e)', () => {
   it('refuses to change a Pokémon on trade hold', async () => {
     const id = await add({ isOnTradeHold: true, level: 50 }, { Alpha: 1 });
 
-    for (const { path, body } of actions().filter((a) => a.path !== 'lock')) {
-      const response = await post(`${id}/${path}`, body);
+    for (const [method, path, body] of actions()) {
+      if (path === 'lock') continue;
+
+      const response = await send(method, `${id}/${path}`, body);
 
       expect(response.status).toBe(HttpStatus.CONFLICT);
       expect(response.body.message).toContain('is on trade hold');
@@ -136,7 +137,6 @@ describe('Box Pokémon (e2e)', () => {
   });
 
   it.each([
-    ['active-moves', { slot: 5 }],
     ['active-moves/order', { moveIds: [] }],
     ['teach-tm', {}],
     ['boost', { maxStones: 0 }],
@@ -252,21 +252,24 @@ describe('Box Pokémon (e2e)', () => {
     ] as const)('puts %s in slot %i', async (name, slot, expected) => {
       const id = await add({}, known);
 
-      await post(`${id}/active-moves`, {
-        moveId: data.moveId(name),
-        slot,
-      }).expect(HttpStatus.NO_CONTENT);
+      await setMove(id, slot, data.moveId(name)).expect(HttpStatus.NO_CONTENT);
 
       expect(await data.movesOf(id)).toEqual(expected);
+    });
+
+    it('refuses an invalid move, or a slot that does not exist', async () => {
+      const id = await add({}, known);
+
+      await setMove(id, 1, 'nope').expect(HttpStatus.UNPROCESSABLE_ENTITY);
+      await setMove(id, 5, data.moveId('Alpha')).expect(HttpStatus.NOT_FOUND);
     });
 
     it('refuses a move it does not know', async () => {
       const id = await add({}, known);
 
-      const { body } = await post(`${id}/active-moves`, {
-        moveId: data.moveId('Echo'),
-        slot: 1,
-      }).expect(HttpStatus.CONFLICT);
+      const { body } = await setMove(id, 1, data.moveId('Echo')).expect(
+        HttpStatus.CONFLICT,
+      );
 
       expect(body.message).toBe("Viewmon doesn't know this move.");
     });

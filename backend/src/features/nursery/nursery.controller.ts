@@ -17,6 +17,9 @@ import {
   catchPokemonInputSchema,
   type CatchPokemonInput,
 } from './schemas/catch-pokemon-input.schema.js';
+import { purchaseIncubatorResponseSchema } from './schemas/purchase-incubator-response.schema.js';
+import { hatchEggResponseSchema } from './schemas/hatch-egg-response.schema.js';
+import { catchPokemonResponseSchema } from './schemas/catch-pokemon-response.schema.js';
 import { getNurseryResponseSchema } from './schemas/get-nursery-response.schema.js';
 import { NurseryCatchPokemonService } from './services/nursery-catch-pokemon.service.js';
 import { NurseryGetService } from './services/nursery-get.service.js';
@@ -43,6 +46,8 @@ export class NurseryController {
 
   @Post('incubators/:index/purchase')
   @HttpCode(HttpStatus.OK)
+  @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: purchaseIncubatorResponseSchema })
   purchaseIncubator(
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,
@@ -64,6 +69,8 @@ export class NurseryController {
 
   @Post('incubators/:index/hatch-egg')
   @HttpCode(HttpStatus.OK)
+  @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: hatchEggResponseSchema })
   hatchEgg(
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,
@@ -73,6 +80,8 @@ export class NurseryController {
 
   @Post('incubators/:index/catch-pokemon')
   @HttpCode(HttpStatus.OK)
+  @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: catchPokemonResponseSchema })
   catchPokemon(
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,

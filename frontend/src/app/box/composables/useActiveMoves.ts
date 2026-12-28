@@ -1,5 +1,5 @@
 import { computed, reactive, ref, watch } from 'vue';
-import { apiPost } from '@/shared/lib/api';
+import { apiPost, apiPut } from '@/shared/lib/api';
 import type { KnownMove, PokemonDetails } from '../types/pokemon-details';
 import { useReloadPokemon } from './usePokemonDetails';
 
@@ -29,11 +29,8 @@ export function useActiveMoves(pokemon: () => PokemonDetails) {
     slots.value.flatMap(({ move }) => (move ? [move.id] : [])),
   );
 
-  /** One at a time and in order; when one fails, those after it are dropped. */
-  async function save(path: string, data: object) {
-    const currentSave = lastSave.then(() =>
-      apiPost(`/box/${pokemon().id}/${path}`, data),
-    );
+  async function save(send: () => Promise<unknown>) {
+    const currentSave = lastSave.then(send);
 
     lastSave = currentSave;
 
@@ -58,7 +55,9 @@ export function useActiveMoves(pokemon: () => PokemonDetails) {
       return move.slot === slot ? { ...move, slot: previousSlot } : move;
     });
 
-    void save('active-moves', { moveId, slot });
+    void save(() =>
+      apiPut(`/box/${pokemon().id}/active-moves/${slot}`, { moveId }),
+    );
   }
 
   function reorderActiveMove(moveId: string, toIndex: number) {
@@ -72,7 +71,9 @@ export function useActiveMoves(pokemon: () => PokemonDetails) {
         : { ...move, slot: moveIds.indexOf(move.id) + 1 },
     );
 
-    void save('active-moves/order', { moveIds });
+    void save(() =>
+      apiPost(`/box/${pokemon().id}/active-moves/order`, { moveIds }),
+    );
   }
 
   return reactive({

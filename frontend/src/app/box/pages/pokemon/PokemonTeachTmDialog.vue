@@ -117,7 +117,6 @@
 <script setup lang="ts">
 import { IconDisc, IconSearch } from '@tabler/icons-vue';
 import { computed, ref } from 'vue';
-import { toast } from 'vue-sonner';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
 import AppButton from '@/shared/components/form/AppButton.vue';
 import AppChoiceCard from '@/shared/components/form/AppChoiceCard.vue';
@@ -140,9 +139,8 @@ import {
   InputGroupInput,
 } from '@/shared/components/ui/input-group';
 import { RadioGroup } from '@/shared/components/ui/radio-group';
-import { apiPost } from '@/shared/lib/api';
 import type { PokemonType } from '@/shared/lib/labels';
-import { usePokemonAction } from '../../composables/usePokemonAction';
+import { useTeachTm } from '../../composables/useTeachTm';
 import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
 import { toPresentTypeOptions } from '../../lib/type-options';
 import type { OwnedTm, PokemonDetails } from '../../types/pokemon-details';
@@ -173,16 +171,8 @@ const visibleTms = computed(() => {
   );
 });
 
-const teach = usePokemonAction({
-  send: ({ id }: OwnedTm) =>
-    apiPost<void>(`/box/${props.pokemon.id}/teach-tm`, { moveId: id }),
-  onSuccess: (_, { name }) => {
-    isOpen.value = false;
-
-    toast.success('Move learned', {
-      description: `${props.pokemon.name} learned ${name}.`,
-    });
-  },
+const teach = useTeachTm(() => props.pokemon, {
+  onSuccess: () => (isOpen.value = false),
 });
 
 function describeTm({ isKnown, isLevelTooLow, power, quantity }: OwnedTm) {

@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNotNull } from 'drizzle-orm';
+import { haveSameIds } from '../../../common/utils/have-same-ids.js';
 import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
@@ -27,7 +28,7 @@ export class BoxReorderActiveMovesService {
 
       const activeMoveIds = await this.emptySlots(tx, pokemonId);
 
-      if (!this.haveSameIds(moveIds, activeMoveIds)) {
+      if (!haveSameIds(moveIds, activeMoveIds)) {
         throw new ActiveMovesMismatchException();
       }
 
@@ -58,12 +59,5 @@ export class BoxReorderActiveMovesService {
       .returning({ moveId: pokemonMoves.moveId });
 
     return emptied.map(({ moveId }) => moveId);
-  }
-
-  private haveSameIds(moveIds: string[], activeMoveIds: string[]) {
-    return (
-      moveIds.length === activeMoveIds.length &&
-      activeMoveIds.every((id) => moveIds.includes(id))
-    );
   }
 }

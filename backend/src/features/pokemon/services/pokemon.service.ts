@@ -119,6 +119,13 @@ export class PokemonService {
     return owned;
   }
 
+  listKnownMoves(tx: Transaction, pokemonId: string) {
+    return tx
+      .select({ moveId: pokemonMoves.moveId, slot: pokemonMoves.slot })
+      .from(pokemonMoves)
+      .where(eq(pokemonMoves.pokemonId, pokemonId));
+  }
+
   async lockOwner(tx: Transaction, ownerId: string) {
     const [owner] = await tx
       .select({ id: users.id })

@@ -5,11 +5,12 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/party/pokemon/01900000-0000-7000-8000-000000000000/swap"
+  url: "{{baseUrl}}/party/pokemon/swap"
   body:
     type: json
     data: |-
       {
+        "joiningPokemonId": "",
         "leavingPokemonId": ""
       }
   auth: inherit

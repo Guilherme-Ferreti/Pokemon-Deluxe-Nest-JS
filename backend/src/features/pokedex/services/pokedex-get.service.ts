@@ -21,7 +21,7 @@ export class PokedexGetService {
     const record = await this.findSpecies(slug);
 
     if (!record) {
-      throw new NotFoundException();
+      throw new NotFoundException('Species not found.');
     }
 
     const [previousSpecies, nextSpecies, global, currentUser] =

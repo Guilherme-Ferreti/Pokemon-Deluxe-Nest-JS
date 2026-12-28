@@ -5,7 +5,11 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/nursery/incubators/6/place-egg"
+  url: "{{baseUrl}}/nursery/incubators/:incubatorIndex/place-egg"
+  params:
+    - name: incubatorIndex
+      value: "6"
+      type: path
   auth: inherit
 
 settings:

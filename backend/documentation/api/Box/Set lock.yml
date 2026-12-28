@@ -5,7 +5,11 @@ info:
 
 http:
   method: POST
-  url: "{{baseUrl}}/box/01900000-0000-7000-8000-000000000000/lock"
+  url: "{{baseUrl}}/box/:pokemonId/lock"
+  params:
+    - name: pokemonId
+      value: 01a2bce5-e564-78c7-b938-dd8e1dc32c5d
+      type: path
   body:
     type: json
     data: |-

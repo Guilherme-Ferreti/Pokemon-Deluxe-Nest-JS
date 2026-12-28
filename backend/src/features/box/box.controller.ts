@@ -7,6 +7,7 @@ import {
   HttpStatus,
   Param,
   Post,
+  Put,
   Query,
   SerializeOptions,
   StandardSchemaSerializerInterceptor,
@@ -21,6 +22,7 @@ import {
   type ListBoxQuery,
 } from './schemas/list-box-query.schema.js';
 import { listBoxResponseSchema } from './schemas/list-box-response.schema.js';
+import { ActiveMoveSlotPipe } from './pipes/active-move-slot.pipe.js';
 import {
   evolveInputSchema,
   type EvolveInput,
@@ -45,6 +47,7 @@ import {
   useBoostStonesInputSchema,
   type UseBoostStonesInput,
 } from './schemas/use-boost-stones-input.schema.js';
+import { useBoostStonesResponseSchema } from './schemas/use-boost-stones-response.schema.js';
 import { BoxEvolveService } from './services/box-evolve.service.js';
 import { BoxGetService } from './services/box-get.service.js';
 import { BoxListService } from './services/box-list.service.js';
@@ -89,14 +92,20 @@ export class BoxController {
     return this.boxGetService.getPokemon(user.id, pokemonId);
   }
 
-  @Post(':pokemonId/active-moves')
+  @Put(':pokemonId/active-moves/:slot')
   @HttpCode(HttpStatus.NO_CONTENT)
   async setActiveMove(
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('slot', ActiveMoveSlotPipe) slot: number,
     @Body({ schema: setActiveMoveInputSchema }) input: SetActiveMoveInput,
   ) {
-    await this.boxSetActiveMoveService.setActiveMove(user.id, pokemonId, input);
+    await this.boxSetActiveMoveService.setActiveMove(
+      user.id,
+      pokemonId,
+      slot,
+      input.moveId,
+    );
   }
 
   @Post(':pokemonId/active-moves/order')
@@ -126,6 +135,8 @@ export class BoxController {
 
   @Post(':pokemonId/boost')
   @HttpCode(HttpStatus.OK)
+  @UseInterceptors(StandardSchemaSerializerInterceptor)
+  @SerializeOptions({ schema: useBoostStonesResponseSchema })
   useBoostStones(
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', pokemonIdPipe) pokemonId: string,
