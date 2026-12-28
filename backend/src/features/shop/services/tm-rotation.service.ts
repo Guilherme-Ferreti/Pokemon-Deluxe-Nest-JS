@@ -23,7 +23,14 @@ export class TmRotationService {
       (await this.findMoveIds(today)) ?? (await this.createRotation(today));
 
     return this.db
-      .select()
+      .select({
+        id: moves.id,
+        slug: moves.slug,
+        name: moves.name,
+        type: moves.type,
+        power: moves.power,
+        tmCode: moves.tmCode,
+      })
       .from(moves)
       .where(inArray(moves.id, moveIds))
       .orderBy(asc(moves.tmCode));

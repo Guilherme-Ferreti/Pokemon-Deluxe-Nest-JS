@@ -16,6 +16,13 @@ type Item = {
   description: string;
 };
 
+const ITEM_COLUMNS = {
+  slug: true,
+  name: true,
+  sprite: true,
+  description: true,
+} as const;
+
 @Injectable()
 export class InventoryGetService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
@@ -44,10 +51,18 @@ export class InventoryGetService {
       where: { userId, quantity: { gt: 0 } },
       columns: { id: true, quantity: true },
       with: {
-        pokeball: true,
-        evolutionItem: true,
-        tm: true,
-        specialItem: true,
+        pokeball: { columns: ITEM_COLUMNS },
+        evolutionItem: { columns: ITEM_COLUMNS },
+        tm: {
+          columns: {
+            slug: true,
+            name: true,
+            type: true,
+            power: true,
+            tmCode: true,
+          },
+        },
+        specialItem: { columns: { ...ITEM_COLUMNS, category: true } },
       },
     });
   }

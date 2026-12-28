@@ -14,8 +14,17 @@ export class PartyGetService {
 
   async getParty(userId: string) {
     const members = await this.db.query.pokemon.findMany({
+      columns: {
+        id: true,
+        gender: true,
+        isShiny: true,
+        level: true,
+        boost: true,
+      },
+      with: {
+        species: { columns: { name: true, types: true, portraits: true } },
+      },
       where: { userId, inParty: true },
-      with: { species: true },
       orderBy: { partyPosition: 'asc' },
     });
 

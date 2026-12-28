@@ -43,7 +43,7 @@ describe('PokedexGetService', () => {
       const sprites = { frontDefault: 'front.png' };
       const portraits = { regular: 'regular.png', shiny: null };
 
-      // One value per column in table order, then one per relation.
+      // One value per selected column, in order, then one per relation.
       query.mockResolvedValueOnce({
         rows: [
           [
@@ -59,13 +59,8 @@ describe('PokedexGetService', () => {
             portraits,
             ['mythical'],
             '1',
-            45,
             '-1',
-            false,
-            1,
-            null,
-            null,
-            '2026-01-01 00:00:00+00',
+            45,
             null,
             [],
             [],

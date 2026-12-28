@@ -45,41 +45,61 @@ export class PokedexGetService {
 
   private findSpecies(slug: string) {
     return this.db.query.species.findFirst({
-      where: {
-        slug,
+      columns: {
+        id: true,
+        slug: true,
+        name: true,
+        types: true,
+        pokedexNumber: true,
+        pokedexOrder: true,
+        genus: true,
+        textEntry: true,
+        sprites: true,
+        portraits: true,
+        traits: true,
+        generation: true,
+        genderRate: true,
+        catchRate: true,
+        wildMinLevel: true,
       },
+      where: { slug },
       with: {
         evolutions: {
+          columns: { minLevel: true, gender: true },
           orderBy: (evolution) =>
             sql`(select ${species.pokedexOrder} from ${species} where ${species.id} = ${evolution.intoSpeciesId})`,
           with: {
             into: {
-              columns: {
-                id: true,
-                name: true,
-                slug: true,
-                portraits: true,
-              },
+              columns: { name: true, slug: true, portraits: true },
             },
-            evolutionItem: true,
+            evolutionItem: { columns: { name: true, sprite: true } },
           },
         },
         previousEvolutions: {
+          columns: { minLevel: true, gender: true },
           orderBy: (evolution) =>
             sql`(select ${species.pokedexOrder} from ${species} where ${species.id} = ${evolution.fromSpeciesId})`,
           with: {
             from: {
-              columns: {
-                id: true,
-                name: true,
-                slug: true,
-                portraits: true,
-              },
+              columns: { name: true, slug: true, portraits: true },
             },
-            evolutionItem: true,
+            evolutionItem: { columns: { name: true, sprite: true } },
           },
         },
         baseMoves: {
+          columns: {
+            id: true,
+            name: true,
+            type: true,
+            category: true,
+            power: true,
+            accuracy: true,
+            ailment: true,
+            ailmentChance: true,
+            flinchChance: true,
+            isZMove: true,
+            isDynamaxMove: true,
+          },
           orderBy: { name: 'asc' },
         },
       },
