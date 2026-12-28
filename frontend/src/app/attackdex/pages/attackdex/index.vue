@@ -13,21 +13,13 @@
     <AppSection>
       <Card class="gap-4 p-4">
         <MovesSearchForm />
-        <AppEmptyState
+        <AppErrorState
           v-if="moves.hasFailed"
           title="We couldn't load the Attackdex"
-          description="Please try again in a moment."
           data-test="moves-table__error-state"
           :icon="IconXMark"
-        >
-          <Button
-            type="button"
-            variant="outline"
-            @click="moves.reload"
-          >
-            Try again
-          </Button>
-        </AppEmptyState>
+          @retry="moves.reload"
+        />
         <AppSkeletonGroup
           v-else-if="!moves.list"
           class="flex flex-col gap-3"
@@ -66,11 +58,11 @@
 <script setup lang="ts">
 import { IconXMark } from '@tabler/icons-vue';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
 import AppPagination from '@/shared/components/list/AppPagination.vue';
-import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import AuthenticatedLayout from '@/shared/layouts/AuthenticatedLayout.vue';

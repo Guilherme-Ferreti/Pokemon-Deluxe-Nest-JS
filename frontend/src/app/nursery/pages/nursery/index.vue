@@ -19,21 +19,13 @@
         @caught="nursery.reload"
         @egg-due="nursery.checkForReadyEggs"
       />
-      <AppEmptyState
+      <AppErrorState
         v-else-if="nursery.hasFailed"
         title="We couldn't load your incubators"
-        description="Please try again in a moment."
         data-test="incubators-grid__error-state"
         :icon="IconXMark"
-      >
-        <Button
-          type="button"
-          variant="outline"
-          @click="nursery.reload"
-        >
-          Try again
-        </Button>
-      </AppEmptyState>
+        @retry="nursery.reload"
+      />
       <AppSkeletonGroup
         v-else
         class="grid grid-cols-[repeat(auto-fill,minmax(13rem,1fr))] gap-4"
@@ -51,12 +43,11 @@
 
 <script setup lang="ts">
 import { IconXMark } from '@tabler/icons-vue';
-import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSectionHeading from '@/shared/components/content/AppSectionHeading.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
-import { Button } from '@/shared/components/ui/button';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import AuthenticatedLayout from '@/shared/layouts/AuthenticatedLayout.vue';
 import { useNursery } from '../../composables/useNursery';

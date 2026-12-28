@@ -15,21 +15,13 @@
     <AppSection>
       <Card class="gap-4 p-4">
         <SpeciesSearchForm />
-        <AppEmptyState
+        <AppErrorState
           v-if="species.hasFailed"
           title="We couldn't load the Pokédex"
-          description="Please try again in a moment."
           data-test="species-table__error-state"
           :icon="IconXMark"
-        >
-          <Button
-            type="button"
-            variant="outline"
-            @click="species.reload"
-          >
-            Try again
-          </Button>
-        </AppEmptyState>
+          @retry="species.reload"
+        />
         <AppSkeletonGroup
           v-else-if="!species.list"
           class="flex flex-col gap-3"
@@ -68,13 +60,13 @@
 <script setup lang="ts">
 import { IconXMark } from '@tabler/icons-vue';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import InBoxIcon from '@/shared/components/game/InBoxIcon.vue';
 import NotInBoxIcon from '@/shared/components/game/NotInBoxIcon.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
 import AppPagination from '@/shared/components/list/AppPagination.vue';
-import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import AuthenticatedLayout from '@/shared/layouts/AuthenticatedLayout.vue';

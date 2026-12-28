@@ -14,21 +14,13 @@
         <RouterLink :to="{ name: 'pokedex' }">Back to the Pokédex</RouterLink>
       </Button>
     </AppEmptyState>
-    <AppEmptyState
+    <AppErrorState
       v-else-if="species.hasFailed"
       title="We couldn't load this Pokémon"
-      description="Please try again in a moment."
       data-test="species__error-state"
       :icon="IconPokeball"
-    >
-      <Button
-        type="button"
-        variant="outline"
-        @click="species.reload"
-      >
-        Try again
-      </Button>
-    </AppEmptyState>
+      @retry="species.reload"
+    />
     <template v-else-if="species.data">
       <AppSection
         class="flex-wrap items-center justify-center @3xl/main-content:flex-row @3xl/main-content:justify-between"
@@ -91,6 +83,7 @@ import { IconPokeball } from '@tabler/icons-vue';
 import { computed, watch } from 'vue';
 import { RouterLink } from 'vue-router';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import { Button } from '@/shared/components/ui/button';

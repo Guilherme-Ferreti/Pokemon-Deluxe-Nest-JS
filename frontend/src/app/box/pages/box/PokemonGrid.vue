@@ -1,19 +1,11 @@
 <template>
-  <AppEmptyState
+  <AppErrorState
     v-if="box.hasFailed"
     title="We couldn't load your box"
-    description="Please try again in a moment."
     data-test="pokemon-grid__error-state"
     :icon="IconPokeball"
-  >
-    <Button
-      type="button"
-      variant="outline"
-      @click="box.reload"
-    >
-      Try again
-    </Button>
-  </AppEmptyState>
+    @retry="box.reload"
+  />
   <AppSkeletonGroup
     v-else-if="!box.list"
     class="grid grid-cols-[repeat(auto-fill,minmax(16.25rem,1fr))] gap-4"
@@ -56,9 +48,9 @@
 <script setup lang="ts">
 import { IconPokeball } from '@tabler/icons-vue';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
+import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
 import AppPagination from '@/shared/components/list/AppPagination.vue';
-import { Button } from '@/shared/components/ui/button';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { useBoxPokemon } from '../../composables/useBoxPokemon';
 import PokemonCard from './PokemonCard.vue';
