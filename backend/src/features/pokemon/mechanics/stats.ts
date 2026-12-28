@@ -22,40 +22,65 @@ function baseStats(level: number, { stats, maxLevel }: PokemonConfig) {
   };
 }
 
-/** Each stat with the parts that make it up: level, boost and shine. */
-export function describeStats(
+/** The exact stats, to be used in calculations. */
+export function calculateStats(
   { level, boost, isShiny }: PokemonStrength,
   config: PokemonConfig,
 ) {
   const base = baseStats(level, config);
   const multiplier = boostMultiplier(boost);
+  const {
+    shinyHpMultiplier,
+    shinyDamageDoneMultiplier,
+    shinyDamageTakenMultiplier,
+  } = config.stats;
+
+  return {
+    hp: Math.round(base.hp * multiplier * (isShiny ? shinyHpMultiplier : 1)),
+    attack:
+      base.attack * multiplier * (isShiny ? shinyDamageDoneMultiplier : 1),
+    damageTaken:
+      (base.damageTaken / multiplier) *
+      (isShiny ? shinyDamageTakenMultiplier : 1),
+  };
+}
+
+/** Each stat, rounded, with the parts that make it up: level, boost and shine. */
+export function describeStats(pokemon: PokemonStrength, config: PokemonConfig) {
+  const stats = calculateStats(pokemon, config);
+  const base = baseStats(pokemon.level, config);
+  const multiplier = boostMultiplier(pokemon.boost);
 
   const describe = (
+    value: number,
     baseValue: number,
     boostPart: number,
     shinyPart: number,
     round: (value: number) => number,
   ) => ({
-    value: round(baseValue * boostPart * (isShiny ? shinyPart : 1)),
+    value: round(value),
     base: round(baseValue),
     boostMultiplier: roundToCents(boostPart),
-    shinyMultiplier: isShiny ? shinyPart : null,
+    shinyMultiplier: pokemon.isShiny ? shinyPart : null,
   });
 
   return {
     hp: describe(
+      stats.hp,
       base.hp,
       multiplier,
       config.stats.shinyHpMultiplier,
       Math.round,
     ),
     attack: describe(
+      stats.attack,
       base.attack,
       multiplier,
       config.stats.shinyDamageDoneMultiplier,
       roundToCents,
     ),
     damageTaken: describe(
+      stats.damageTaken,
       base.damageTaken,
       1 / multiplier,
       config.stats.shinyDamageTakenMultiplier,

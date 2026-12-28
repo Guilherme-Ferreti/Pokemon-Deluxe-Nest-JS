@@ -1,0 +1,369 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "74687542-eb16-4721-83a2-860765a0ac2a",
+  "prevIds": [
+    "222cf2bb-ad9b-45ab-98d9-2242fea83f3f"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "battle_status"
+      ],
+      "writes": [
+        "s|enum|public.battle_status",
+        "n|enum|public.battle_status",
+        "e|enum|public.battle_status",
+        "n|type|public.battle_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "battle_type"
+      ],
+      "writes": [
+        "s|enum|public.battle_type",
+        "n|enum|public.battle_type",
+        "e|enum|public.battle_type",
+        "n|type|public.battle_type"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "battles"
+      ],
+      "writes": [
+        "s|tbl|public.battles",
+        "n|tbl|public.battles",
+        "e|tbl|public.battles",
+        "n|rel|public.battles",
+        "n|type|public.battles",
+        "n|rel|public.battles_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.battle_type",
+        "n|enum|public.battle_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "battles",
+        "battles_user_id_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.battles_user_id_status_idx",
+        "n|idx|public.battles_user_id_status_idx",
+        "e|idx|public.battles_user_id_status_idx",
+        "n|rel|public.battles_user_id_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.battles",
+        "n|sch|public",
+        "n|col|public.battles.user_id",
+        "n|col|public.battles.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "battles",
+        "battles_user_id_ongoing_unique"
+      ],
+      "writes": [
+        "s|idx|public.battles_user_id_ongoing_unique",
+        "n|idx|public.battles_user_id_ongoing_unique",
+        "e|idx|public.battles_user_id_ongoing_unique",
+        "n|rel|public.battles_user_id_ongoing_unique"
+      ],
+      "reads": [
+        "n|tbl|public.battles",
+        "n|sch|public",
+        "n|col|public.battles.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "battles"
+      ],
+      "writes": [
+        "s|fk|public.battles.battles_user_id_users_id_fkey",
+        "n|fk|public.battles.battles_user_id_users_id_fkey",
+        "e|fk|public.battles.battles_user_id_users_id_fkey",
+        "n|con|public.battles.battles_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.battles",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.battles.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "battles",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "battle_status",
+        "values": [
+          "ongoing",
+          "won",
+          "lost",
+          "forfeited",
+          "caught"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "battle_type",
+        "values": [
+          "wild",
+          "trainer",
+          "gym",
+          "elite-four",
+          "battle-tower"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "type",
+        "type": "battle_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "status",
+        "type": "battle_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'ongoing'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "state",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "battles_user_id_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "battles_user_id_ongoing_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'ongoing'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "battles_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "battles",
+        "name": "battles_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    }
+  ]
+}
