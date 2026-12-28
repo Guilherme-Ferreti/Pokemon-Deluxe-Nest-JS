@@ -28,6 +28,7 @@ type SeedSpecies = Pick<Species, 'id' | 'genderRate'>;
 const BATCH_SIZE = 1000;
 const PARTY_SIZE = 5;
 const SHINY_PERCENTAGE = 10;
+const TM_COUNT = 10;
 const PURCHASED_INCUBATOR_INDEXES = [1, 2, 3, 4, 5, 6];
 const MINUTE_IN_MS = 60 * 1000;
 const HOUR_IN_MS = 60 * MINUTE_IN_MS;
@@ -195,13 +196,13 @@ async function addItemsToInventory(db: SeedDatabase, userId: string) {
   const evolution = await db
     .select({ id: evolutionItems.id })
     .from(evolutionItems);
-  const [boostStone] = await db
-    .select({ id: specialItems.id })
-    .from(specialItems)
-    .where(eq(specialItems.slug, 'boost-stone'));
-
-  if (!boostStone)
-    throw new Error('Special item [boost-stone] does not exist.');
+  const tms = await db
+    .select({ id: moves.id })
+    .from(moves)
+    .orderBy(asc(moves.name))
+    .limit(TM_COUNT);
+  const boostStoneId = await getSpecialItemId(db, 'boost-stone');
+  const xpShareId = await getSpecialItemId(db, 'xp-share');
 
   const toRow = (
     itemType: InventoryItemType,
@@ -216,8 +217,21 @@ async function addItemsToInventory(db: SeedDatabase, userId: string) {
       ...evolution.map(({ id }) =>
         toRow(InventoryItemType.EvolutionItem, id, 2),
       ),
-      toRow(InventoryItemType.SpecialItem, boostStone.id, 1000),
+      ...tms.map(({ id }) => toRow(InventoryItemType.Tm, id, 1)),
+      toRow(InventoryItemType.SpecialItem, boostStoneId, 1000),
+      toRow(InventoryItemType.SpecialItem, xpShareId, 1),
     ]);
+}
+
+async function getSpecialItemId(db: SeedDatabase, slug: string) {
+  const [item] = await db
+    .select({ id: specialItems.id })
+    .from(specialItems)
+    .where(eq(specialItems.slug, slug));
+
+  if (!item) throw new Error(`Special item [${slug}] does not exist.`);
+
+  return item.id;
 }
 
 const rollShiny = () => randomInt(100) < SHINY_PERCENTAGE;

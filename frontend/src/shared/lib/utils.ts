@@ -6,10 +6,14 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-const moneyFormatter = new Intl.NumberFormat('en-US');
+const numberFormatter = new Intl.NumberFormat('en-US');
+
+export function formatNumber(value: number): string {
+  return numberFormatter.format(value);
+}
 
 export function formatMoney(amount: number): string {
-  return `₽ ${moneyFormatter.format(amount)}`;
+  return `₽ ${formatNumber(amount)}`;
 }
 
 export function nameInitials(name: string): string {

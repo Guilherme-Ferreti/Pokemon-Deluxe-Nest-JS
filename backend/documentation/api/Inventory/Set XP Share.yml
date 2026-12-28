@@ -1,0 +1,22 @@
+info:
+  name: Set XP Share
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/inventory/xp-share"
+  body:
+    type: json
+    data: |-
+      {
+        "isEnabled": true
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

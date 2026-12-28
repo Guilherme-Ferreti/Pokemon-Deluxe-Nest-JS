@@ -1,0 +1,78 @@
+import { Injectable } from '@nestjs/common';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { SpecialItemCategory } from '../../../common/types/special-item-category.enum.js';
+import type { Database } from '../../../database/types.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { toTmItem } from '../mechanics/tm.js';
+
+type OwnedStack = Awaited<
+  ReturnType<InventoryGetService['listOwnedStacks']>
+>[number];
+
+type Item = {
+  slug: string;
+  name: string;
+  sprite: string | null;
+  description: string;
+};
+
+@Injectable()
+export class InventoryGetService {
+  constructor(@InjectDrizzle() private readonly db: Database) {}
+
+  async getInventory(user: AuthUser) {
+    const stacks = await this.listOwnedStacks(user.id);
+
+    return {
+      pokeballs: this.listItems(stacks, ({ pokeball }) => pokeball),
+      evolutionItems: this.listItems(
+        stacks,
+        ({ evolutionItem }) => evolutionItem,
+      ),
+      tms: this.listItems(stacks, ({ tm }) => tm && toTmItem(tm)),
+      boostStones: this.listSpecialItems(
+        stacks,
+        SpecialItemCategory.BoostStone,
+      ),
+      keyItems: this.listSpecialItems(stacks, SpecialItemCategory.KeyItem),
+      isXpShareEnabled: user.isXpShareEnabled,
+    };
+  }
+
+  private listOwnedStacks(userId: string) {
+    return this.db.query.inventoryItems.findMany({
+      where: { userId, quantity: { gt: 0 } },
+      columns: { id: true, quantity: true },
+      with: {
+        pokeball: true,
+        evolutionItem: true,
+        tm: true,
+        specialItem: true,
+      },
+    });
+  }
+
+  private listSpecialItems(
+    stacks: OwnedStack[],
+    category: SpecialItemCategory,
+  ) {
+    return this.listItems(stacks, ({ specialItem }) =>
+      specialItem?.category === category ? specialItem : null,
+    );
+  }
+
+  private listItems(
+    stacks: OwnedStack[],
+    getItem: (stack: OwnedStack) => Item | null,
+  ) {
+    return stacks
+      .flatMap((stack) => {
+        const item = getItem(stack);
+
+        return item
+          ? [{ ...item, id: stack.id, quantity: stack.quantity }]
+          : [];
+      })
+      .toSorted((a, b) => a.name.localeCompare(b.name));
+  }
+}

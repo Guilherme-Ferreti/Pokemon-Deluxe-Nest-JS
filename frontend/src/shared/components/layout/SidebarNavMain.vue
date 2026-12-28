@@ -174,6 +174,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Inventory',
+    to: { name: 'inventory' },
     icon: IconBackpack,
   },
   {

@@ -6,6 +6,7 @@ import { envSchema } from './config/env.schema.js';
 import gameConfig from './config/game.config.js';
 import { AttackdexModule } from './features/attackdex/attackdex.module.js';
 import { BoxModule } from './features/box/box.module.js';
+import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
@@ -49,6 +50,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     PokedexModule,
     BoxModule,
     NurseryModule,
+    InventoryModule,
     AuthModule,
   ],
   providers: [

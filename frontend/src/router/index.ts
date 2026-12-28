@@ -52,6 +52,12 @@ const router = createRouter({
       meta: { title: 'Nursery', authOnly: true },
     },
     {
+      path: '/inventory',
+      name: 'inventory',
+      component: () => import('@/app/inventory/pages/inventory/index.vue'),
+      meta: { title: 'Inventory', authOnly: true },
+    },
+    {
       path: '/pokedex',
       name: 'pokedex',
       component: () => import('@/app/pokedex/pages/pokedex/index.vue'),
