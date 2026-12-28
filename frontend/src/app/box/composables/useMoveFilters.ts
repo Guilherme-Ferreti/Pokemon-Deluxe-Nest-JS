@@ -1,6 +1,6 @@
 import { computed, reactive, ref } from 'vue';
 import type { PokemonType } from '@/shared/lib/labels';
-import { toPresentTypeOptions } from '../lib/type-options';
+import { toPresentTypeOptions } from '@/shared/lib/type-options';
 import type { KnownMove } from '../types/pokemon-details';
 
 export type MoveSort = 'name' | 'power';
@@ -14,7 +14,9 @@ export function useMoveFilters(moves: () => KnownMove[]) {
   const sort = ref<MoveSort>('name');
   const type = ref<PokemonType | null>(null);
 
-  const typeOptions = computed(() => toPresentTypeOptions(moves()));
+  const typeOptions = computed(() =>
+    toPresentTypeOptions(moves().map(({ type }) => type)),
+  );
 
   const visibleMoves = computed(() =>
     moves()

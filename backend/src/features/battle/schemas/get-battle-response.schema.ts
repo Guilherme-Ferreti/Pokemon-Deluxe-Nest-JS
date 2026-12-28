@@ -83,6 +83,7 @@ const pokeballSchema = z
 export const getBattleResponseSchema = battleStateSchema
   .pick({
     turn: true,
+    area: true,
     isAwaitingSendOut: true,
     log: true,
     experienceGains: true,

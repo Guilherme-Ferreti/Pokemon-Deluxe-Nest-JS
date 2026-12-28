@@ -1,0 +1,347 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "b42f147b-aab2-4a97-baa5-50d0c9e65194",
+  "prevIds": [
+    "74687542-eb16-4721-83a2-860765a0ac2a"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "area"
+      ],
+      "writes": [
+        "s|enum|public.area",
+        "n|enum|public.area",
+        "e|enum|public.area",
+        "n|type|public.area"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "encounters"
+      ],
+      "writes": [
+        "s|tbl|public.encounters",
+        "n|tbl|public.encounters",
+        "e|tbl|public.encounters",
+        "n|rel|public.encounters",
+        "n|type|public.encounters",
+        "n|rel|public.encounters_pkey",
+        "n|rel|public.encounters_user_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.area",
+        "n|enum|public.pokemon_gender"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "encounters"
+      ],
+      "writes": [
+        "s|fk|public.encounters.encounters_user_id_users_id_fkey",
+        "n|fk|public.encounters.encounters_user_id_users_id_fkey",
+        "e|fk|public.encounters.encounters_user_id_users_id_fkey",
+        "n|con|public.encounters.encounters_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.encounters.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "encounters"
+      ],
+      "writes": [
+        "s|fk|public.encounters.encounters_species_id_species_id_fkey",
+        "n|fk|public.encounters.encounters_species_id_species_id_fkey",
+        "e|fk|public.encounters.encounters_species_id_species_id_fkey",
+        "n|con|public.encounters.encounters_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.encounters.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "encounters",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "area",
+        "values": [
+          "meadow",
+          "forest",
+          "coast",
+          "volcano",
+          "power-plant",
+          "cave",
+          "snowy-peak",
+          "haunted-tower",
+          "ancient-ruins"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "area",
+        "type": "area",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "species_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "level",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "gender",
+        "type": "pokemon_gender",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "is_shiny",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_species_id_species_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "species_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "species",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_user_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_level_range",
+        "value": "\"level\" between 1 and 100",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

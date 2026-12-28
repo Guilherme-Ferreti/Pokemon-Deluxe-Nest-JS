@@ -1,4 +1,9 @@
-import type { Ailment, PokemonGender, PokemonType } from '@/shared/lib/labels';
+import type {
+  Ailment,
+  Area,
+  PokemonGender,
+  PokemonType,
+} from '@/shared/lib/labels';
 
 export type BattleStatus = 'ongoing' | 'won' | 'lost' | 'forfeited' | 'caught';
 
@@ -71,6 +76,7 @@ export type BattleExperienceGain = {
 export type Battle = {
   status: BattleStatus;
   turn: number;
+  area: Area | null;
   isAwaitingSendOut: boolean;
   log: BattleLogTurn[];
   team: BattleTeamMember[];

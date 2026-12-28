@@ -140,9 +140,9 @@ import {
 } from '@/shared/components/ui/input-group';
 import { RadioGroup } from '@/shared/components/ui/radio-group';
 import type { PokemonType } from '@/shared/lib/labels';
+import { toPresentTypeOptions } from '@/shared/lib/type-options';
 import { useTeachTm } from '../../composables/useTeachTm';
 import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
-import { toPresentTypeOptions } from '../../lib/type-options';
 import type { OwnedTm, PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 
@@ -159,7 +159,9 @@ const selectedTm = computed(() =>
   props.pokemon.tms.find(({ id }) => id === selectedTmId.value),
 );
 
-const typeOptions = computed(() => toPresentTypeOptions(props.pokemon.tms));
+const typeOptions = computed(() =>
+  toPresentTypeOptions(props.pokemon.tms.map(({ type }) => type)),
+);
 
 const visibleTms = computed(() => {
   const searchTerm = search.value.trim().toLowerCase();

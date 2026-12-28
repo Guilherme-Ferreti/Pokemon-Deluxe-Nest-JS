@@ -70,6 +70,18 @@ export const ailmentLabels = {
   unknown: 'Unknown',
 };
 
+export const areaLabels = {
+  meadow: 'Meadow',
+  forest: 'Forest',
+  coast: 'Coast',
+  volcano: 'Volcano',
+  'power-plant': 'Power Plant',
+  cave: 'Cave',
+  'snowy-peak': 'Snowy Peak',
+  'haunted-tower': 'Haunted Tower',
+  'ancient-ruins': 'Ancient Ruins',
+};
+
 export const sortDirectionLabels = {
   asc: 'Ascending',
   desc: 'Descending',
@@ -81,6 +93,7 @@ export type Generation = `${keyof typeof generationLabels}`;
 export type Region = keyof typeof regionLabels;
 export type PokemonGender = keyof typeof pokemonGenderLabels;
 export type Ailment = keyof typeof ailmentLabels;
+export type Area = keyof typeof areaLabels;
 export type SortDirection = keyof typeof sortDirectionLabels;
 
 export function toOptions<T extends string>(

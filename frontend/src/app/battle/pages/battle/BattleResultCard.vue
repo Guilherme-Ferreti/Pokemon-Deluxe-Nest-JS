@@ -46,8 +46,11 @@
         or caught.
       </p>
     </CardContent>
-    <CardFooter class="justify-end">
-      <Button as-child>
+    <CardFooter class="flex-wrap justify-end gap-2">
+      <Button
+        as-child
+        :variant="battle.area ? 'outline' : 'default'"
+      >
         <RouterLink
           v-if="battle.caughtPokemon"
           data-test="battle-result-card__view-pokemon-link"
@@ -65,6 +68,15 @@
           Back to Dashboard
         </RouterLink>
       </Button>
+      <AppButton
+        v-if="battle.area"
+        type="button"
+        data-test="battle-result-card__keep-exploring-button"
+        :loading="keepExploring.isExploring"
+        @click="keepExploring.explore(battle.area)"
+      >
+        Keep exploring
+      </AppButton>
     </CardFooter>
   </Card>
 </template>
@@ -72,6 +84,8 @@
 <script setup lang="ts">
 import { computed, useId } from 'vue';
 import { RouterLink } from 'vue-router';
+import { useKeepExploring } from '@/app/exploration/composables/useKeepExploring';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import { Button } from '@/shared/components/ui/button';
 import {
   Card,
@@ -90,6 +104,8 @@ const props = defineProps<{
   battle: Battle;
   status: EndedStatus;
 }>();
+
+const keepExploring = useKeepExploring();
 
 const experienceTitleId = useId();
 

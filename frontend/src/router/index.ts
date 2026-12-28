@@ -40,6 +40,18 @@ const router = createRouter({
       meta: { title: 'Dashboard', authOnly: true },
     },
     {
+      path: '/explore',
+      name: 'explore',
+      component: () => import('@/app/exploration/pages/explore/index.vue'),
+      meta: { title: 'Explore', authOnly: true },
+    },
+    {
+      path: '/explore/:area',
+      name: 'explore-area',
+      component: () => import('@/app/exploration/pages/area/index.vue'),
+      meta: { title: 'Explore', authOnly: true },
+    },
+    {
       path: '/party',
       name: 'party',
       component: () => import('@/app/party/pages/party/index.vue'),

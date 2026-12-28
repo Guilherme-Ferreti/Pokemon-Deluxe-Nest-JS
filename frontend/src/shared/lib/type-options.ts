@@ -4,9 +4,9 @@ import {
   type PokemonType,
 } from '@/shared/lib/labels';
 
-/** The types that at least one of the moves has. */
-export function toPresentTypeOptions(moves: { type: PokemonType }[]) {
-  const presentTypes = new Set(moves.map(({ type }) => type));
+/** An option for each type that is in the list. */
+export function toPresentTypeOptions(types: PokemonType[]) {
+  const presentTypes = new Set(types);
 
   return toOptions(pokemonTypeLabels).filter(({ value }) =>
     presentTypes.has(value),

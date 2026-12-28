@@ -22,6 +22,7 @@ import { tradeOfferItems } from './schemas/trade-offer-items.schema.js';
 import { trainers } from './schemas/trainers.schema.js';
 import { trainerVictories } from './schemas/trainer-victories.schema.js';
 import { battles } from './schemas/battles.schema.js';
+import { encounters } from './schemas/encounters.schema.js';
 
 export const relations = defineRelations(
   {
@@ -46,6 +47,7 @@ export const relations = defineRelations(
     trainers,
     trainerVictories,
     battles,
+    encounters,
   },
   (r) => ({
     species: {
@@ -194,6 +196,18 @@ export const relations = defineRelations(
       }),
       species: r.one.species({
         from: r.incubations.speciesId,
+        to: r.species.id,
+        optional: false,
+      }),
+    },
+    encounters: {
+      user: r.one.users({
+        from: r.encounters.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      species: r.one.species({
+        from: r.encounters.speciesId,
         to: r.species.id,
         optional: false,
       }),

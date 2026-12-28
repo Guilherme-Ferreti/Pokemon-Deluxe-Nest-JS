@@ -124,6 +124,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Explore',
+    to: { name: 'explore' },
     icon: IconTrees,
   },
   {
