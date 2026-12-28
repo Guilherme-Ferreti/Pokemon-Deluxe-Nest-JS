@@ -6,7 +6,7 @@
         size="icon-xs"
         aria-label="Fewer"
         data-test="quantity-input__fewer-button"
-        :disabled="disabled || quantity <= 1"
+        :disabled="disabled || quantity <= min"
         @click="quantity--"
       >
         <IconMinus />
@@ -15,8 +15,8 @@
     <InputGroupInput
       type="number"
       class="[appearance:textfield] text-center [&::-webkit-inner-spin-button]:appearance-none"
-      min="1"
       data-test="quantity-input__input"
+      :min="min"
       :max="max"
       :aria-label="label"
       :disabled="disabled"
@@ -49,11 +49,15 @@ import {
   InputGroupInput,
 } from '@/shared/components/ui/input-group';
 
-const props = defineProps<{
-  label: string;
-  max: number;
-  disabled?: boolean;
-}>();
+const props = withDefaults(
+  defineProps<{
+    label: string;
+    min?: number;
+    max: number;
+    disabled?: boolean;
+  }>(),
+  { min: 1 },
+);
 
 const quantity = defineModel<number>({ required: true });
 
@@ -66,7 +70,10 @@ function handleInput(value: string | number) {
 }
 
 function toQuantity(value: string) {
-  return Math.min(props.max, Math.max(1, Math.floor(Number(value)) || 1));
+  return Math.min(
+    props.max,
+    Math.max(props.min, Math.floor(Number(value)) || props.min),
+  );
 }
 
 function showQuantity() {

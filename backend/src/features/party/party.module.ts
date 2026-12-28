@@ -21,5 +21,6 @@ import { PartyService } from './services/party.service.js';
     PartyRemovePokemonService,
     PartySwapPokemonService,
   ],
+  exports: [PartyService],
 })
 export class PartyModule {}

@@ -1,0 +1,116 @@
+<template>
+  <Dialog v-model:open="isOpen">
+    <DialogContent
+      class="flex max-h-[85dvh] flex-col gap-4"
+      data-test="pokemon-swap-move-dialog"
+    >
+      <DialogHeader>
+        <DialogTitle>
+          {{
+            currentMove
+              ? `Replace ${currentMove.name}`
+              : `Fill slot ${slotNumber}`
+          }}
+        </DialogTitle>
+        <DialogDescription>
+          Pick a known move for slot {{ slotNumber }}. A move already in another
+          slot swaps places.
+        </DialogDescription>
+      </DialogHeader>
+      <PokemonMoveFilters
+        v-if="candidates.length > 0"
+        v-model:sort="filters.sort"
+        v-model:type="filters.type"
+        test-id-block="pokemon-swap-move-dialog"
+        :type-options="filters.typeOptions"
+      />
+      <ul
+        class="-mx-1 flex min-h-0 flex-1 scrollbar-thin flex-col gap-1 overflow-y-auto px-1 py-1"
+        data-test="pokemon-swap-move-dialog__move-list"
+      >
+        <li
+          v-for="move in filters.visibleMoves"
+          :key="move.id"
+        >
+          <button
+            type="button"
+            class="flex w-full items-center justify-between gap-2 rounded-lg border p-2 text-left transition-colors hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+            :data-test="`pokemon-swap-move-dialog__move-${move.id}-button`"
+            @click="$emit('pick', move.id)"
+          >
+            <span class="flex min-w-0 flex-col gap-0.5">
+              <MoveNameLabel
+                class="text-sm font-medium"
+                :name="move.name"
+                :is-z-move="move.isZMove"
+                :is-dynamax-move="move.isDynamaxMove"
+              />
+              <PokemonMoveMeta :move="move" />
+            </span>
+            <Badge
+              v-if="move.slot !== null"
+              variant="secondary"
+            >
+              In slot {{ move.slot }}
+            </Badge>
+          </button>
+        </li>
+      </ul>
+      <DialogFooter>
+        <DialogClose as-child>
+          <Button
+            type="button"
+            variant="ghost"
+          >
+            Cancel
+          </Button>
+        </DialogClose>
+      </DialogFooter>
+    </DialogContent>
+  </Dialog>
+</template>
+
+<script setup lang="ts">
+import { computed, watch } from 'vue';
+import MoveNameLabel from '@/shared/components/game/MoveNameLabel.vue';
+import { Badge } from '@/shared/components/ui/badge';
+import { Button } from '@/shared/components/ui/button';
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from '@/shared/components/ui/dialog';
+import { useMoveFilters } from '../../composables/useMoveFilters';
+import type { KnownMove } from '../../types/pokemon-details';
+import PokemonMoveFilters from './PokemonMoveFilters.vue';
+import PokemonMoveMeta from './PokemonMoveMeta.vue';
+
+const props = defineProps<{
+  slotNumber: number;
+  knownMoves: KnownMove[];
+}>();
+
+defineEmits<{
+  pick: [moveId: string];
+}>();
+
+const isOpen = defineModel<boolean>('open', { required: true });
+
+const currentMove = computed(() =>
+  props.knownMoves.find(({ slot }) => slot === props.slotNumber),
+);
+
+const candidates = computed(() =>
+  props.knownMoves.filter(({ slot }) => slot !== props.slotNumber),
+);
+
+const filters = useMoveFilters(() => candidates.value);
+
+watch(isOpen, (open) => {
+  if (open) filters.reset();
+});
+</script>

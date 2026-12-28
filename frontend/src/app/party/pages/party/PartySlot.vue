@@ -1,6 +1,6 @@
 <template>
   <li
-    class="relative flex flex-col items-center gap-2 rounded-lg border bg-card p-3 pt-8 text-center transition-colors duration-200 motion-reduce:transition-none"
+    class="relative flex flex-col items-center gap-2 rounded-lg border bg-card p-3 pt-8 text-center transition-colors duration-200 hover:border-primary/50 motion-reduce:transition-none"
     :class="[
       isDragOver && 'border-primary ring-1 ring-primary',
       isDragged && 'opacity-50',
@@ -38,18 +38,23 @@
       :url="member.portrait"
       :name="member.name"
     />
-    <PokemonDisplayName
-      class="text-sm font-medium text-foreground"
-      :name="member.name"
-      :gender="member.gender"
-      :data-test="`party-${position}-slot__name`"
-    />
+    <RouterLink
+      class="text-sm font-medium text-foreground after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:ring-3 focus-visible:after:ring-ring/50"
+      draggable="false"
+      :to="{ name: 'box-pokemon', params: { pokemonId: member.id } }"
+      :data-test="`party-${position}-slot__link`"
+    >
+      <PokemonDisplayName
+        :name="member.name"
+        :gender="member.gender"
+      />
+    </RouterLink>
     <PartyMemberLevel :member="member" />
     <PokemonTypeBadges
       class="mt-auto justify-center"
       :types="member.types"
     />
-    <span class="mt-auto flex gap-1">
+    <span class="relative z-10 mt-auto flex gap-1">
       <Button
         type="button"
         variant="ghost"

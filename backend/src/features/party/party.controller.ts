@@ -6,7 +6,6 @@ import {
   HttpCode,
   HttpStatus,
   Param,
-  ParseUUIDPipe,
   Post,
   SerializeOptions,
   StandardSchemaSerializerInterceptor,
@@ -14,6 +13,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
+import { pokemonIdPipe } from '../pokemon/pipes/pokemon-id.pipe.js';
 import { getPartyResponseSchema } from './schemas/get-party-response.schema.js';
 import {
   reorderPartyInputSchema,
@@ -28,10 +28,6 @@ import { PartyGetService } from './services/party-get.service.js';
 import { PartyRemovePokemonService } from './services/party-remove-pokemon.service.js';
 import { PartyReorderService } from './services/party-reorder.service.js';
 import { PartySwapPokemonService } from './services/party-swap-pokemon.service.js';
-
-const pokemonIdPipe = new ParseUUIDPipe({
-  errorHttpStatusCode: HttpStatus.NOT_FOUND,
-});
 
 @Controller('party')
 export class PartyController {

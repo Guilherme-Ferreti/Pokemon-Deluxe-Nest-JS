@@ -1,0 +1,22 @@
+info:
+  name: Evolve
+  type: http
+  seq: 7
+
+http:
+  method: POST
+  url: "{{baseUrl}}/box/01900000-0000-7000-8000-000000000000/evolve"
+  body:
+    type: json
+    data: |-
+      {
+        "speciesEvolutionId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

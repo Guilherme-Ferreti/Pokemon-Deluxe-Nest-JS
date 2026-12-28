@@ -1,0 +1,22 @@
+info:
+  name: Reorder active moves
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/box/01900000-0000-7000-8000-000000000000/active-moves/order"
+  body:
+    type: json
+    data: |-
+      {
+        "moveIds": []
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

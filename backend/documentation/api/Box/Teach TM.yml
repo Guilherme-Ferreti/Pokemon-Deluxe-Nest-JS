@@ -1,0 +1,22 @@
+info:
+  name: Teach TM
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/box/01900000-0000-7000-8000-000000000000/teach-tm"
+  body:
+    type: json
+    data: |-
+      {
+        "moveId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

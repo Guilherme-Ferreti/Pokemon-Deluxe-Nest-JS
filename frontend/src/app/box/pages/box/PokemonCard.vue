@@ -49,12 +49,16 @@
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DropdownMenuItem
-                disabled
-                :data-test="`pokemon-${pokemon.id}-card__view-pokemon-link`"
-              >
-                <IconEye />
-                View
+              <DropdownMenuItem as-child>
+                <AppNavLink
+                  title="View"
+                  :to="{
+                    name: 'box-pokemon',
+                    params: { pokemonId: pokemon.id },
+                  }"
+                  :icon="IconEye"
+                  :data-test="`pokemon-${pokemon.id}-card__view-pokemon-link`"
+                />
               </DropdownMenuItem>
               <DropdownMenuItem as-child>
                 <AppNavLink

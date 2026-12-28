@@ -1,0 +1,42 @@
+import { Injectable } from '@nestjs/common';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { eq } from 'drizzle-orm';
+import { pokemon } from '../../../database/schemas/pokemon.schema.js';
+import type { Database } from '../../../database/types.js';
+import { PartyCannotBeEmptyException } from '../../party/exceptions/party-cannot-be-empty.exception.js';
+import { PartyService } from '../../party/services/party.service.js';
+import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { PokemonLockedException } from '../exceptions/pokemon-locked.exception.js';
+
+@Injectable()
+export class BoxReleaseService {
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    private readonly pokemonService: PokemonService,
+    private readonly partyService: PartyService,
+  ) {}
+
+  async release(userId: string, pokemonId: string) {
+    await this.db.transaction(async (tx) => {
+      const memberIds = await this.partyService.lockMemberIds(tx, userId);
+      const { name, isLocked, partyPosition } =
+        await this.pokemonService.lockPokemonNotOnTradeHold(
+          tx,
+          userId,
+          pokemonId,
+        );
+
+      if (isLocked) throw new PokemonLockedException(name);
+
+      if (partyPosition !== null && memberIds.length <= 1) {
+        throw new PartyCannotBeEmptyException();
+      }
+
+      await tx.delete(pokemon).where(eq(pokemon.id, pokemonId));
+
+      if (partyPosition !== null) {
+        await this.partyService.closeGap(tx, userId, partyPosition);
+      }
+    });
+  }
+}

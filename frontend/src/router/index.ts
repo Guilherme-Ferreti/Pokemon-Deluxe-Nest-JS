@@ -52,6 +52,12 @@ const router = createRouter({
       meta: { title: 'Your Box', authOnly: true },
     },
     {
+      path: '/box/:pokemonId',
+      name: 'box-pokemon',
+      component: () => import('@/app/box/pages/pokemon/index.vue'),
+      meta: { title: 'Your Box', authOnly: true },
+    },
+    {
       path: '/nursery',
       name: 'nursery',
       component: () => import('@/app/nursery/pages/nursery/index.vue'),

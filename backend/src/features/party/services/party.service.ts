@@ -1,10 +1,7 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { and, asc, eq } from 'drizzle-orm';
+import { Injectable } from '@nestjs/common';
+import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
 import type { Transaction } from '../../../database/types.js';
-import { PokemonOnTradeHoldException } from '../../pokemon/exceptions/pokemon-on-trade-hold.exception.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { PokemonAlreadyInPartyException } from '../exceptions/pokemon-already-in-party.exception.js';
 import { PokemonNotInPartyException } from '../exceptions/pokemon-not-in-party.exception.js';
@@ -27,11 +24,11 @@ export class PartyService {
   }
 
   async getJoiningPokemon(tx: Transaction, userId: string, pokemonId: string) {
-    const joining = await this.getPokemon(tx, userId, pokemonId);
-
-    if (joining.isOnTradeHold) {
-      throw new PokemonOnTradeHoldException(joining.name);
-    }
+    const joining = await this.pokemonService.lockPokemonNotOnTradeHold(
+      tx,
+      userId,
+      pokemonId,
+    );
 
     if (joining.partyPosition !== null) {
       throw new PokemonAlreadyInPartyException(joining.name);
@@ -41,7 +38,7 @@ export class PartyService {
   }
 
   async getLeavingPokemon(tx: Transaction, userId: string, pokemonId: string) {
-    const { id, name, partyPosition } = await this.getPokemon(
+    const { id, name, partyPosition } = await this.pokemonService.lockPokemon(
       tx,
       userId,
       pokemonId,
@@ -63,21 +60,12 @@ export class PartyService {
       .where(eq(pokemon.id, pokemonId));
   }
 
-  private async getPokemon(tx: Transaction, userId: string, pokemonId: string) {
-    const [owned] = await tx
-      .select({
-        id: pokemon.id,
-        speciesName: species.name,
-        isShiny: pokemon.isShiny,
-        isOnTradeHold: pokemon.isOnTradeHold,
-        partyPosition: pokemon.partyPosition,
-      })
-      .from(pokemon)
-      .innerJoin(species, eq(species.id, pokemon.speciesId))
-      .where(and(eq(pokemon.id, pokemonId), eq(pokemon.userId, userId)));
-
-    if (!owned) throw new NotFoundException('Pokémon not found.');
-
-    return { ...owned, name: displayName(owned.speciesName, owned.isShiny) };
+  async closeGap(tx: Transaction, userId: string, position: number) {
+    await tx
+      .update(pokemon)
+      .set({ partyPosition: sql`${pokemon.partyPosition} - 1` })
+      .where(
+        and(eq(pokemon.userId, userId), gt(pokemon.partyPosition, position)),
+      );
   }
 }
