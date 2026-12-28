@@ -71,6 +71,27 @@ export class TradingService {
     return { listing, offer };
   }
 
+  async lockPlayers(
+    tx: Transaction,
+    { id, userId }: Pick<TradeListing, 'id' | 'userId'>,
+  ) {
+    const offerers = await tx
+      .select({ userId: tradeOffers.userId })
+      .from(tradeOffers)
+      .where(
+        and(
+          eq(tradeOffers.listingId, id),
+          eq(tradeOffers.status, OfferStatus.Pending),
+        ),
+      );
+
+    const playerIds = [userId, ...offerers.map((offerer) => offerer.userId)];
+
+    for (const playerId of playerIds.toSorted()) {
+      await this.pokemonService.lockOwner(tx, playerId);
+    }
+  }
+
   ensureOfferIsPending({ status }: { status: OfferStatus }) {
     if (status !== OfferStatus.Pending) throw new OfferNotPendingException();
   }

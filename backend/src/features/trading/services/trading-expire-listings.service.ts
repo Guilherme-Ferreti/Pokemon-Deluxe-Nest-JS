@@ -43,11 +43,13 @@ export class TradingExpireListingsService {
 
   private async expireListing(listingId: string) {
     await this.db.transaction(async (tx) => {
-      const { status, userId, pokemonId, fee } =
-        await this.tradingService.lockListing(tx, listingId);
+      const listing = await this.tradingService.lockListing(tx, listingId);
+      const { status, userId, pokemonId, fee } = listing;
 
       // Another instance of the app may have expired it meanwhile.
       if (status !== ListingStatus.Open) return;
+
+      await this.tradingService.lockPlayers(tx, listing);
 
       await tx
         .update(tradeListings)

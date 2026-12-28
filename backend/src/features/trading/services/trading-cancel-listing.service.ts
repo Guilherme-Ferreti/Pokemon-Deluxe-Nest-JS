@@ -23,6 +23,8 @@ export class TradingCancelListingService {
 
       this.tradingService.ensureListingIsOpen(listing);
 
+      await this.tradingService.lockPlayers(tx, listing);
+
       await tx
         .update(tradeListings)
         .set({ status: ListingStatus.Cancelled })

@@ -13,7 +13,6 @@ import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import { users } from '../../../database/schemas/users.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { TradeBoxFullException } from '../exceptions/trade-box-full.exception.js';
 import { TradingService } from './trading.service.js';
 
@@ -29,7 +28,6 @@ export class TradingAcceptOfferService {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly tradingService: TradingService,
-    private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
   ) {}
 
@@ -50,7 +48,7 @@ export class TradingAcceptOfferService {
       const players = { sellerId, offererId: offer.userId };
       const offeredIds = await this.listOfferedPokemonIds(tx, offerId);
 
-      await this.lockPlayers(tx, players);
+      await this.tradingService.lockPlayers(tx, listing);
       await this.ensureBoxesHaveRoom(tx, players, offeredIds.length);
 
       await this.givePokemon(tx, [listing.pokemonId], offer.userId);
@@ -68,12 +66,6 @@ export class TradingAcceptOfferService {
       .where(eq(tradeOfferPokemon.offerId, offerId));
 
     return offered.map(({ id }) => id);
-  }
-
-  private async lockPlayers(tx: Transaction, { sellerId, offererId }: Players) {
-    for (const playerId of [sellerId, offererId].toSorted()) {
-      await this.pokemonService.lockOwner(tx, playerId);
-    }
   }
 
   private async ensureBoxesHaveRoom(

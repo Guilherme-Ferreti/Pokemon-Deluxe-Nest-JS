@@ -731,6 +731,64 @@ describe('Trading (e2e)', () => {
       ).toEqual([HttpStatus.NO_CONTENT, HttpStatus.CONFLICT]);
     });
 
+    it('accepts at the same time two offers that return items to each seller', async () => {
+      const fourthPlayer = await addUser('Fourth Player');
+      const players = [seller, offerer, thirdPlayer, fourthPlayer];
+
+      try {
+        for (const { userId } of players) {
+          await db
+            .update(users)
+            .set({ money: 5000 })
+            .where(eq(users.id, userId));
+          await data.give(userId, data.items.boostStone, 100);
+        }
+
+        for (let round = 0; round < 8; round++) {
+          const trades = [
+            { owner: seller, buyer: thirdPlayer, declined: offerer },
+            { owner: offerer, buyer: fourthPlayer, declined: seller },
+          ];
+          const accepts: (() => Promise<{ status: number }>)[] = [];
+
+          for (const { owner, buyer, declined } of trades) {
+            const pokemonId = await data.addPokemon(owner.userId);
+            const listingId = await list(pokemonId, undefined, owner);
+            await offer(listingId, { items: [stones(1)] }, buyer);
+            await offer(listingId, { items: [stones(1)] }, declined);
+            const [{ id }] = await db
+              .select({ id: tradeOffers.id })
+              .from(tradeOffers)
+              .where(
+                and(
+                  eq(tradeOffers.listingId, listingId),
+                  eq(tradeOffers.userId, buyer.userId),
+                ),
+              );
+            accepts.push(async () =>
+              send(owner, 'post', `/offers/${id}/accept`),
+            );
+          }
+
+          const responses = await Promise.all(accepts.map((run) => run()));
+
+          expect(responses.map(({ status }) => status)).toEqual([
+            HttpStatus.NO_CONTENT,
+            HttpStatus.NO_CONTENT,
+          ]);
+        }
+
+        expect(await data.countItem(seller.userId, data.items.boostStone)).toBe(
+          108,
+        );
+        expect(
+          await data.countItem(offerer.userId, data.items.boostStone),
+        ).toBe(108);
+      } finally {
+        await db.delete(users).where(eq(users.id, fourthPlayer.userId));
+      }
+    });
+
     it('refuses an offer that no longer is pending', async () => {
       const { listingId } = await listNew();
       const { offerId } = await offerNew(listingId);
