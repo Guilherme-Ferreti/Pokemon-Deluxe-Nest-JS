@@ -1,0 +1,79 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { ConfigType } from '@nestjs/config';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { eq } from 'drizzle-orm';
+import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../config/game.config.js';
+import { evolutionItems } from '../../../database/schemas/evolutions-items.schema.js';
+import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
+import type { Database } from '../../../database/types.js';
+import { MoneyService } from '../../economy/services/money.service.js';
+import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { ItemNotForSaleException } from '../exceptions/item-not-for-sale.exception.js';
+import { TmNotForSaleTodayException } from '../exceptions/tm-not-for-sale-today.exception.js';
+import { tmPrice } from '../mechanics/tm-price.js';
+import type { BuyItemInput } from '../schemas/buy-item-input.schema.js';
+import { TmRotationService } from './tm-rotation.service.js';
+
+@Injectable()
+export class ShopBuyItemService {
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    @Inject(gameConfig.KEY)
+    private readonly game: ConfigType<typeof gameConfig>,
+    private readonly tmRotationService: TmRotationService,
+    private readonly moneyService: MoneyService,
+    private readonly inventoryService: InventoryService,
+  ) {}
+
+  async buyItem(userId: string, { itemType, itemId, quantity }: BuyItemInput) {
+    const price = await this.getPrice(itemType, itemId);
+
+    return this.db.transaction(async (tx) => {
+      const money = await this.moneyService.spend(tx, userId, price * quantity);
+
+      await this.inventoryService.addItem(tx, {
+        userId,
+        itemType,
+        itemId,
+        quantity,
+      });
+
+      return { money };
+    });
+  }
+
+  private getPrice(itemType: BuyItemInput['itemType'], itemId: string) {
+    switch (itemType) {
+      case InventoryItemType.Pokeball:
+        return this.getItemPrice(pokeballs, itemId);
+      case InventoryItemType.EvolutionItem:
+        return this.getItemPrice(evolutionItems, itemId);
+      case InventoryItemType.Tm:
+        return this.getTmPrice(itemId);
+    }
+  }
+
+  private async getItemPrice(
+    table: typeof pokeballs | typeof evolutionItems,
+    itemId: string,
+  ) {
+    const [item] = await this.db
+      .select({ price: table.price })
+      .from(table)
+      .where(eq(table.id, itemId));
+
+    if (!item?.price) throw new ItemNotForSaleException();
+
+    return item.price;
+  }
+
+  private async getTmPrice(moveId: string) {
+    const todaysTms = await this.tmRotationService.listTodaysTms();
+    const tm = todaysTms.find(({ id }) => id === moveId);
+
+    if (!tm) throw new TmNotForSaleTodayException();
+
+    return tmPrice(tm, this.game.shop.tmPrices);
+  }
+}

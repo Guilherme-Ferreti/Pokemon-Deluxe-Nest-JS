@@ -18,6 +18,7 @@
       <InventoryItemsGrid
         empty-title="No balls yet"
         empty-description="Buy them in the Shop or earn them from missions."
+        shop-tab="balls"
         :items="inventory.pokeballs"
         @select="$emit('select', $event)"
       />
@@ -26,6 +27,7 @@
       <InventoryItemsGrid
         empty-title="No evolution items yet"
         empty-description="Buy them in the Shop or earn them from missions."
+        shop-tab="evolution-items"
         :items="inventory.evolutionItems"
         @select="$emit('select', $event)"
       />
@@ -34,6 +36,7 @@
       <InventoryItemsGrid
         empty-title="No TMs yet"
         empty-description="Buy them in the Shop or earn them from missions."
+        shop-tab="tms"
         :items="inventory.tms"
         @select="$emit('select', $event)"
       />

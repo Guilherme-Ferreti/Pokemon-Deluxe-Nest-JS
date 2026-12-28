@@ -23,7 +23,7 @@
             class="text-sm tabular-nums"
           >
             You own
-            <span class="font-semibold">{{ formatNumber(item.quantity) }}</span>
+            <span class="font-semibold">{{ item.quantity }}</span>
           </p>
         </div>
       </DialogHeader>
@@ -55,7 +55,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/shared/components/ui/dialog';
-import { formatNumber } from '@/shared/lib/utils';
 import { isXpShare } from '../../lib/xp-share';
 import type { OwnedItem } from '../../types/inventory';
 

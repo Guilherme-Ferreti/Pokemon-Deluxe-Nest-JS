@@ -9,6 +9,7 @@ import { BoxModule } from './features/box/box.module.js';
 import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
+import { ShopModule } from './features/shop/shop.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { schemaValidationPipe } from './common/pipes/schema-validation.pipe.js';
@@ -51,6 +52,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     BoxModule,
     NurseryModule,
     InventoryModule,
+    ShopModule,
     AuthModule,
   ],
   providers: [

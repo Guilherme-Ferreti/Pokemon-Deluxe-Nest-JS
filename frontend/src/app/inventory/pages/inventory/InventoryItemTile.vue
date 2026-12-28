@@ -21,7 +21,7 @@
       variant="secondary"
       class="absolute top-2 right-2 tabular-nums"
     >
-      x{{ formatNumber(item.quantity) }}
+      x{{ item.quantity }}
     </Badge>
     <ItemSprite
       class="size-10"
@@ -35,7 +35,6 @@
 <script setup lang="ts">
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
 import { Badge } from '@/shared/components/ui/badge';
-import { formatNumber } from '@/shared/lib/utils';
 import { isXpShare } from '../../lib/xp-share';
 import type { OwnedItem } from '../../types/inventory';
 

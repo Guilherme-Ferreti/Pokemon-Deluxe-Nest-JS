@@ -12,6 +12,7 @@ import { sessions } from './schemas/sessions.schema.js';
 import { inventoryItems } from './schemas/inventory-items.schema.js';
 import { incubations } from './schemas/incubations.schema.js';
 import { specialItems } from './schemas/special-items.schema.js';
+import { tmRotations } from './schemas/tm-rotations.schema.js';
 
 export const relations = defineRelations(
   {
@@ -28,6 +29,7 @@ export const relations = defineRelations(
     inventoryItems,
     specialItems,
     incubations,
+    tmRotations,
   },
   (r) => ({
     species: {

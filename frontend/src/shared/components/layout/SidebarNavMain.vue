@@ -170,6 +170,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Shop',
+    to: { name: 'shop' },
     icon: IconBuildingStore,
   },
   {
