@@ -1,0 +1,22 @@
+info:
+  name: Reorder party
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/party/order"
+  body:
+    type: json
+    data: |-
+      {
+        "pokemonIds": []
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

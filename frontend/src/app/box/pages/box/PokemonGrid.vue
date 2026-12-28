@@ -28,13 +28,37 @@
         v-for="pokemon in box.list.data"
         :key="pokemon.id"
       >
-        <PokemonCard :pokemon="pokemon" />
+        <PokemonCard
+          :pokemon="pokemon"
+          :is-last-in-party="pokemon.inParty && party.hasOneMember"
+          :can-change-party="!!party.data && !party.isChanging"
+          :is-changing-party="
+            party.isChanging && party.selectedPokemon?.id === pokemon.id
+          "
+          @add-to-party="party.addPokemon(pokemon)"
+          @remove-from-party="party.askToRemovePokemon(pokemon)"
+        />
       </li>
     </ul>
     <AppPagination
       :list="box.list"
       :scroll-to-top="true"
     />
+    <template v-if="party.data && party.selectedPokemon">
+      <PartyRemoveDialog
+        v-model:open="party.isRemoveDialogOpen"
+        :pokemon-name="party.selectedPokemon.name"
+        :loading="party.isChanging"
+        @confirm="party.removePokemon(party.selectedPokemon)"
+      />
+      <PartySwapDialog
+        v-model:open="party.isSwapDialogOpen"
+        :pokemon-name="party.selectedPokemon.name"
+        :members="party.data.members"
+        :loading="party.isChanging"
+        @swap="party.swapPokemon(party.selectedPokemon, $event)"
+      />
+    </template>
   </template>
   <AppEmptyState
     v-else
@@ -47,6 +71,9 @@
 
 <script setup lang="ts">
 import { IconPokeball } from '@tabler/icons-vue';
+import PartyRemoveDialog from '@/app/party/components/PartyRemoveDialog.vue';
+import PartySwapDialog from '@/app/party/components/PartySwapDialog.vue';
+import { usePartyMembership } from '@/app/party/composables/usePartyMembership';
 import AppEmptyState from '@/shared/components/content/AppEmptyState.vue';
 import AppErrorState from '@/shared/components/content/AppErrorState.vue';
 import AppSkeletonGroup from '@/shared/components/content/AppSkeletonGroup.vue';
@@ -56,4 +83,5 @@ import { useBoxPokemon } from '../../composables/useBoxPokemon';
 import PokemonCard from './PokemonCard.vue';
 
 const box = useBoxPokemon();
+const party = usePartyMembership({ onChanged: box.reload });
 </script>

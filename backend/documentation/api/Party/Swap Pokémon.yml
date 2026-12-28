@@ -1,0 +1,22 @@
+info:
+  name: Swap Pokémon
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/party/pokemon/01900000-0000-7000-8000-000000000000/swap"
+  body:
+    type: json
+    data: |-
+      {
+        "leavingPokemonId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

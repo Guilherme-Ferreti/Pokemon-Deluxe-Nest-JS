@@ -129,3 +129,6 @@ export const apiPost = <T>(path: string, data: unknown) =>
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(data),
   });
+
+export const apiDelete = <T>(path: string) =>
+  apiRequest<T>(path, { method: 'DELETE' });

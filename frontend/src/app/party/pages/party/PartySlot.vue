@@ -1,0 +1,130 @@
+<template>
+  <li
+    class="relative flex flex-col items-center gap-2 rounded-lg border bg-card p-3 pt-8 text-center transition-colors duration-200 motion-reduce:transition-none"
+    :class="[
+      isDragOver && 'border-primary ring-1 ring-primary',
+      isDragged && 'opacity-50',
+    ]"
+    draggable="true"
+    :data-test="`party-${position}-slot`"
+    @dragstart="startDragging"
+    @dragend="stopDragging"
+    @dragover.prevent="isDragOver = true"
+    @dragleave="isDragOver = false"
+    @drop.prevent="dropOnSlot"
+  >
+    <Badge
+      variant="secondary"
+      class="absolute top-2 left-2 tabular-nums"
+      :aria-label="`Position ${position}`"
+    >
+      {{ position }}
+    </Badge>
+    <Badge
+      v-if="position === 1"
+      class="absolute top-2 right-2"
+      :data-test="`party-${position}-slot__leads-indicator`"
+    >
+      Leads
+    </Badge>
+    <IconGripVertical
+      v-else
+      class="absolute top-2.5 right-2 hidden size-4 cursor-grab text-muted-foreground @md/party:block"
+      aria-hidden="true"
+    />
+    <SpeciesPortrait
+      class="size-12"
+      draggable="false"
+      :url="member.portrait"
+      :name="member.name"
+    />
+    <PokemonDisplayName
+      class="text-sm font-medium text-foreground"
+      :name="member.name"
+      :gender="member.gender"
+      :data-test="`party-${position}-slot__name`"
+    />
+    <PartyMemberLevel :member="member" />
+    <PokemonTypeBadges
+      class="mt-auto justify-center"
+      :types="member.types"
+    />
+    <span class="mt-auto flex gap-1">
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        :aria-label="`Move ${member.name} earlier`"
+        :data-test="`party-${position}-slot__move-earlier-button`"
+        :disabled="position === 1"
+        @click="$emit('move-earlier')"
+      >
+        <IconArrowUp class="@md/party:hidden" />
+        <IconArrowLeft class="hidden @md/party:block" />
+      </Button>
+      <Button
+        type="button"
+        variant="ghost"
+        size="icon-sm"
+        :aria-label="`Move ${member.name} later`"
+        :data-test="`party-${position}-slot__move-later-button`"
+        :disabled="isLast"
+        @click="$emit('move-later')"
+      >
+        <IconArrowDown class="@md/party:hidden" />
+        <IconArrowRight class="hidden @md/party:block" />
+      </Button>
+    </span>
+  </li>
+</template>
+
+<script setup lang="ts">
+import {
+  IconArrowDown,
+  IconArrowLeft,
+  IconArrowRight,
+  IconArrowUp,
+  IconGripVertical,
+} from '@tabler/icons-vue';
+import { ref } from 'vue';
+import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
+import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
+import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
+import { Badge } from '@/shared/components/ui/badge';
+import { Button } from '@/shared/components/ui/button';
+import PartyMemberLevel from '../../components/PartyMemberLevel.vue';
+import type { PartyMember } from '../../types/party';
+
+const props = defineProps<{
+  member: PartyMember;
+  position: number;
+  isLast: boolean;
+}>();
+
+const emit = defineEmits<{
+  'move-earlier': [];
+  'move-later': [];
+  'drag-start': [];
+  'drag-end': [];
+  drop: [];
+}>();
+
+const isDragOver = ref(false);
+const isDragged = ref(false);
+
+function startDragging(event: DragEvent) {
+  event.dataTransfer?.setData('text/plain', props.member.id);
+  isDragged.value = true;
+  emit('drag-start');
+}
+
+function stopDragging() {
+  isDragged.value = false;
+  emit('drag-end');
+}
+
+function dropOnSlot() {
+  isDragOver.value = false;
+  emit('drop');
+}
+</script>

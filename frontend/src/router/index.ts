@@ -40,6 +40,12 @@ const router = createRouter({
       meta: { title: 'Dashboard', authOnly: true },
     },
     {
+      path: '/party',
+      name: 'party',
+      component: () => import('@/app/party/pages/party/index.vue'),
+      meta: { title: 'Your Party', authOnly: true },
+    },
+    {
       path: '/box',
       name: 'box',
       component: () => import('@/app/box/pages/box/index.vue'),

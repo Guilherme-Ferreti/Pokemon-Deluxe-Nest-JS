@@ -3,6 +3,7 @@ import { PokemonGender } from '../../../../../src/common/types/pokemon-gender.en
 import {
   displayFrontSprite,
   displayName,
+  displayPortrait,
 } from '../../../../../src/features/pokemon/mechanics/appearance.js';
 
 const { Female, Male, Genderless } = PokemonGender;
@@ -41,5 +42,20 @@ describe('displayFrontSprite', () => {
 
     expect(displayFrontSprite(shared, Female, false)).toBe('default.png');
     expect(displayFrontSprite(shared, Female, true)).toBe('shiny.png');
+  });
+});
+
+describe('displayPortrait', () => {
+  const portraits = { regular: 'regular.png', shiny: 'shiny.png' };
+
+  it('picks the shiny portrait of a shiny Pokémon', () => {
+    expect(displayPortrait(portraits, false)).toBe('regular.png');
+    expect(displayPortrait(portraits, true)).toBe('shiny.png');
+  });
+
+  it('uses the regular portrait when there is no shiny one', () => {
+    expect(displayPortrait({ ...portraits, shiny: null }, true)).toBe(
+      'regular.png',
+    );
   });
 });

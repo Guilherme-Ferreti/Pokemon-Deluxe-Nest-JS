@@ -74,7 +74,7 @@ export class PokemonService {
     }
   }
 
-  private async lockOwner(tx: Transaction, ownerId: string) {
+  async lockOwner(tx: Transaction, ownerId: string) {
     const [owner] = await tx
       .select({ id: users.id })
       .from(users)

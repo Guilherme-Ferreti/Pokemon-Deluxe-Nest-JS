@@ -1,4 +1,5 @@
 import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
+import type { SpeciesPortraits } from '../../../common/types/species-portraits.js';
 import type { SpeciesSprites } from '../../../common/types/species-sprites.js';
 
 export const displayName = (speciesName: string, isShiny: boolean) =>
@@ -17,3 +18,8 @@ export function displayFrontSprite(
 
   return (isFemale ? sprites.frontFemale : null) ?? sprites.frontDefault;
 }
+
+export const displayPortrait = (
+  portraits: SpeciesPortraits,
+  isShiny: boolean,
+) => (isShiny ? portraits.shiny : null) ?? portraits.regular;

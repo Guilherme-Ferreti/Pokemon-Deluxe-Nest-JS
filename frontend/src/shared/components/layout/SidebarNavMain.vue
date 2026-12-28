@@ -132,6 +132,7 @@ const items: NavItem[] = [
     subItems: [
       {
         title: 'Party',
+        to: { name: 'party' },
         icon: IconPokeball,
       },
       {

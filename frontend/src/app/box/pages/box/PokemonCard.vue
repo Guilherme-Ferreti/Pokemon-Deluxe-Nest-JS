@@ -42,8 +42,10 @@
                 class="text-ring"
                 :data-test="`pokemon-${pokemon.id}-card__open-dropdown-menu-button`"
                 :aria-label="`Actions for ${pokemon.name}`"
+                :aria-busy="isChangingParty"
               >
-                <IconDotsVertical />
+                <Spinner v-if="isChangingParty" />
+                <IconDotsVertical v-else />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
@@ -68,19 +70,37 @@
               <DropdownMenuSeparator />
               <DropdownMenuItem
                 v-if="pokemon.inParty"
-                disabled
+                :disabled="isLastInParty || !canChangeParty"
                 :data-test="`pokemon-${pokemon.id}-card__remove-from-party-button`"
+                @select="$emit('remove-from-party')"
               >
                 <IconCircleMinus />
-                Remove from party
+                <span class="flex flex-col">
+                  Remove from party
+                  <span
+                    v-if="isLastInParty"
+                    class="text-xs text-muted-foreground"
+                  >
+                    Your party needs at least one Pokémon
+                  </span>
+                </span>
               </DropdownMenuItem>
               <DropdownMenuItem
                 v-else
-                disabled
+                :disabled="pokemon.isOnTradeHold || !canChangeParty"
                 :data-test="`pokemon-${pokemon.id}-card__add-to-party-button`"
+                @select="$emit('add-to-party')"
               >
                 <IconCirclePlus />
-                Add to party
+                <span class="flex flex-col">
+                  Add to party
+                  <span
+                    v-if="pokemon.isOnTradeHold"
+                    class="text-xs text-muted-foreground"
+                  >
+                    On trade hold until the trade is over
+                  </span>
+                </span>
               </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
@@ -166,9 +186,18 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/shared/components/ui/dropdown-menu';
+import { Spinner } from '@/shared/components/ui/spinner';
 import type { BoxPokemon } from '../../types/box-pokemon';
 
 defineProps<{
   pokemon: BoxPokemon;
+  isLastInParty: boolean;
+  canChangeParty: boolean;
+  isChangingParty: boolean;
+}>();
+
+defineEmits<{
+  'add-to-party': [];
+  'remove-from-party': [];
 }>();
 </script>
