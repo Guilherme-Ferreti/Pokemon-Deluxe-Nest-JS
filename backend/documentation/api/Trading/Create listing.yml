@@ -1,0 +1,23 @@
+info:
+  name: Create listing
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/trading/listings"
+  body:
+    type: json
+    data: |-
+      {
+        "pokemonId": "",
+        "lookingFor": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

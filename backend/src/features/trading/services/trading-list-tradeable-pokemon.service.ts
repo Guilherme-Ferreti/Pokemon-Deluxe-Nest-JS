@@ -1,0 +1,56 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { ConfigType } from '@nestjs/config';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { and, eq } from 'drizzle-orm';
+import gameConfig from '../../../config/game.config.js';
+import { pokemon } from '../../../database/schemas/pokemon.schema.js';
+import type { Database } from '../../../database/types.js';
+
+@Injectable()
+export class TradingListTradeablePokemonService {
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    @Inject(gameConfig.KEY)
+    private readonly game: ConfigType<typeof gameConfig>,
+  ) {}
+
+  /** Those that can't be traded now are listed too, with what prevents it. */
+  async listTradeablePokemon(userId: string, search?: string) {
+    const [candidates, partySize] = await Promise.all([
+      this.findCandidates(userId, search),
+      this.db.$count(
+        pokemon,
+        and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
+      ),
+    ]);
+
+    return candidates.map(({ inParty, ...candidate }) => ({
+      ...candidate,
+      isLastInParty: inParty && partySize <= 1,
+    }));
+  }
+
+  private findCandidates(userId: string, search?: string) {
+    return this.db.query.pokemon.findMany({
+      columns: {
+        id: true,
+        gender: true,
+        isShiny: true,
+        level: true,
+        boost: true,
+        isLocked: true,
+        isOnTradeHold: true,
+        inParty: true,
+      },
+      with: {
+        species: { columns: { name: true, types: true, portraits: true } },
+      },
+      where: {
+        userId,
+        ...(search && { species: { name: { ilike: `%${search}%` } } }),
+      },
+      orderBy: { partyPosition: 'asc', level: 'desc', id: 'asc' },
+      limit: this.game.trading.candidatePickerSize,
+    });
+  }
+}

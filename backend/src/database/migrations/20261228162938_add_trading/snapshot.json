@@ -1,0 +1,1398 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "bc4ca15d-6cee-4773-a267-c5953a82f9d6",
+  "prevIds": [
+    "701e6076-845c-428b-b593-93bbec9d04bb"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "listing_status"
+      ],
+      "writes": [
+        "s|enum|public.listing_status",
+        "n|enum|public.listing_status",
+        "e|enum|public.listing_status",
+        "n|type|public.listing_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "offer_status"
+      ],
+      "writes": [
+        "s|enum|public.offer_status",
+        "n|enum|public.offer_status",
+        "e|enum|public.offer_status",
+        "n|type|public.offer_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_listings"
+      ],
+      "writes": [
+        "s|tbl|public.trade_listings",
+        "n|tbl|public.trade_listings",
+        "e|tbl|public.trade_listings",
+        "n|rel|public.trade_listings",
+        "n|type|public.trade_listings",
+        "n|rel|public.trade_listings_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.listing_status"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offer_items"
+      ],
+      "writes": [
+        "s|tbl|public.trade_offer_items",
+        "n|tbl|public.trade_offer_items",
+        "e|tbl|public.trade_offer_items",
+        "n|rel|public.trade_offer_items",
+        "n|type|public.trade_offer_items",
+        "n|rel|public.trade_offer_items_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.inventory_item_type"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offer_pokemon"
+      ],
+      "writes": [
+        "s|tbl|public.trade_offer_pokemon",
+        "n|tbl|public.trade_offer_pokemon",
+        "e|tbl|public.trade_offer_pokemon",
+        "n|rel|public.trade_offer_pokemon",
+        "n|type|public.trade_offer_pokemon",
+        "n|rel|public.trade_offer_pokemon_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offers"
+      ],
+      "writes": [
+        "s|tbl|public.trade_offers",
+        "n|tbl|public.trade_offers",
+        "e|tbl|public.trade_offers",
+        "n|rel|public.trade_offers",
+        "n|type|public.trade_offers",
+        "n|rel|public.trade_offers_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.offer_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_listings",
+        "trade_listings_status_expires_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_listings_status_expires_at_idx",
+        "n|idx|public.trade_listings_status_expires_at_idx",
+        "e|idx|public.trade_listings_status_expires_at_idx",
+        "n|rel|public.trade_listings_status_expires_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_listings.status",
+        "n|col|public.trade_listings.expires_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_listings",
+        "trade_listings_user_id_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_listings_user_id_status_idx",
+        "n|idx|public.trade_listings_user_id_status_idx",
+        "e|idx|public.trade_listings_user_id_status_idx",
+        "n|rel|public.trade_listings_user_id_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_listings.user_id",
+        "n|col|public.trade_listings.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_listings",
+        "trade_listings_pokemon_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_listings_pokemon_id_idx",
+        "n|idx|public.trade_listings_pokemon_id_idx",
+        "e|idx|public.trade_listings_pokemon_id_idx",
+        "n|rel|public.trade_listings_pokemon_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_listings.pokemon_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_listings",
+        "trade_listings_traded_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_listings_traded_at_idx",
+        "n|idx|public.trade_listings_traded_at_idx",
+        "e|idx|public.trade_listings_traded_at_idx",
+        "n|rel|public.trade_listings_traded_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_listings.traded_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_listings",
+        "trade_listings_pokemon_id_open_unique"
+      ],
+      "writes": [
+        "s|idx|public.trade_listings_pokemon_id_open_unique",
+        "n|idx|public.trade_listings_pokemon_id_open_unique",
+        "e|idx|public.trade_listings_pokemon_id_open_unique",
+        "n|rel|public.trade_listings_pokemon_id_open_unique"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_listings.pokemon_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_offer_pokemon",
+        "trade_offer_pokemon_pokemon_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_offer_pokemon_pokemon_id_idx",
+        "n|idx|public.trade_offer_pokemon_pokemon_id_idx",
+        "e|idx|public.trade_offer_pokemon_pokemon_id_idx",
+        "n|rel|public.trade_offer_pokemon_pokemon_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offer_pokemon",
+        "n|sch|public",
+        "n|col|public.trade_offer_pokemon.pokemon_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_offers",
+        "trade_offers_listing_id_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_offers_listing_id_status_idx",
+        "n|idx|public.trade_offers_listing_id_status_idx",
+        "e|idx|public.trade_offers_listing_id_status_idx",
+        "n|rel|public.trade_offers_listing_id_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offers.listing_id",
+        "n|col|public.trade_offers.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_offers",
+        "trade_offers_user_id_status_idx"
+      ],
+      "writes": [
+        "s|idx|public.trade_offers_user_id_status_idx",
+        "n|idx|public.trade_offers_user_id_status_idx",
+        "e|idx|public.trade_offers_user_id_status_idx",
+        "n|rel|public.trade_offers_user_id_status_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offers.user_id",
+        "n|col|public.trade_offers.status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_offers",
+        "trade_offers_listing_id_user_id_pending_unique"
+      ],
+      "writes": [
+        "s|idx|public.trade_offers_listing_id_user_id_pending_unique",
+        "n|idx|public.trade_offers_listing_id_user_id_pending_unique",
+        "e|idx|public.trade_offers_listing_id_user_id_pending_unique",
+        "n|rel|public.trade_offers_listing_id_user_id_pending_unique"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offers.listing_id",
+        "n|col|public.trade_offers.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trade_offers",
+        "trade_offers_listing_id_accepted_unique"
+      ],
+      "writes": [
+        "s|idx|public.trade_offers_listing_id_accepted_unique",
+        "n|idx|public.trade_offers_listing_id_accepted_unique",
+        "e|idx|public.trade_offers_listing_id_accepted_unique",
+        "n|rel|public.trade_offers_listing_id_accepted_unique"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offers.listing_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_listings"
+      ],
+      "writes": [
+        "s|fk|public.trade_listings.trade_listings_user_id_users_id_fkey",
+        "n|fk|public.trade_listings.trade_listings_user_id_users_id_fkey",
+        "e|fk|public.trade_listings.trade_listings_user_id_users_id_fkey",
+        "n|con|public.trade_listings.trade_listings_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.trade_listings.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_listings"
+      ],
+      "writes": [
+        "s|fk|public.trade_listings.trade_listings_pokemon_id_pokemon_id_fkey",
+        "n|fk|public.trade_listings.trade_listings_pokemon_id_pokemon_id_fkey",
+        "e|fk|public.trade_listings.trade_listings_pokemon_id_pokemon_id_fkey",
+        "n|con|public.trade_listings.trade_listings_pokemon_id_pokemon_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.trade_listings.pokemon_id",
+        "n|col|public.pokemon.id",
+        "e|uniqueness|public.pokemon.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offer_items"
+      ],
+      "writes": [
+        "s|fk|public.trade_offer_items.trade_offer_items_offer_id_trade_offers_id_fkey",
+        "n|fk|public.trade_offer_items.trade_offer_items_offer_id_trade_offers_id_fkey",
+        "e|fk|public.trade_offer_items.trade_offer_items_offer_id_trade_offers_id_fkey",
+        "n|con|public.trade_offer_items.trade_offer_items_offer_id_trade_offers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offer_items",
+        "n|sch|public",
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offer_items.offer_id",
+        "n|col|public.trade_offers.id",
+        "e|uniqueness|public.trade_offers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offer_pokemon"
+      ],
+      "writes": [
+        "s|fk|public.trade_offer_pokemon.trade_offer_pokemon_offer_id_trade_offers_id_fkey",
+        "n|fk|public.trade_offer_pokemon.trade_offer_pokemon_offer_id_trade_offers_id_fkey",
+        "e|fk|public.trade_offer_pokemon.trade_offer_pokemon_offer_id_trade_offers_id_fkey",
+        "n|con|public.trade_offer_pokemon.trade_offer_pokemon_offer_id_trade_offers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offer_pokemon",
+        "n|sch|public",
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|col|public.trade_offer_pokemon.offer_id",
+        "n|col|public.trade_offers.id",
+        "e|uniqueness|public.trade_offers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offer_pokemon"
+      ],
+      "writes": [
+        "s|fk|public.trade_offer_pokemon.trade_offer_pokemon_pokemon_id_pokemon_id_fkey",
+        "n|fk|public.trade_offer_pokemon.trade_offer_pokemon_pokemon_id_pokemon_id_fkey",
+        "e|fk|public.trade_offer_pokemon.trade_offer_pokemon_pokemon_id_pokemon_id_fkey",
+        "n|con|public.trade_offer_pokemon.trade_offer_pokemon_pokemon_id_pokemon_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offer_pokemon",
+        "n|sch|public",
+        "n|tbl|public.pokemon",
+        "n|sch|public",
+        "n|col|public.trade_offer_pokemon.pokemon_id",
+        "n|col|public.pokemon.id",
+        "e|uniqueness|public.pokemon.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offers"
+      ],
+      "writes": [
+        "s|fk|public.trade_offers.trade_offers_listing_id_trade_listings_id_fkey",
+        "n|fk|public.trade_offers.trade_offers_listing_id_trade_listings_id_fkey",
+        "e|fk|public.trade_offers.trade_offers_listing_id_trade_listings_id_fkey",
+        "n|con|public.trade_offers.trade_offers_listing_id_trade_listings_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|tbl|public.trade_listings",
+        "n|sch|public",
+        "n|col|public.trade_offers.listing_id",
+        "n|col|public.trade_listings.id",
+        "e|uniqueness|public.trade_listings.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trade_offers"
+      ],
+      "writes": [
+        "s|fk|public.trade_offers.trade_offers_user_id_users_id_fkey",
+        "n|fk|public.trade_offers.trade_offers_user_id_users_id_fkey",
+        "e|fk|public.trade_offers.trade_offers_user_id_users_id_fkey",
+        "n|con|public.trade_offers.trade_offers_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trade_offers",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.trade_offers.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trade_listings",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trade_offer_items",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trade_offer_pokemon",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trade_offers",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "listing_status",
+        "values": [
+          "open",
+          "traded",
+          "cancelled",
+          "expired"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "offer_status",
+        "values": [
+          "pending",
+          "accepted",
+          "declined",
+          "withdrawn"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "pokemon_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "looking_for",
+        "type": "varchar(200)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "status",
+        "type": "listing_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'open'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "fee",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "expires_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "traded_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "offer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "item_type",
+        "type": "inventory_item_type",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "item_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "quantity",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "offer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "pokemon_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "listing_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "status",
+        "type": "offer_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'pending'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_status_expires_at_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "expires_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_user_id_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_pokemon_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "pokemon_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_traded_at_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "traded_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_pokemon_id_open_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "pokemon_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'open'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "trade_offer_pokemon_pokemon_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "pokemon_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_listing_id_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "listing_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_user_id_status_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "status",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_listing_id_user_id_pending_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "listing_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'pending'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_listing_id_accepted_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "listing_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'accepted'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_pokemon_id_pokemon_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "pokemon_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "pokemon",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "trade_offer_items_offer_id_trade_offers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "offer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trade_offers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "trade_offer_pokemon_offer_id_trade_offers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "offer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trade_offers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "trade_offer_pokemon_pokemon_id_pokemon_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "pokemon_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "pokemon",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_listing_id_trade_listings_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "listing_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trade_listings",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "trade_offer_items_pkey",
+        "columns": [
+          "offer_id",
+          "item_type",
+          "item_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_pokemon",
+        "name": "trade_offer_pokemon_pkey",
+        "columns": [
+          "offer_id",
+          "pokemon_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offers",
+        "name": "trade_offers_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_fee_not_negative",
+        "value": "\"fee\" >= 0",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_listings",
+        "name": "trade_listings_traded_at_only_when_traded",
+        "value": "(\"status\" = 'traded') = (\"traded_at\" is not null)",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trade_offer_items",
+        "name": "trade_offer_items_quantity_range",
+        "value": "\"quantity\" between 1 and 9999",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

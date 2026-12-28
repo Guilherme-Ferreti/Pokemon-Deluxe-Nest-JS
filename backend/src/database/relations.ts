@@ -1,4 +1,6 @@
 import { defineRelations } from 'drizzle-orm';
+import { ListingStatus } from '../common/types/listing-status.enum.js';
+import { OfferStatus } from '../common/types/offer-status.enum.js';
 import { species } from './schemas/species.schema.js';
 import { speciesEvolutions } from './schemas/species-evolutions.schema.js';
 import { evolutionItems } from './schemas/evolutions-items.schema.js';
@@ -13,6 +15,10 @@ import { inventoryItems } from './schemas/inventory-items.schema.js';
 import { incubations } from './schemas/incubations.schema.js';
 import { specialItems } from './schemas/special-items.schema.js';
 import { tmRotations } from './schemas/tm-rotations.schema.js';
+import { tradeListings } from './schemas/trade-listings.schema.js';
+import { tradeOffers } from './schemas/trade-offers.schema.js';
+import { tradeOfferPokemon } from './schemas/trade-offer-pokemon.schema.js';
+import { tradeOfferItems } from './schemas/trade-offer-items.schema.js';
 
 export const relations = defineRelations(
   {
@@ -30,6 +36,10 @@ export const relations = defineRelations(
     specialItems,
     incubations,
     tmRotations,
+    tradeListings,
+    tradeOffers,
+    tradeOfferPokemon,
+    tradeOfferItems,
   },
   (r) => ({
     species: {
@@ -124,6 +134,12 @@ export const relations = defineRelations(
         to: r.pokemonMoves.pokemonId,
         where: { slot: { isNotNull: true } },
       }),
+      openListing: r.one.tradeListings({
+        from: r.pokemon.id,
+        to: r.tradeListings.pokemonId,
+        where: { status: ListingStatus.Open },
+        optional: true,
+      }),
     },
     pokemonMoves: {
       pokemon: r.one.pokemon({
@@ -174,6 +190,70 @@ export const relations = defineRelations(
         from: r.incubations.speciesId,
         to: r.species.id,
         optional: false,
+      }),
+    },
+    tradeListings: {
+      user: r.one.users({
+        from: r.tradeListings.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      pokemon: r.one.pokemon({
+        from: r.tradeListings.pokemonId,
+        to: r.pokemon.id,
+        optional: false,
+      }),
+      offers: r.many.tradeOffers({
+        from: r.tradeListings.id,
+        to: r.tradeOffers.listingId,
+      }),
+      acceptedOffer: r.one.tradeOffers({
+        from: r.tradeListings.id,
+        to: r.tradeOffers.listingId,
+        where: { status: OfferStatus.Accepted },
+        optional: true,
+      }),
+    },
+    tradeOffers: {
+      listing: r.one.tradeListings({
+        from: r.tradeOffers.listingId,
+        to: r.tradeListings.id,
+        optional: false,
+      }),
+      user: r.one.users({
+        from: r.tradeOffers.userId,
+        to: r.users.id,
+        optional: false,
+      }),
+      pokemon: r.many.pokemon({
+        from: r.tradeOffers.id.through(r.tradeOfferPokemon.offerId),
+        to: r.pokemon.id.through(r.tradeOfferPokemon.pokemonId),
+      }),
+      items: r.many.tradeOfferItems({
+        from: r.tradeOffers.id,
+        to: r.tradeOfferItems.offerId,
+      }),
+    },
+    tradeOfferItems: {
+      pokeball: r.one.pokeballs({
+        from: r.tradeOfferItems.itemId,
+        to: r.pokeballs.id,
+        optional: true,
+      }),
+      evolutionItem: r.one.evolutionItems({
+        from: r.tradeOfferItems.itemId,
+        to: r.evolutionItems.id,
+        optional: true,
+      }),
+      tm: r.one.moves({
+        from: r.tradeOfferItems.itemId,
+        to: r.moves.id,
+        optional: true,
+      }),
+      specialItem: r.one.specialItems({
+        from: r.tradeOfferItems.itemId,
+        to: r.specialItems.id,
+        optional: true,
       }),
     },
   }),

@@ -1,5 +1,5 @@
 import { HttpStatus, ParseUUIDPipe } from '@nestjs/common';
 
-export const pokemonIdPipe = new ParseUUIDPipe({
+export const uuidParamPipe = new ParseUUIDPipe({
   errorHttpStatusCode: HttpStatus.NOT_FOUND,
 });

@@ -181,6 +181,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Trading',
+    to: { name: 'trading' },
     icon: IconArrowsExchange,
   },
   {

@@ -1,0 +1,33 @@
+info:
+  name: Make offer
+  type: http
+  seq: 6
+
+http:
+  method: POST
+  url: "{{baseUrl}}/trading/listings/:listingId/offers"
+  params:
+    - name: listingId
+      value: 01a2bce5-e564-78c7-b938-dd8e1dc32c5d
+      type: path
+  body:
+    type: json
+    data: |-
+      {
+        "pokemonIds": [],
+        "items": [
+          {
+            "itemType": "special-item",
+            "itemId": "",
+            "quantity": 1
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

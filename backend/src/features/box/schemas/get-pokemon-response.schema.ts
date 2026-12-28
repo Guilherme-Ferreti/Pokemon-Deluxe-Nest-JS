@@ -41,6 +41,8 @@ export const getPokemonResponseSchema = pokemonSchema
     experience: z
       .object({ current: z.number(), needed: z.number() })
       .nullable(),
+    isLastInParty: z.boolean(),
+    openListing: z.object({ id: z.string() }).nullable(),
     species: speciesSchema.pick({
       slug: true,
       name: true,
@@ -87,12 +89,13 @@ export const getPokemonResponseSchema = pokemonSchema
       maxBoost: z.number(),
     }),
   })
-  .transform(({ species, evolutionOptions, ...rest }) => ({
+  .transform(({ species, evolutionOptions, openListing, ...rest }) => ({
     ...rest,
     name: displayName(species.name, rest.isShiny),
     frontSprite: displayFrontSprite(species.sprites, rest.gender, rest.isShiny),
     portrait: displayPortrait(species.portraits, rest.isShiny),
     species: { slug: species.slug, types: species.types },
+    openListingId: openListing?.id ?? null,
     evolutionOptions: evolutionOptions.map(({ into, ...option }) => ({
       ...option,
       name: displayName(into.name, rest.isShiny),

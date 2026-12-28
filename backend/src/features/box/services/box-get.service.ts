@@ -1,7 +1,9 @@
 import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
+import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../config/game.config.js';
+import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../database/types.js';
 import { tmName } from '../../inventory/mechanics/tm.js';
 import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
@@ -35,15 +37,20 @@ export class BoxGetService {
   ) {}
 
   async getPokemon(userId: string, pokemonId: string) {
-    const [record, ownedItems] = await Promise.all([
+    const [record, ownedItems, partySize] = await Promise.all([
       this.findPokemon(userId, pokemonId),
       this.listOwnedItems(userId),
+      this.db.$count(
+        pokemon,
+        and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
+      ),
     ]);
 
     if (!record) throw new NotFoundException('Pokémon not found.');
 
     return {
       ...record,
+      isLastInParty: record.inParty && partySize <= 1,
       experience: experienceProgress(record, this.game.pokemon),
       stats: describeStats(record, this.game.pokemon),
       knownMoves: this.listKnownMoves(record),
@@ -91,6 +98,7 @@ export class BoxGetService {
           },
         },
         pokeball: { columns: { name: true, sprite: true } },
+        openListing: { columns: { id: true } },
         pokemonMoves: {
           columns: { slot: true },
           with: { move: { columns: MOVE_COLUMNS } },

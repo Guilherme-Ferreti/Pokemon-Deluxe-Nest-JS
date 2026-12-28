@@ -52,6 +52,26 @@ export class InventoryService {
     if (added.length === 0) throw new InventoryStackFullException(maxStack);
   }
 
+  async addItemThatFits(tx: Transaction, input: InventoryItemInput) {
+    this.ensureQuantityIsPositive(input.quantity);
+
+    const { maxStack } = this.game.inventory;
+
+    await tx
+      .insert(inventoryItems)
+      .values({ ...input, quantity: Math.min(input.quantity, maxStack) })
+      .onConflictDoUpdate({
+        target: [
+          inventoryItems.userId,
+          inventoryItems.itemType,
+          inventoryItems.itemId,
+        ],
+        set: {
+          quantity: sql`least(${inventoryItems.quantity} + ${input.quantity}, ${maxStack})`,
+        },
+      });
+  }
+
   async removeItem(tx: Transaction, input: InventoryItemInput) {
     this.ensureQuantityIsPositive(input.quantity);
 

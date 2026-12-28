@@ -11,12 +11,14 @@ import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PartyModule } from './features/party/party.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { ShopModule } from './features/shop/shop.module.js';
+import { TradingModule } from './features/trading/trading.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
 import { schemaValidationPipe } from './common/pipes/schema-validation.pipe.js';
 import { AuthenticationModule } from '@nestjs/authentication';
 import authConfig from './config/auth.config.js';
 import corsConfig from './config/cors.config.js';
+import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import rateLimitConfig from './config/rate-limit.config.js';
 import redisConfig from './config/redis.config.js';
@@ -48,6 +50,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
       ) => ({ ...config, storage }),
     }),
     AuthenticationModule.forRootAsync(authConfig.asProvider()),
+    ScheduleModule.forRoot(),
     AttackdexModule,
     PokedexModule,
     BoxModule,
@@ -55,6 +58,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     NurseryModule,
     InventoryModule,
     ShopModule,
+    TradingModule,
     AuthModule,
   ],
   providers: [

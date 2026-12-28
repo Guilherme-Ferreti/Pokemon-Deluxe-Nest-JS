@@ -76,6 +76,24 @@ const router = createRouter({
       meta: { title: 'Shop', authOnly: true },
     },
     {
+      path: '/trading',
+      name: 'trading',
+      component: () => import('@/app/trading/pages/market/index.vue'),
+      meta: { title: 'Trade market', authOnly: true },
+    },
+    {
+      path: '/trading/mine',
+      name: 'my-trades',
+      component: () => import('@/app/trading/pages/mine/index.vue'),
+      meta: { title: 'My trades', authOnly: true },
+    },
+    {
+      path: '/trading/listings/:listingId',
+      name: 'trade-listing',
+      component: () => import('@/app/trading/pages/listing/index.vue'),
+      meta: { title: 'Trade market', authOnly: true },
+    },
+    {
       path: '/pokedex',
       name: 'pokedex',
       component: () => import('@/app/pokedex/pages/pokedex/index.vue'),

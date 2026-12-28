@@ -19,4 +19,13 @@ export class MoneyService {
 
     return spent.money;
   }
+
+  async add(tx: Transaction, userId: string, amount: number) {
+    if (amount < 1) throw new RangeError('The amount must be at least 1.');
+
+    await tx
+      .update(users)
+      .set({ money: sql`${users.money} + ${amount}` })
+      .where(eq(users.id, userId));
+  }
 }

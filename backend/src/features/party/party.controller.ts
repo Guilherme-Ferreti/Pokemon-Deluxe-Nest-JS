@@ -13,7 +13,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
-import { pokemonIdPipe } from '../pokemon/pipes/pokemon-id.pipe.js';
+import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import { getPartyResponseSchema } from './schemas/get-party-response.schema.js';
 import {
   reorderPartyInputSchema,
@@ -68,7 +68,7 @@ export class PartyController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async addPokemon(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
     await this.partyAddPokemonService.addPokemon(user.id, pokemonId);
   }
@@ -77,7 +77,7 @@ export class PartyController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async removePokemon(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
     await this.partyRemovePokemonService.removePokemon(user.id, pokemonId);
   }

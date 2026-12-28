@@ -15,7 +15,7 @@ import {
 } from '@nestjs/common';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
-import { pokemonIdPipe } from '../pokemon/pipes/pokemon-id.pipe.js';
+import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import { getPokemonResponseSchema } from './schemas/get-pokemon-response.schema.js';
 import {
   listBoxQuerySchema,
@@ -87,7 +87,7 @@ export class BoxController {
   @SerializeOptions({ schema: getPokemonResponseSchema })
   getPokemon(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
     return this.boxGetService.getPokemon(user.id, pokemonId);
   }
@@ -96,7 +96,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async setActiveMove(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Param('slot', ActiveMoveSlotPipe) slot: number,
     @Body({ schema: setActiveMoveInputSchema }) input: SetActiveMoveInput,
   ) {
@@ -112,7 +112,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async reorderActiveMoves(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: reorderActiveMovesInputSchema })
     input: ReorderActiveMovesInput,
   ) {
@@ -127,7 +127,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async teachTm(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: teachTmInputSchema }) input: TeachTmInput,
   ) {
     await this.boxTeachTmService.teachTm(user.id, pokemonId, input.moveId);
@@ -139,7 +139,7 @@ export class BoxController {
   @SerializeOptions({ schema: useBoostStonesResponseSchema })
   useBoostStones(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: useBoostStonesInputSchema }) input: UseBoostStonesInput,
   ) {
     return this.boxUseBoostStonesService.useBoostStones(
@@ -153,7 +153,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async evolve(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: evolveInputSchema }) input: EvolveInput,
   ) {
     await this.boxEvolveService.evolve(
@@ -167,7 +167,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async setLock(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: setLockInputSchema }) input: SetLockInput,
   ) {
     await this.boxSetLockService.setLock(user.id, pokemonId, input.isLocked);
@@ -177,7 +177,7 @@ export class BoxController {
   @HttpCode(HttpStatus.NO_CONTENT)
   async release(
     @CurrentUser() user: AuthUser,
-    @Param('pokemonId', pokemonIdPipe) pokemonId: string,
+    @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
     await this.boxReleaseService.release(user.id, pokemonId);
   }

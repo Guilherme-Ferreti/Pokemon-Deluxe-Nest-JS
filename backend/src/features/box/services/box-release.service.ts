@@ -6,7 +6,7 @@ import type { Database } from '../../../database/types.js';
 import { PartyCannotBeEmptyException } from '../../party/exceptions/party-cannot-be-empty.exception.js';
 import { PartyService } from '../../party/services/party.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { PokemonLockedException } from '../exceptions/pokemon-locked.exception.js';
+import { PokemonLockedException } from '../../pokemon/exceptions/pokemon-locked.exception.js';
 
 @Injectable()
 export class BoxReleaseService {
