@@ -39,14 +39,14 @@
             <a href="#">Forgot password?</a>
           </FieldDescription>
         </div>
-        <Button
+        <AppButton
           type="submit"
           data-test="auth-form__login-button"
-          :disabled="form.isSubmitting || form.hasErrors"
+          :loading="form.isSubmitting"
+          :disabled="form.hasErrors"
         >
-          <Spinner v-if="form.isSubmitting" />
           Login
-        </Button>
+        </AppButton>
         <FieldDescription class="text-center">
           Don't have an account?
           <RouterLink :to="{ name: 'registration' }">Sign up</RouterLink>
@@ -58,11 +58,10 @@
 
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import AppCheckbox from '@/shared/components/form/AppCheckbox.vue';
 import AppInput from '@/shared/components/form/AppInput.vue';
-import { Button } from '@/shared/components/ui/button';
 import { FieldDescription, FieldGroup } from '@/shared/components/ui/field';
-import { Spinner } from '@/shared/components/ui/spinner';
 import AuthFormHeader from '../../components/AuthFormHeader.vue';
 import { useLoginForm } from '../../composables/useLoginForm';
 import AuthLayout from '../../layouts/AuthLayout.vue';

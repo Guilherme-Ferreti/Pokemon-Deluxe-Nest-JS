@@ -58,14 +58,14 @@
           :error-message="form.errors.starter"
           @update:model-value="form.clearError('starter')"
         />
-        <Button
+        <AppButton
           type="submit"
           data-test="auth-form__register-button"
-          :disabled="form.isSubmitting || form.hasErrors"
+          :loading="form.isSubmitting"
+          :disabled="form.hasErrors"
         >
-          <Spinner v-if="form.isSubmitting" />
           Create account
-        </Button>
+        </AppButton>
         <FieldDescription class="text-center">
           Already have an account?
           <RouterLink to="/login">Log in</RouterLink>
@@ -77,10 +77,9 @@
 
 <script setup lang="ts">
 import { RouterLink } from 'vue-router';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import AppInput from '@/shared/components/form/AppInput.vue';
-import { Button } from '@/shared/components/ui/button';
 import { FieldDescription, FieldGroup } from '@/shared/components/ui/field';
-import { Spinner } from '@/shared/components/ui/spinner';
 import AuthFormHeader from '../../components/AuthFormHeader.vue';
 import { useRegistrationForm } from '../../composables/useRegistrationForm';
 import AuthLayout from '../../layouts/AuthLayout.vue';

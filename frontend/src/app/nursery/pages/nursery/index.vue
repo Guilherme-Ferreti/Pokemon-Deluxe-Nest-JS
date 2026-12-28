@@ -12,7 +12,7 @@
       <IncubatorsGrid
         v-if="nursery.data"
         :nursery="nursery.data"
-        :disabled="nursery.isActing"
+        :acting-incubator="nursery.actingIncubator"
         @purchase="nursery.purchaseIncubator"
         @place-egg="nursery.placeEgg"
         @hatch="nursery.hatchEgg"

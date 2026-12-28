@@ -9,28 +9,30 @@
     </template>
     It's ready to hatch!
     <template #footer>
-      <Button
+      <AppButton
         type="button"
         variant="outline"
         size="sm"
         :data-test="`incubator-${index}-card--ready-to-hatch__hatch-button`"
+        :loading="loading"
         :disabled="disabled"
         @click="$emit('hatch')"
       >
         Hatch
-      </Button>
+      </AppButton>
     </template>
   </IncubatorCard>
 </template>
 
 <script setup lang="ts">
 import { IconCheck } from '@tabler/icons-vue';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import PokemonEggSprite from '@/shared/components/game/PokemonEggSprite.vue';
-import { Button } from '@/shared/components/ui/button';
 import IncubatorCard from './IncubatorCard.vue';
 
 defineProps<{
   index: number;
+  loading: boolean;
   disabled: boolean;
 }>();
 

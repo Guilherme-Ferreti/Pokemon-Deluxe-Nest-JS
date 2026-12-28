@@ -53,18 +53,20 @@
           Cancel
         </Button>
       </DialogClose>
-      <Button
+      <AppButton
         type="submit"
         data-test="catch-pokemon-dialog__submit-button"
-        :disabled="form.isSubmitting || pokeballs.length === 0"
+        :loading="form.isSubmitting"
+        :disabled="pokeballs.length === 0"
       >
         Catch
-      </Button>
+      </AppButton>
     </DialogFooter>
   </form>
 </template>
 
 <script setup lang="ts">
+import AppButton from '@/shared/components/form/AppButton.vue';
 import AppChoiceCard from '@/shared/components/form/AppChoiceCard.vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';

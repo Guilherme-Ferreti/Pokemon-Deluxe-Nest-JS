@@ -8,12 +8,12 @@ import type { Nursery } from '../types/nursery';
 export function useNursery() {
   const session = useSession();
   const nursery = useApiData<Nursery>(() => '/nursery');
-  const isActing = ref(false);
+  const actingIncubator = ref<number>();
 
-  async function act(action: () => Promise<void>) {
-    if (isActing.value) return;
+  async function act(index: number, action: () => Promise<void>) {
+    if (actingIncubator.value !== undefined) return;
 
-    isActing.value = true;
+    actingIncubator.value = index;
 
     try {
       await action();
@@ -21,12 +21,12 @@ export function useNursery() {
     } catch (error) {
       if (error instanceof ApiConflictError) await nursery.reload();
     } finally {
-      isActing.value = false;
+      actingIncubator.value = undefined;
     }
   }
 
   const purchaseIncubator = (index: number) =>
-    act(async () => {
+    act(index, async () => {
       const { money } = await apiPost<{ money: number }>(
         `/nursery/incubators/${index}/purchase`,
         {},
@@ -40,7 +40,7 @@ export function useNursery() {
     });
 
   const placeEgg = (index: number) =>
-    act(async () => {
+    act(index, async () => {
       await apiPost(`/nursery/incubators/${index}/place-egg`, {});
 
       toast.success('Egg placed', {
@@ -49,7 +49,7 @@ export function useNursery() {
     });
 
   const hatchEgg = (index: number) =>
-    act(async () => {
+    act(index, async () => {
       const { name } = await apiPost<{ name: string }>(
         `/nursery/incubators/${index}/hatch-egg`,
         {},
@@ -68,7 +68,7 @@ export function useNursery() {
     data: toRef(nursery, 'data'),
     hasFailed: toRef(nursery, 'hasFailed'),
     reload: nursery.reload,
-    isActing,
+    actingIncubator,
     purchaseIncubator,
     placeEgg,
     hatchEgg,

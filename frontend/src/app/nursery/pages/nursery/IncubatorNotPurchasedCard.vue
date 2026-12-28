@@ -30,16 +30,17 @@
             :amount="price"
           />
         </span>
-        <Button
+        <AppButton
           type="button"
           variant="outline"
           size="sm"
           :data-test="`incubator-${index}-card--not-purchased__purchase-button`"
+          :loading="loading"
           :disabled="disabled || !canAfford"
           @click="$emit('purchase')"
         >
           Purchase
-        </Button>
+        </AppButton>
       </div>
     </template>
   </IncubatorCard>
@@ -49,13 +50,14 @@
 import { IconLock } from '@tabler/icons-vue';
 import { computed } from 'vue';
 import { useSession } from '@/app/auth/composables/useSession';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import MoneyAmount from '@/shared/components/game/MoneyAmount.vue';
-import { Button } from '@/shared/components/ui/button';
 import IncubatorCard from './IncubatorCard.vue';
 
 const props = defineProps<{
   index: number;
   price: number;
+  loading: boolean;
   disabled: boolean;
 }>();
 

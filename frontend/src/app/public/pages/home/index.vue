@@ -27,16 +27,15 @@
             >
               {{ session.user.name }}
             </span>
-            <Button
+            <AppButton
               size="lg"
               variant="outline"
               data-test="home__header-logout-button"
-              :disabled="session.isLoggingOut"
+              :loading="session.isLoggingOut"
               @click="session.logout"
             >
-              <Spinner v-if="session.isLoggingOut" />
               Log out
-            </Button>
+            </AppButton>
           </template>
           <template v-else>
             <Button
@@ -231,9 +230,9 @@ import { RouterLink } from 'vue-router';
 import { useSession } from '@/app/auth/composables/useSession';
 import AppSection from '@/shared/components/content/AppSection.vue';
 import AppSectionHeading from '@/shared/components/content/AppSectionHeading.vue';
+import AppButton from '@/shared/components/form/AppButton.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
-import { Spinner } from '@/shared/components/ui/spinner';
 
 const session = useSession();
 

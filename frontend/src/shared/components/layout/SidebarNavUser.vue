@@ -82,9 +82,10 @@
             variant="destructive"
             data-test="sidebar__logout-button"
             :disabled="session.isLoggingOut"
-            @select="logout"
+            @select.prevent="logout"
           >
-            <IconLogout />
+            <Spinner v-if="session.isLoggingOut" />
+            <IconLogout v-else />
             Log out
           </DropdownMenuItem>
         </DropdownMenuContent>
@@ -132,6 +133,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from '@/shared/components/ui/sidebar';
+import { Spinner } from '@/shared/components/ui/spinner';
 import { nameInitials } from '@/shared/lib/utils';
 
 const router = useRouter();

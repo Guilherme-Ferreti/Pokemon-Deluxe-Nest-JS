@@ -12,13 +12,15 @@
           v-if="incubator.status === 'not-purchased'"
           :index="incubator.index"
           :price="nursery.nextIncubatorPrice"
-          :disabled="disabled"
+          :loading="actingIncubator === incubator.index"
+          :disabled="actingIncubator !== undefined"
           @purchase="$emit('purchase', incubator.index)"
         />
         <IncubatorIdleCard
           v-else-if="incubator.status === 'idle'"
           :index="incubator.index"
-          :disabled="disabled"
+          :loading="actingIncubator === incubator.index"
+          :disabled="actingIncubator !== undefined"
           @place-egg="$emit('placeEgg', incubator.index)"
         />
         <IncubatorIncubatingCard
@@ -31,7 +33,8 @@
         <IncubatorReadyToHatchCard
           v-else-if="incubator.status === 'ready-to-hatch'"
           :index="incubator.index"
-          :disabled="disabled"
+          :loading="actingIncubator === incubator.index"
+          :disabled="actingIncubator !== undefined"
           @hatch="$emit('hatch', incubator.index)"
         />
         <IncubatorReadyToCatchCard
@@ -64,7 +67,7 @@ import IncubatorReadyToHatchCard from './IncubatorReadyToHatchCard.vue';
 
 defineProps<{
   nursery: Nursery;
-  disabled: boolean;
+  actingIncubator?: number;
 }>();
 
 defineEmits<{
