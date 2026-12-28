@@ -4,7 +4,7 @@
     data-test="battlefield-card"
     aria-label="Battlefield"
   >
-    <BattleSceneBackground />
+    <BattleSceneBackground :type="battle.type" />
     <CardContent class="relative flex flex-col gap-1 px-3 @sm/battlefield:px-6">
       <div class="battlefield-card__side battlefield-card__side--opponent">
         <BattlefieldCombatantCard

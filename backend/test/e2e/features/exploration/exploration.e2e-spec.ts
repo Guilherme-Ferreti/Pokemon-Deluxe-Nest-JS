@@ -10,13 +10,16 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import { PokemonGender } from '../../../../src/common/types/pokemon-gender.enum.js';
 import { Area } from '../../../../src/common/types/area.enum.js';
 import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
 import { SpeciesTrait } from '../../../../src/common/types/species-trait.enum.js';
+import { random } from '../../../../src/common/utils/random.js';
 import { battles } from '../../../../src/database/schemas/battles.schema.js';
 import { encounters } from '../../../../src/database/schemas/encounters.schema.js';
+import { speciesBaseMoves } from '../../../../src/database/schemas/species-base-moves.schema.js';
 import { species } from '../../../../src/database/schemas/species.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
@@ -55,6 +58,7 @@ describe('Exploration (e2e)', () => {
   });
 
   beforeEach(async () => {
+    vi.spyOn(random, 'chance').mockReturnValue(false);
     signedIn = await signInAsNewUser(app!, db);
     data = await insertBattleData(db);
 
@@ -80,6 +84,7 @@ describe('Exploration (e2e)', () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     await db.delete(users).where(eq(users.id, signedIn.userId));
     await db.delete(species).where(inArray(species.id, speciesIds));
     await data.deleteBattleData();
@@ -141,7 +146,8 @@ describe('Exploration (e2e)', () => {
 
     const { encounter } = (await get('/areas/forest')).body;
 
-    expect(encounter.name).toMatch(/^(Shiny )?(Leafy|Buggy)$/);
+    expect(encounter.kind).toBe('pokemon');
+    expect(encounter.name).toMatch(/^(Leafy|Buggy)$/);
     expect(encounter.level).toBeGreaterThanOrEqual(5);
     expect(encounter.level).toBeLessThanOrEqual(9);
     expect(encounter.rareTrait).toBeNull();
@@ -207,6 +213,48 @@ describe('Exploration (e2e)', () => {
       responses.map(({ status }) => status).toSorted((a, b) => a - b),
     ).toEqual([204, 409]);
     expect(await listBattles()).toHaveLength(1);
+  });
+
+  it('meets a trainer now and then, who battles with their whole team', async () => {
+    vi.spyOn(random, 'chance').mockReturnValueOnce(true);
+    vi.spyOn(random, 'integer').mockImplementation((_, max) => max);
+    await data.addPokemon(signedIn.userId, 1);
+
+    await post('/areas/forest/explore').expect(HttpStatus.NO_CONTENT);
+
+    const { encounter } = (await get('/areas/forest')).body;
+
+    expect(encounter).toMatchObject({
+      kind: 'trainer',
+      payout: 900,
+      levelRange: '9',
+    });
+    expect(encounter.team).toHaveLength(3);
+    expect(encounter.team[0]).toEqual({
+      name: expect.stringMatching(/^(Leafy|Buggy)$/),
+      portrait: expect.any(String),
+    });
+
+    await db
+      .insert(speciesBaseMoves)
+      .values(
+        speciesIds.map((speciesId) => ({ speciesId, moveId: data.tapId })),
+      );
+    await post('/encounter/battle').expect(HttpStatus.NO_CONTENT);
+
+    const [{ type, state }] = await listBattles();
+
+    expect(type).toBe('trainer');
+    expect(state.area).toBe('forest');
+    expect(state.trainer).toEqual({
+      id: null,
+      name: encounter.name,
+      payout: 900,
+    });
+    expect(state.opponentSide.combatants).toHaveLength(3);
+    expect(await listEncounters()).toEqual([]);
+
+    await post('/areas/forest/explore').expect(HttpStatus.CONFLICT);
   });
 
   it('refuses to battle without an encounter', async () => {

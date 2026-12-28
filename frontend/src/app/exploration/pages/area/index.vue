@@ -29,31 +29,25 @@
         <PokemonTypeBadges :types="area.data.types" />
       </div>
       <BattleInProgressEmptyState v-if="area.data.isBattleOngoing" />
+      <TrainerEncounterCard
+        v-else-if="area.data.encounter?.kind === 'trainer'"
+        :encounter="area.data.encounter"
+      >
+        <EncounterActions
+          :running="area.running"
+          @battle="area.battle"
+          @explore="area.explore"
+        />
+      </TrainerEncounterCard>
       <EncounterCard
         v-else-if="area.data.encounter"
         :encounter="area.data.encounter"
       >
-        <AppButton
-          type="button"
-          size="lg"
-          data-test="encounter-card__battle-button"
-          :loading="area.running === 'battle'"
-          :disabled="!!area.running"
-          @click="area.battle"
-        >
-          Battle
-        </AppButton>
-        <AppButton
-          type="button"
-          variant="outline"
-          size="lg"
-          data-test="encounter-card__keep-exploring-button"
-          :loading="area.running === 'explore'"
-          :disabled="!!area.running"
-          @click="area.explore"
-        >
-          Keep exploring
-        </AppButton>
+        <EncounterActions
+          :running="area.running"
+          @battle="area.battle"
+          @explore="area.explore"
+        />
       </EncounterCard>
       <Card
         v-else
@@ -107,7 +101,9 @@ import { setPageTitle } from '@/shared/lib/page-title';
 import { useArea } from '../../composables/useArea';
 import AreaSpeciesDialog from './AreaSpeciesDialog.vue';
 import BattleInProgressEmptyState from './BattleInProgressEmptyState.vue';
+import EncounterActions from './EncounterActions.vue';
 import EncounterCard from './EncounterCard.vue';
+import TrainerEncounterCard from './TrainerEncounterCard.vue';
 
 const area = useArea();
 

@@ -1,8 +1,5 @@
 <template>
-  <AppPageHeader
-    title="Wild battle"
-    :description="`A wild ${battle.opponent.name} appeared · Turn ${battle.turn}`"
-  />
+  <BattleHeader :battle="battle" />
   <div
     ref="grid"
     class="grid grid-cols-1 gap-4 @5xl/main-content:grid-cols-[18rem_minmax(0,1fr)_18rem] @5xl/main-content:items-start"
@@ -44,6 +41,12 @@
       />
     </div>
     <div class="battle-board__column @5xl/main-content:col-start-3">
+      <OpponentTeamRail
+        v-if="battle.trainer"
+        class="order-5 @5xl/main-content:order-0"
+        :trainer-name="battle.trainer.name"
+        :team="battle.opponentTeam"
+      />
       <BattleLogCard
         class="order-7 @5xl/main-content:order-0"
         :log="battle.log"
@@ -59,15 +62,16 @@
 
 <script setup lang="ts">
 import { computed, useTemplateRef } from 'vue';
-import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
 import { provideBattleLayout } from '../../composables/useBattleLayout';
 import type { Battle } from '../../types/battle';
 import BattlefieldCard from './BattlefieldCard.vue';
+import BattleHeader from './BattleHeader.vue';
 import BattleLogCard from './BattleLogCard.vue';
 import BattleOptionsCard from './BattleOptionsCard.vue';
 import BattleResultCard from './BattleResultCard.vue';
 import BattleTeamRail from './BattleTeamRail.vue';
 import MovesCard from './MovesCard.vue';
+import OpponentTeamRail from './OpponentTeamRail.vue';
 import PokemonFaintedCard from './PokemonFaintedCard.vue';
 import SendOutSheet from './SendOutSheet.vue';
 

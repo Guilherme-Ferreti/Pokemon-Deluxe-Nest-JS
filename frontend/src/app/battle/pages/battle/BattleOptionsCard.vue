@@ -4,8 +4,11 @@
       <CardTitle>More options</CardTitle>
     </CardHeader>
     <CardContent class="flex flex-wrap gap-2">
-      <BattleThrowBallDialog :battle="battle" />
-      <BattleRunDialog :opponent-name="battle.opponent.name" />
+      <BattleThrowBallDialog
+        v-if="battle.type === 'wild'"
+        :battle="battle"
+      />
+      <BattleRunDialog :battle="battle" />
     </CardContent>
   </Card>
 </template>

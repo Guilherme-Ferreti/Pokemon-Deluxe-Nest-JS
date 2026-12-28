@@ -10,7 +10,8 @@ export type ExploreAreas = {
   isBattleOngoing: boolean;
 };
 
-export type Encounter = {
+export type WildEncounter = {
+  kind: 'pokemon';
   name: string;
   sprite: string | null;
   gender: PokemonGender;
@@ -20,9 +21,17 @@ export type Encounter = {
   rareTrait: 'legendary' | 'mythical' | null;
 };
 
+export type TrainerEncounter = {
+  kind: 'trainer';
+  name: string;
+  payout: number;
+  levelRange: string;
+  team: { name: string; portrait: string | null }[];
+};
+
 export type ExploreAreaDetails = ExploreArea & {
   isBattleOngoing: boolean;
-  encounter: Encounter | null;
+  encounter: WildEncounter | TrainerEncounter | null;
 };
 
 export type AreaSpecies = {

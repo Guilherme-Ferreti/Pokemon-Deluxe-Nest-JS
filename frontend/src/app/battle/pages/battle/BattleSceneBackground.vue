@@ -1,5 +1,44 @@
 <template>
   <svg
+    v-if="type === 'trainer'"
+    viewBox="0 0 600 300"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+    class="pointer-events-none absolute inset-0 size-full"
+  >
+    <rect
+      class="fill-[oklch(0.96_0_0)] dark:fill-[oklch(0.25_0_0)]"
+      width="600"
+      height="174"
+    />
+    <rect
+      class="fill-[oklch(0.87_0_0)] dark:fill-[oklch(0.31_0_0)]"
+      y="174"
+      width="600"
+      height="126"
+    />
+    <rect
+      class="fill-[oklch(0.91_0_0)] dark:fill-[oklch(0.28_0_0)]"
+      y="132"
+      width="600"
+      height="42"
+    />
+    <g
+      class="fill-none stroke-[oklch(0.97_0_0)] stroke-3 dark:stroke-[oklch(0.38_0_0)]"
+    >
+      <path d="M110 190 H490 L560 290 H40 Z" />
+      <path d="M300 190 V290" />
+      <ellipse
+        cx="300"
+        cy="238"
+        rx="70"
+        ry="22"
+      />
+    </g>
+  </svg>
+  <svg
+    v-else
     viewBox="0 0 600 300"
     preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
@@ -53,3 +92,11 @@
     />
   </svg>
 </template>
+
+<script setup lang="ts">
+import type { BattleType } from '../../types/battle';
+
+defineProps<{
+  type: BattleType;
+}>();
+</script>

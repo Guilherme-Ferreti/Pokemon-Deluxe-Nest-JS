@@ -19,6 +19,7 @@ import type { Database, Transaction } from '../../../database/types.js';
 import { Turn } from '../engine/turn.js';
 import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.exception.js';
 import { BattleExperienceService } from './battle-experience.service.js';
+import { BattlePayoutService } from './battle-payout.service.js';
 
 @Injectable()
 export class BattleService {
@@ -27,6 +28,7 @@ export class BattleService {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly battleExperienceService: BattleExperienceService,
+    private readonly battlePayoutService: BattlePayoutService,
   ) {}
 
   async play(
@@ -42,6 +44,7 @@ export class BattleService {
       const status = await playTurn(turn, tx);
 
       if (status !== BattleStatus.Ongoing) {
+        await this.battlePayoutService.payOut(tx, userId, turn, status);
         await this.battleExperienceService.payExperience(
           tx,
           userId,

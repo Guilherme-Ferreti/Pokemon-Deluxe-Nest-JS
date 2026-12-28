@@ -5,6 +5,8 @@ import type {
   PokemonType,
 } from '@/shared/lib/labels';
 
+export type BattleType = 'wild' | 'trainer';
+
 export type BattleStatus = 'ongoing' | 'won' | 'lost' | 'forfeited' | 'caught';
 
 export type BattleLogKind =
@@ -73,7 +75,10 @@ export type BattleExperienceGain = {
   isAtMaxLevel: boolean;
 };
 
+export type BattlePayout = { amount: number; fullAmount: number };
+
 export type Battle = {
+  type: BattleType;
   status: BattleStatus;
   turn: number;
   area: Area | null;
@@ -81,6 +86,9 @@ export type Battle = {
   log: BattleLogTurn[];
   team: BattleTeamMember[];
   opponent: BattlePokemon;
+  opponentTeam: BattleTeamMember[];
+  trainer: { name: string } | null;
+  payout: BattlePayout | null;
   pokeballs: BattlePokeball[];
   experienceGains: BattleExperienceGain[];
   caughtPokemon: {

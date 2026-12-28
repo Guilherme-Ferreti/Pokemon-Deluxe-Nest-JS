@@ -37,3 +37,19 @@ export const displayPortrait = (
   portraits: SpeciesPortraits,
   isShiny: boolean,
 ) => (isShiny ? portraits.shiny : null) ?? portraits.regular;
+
+export const displayTrainerName = ({
+  trainerClass,
+  name,
+}: {
+  trainerClass: string;
+  name: string;
+}) => `${trainerClass} ${name}`;
+
+export function displayLevelRange(team: { level: number }[]): string {
+  const levels = team.map(({ level }) => level);
+  const lowest = Math.min(...levels);
+  const highest = Math.max(...levels);
+
+  return lowest === highest ? `${lowest}` : `${lowest}–${highest}`;
+}

@@ -1,11 +1,15 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
+import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BattleController } from './battle.controller.js';
 import { BattleForfeitService } from './services/battle-forfeit.service.js';
 import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.service.js';
+import { BattlePayoutService } from './services/battle-payout.service.js';
+import { BattleStartService } from './services/battle-start.service.js';
+import { BattleStartTrainerService } from './services/battle-start-trainer.service.js';
 import { BattleStartWildService } from './services/battle-start-wild.service.js';
 import { BattleSwitchPokemonService } from './services/battle-switch-pokemon.service.js';
 import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
@@ -20,6 +24,7 @@ import { BattleService } from './services/battle.service.js';
 @Module({
   imports: [
     ConfigModule.forFeature(gameConfig),
+    EconomyModule,
     InventoryModule,
     PokemonModule,
   ],
@@ -28,7 +33,9 @@ import { BattleService } from './services/battle.service.js';
     BattleService,
     BattleGetService,
     BattleCatchContextService,
+    BattleStartService,
     BattleStartWildService,
+    BattleStartTrainerService,
     BattleTakeTurnService,
     BattleSwitchPokemonService,
     BattleSendOutPokemonService,
@@ -36,8 +43,13 @@ import { BattleService } from './services/battle.service.js';
     BattleThrowBallService,
     BattleOngoingService,
     BattleExperienceService,
+    BattlePayoutService,
     BattleDeleteEndedService,
   ],
-  exports: [BattleOngoingService, BattleStartWildService],
+  exports: [
+    BattleOngoingService,
+    BattleStartWildService,
+    BattleStartTrainerService,
+  ],
 })
 export class BattleModule {}

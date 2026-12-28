@@ -14,7 +14,12 @@
         {{ heading.description }}
       </CardDescription>
     </CardHeader>
-    <CardContent>
+    <CardContent class="flex flex-col gap-4">
+      <BattlePayoutReward
+        v-if="battle.payout && battle.trainer"
+        :payout="battle.payout"
+        :trainer-name="battle.trainer.name"
+      />
       <section
         v-if="battle.experienceGains.length > 0"
         class="flex flex-col gap-2"
@@ -42,14 +47,13 @@
         class="rounded-lg bg-muted p-3 text-sm text-muted-foreground"
         data-test="battle-result-card__no-experience-empty-state"
       >
-        No XP this time: the wild {{ battle.opponent.name }} wasn't knocked out
-        or caught.
+        No XP this time: {{ noExperienceReason }}
       </p>
     </CardContent>
     <CardFooter class="flex-wrap justify-end gap-2">
       <Button
         as-child
-        :variant="battle.area ? 'outline' : 'default'"
+        :variant="battle.area || battle.trainer ? 'outline' : 'default'"
       >
         <RouterLink
           v-if="battle.caughtPokemon"
@@ -77,6 +81,17 @@
       >
         Keep exploring
       </AppButton>
+      <Button
+        v-else-if="battle.trainer"
+        as-child
+      >
+        <RouterLink
+          data-test="battle-result-card__back-to-trainers-link"
+          :to="{ name: 'trainers' }"
+        >
+          Back to Trainers
+        </RouterLink>
+      </Button>
     </CardFooter>
   </Card>
 </template>
@@ -97,6 +112,7 @@ import {
 } from '@/shared/components/ui/card';
 import type { Battle, BattleStatus } from '../../types/battle';
 import BattleExperienceGainItem from './BattleExperienceGainItem.vue';
+import BattlePayoutReward from './BattlePayoutReward.vue';
 
 type EndedStatus = Exclude<BattleStatus, 'ongoing'>;
 
@@ -119,7 +135,15 @@ const caughtDescription = computed(() => {
   return `Caught with ${article} ${pokeballName}. ${destination}`;
 });
 
-const headings = computed<
+const noExperienceReason = computed(() => {
+  const { trainer, opponent } = props.battle;
+
+  return trainer
+    ? `none of ${trainer.name}'s Pokémon were knocked out.`
+    : `the wild ${opponent.name} wasn't knocked out or caught.`;
+});
+
+const wildHeadings = computed<
   Record<EndedStatus, { title: string; description?: string }>
 >(() => {
   const { name } = props.battle.opponent;
@@ -135,5 +159,16 @@ const headings = computed<
   };
 });
 
-const heading = computed(() => headings.value[props.status]);
+const heading = computed(() => {
+  const { trainer } = props.battle;
+
+  if (!trainer) return wildHeadings.value[props.status];
+
+  return props.status === 'won'
+    ? { title: `You beat ${trainer.name}!` }
+    : {
+        title: `You lost to ${trainer.name}`,
+        description: 'No money this time.',
+      };
+});
 </script>

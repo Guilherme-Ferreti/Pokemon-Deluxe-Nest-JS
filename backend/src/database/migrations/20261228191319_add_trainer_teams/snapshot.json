@@ -1,0 +1,704 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "ad0346e1-5cad-444c-933b-2560362014e1",
+  "prevIds": [
+    "b42f147b-aab2-4a97-baa5-50d0c9e65194"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon_moves"
+      ],
+      "writes": [
+        "s|tbl|public.trainer_pokemon_moves",
+        "n|tbl|public.trainer_pokemon_moves",
+        "e|tbl|public.trainer_pokemon_moves",
+        "n|rel|public.trainer_pokemon_moves",
+        "n|type|public.trainer_pokemon_moves",
+        "n|rel|public.trainer_pokemon_moves_pkey",
+        "n|rel|public.trainer_pokemon_moves_trainer_pokemon_id_slot_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon"
+      ],
+      "writes": [
+        "s|tbl|public.trainer_pokemon",
+        "n|tbl|public.trainer_pokemon",
+        "e|tbl|public.trainer_pokemon",
+        "n|rel|public.trainer_pokemon",
+        "n|type|public.trainer_pokemon",
+        "n|rel|public.trainer_pokemon_pkey",
+        "n|rel|public.trainer_pokemon_trainer_id_position_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.pokemon_gender"
+      ]
+    },
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "encounters",
+        "trainer"
+      ],
+      "writes": [
+        "s|col|public.encounters.trainer",
+        "n|col|public.encounters.trainer",
+        "e|col|public.encounters.trainer"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "encounters",
+        "species_id"
+      ],
+      "writes": [
+        "s|colprop|public.encounters.species_id.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|col|public.encounters.species_id"
+      ],
+      "sqlHash": "6d43eb09dac3644b"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "encounters",
+        "level"
+      ],
+      "writes": [
+        "s|colprop|public.encounters.level.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|col|public.encounters.level"
+      ],
+      "sqlHash": "b97ce22feae60449"
+    },
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "encounters",
+        "gender"
+      ],
+      "writes": [
+        "s|colprop|public.encounters.gender.notNull"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|col|public.encounters.gender"
+      ],
+      "sqlHash": "fa8853e820620085"
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trainer_pokemon_moves",
+        "trainer_pokemon_moves_move_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.trainer_pokemon_moves_move_id_idx",
+        "n|idx|public.trainer_pokemon_moves_move_id_idx",
+        "e|idx|public.trainer_pokemon_moves_move_id_idx",
+        "n|rel|public.trainer_pokemon_moves_move_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon_moves",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon_moves.move_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trainer_pokemon",
+        "trainer_pokemon_species_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.trainer_pokemon_species_id_idx",
+        "n|idx|public.trainer_pokemon_species_id_idx",
+        "e|idx|public.trainer_pokemon_species_id_idx",
+        "n|rel|public.trainer_pokemon_species_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon.species_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon_moves"
+      ],
+      "writes": [
+        "s|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_2W8EYtQXAw28_fkey",
+        "n|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_2W8EYtQXAw28_fkey",
+        "e|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_2W8EYtQXAw28_fkey",
+        "n|con|public.trainer_pokemon_moves.trainer_pokemon_moves_2W8EYtQXAw28_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon_moves",
+        "n|sch|public",
+        "n|tbl|public.trainer_pokemon",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon_moves.trainer_pokemon_id",
+        "n|col|public.trainer_pokemon.id",
+        "e|uniqueness|public.trainer_pokemon.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon_moves"
+      ],
+      "writes": [
+        "s|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_move_id_moves_id_fkey",
+        "n|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_move_id_moves_id_fkey",
+        "e|fk|public.trainer_pokemon_moves.trainer_pokemon_moves_move_id_moves_id_fkey",
+        "n|con|public.trainer_pokemon_moves.trainer_pokemon_moves_move_id_moves_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon_moves",
+        "n|sch|public",
+        "n|tbl|public.moves",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon_moves.move_id",
+        "n|col|public.moves.id",
+        "e|uniqueness|public.moves.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon"
+      ],
+      "writes": [
+        "s|fk|public.trainer_pokemon.trainer_pokemon_trainer_id_trainers_id_fkey",
+        "n|fk|public.trainer_pokemon.trainer_pokemon_trainer_id_trainers_id_fkey",
+        "e|fk|public.trainer_pokemon.trainer_pokemon_trainer_id_trainers_id_fkey",
+        "n|con|public.trainer_pokemon.trainer_pokemon_trainer_id_trainers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon",
+        "n|sch|public",
+        "n|tbl|public.trainers",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon.trainer_id",
+        "n|col|public.trainers.id",
+        "e|uniqueness|public.trainers.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_pokemon"
+      ],
+      "writes": [
+        "s|fk|public.trainer_pokemon.trainer_pokemon_species_id_species_id_fkey",
+        "n|fk|public.trainer_pokemon.trainer_pokemon_species_id_species_id_fkey",
+        "e|fk|public.trainer_pokemon.trainer_pokemon_species_id_species_id_fkey",
+        "n|con|public.trainer_pokemon.trainer_pokemon_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_pokemon",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.trainer_pokemon.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    },
+    {
+      "statementType": "add_check",
+      "statementTarget": [
+        "table",
+        "public",
+        "encounters"
+      ],
+      "writes": [
+        "s|ck|public.encounters.encounters_pokemon_or_trainer",
+        "n|ck|public.encounters.encounters_pokemon_or_trainer",
+        "e|ck|public.encounters.encounters_pokemon_or_trainer",
+        "n|con|public.encounters.encounters_pokemon_or_trainer"
+      ],
+      "reads": [
+        "n|tbl|public.encounters",
+        "n|sch|public",
+        "n|col|public.encounters.species_id",
+        "n|col|public.encounters.level",
+        "n|col|public.encounters.gender",
+        "n|col|public.encounters.trainer"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainer_pokemon_moves",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainer_pokemon",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "trainer",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "move_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "slot",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "species_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "level",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "boost",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "is_shiny",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "gender",
+        "type": "pokemon_gender",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "position",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_moves_move_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "move_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_pokemon_species_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "species_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_moves_2W8EYtQXAw28_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "trainer_pokemon_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trainer_pokemon",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_moves_move_id_moves_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "move_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "moves",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_pokemon_trainer_id_trainers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "trainer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trainers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_pokemon_species_id_species_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "species_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "species",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_moves_pkey",
+        "columns": [
+          "trainer_pokemon_id",
+          "move_id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_pokemon_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon_moves",
+        "name": "trainer_pokemon_moves_trainer_pokemon_id_slot_unique",
+        "nameExplicit": true,
+        "columns": [
+          "trainer_pokemon_id",
+          "slot"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_pokemon",
+        "name": "trainer_pokemon_trainer_id_position_unique",
+        "nameExplicit": true,
+        "columns": [
+          "trainer_id",
+          "position"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "encounters",
+        "name": "encounters_pokemon_or_trainer",
+        "value": "num_nonnulls(\"species_id\", \"level\", \"gender\") = case when \"trainer\" is null then 3 else 0 end",
+        "entityType": "checks"
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"encounters\",\"species_id\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"encounters\",\"level\"]",
+      "set": {
+        "notNull": false
+      }
+    },
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"encounters\",\"gender\"]",
+      "set": {
+        "notNull": false
+      }
+    }
+  ]
+}

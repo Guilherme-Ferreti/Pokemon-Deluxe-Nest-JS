@@ -5,6 +5,7 @@ import {
   combatantSchema,
 } from '../../../common/schemas/battle-state.schema.js';
 import { BattleStatus } from '../../../common/types/battle-status.enum.js';
+import { BattleType } from '../../../common/types/battle-type.enum.js';
 import { moveSchema } from '../../../database/schemas/moves.schema.js';
 import { speciesSchema } from '../../../database/schemas/species.schema.js';
 import {
@@ -46,16 +47,20 @@ const describedCombatantSchema = z.object({
   ),
 });
 
-const teamMemberSchema = describedCombatantSchema
-  .extend({ isActive: z.boolean() })
-  .transform(({ species, ...rest }) => ({
+const teamMemberSchema = describedCombatantSchema.extend({
+  isActive: z.boolean(),
+});
+
+const playerTeamMemberSchema = teamMemberSchema.transform(
+  ({ species, ...rest }) => ({
     ...rest,
     name: displayName(species.name, rest.isShiny),
     portrait: displayPortrait(species.portraits, rest.isShiny),
     sprite: displayBackSprite(species.sprites, rest.gender, rest.isShiny),
-  }));
+  }),
+);
 
-const opponentSchema = describedCombatantSchema.transform(
+const opponentTeamMemberSchema = teamMemberSchema.transform(
   ({ species, ...rest }) => ({
     ...rest,
     name: displayName(species.name, rest.isShiny),
@@ -89,9 +94,12 @@ export const getBattleResponseSchema = battleStateSchema
     experienceGains: true,
   })
   .extend({
+    type: z.enum(BattleType),
     status: z.enum(BattleStatus),
-    team: z.array(teamMemberSchema),
-    opponent: opponentSchema,
+    team: z.array(playerTeamMemberSchema),
+    opponentTeam: z.array(opponentTeamMemberSchema).min(1),
+    trainer: z.object({ name: z.string() }).nullable(),
+    payout: z.object({ amount: z.number(), fullAmount: z.number() }).nullable(),
     pokeballs: z.array(pokeballSchema),
     caughtPokemon: z
       .object({
@@ -107,6 +115,7 @@ export const getBattleResponseSchema = battleStateSchema
       status,
       log,
       team,
+      opponentTeam,
       pokeballs,
       experienceGains,
       caughtPokemon,
@@ -120,6 +129,9 @@ export const getBattleResponseSchema = battleStateSchema
         turn: hasEnded ? Math.max(1, turn - 1) : turn,
         log: groupByTurn(log, hasEnded ? turn : null),
         team,
+        opponent:
+          opponentTeam.find(({ isActive }) => isActive) ?? opponentTeam[0],
+        opponentTeam,
         pokeballs: pokeballs.toSorted(
           (a, b) =>
             Number(b.isBoosted) - Number(a.isBoosted) ||

@@ -82,6 +82,15 @@ export const areaLabels = {
   'ancient-ruins': 'Ancient Ruins',
 };
 
+export const trainerCategoryLabels = {
+  townsfolk: 'Townsfolk',
+  outdoors: 'Outdoors',
+  water: 'Water',
+  fighters: 'Fighters',
+  mystics: 'Mystics',
+  experts: 'Experts',
+};
+
 export const sortDirectionLabels = {
   asc: 'Ascending',
   desc: 'Descending',
@@ -94,6 +103,7 @@ export type Region = keyof typeof regionLabels;
 export type PokemonGender = keyof typeof pokemonGenderLabels;
 export type Ailment = keyof typeof ailmentLabels;
 export type Area = keyof typeof areaLabels;
+export type TrainerCategory = keyof typeof trainerCategoryLabels;
 export type SortDirection = keyof typeof sortDirectionLabels;
 
 export function toOptions<T extends string>(

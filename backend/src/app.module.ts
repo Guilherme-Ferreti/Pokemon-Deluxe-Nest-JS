@@ -11,6 +11,7 @@ import { ExplorationModule } from './features/exploration/exploration.module.js'
 import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PartyModule } from './features/party/party.module.js';
+import { TrainersModule } from './features/trainers/trainers.module.js';
 import { PlayersModule } from './features/players/players.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { ShopModule } from './features/shop/shop.module.js';
@@ -65,6 +66,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     PlayersModule,
     BattleModule,
     ExplorationModule,
+    TrainersModule,
     AuthModule,
   ],
   providers: [

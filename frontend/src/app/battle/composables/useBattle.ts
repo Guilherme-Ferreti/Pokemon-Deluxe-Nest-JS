@@ -7,6 +7,7 @@ import {
   type InjectionKey,
   type Reactive,
 } from 'vue';
+import { useSession } from '@/app/auth/composables/useSession';
 import { useApiData } from '@/shared/composables/useApiData';
 import { ApiConflictError, apiPost } from '@/shared/lib/api';
 import type { Battle } from '../types/battle';
@@ -26,6 +27,7 @@ const actionsKey: InjectionKey<BattleActions> = Symbol('battle-actions');
 
 /** Loads the battle of the page, and lets the components in it act on it. */
 export function useBattle() {
+  const session = useSession();
   const battle = useApiData<Battle>(() => '/battle');
   const running = ref<BattleAction>();
 
@@ -38,6 +40,7 @@ export function useBattle() {
     try {
       await apiPost(`/battle/${action}`, input);
       await battle.reload();
+      addPayoutToMoney();
 
       return true;
     } catch (error) {
@@ -47,6 +50,18 @@ export function useBattle() {
     } finally {
       running.value = undefined;
     }
+  }
+
+  /** Only the action that wins the battle gets here with a payout. */
+  function addPayoutToMoney() {
+    const payout = battle.data?.payout;
+
+    if (!payout || !session.user) return;
+
+    session.setSessionUser({
+      ...session.user,
+      money: session.user.money + payout.amount,
+    });
   }
 
   provide(

@@ -154,6 +154,7 @@ const items: NavItem[] = [
     subItems: [
       {
         title: 'Trainers',
+        to: { name: 'trainers' },
         icon: IconUsers,
       },
       {

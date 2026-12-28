@@ -8,17 +8,14 @@
         data-test="battle-run-dialog__open-button"
         :disabled="!!actions.running"
       >
-        Run
+        {{ wording.action }}
       </Button>
     </AlertDialogTrigger>
     <AlertDialogContent data-test="battle-run-dialog">
       <AlertDialogHeader>
-        <AlertDialogTitle>
-          Run from the wild {{ opponentName }}?
-        </AlertDialogTitle>
+        <AlertDialogTitle>{{ wording.title }}</AlertDialogTitle>
         <AlertDialogDescription>
-          You won't get anything for this battle. Your Pokémon are healed either
-          way.
+          {{ wording.description }}
         </AlertDialogDescription>
       </AlertDialogHeader>
       <AlertDialogFooter>
@@ -32,7 +29,7 @@
           :loading="!!actions.running"
           @click="actions.forfeit"
         >
-          Run
+          {{ wording.action }}
         </AppButton>
       </AlertDialogFooter>
     </AlertDialogContent>
@@ -40,6 +37,7 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue';
 import AppButton from '@/shared/components/form/AppButton.vue';
 import {
   AlertDialog,
@@ -53,10 +51,31 @@ import {
 } from '@/shared/components/ui/alert-dialog';
 import { Button } from '@/shared/components/ui/button';
 import { useBattleActions } from '../../composables/useBattle';
+import type { Battle } from '../../types/battle';
 
-defineProps<{
-  opponentName: string;
+const props = defineProps<{
+  battle: Battle;
 }>();
 
 const actions = useBattleActions();
+
+const wording = computed(() => {
+  const { trainer, opponent } = props.battle;
+
+  if (trainer) {
+    return {
+      action: 'Forfeit',
+      title: `Forfeit against ${trainer.name}?`,
+      description:
+        'Forfeiting counts as a loss: no money, but your Pokémon keep the XP for opponents they knocked out.',
+    };
+  }
+
+  return {
+    action: 'Run',
+    title: `Run from the wild ${opponent.name}?`,
+    description:
+      "You won't get anything for this battle. Your Pokémon are healed either way.",
+  };
+});
 </script>

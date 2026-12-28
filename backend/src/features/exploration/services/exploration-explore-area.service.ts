@@ -9,7 +9,11 @@ import { species } from '../../../database/schemas/species.schema.js';
 import type { Database } from '../../../database/types.js';
 import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { rollEncounter } from '../mechanics/encounter-roll.js';
+import {
+  type AreaSpecies,
+  rollEncounter,
+} from '../mechanics/encounter-roll.js';
+import { rollTrainer } from '../mechanics/trainer-roll.js';
 import { livesInArea } from '../queries/lives-in-area.js';
 
 @Injectable()
@@ -30,16 +34,30 @@ export class ExplorationExploreAreaService {
       await this.pokemonService.lockOwner(tx, userId);
       await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
 
-      const encounter = {
-        area,
-        ...rollEncounter(areaSpecies, this.game, random),
-      };
+      const encounter = { area, ...this.rollMeeting(areaSpecies) };
 
       await tx
         .insert(encounters)
         .values({ userId, ...encounter })
         .onConflictDoUpdate({ target: encounters.userId, set: encounter });
     });
+  }
+
+  private rollMeeting(areaSpecies: AreaSpecies[]) {
+    if (random.chance(this.game.exploration.trainerChance)) {
+      return {
+        trainer: rollTrainer(areaSpecies, this.game, random),
+        speciesId: null,
+        level: null,
+        gender: null,
+        isShiny: false,
+      };
+    }
+
+    return {
+      trainer: null,
+      ...rollEncounter(areaSpecies, this.game, random),
+    };
   }
 
   private listAreaSpecies(area: Area) {

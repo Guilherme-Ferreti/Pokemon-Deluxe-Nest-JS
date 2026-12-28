@@ -1,4 +1,4 @@
-import { asc, eq } from 'drizzle-orm';
+import { and, asc, eq } from 'drizzle-orm';
 import { randomInt } from 'node:crypto';
 import gameConfig from '../../config/game.config.js';
 import { rollGender } from '../../features/pokemon/mechanics/gender.js';
@@ -6,7 +6,7 @@ import { moves } from '../schemas/moves.schema.js';
 import { pokemonMoves } from '../schemas/pokemon-moves.schema.js';
 import { pokemon, type NewPokemon } from '../schemas/pokemon.schema.js';
 import { speciesBaseMoves } from '../schemas/species-base-moves.schema.js';
-import type { Species } from '../schemas/species.schema.js';
+import { type Species, species } from '../schemas/species.schema.js';
 import type { SeedDatabase } from './seeder.types.js';
 
 export type SeedSpecies = Pick<Species, 'id' | 'genderRate'>;
@@ -65,6 +65,27 @@ export async function insertPokemonWithMoves(
       ),
     );
   }
+}
+
+export async function getSpeciesIdsBySlug(
+  db: SeedDatabase,
+): Promise<Map<string, string>> {
+  const rows = await db
+    .select({ id: species.id, slug: species.slug })
+    .from(species);
+
+  return new Map(rows.map(({ id, slug }) => [slug, id]));
+}
+
+export async function getRegularMoveIdsBySlug(
+  db: SeedDatabase,
+): Promise<Map<string, string>> {
+  const rows = await db
+    .select({ id: moves.id, slug: moves.slug })
+    .from(moves)
+    .where(and(eq(moves.isZMove, false), eq(moves.isDynamaxMove, false)));
+
+  return new Map(rows.map(({ id, slug }) => [slug, id]));
 }
 
 async function getBaseMoveIdsBySpecies(

@@ -20,6 +20,8 @@ import { tradeOffers } from './schemas/trade-offers.schema.js';
 import { tradeOfferPokemon } from './schemas/trade-offer-pokemon.schema.js';
 import { tradeOfferItems } from './schemas/trade-offer-items.schema.js';
 import { trainers } from './schemas/trainers.schema.js';
+import { trainerPokemon } from './schemas/trainer-pokemon.schema.js';
+import { trainerPokemonMoves } from './schemas/trainer-pokemon-moves.schema.js';
 import { trainerVictories } from './schemas/trainer-victories.schema.js';
 import { battles } from './schemas/battles.schema.js';
 import { encounters } from './schemas/encounters.schema.js';
@@ -45,6 +47,8 @@ export const relations = defineRelations(
     tradeOfferPokemon,
     tradeOfferItems,
     trainers,
+    trainerPokemon,
+    trainerPokemonMoves,
     trainerVictories,
     battles,
     encounters,
@@ -200,6 +204,23 @@ export const relations = defineRelations(
         optional: false,
       }),
     },
+    trainers: {
+      team: r.many.trainerPokemon({
+        from: r.trainers.id,
+        to: r.trainerPokemon.trainerId,
+      }),
+    },
+    trainerPokemon: {
+      species: r.one.species({
+        from: r.trainerPokemon.speciesId,
+        to: r.species.id,
+        optional: false,
+      }),
+      moves: r.many.trainerPokemonMoves({
+        from: r.trainerPokemon.id,
+        to: r.trainerPokemonMoves.trainerPokemonId,
+      }),
+    },
     encounters: {
       user: r.one.users({
         from: r.encounters.userId,
@@ -209,7 +230,7 @@ export const relations = defineRelations(
       species: r.one.species({
         from: r.encounters.speciesId,
         to: r.species.id,
-        optional: false,
+        optional: true,
       }),
     },
     tradeListings: {

@@ -8,6 +8,7 @@ import type {
   Combatant,
 } from '../../../common/schemas/battle-state.schema.js';
 import { BattleStatus } from '../../../common/types/battle-status.enum.js';
+import { BattleType } from '../../../common/types/battle-type.enum.js';
 import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
 import gameConfig from '../../../config/game.config.js';
 import { battles } from '../../../database/schemas/battles.schema.js';
@@ -19,6 +20,7 @@ import type { Database } from '../../../database/types.js';
 import { statMultipliers } from '../../pokemon/mechanics/stats.js';
 import { ballMultiplier } from '../mechanics/ball-multiplier.js';
 import { isFainted } from '../mechanics/combatants.js';
+import { battlePayout } from '../mechanics/trainer-payout.js';
 import { BattleCatchContextService } from './battle-catch-context.service.js';
 
 type LoadedMove = Awaited<ReturnType<BattleGetService['listMoves']>>[number];
@@ -41,7 +43,7 @@ export class BattleGetService {
 
     if (!battle) throw new NotFoundException('Battle not found.');
 
-    const { status, state } = battle;
+    const { type, status, state } = battle;
     const { playerSide, opponentSide } = state;
     const combatants = [...playerSide.combatants, ...opponentSide.combatants];
 
@@ -49,7 +51,9 @@ export class BattleGetService {
       await Promise.all([
         this.listSpecies(combatants),
         this.listMoves(combatants),
-        status === BattleStatus.Ongoing ? this.listBalls(userId, state) : [],
+        type === BattleType.Wild && status === BattleStatus.Ongoing
+          ? this.listBalls(userId, state)
+          : [],
         this.findCaughtPokemon(userId, state),
       ]);
 
@@ -58,12 +62,17 @@ export class BattleGetService {
 
     return {
       ...state,
+      type,
       status,
       team: playerSide.combatants.map((combatant, index) => ({
         ...describe(combatant),
         isActive: index === playerSide.activeIndex,
       })),
-      opponent: describe(opponentSide.combatants[opponentSide.activeIndex]),
+      opponentTeam: opponentSide.combatants.map((combatant, index) => ({
+        ...describe(combatant),
+        isActive: index === opponentSide.activeIndex,
+      })),
+      payout: battlePayout(battle, this.game.trainers),
       pokeballs: ownedBalls,
       caughtPokemon,
     };
@@ -75,7 +84,11 @@ export class BattleGetService {
     );
 
     const [battle] = await this.db
-      .select({ status: battles.status, state: battles.state })
+      .select({
+        type: battles.type,
+        status: battles.status,
+        state: battles.state,
+      })
       .from(battles)
       .where(
         and(

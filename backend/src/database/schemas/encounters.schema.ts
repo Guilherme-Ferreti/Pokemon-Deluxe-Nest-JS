@@ -2,13 +2,14 @@ import { sql } from 'drizzle-orm';
 import {
   boolean,
   check,
+  jsonb,
   pgEnum,
   smallint,
   snakeCase,
   uuid,
 } from 'drizzle-orm/pg-core';
-import { createSelectSchema } from 'drizzle-orm/zod';
 import { Area } from '../../common/types/area.enum.js';
+import type { EncounterTrainer } from '../../common/types/encounter-trainer.js';
 import gameConfig from '../../config/game.config.js';
 import { id, timestamps } from './columns.helpers.js';
 import { pokemonGenderEnum } from './species-evolutions.schema.js';
@@ -31,12 +32,11 @@ export const encounters = snakeCase.table(
       .unique()
       .references(() => users.id, { onDelete: 'cascade' }),
     area: areaEnum().notNull(),
-    speciesId: uuid()
-      .notNull()
-      .references(() => species.id, { onDelete: 'cascade' }),
-    level: smallint().notNull(),
-    gender: pokemonGenderEnum().notNull(),
+    speciesId: uuid().references(() => species.id, { onDelete: 'cascade' }),
+    level: smallint(),
+    gender: pokemonGenderEnum(),
     isShiny: boolean().notNull().default(false),
+    trainer: jsonb().$type<EncounterTrainer>(),
     ...timestamps,
   },
   (table) => [
@@ -44,7 +44,9 @@ export const encounters = snakeCase.table(
       'encounters_level_range',
       sql`${table.level} between 1 and ${sql.raw(String(maxLevel))}`,
     ),
+    check(
+      'encounters_pokemon_or_trainer',
+      sql`num_nonnulls(${table.speciesId}, ${table.level}, ${table.gender}) = case when ${table.trainer} is null then 3 else 0 end`,
+    ),
   ],
 );
-
-export const encounterSchema = createSelectSchema(encounters);

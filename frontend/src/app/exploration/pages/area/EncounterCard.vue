@@ -75,10 +75,10 @@ import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import { Card } from '@/shared/components/ui/card';
 import { speciesTraitLabels } from '@/shared/lib/labels';
-import type { Encounter } from '../../types/exploration';
+import type { WildEncounter } from '../../types/exploration';
 
 const props = defineProps<{
-  encounter: Encounter;
+  encounter: WildEncounter;
 }>();
 
 const rarityLabel = computed(() => {

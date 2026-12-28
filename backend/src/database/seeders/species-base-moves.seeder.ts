@@ -1,12 +1,13 @@
-import { and, eq } from 'drizzle-orm';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import { moves } from '../schemas/moves.schema.js';
 import {
   NewSpeciesBaseMove,
   speciesBaseMoves,
 } from '../schemas/species-base-moves.schema.js';
-import { species } from '../schemas/species.schema.js';
+import {
+  getRegularMoveIdsBySlug,
+  getSpeciesIdsBySlug,
+} from './seeder.helpers.js';
 import { DATA_DIR, type SeedDatabase } from './seeder.types.js';
 
 type BaseMovesJson = Record<string, string[]>;
@@ -37,27 +38,6 @@ async function getJsonRecords(): Promise<BaseMovesJson> {
   );
 
   return JSON.parse(content) as BaseMovesJson;
-}
-
-async function getSpeciesIdsBySlug(
-  db: SeedDatabase,
-): Promise<Map<string, string>> {
-  const rows = await db
-    .select({ id: species.id, slug: species.slug })
-    .from(species);
-
-  return new Map(rows.map(({ id, slug }) => [slug, id]));
-}
-
-async function getRegularMoveIdsBySlug(
-  db: SeedDatabase,
-): Promise<Map<string, string>> {
-  const rows = await db
-    .select({ id: moves.id, slug: moves.slug })
-    .from(moves)
-    .where(and(eq(moves.isZMove, false), eq(moves.isDynamaxMove, false)));
-
-  return new Map(rows.map(({ id, slug }) => [slug, id]));
 }
 
 function ensureEverySpeciesHasEnoughDifferentMoves(
