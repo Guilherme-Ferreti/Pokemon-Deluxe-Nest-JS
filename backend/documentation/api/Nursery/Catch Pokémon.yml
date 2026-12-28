@@ -1,0 +1,22 @@
+info:
+  name: Catch Pokémon
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseUrl}}/nursery/incubators/5/catch-pokemon"
+  body:
+    type: json
+    data: |-
+      {
+        "pokeballId": ""
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

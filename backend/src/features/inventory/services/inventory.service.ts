@@ -1,13 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
-import { sql } from 'drizzle-orm';
+import { and, eq, gte, sql } from 'drizzle-orm';
 import type { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
 import gameConfig from '../../../config/game.config.js';
 import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
 import type { Transaction } from '../../../database/types.js';
+import { InsufficientInventoryException } from '../exceptions/insufficient-inventory.exception.js';
 import { InventoryStackFullException } from '../exceptions/inventory-stack-full.exception.js';
 
-export interface AddInventoryItemInput {
+export interface InventoryItemInput {
   userId: string;
   itemType: InventoryItemType;
   itemId: string;
@@ -21,7 +22,7 @@ export class InventoryService {
     private readonly game: ConfigType<typeof gameConfig>,
   ) {}
 
-  async addItem(tx: Transaction, input: AddInventoryItemInput) {
+  async addItem(tx: Transaction, input: InventoryItemInput) {
     const { maxStack } = this.game.inventory;
 
     this.ensureQuantityIsPositive(input.quantity);
@@ -49,6 +50,25 @@ export class InventoryService {
       .returning({ id: inventoryItems.id });
 
     if (added.length === 0) throw new InventoryStackFullException(maxStack);
+  }
+
+  async removeItem(tx: Transaction, input: InventoryItemInput) {
+    this.ensureQuantityIsPositive(input.quantity);
+
+    const removed = await tx
+      .update(inventoryItems)
+      .set({ quantity: sql`${inventoryItems.quantity} - ${input.quantity}` })
+      .where(
+        and(
+          eq(inventoryItems.userId, input.userId),
+          eq(inventoryItems.itemType, input.itemType),
+          eq(inventoryItems.itemId, input.itemId),
+          gte(inventoryItems.quantity, input.quantity),
+        ),
+      )
+      .returning({ id: inventoryItems.id });
+
+    if (removed.length === 0) throw new InsufficientInventoryException();
   }
 
   private ensureQuantityIsPositive(quantity: number) {

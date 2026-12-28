@@ -1,0 +1,16 @@
+info:
+  name: Hatch egg
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseUrl}}/nursery/incubators/3/hatch-egg"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

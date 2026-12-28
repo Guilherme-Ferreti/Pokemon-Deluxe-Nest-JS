@@ -1,0 +1,16 @@
+info:
+  name: Purchase incubator
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseUrl}}/nursery/incubators/7/purchase"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

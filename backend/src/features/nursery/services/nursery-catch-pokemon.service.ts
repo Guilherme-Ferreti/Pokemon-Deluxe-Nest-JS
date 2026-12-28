@@ -1,0 +1,83 @@
+import { Injectable } from '@nestjs/common';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { and, eq, isNotNull, isNull } from 'drizzle-orm';
+import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
+import { incubations } from '../../../database/schemas/incubations.schema.js';
+import { species } from '../../../database/schemas/species.schema.js';
+import type { Database, Transaction } from '../../../database/types.js';
+import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { displayName } from '../../pokemon/mechanics/appearance.js';
+import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { EggNotReadyToCatchException } from '../exceptions/egg-not-ready-to-catch.exception.js';
+
+const HATCHED_LEVEL = 1;
+
+@Injectable()
+export class NurseryCatchPokemonService {
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    private readonly inventoryService: InventoryService,
+    private readonly pokemonService: PokemonService,
+  ) {}
+
+  async catchPokemon(
+    userId: string,
+    incubatorIndex: number,
+    pokeballId: string,
+  ) {
+    return this.db.transaction(async (tx) => {
+      const hatched = await this.completeIncubation(tx, userId, incubatorIndex);
+
+      await this.inventoryService.removeItem(tx, {
+        userId,
+        itemType: InventoryItemType.Pokeball,
+        itemId: pokeballId,
+        quantity: 1,
+      });
+
+      await this.pokemonService.create(tx, {
+        ownerId: userId,
+        species: hatched.species,
+        pokeballId,
+        level: HATCHED_LEVEL,
+        gender: hatched.gender,
+        isShiny: hatched.isShiny,
+      });
+
+      return { name: displayName(hatched.species.name, hatched.isShiny) };
+    });
+  }
+
+  private async completeIncubation(
+    tx: Transaction,
+    userId: string,
+    incubatorIndex: number,
+  ) {
+    const [completed] = await tx
+      .update(incubations)
+      .set({ caughtAt: new Date() })
+      .from(species)
+      .where(
+        and(
+          eq(species.id, incubations.speciesId),
+          eq(incubations.userId, userId),
+          eq(incubations.incubatorIndex, incubatorIndex),
+          isNotNull(incubations.hatchedAt),
+          isNull(incubations.caughtAt),
+        ),
+      )
+      .returning({
+        gender: incubations.gender,
+        isShiny: incubations.isShiny,
+        species: {
+          id: species.id,
+          name: species.name,
+          genderRate: species.genderRate,
+        },
+      });
+
+    if (!completed) throw new EggNotReadyToCatchException(incubatorIndex);
+
+    return completed;
+  }
+}

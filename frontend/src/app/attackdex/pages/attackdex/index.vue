@@ -23,7 +23,7 @@
           <Button
             type="button"
             variant="outline"
-            @click="moves.retry"
+            @click="moves.reload"
           >
             Try again
           </Button>

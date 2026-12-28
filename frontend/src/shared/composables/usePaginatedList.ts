@@ -9,6 +9,6 @@ export function usePaginatedList<T>(path: () => string) {
     list: toRef(request, 'data'),
     isLoading: toRef(request, 'isLoading'),
     hasFailed: toRef(request, 'hasFailed'),
-    retry: request.retry,
+    reload: request.reload,
   });
 }

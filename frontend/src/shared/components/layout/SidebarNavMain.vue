@@ -141,6 +141,7 @@ const items: NavItem[] = [
       },
       {
         title: 'Nursery',
+        to: { name: 'nursery' },
         icon: IconNurse,
       },
     ],

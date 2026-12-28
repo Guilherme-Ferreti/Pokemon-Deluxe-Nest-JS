@@ -6,6 +6,7 @@ import { envSchema } from './config/env.schema.js';
 import gameConfig from './config/game.config.js';
 import { AttackdexModule } from './features/attackdex/attackdex.module.js';
 import { BoxModule } from './features/box/box.module.js';
+import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { AuthModule } from './features/auth/auth.module.js';
 import { APP_GUARD, APP_PIPE } from '@nestjs/core';
@@ -47,6 +48,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     AttackdexModule,
     PokedexModule,
     BoxModule,
+    NurseryModule,
     AuthModule,
   ],
   providers: [

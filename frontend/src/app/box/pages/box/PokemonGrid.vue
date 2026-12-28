@@ -9,7 +9,7 @@
     <Button
       type="button"
       variant="outline"
-      @click="box.retry"
+      @click="box.reload"
     >
       Try again
     </Button>

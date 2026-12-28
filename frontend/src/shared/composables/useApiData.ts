@@ -33,5 +33,5 @@ export function useApiData<T>(path: () => string) {
   // `post` skips the request when the path changed because the page was left.
   watch(path, load, { immediate: true, flush: 'post' });
 
-  return reactive({ data, isLoading, hasFailed, isNotFound, retry: load });
+  return reactive({ data, isLoading, hasFailed, isNotFound, reload: load });
 }

@@ -21,6 +21,13 @@ export class ApiError extends Error {
   }
 }
 
+export class ApiConflictError extends ApiError {
+  constructor(message: string) {
+    super(message, 409);
+    this.name = 'ApiConflictError';
+  }
+}
+
 async function sendRequest<T>(path: string, init: RequestInit): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
     ...init,
@@ -32,6 +39,12 @@ async function sendRequest<T>(path: string, init: RequestInit): Promise<T> {
     const { message } = await response.json();
 
     throw new ApiValidationError(message);
+  }
+
+  if (response.status === 409) {
+    const { message } = await response.json();
+
+    throw new ApiConflictError(message);
   }
 
   if (!response.ok) {
@@ -51,6 +64,11 @@ function showErrorToast(error: unknown) {
     toast.error('Too many attempts', {
       id: 'api-rate-limit-error',
       description: 'Please wait a minute and try again.',
+    });
+  } else if (error instanceof ApiConflictError) {
+    toast.error('Oops! Something went wrong', {
+      id: 'api-conflict-error',
+      description: error.message,
     });
   } else if (error instanceof TypeError) {
     toast.error('Network error', {

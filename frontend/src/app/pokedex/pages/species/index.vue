@@ -24,7 +24,7 @@
       <Button
         type="button"
         variant="outline"
-        @click="species.retry"
+        @click="species.reload"
       >
         Try again
       </Button>
