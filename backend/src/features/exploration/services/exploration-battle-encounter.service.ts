@@ -94,13 +94,11 @@ export class ExplorationBattleEncounterService {
       });
     }
 
-    await this.battleStartTrainerService.startTrainerBattle(
-      tx,
-      userId,
-      { id: null, name, payout },
-      opponents,
+    await this.battleStartTrainerService.startTrainerBattle(tx, userId, {
+      trainer: { id: null, name, payout },
+      team: opponents,
       area,
-    );
+    });
   }
 
   private async getSpecies(tx: Transaction, speciesId: string) {

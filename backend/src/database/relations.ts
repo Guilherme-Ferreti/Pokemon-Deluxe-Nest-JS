@@ -23,6 +23,7 @@ import { trainers } from './schemas/trainers.schema.js';
 import { trainerPokemon } from './schemas/trainer-pokemon.schema.js';
 import { trainerPokemonMoves } from './schemas/trainer-pokemon-moves.schema.js';
 import { trainerVictories } from './schemas/trainer-victories.schema.js';
+import { eliteFourRuns } from './schemas/elite-four-runs.schema.js';
 import { battles } from './schemas/battles.schema.js';
 import { encounters } from './schemas/encounters.schema.js';
 
@@ -51,6 +52,7 @@ export const relations = defineRelations(
     trainerPokemonMoves,
     trainerVictories,
     battles,
+    eliteFourRuns,
     encounters,
   },
   (r) => ({

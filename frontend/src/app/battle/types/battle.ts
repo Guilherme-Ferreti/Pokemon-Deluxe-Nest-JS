@@ -3,9 +3,10 @@ import type {
   Area,
   PokemonGender,
   PokemonType,
+  Region,
 } from '@/shared/lib/labels';
 
-export type BattleType = 'wild' | 'trainer';
+export type BattleType = 'wild' | 'trainer' | 'gym' | 'elite-four';
 
 export type BattleStatus = 'ongoing' | 'won' | 'lost' | 'forfeited' | 'caught';
 
@@ -42,6 +43,10 @@ export type BattlePokemon = {
 
 export type BattleTeamMember = BattlePokemon & { isActive: boolean };
 
+export type BattleOpponentTeamMember =
+  | (BattleTeamMember & { isRevealed: true })
+  | { isActive: false; isRevealed: false };
+
 export type BattleLogEntry = {
   kind: BattleLogKind;
   text: string;
@@ -77,7 +82,28 @@ export type BattleExperienceGain = {
 
 export type BattlePayout = { amount: number; fullAmount: number };
 
+export type BattleGym = {
+  region: Region;
+  position: number;
+  type: PokemonType | null;
+  badge: {
+    name: string;
+    earnedCount: number;
+    totalCount: number;
+    isNew: boolean;
+  } | null;
+};
+
+export type BattleEliteFourRun = {
+  region: Region;
+  status: 'active' | 'won' | 'lost' | 'quit';
+  championPrize: number;
+  battleNumber: number;
+  steps: { name: string; isBeaten: boolean; isCurrent: boolean }[];
+};
+
 export type Battle = {
+  id: string;
   type: BattleType;
   status: BattleStatus;
   turn: number;
@@ -86,8 +112,10 @@ export type Battle = {
   log: BattleLogTurn[];
   team: BattleTeamMember[];
   opponent: BattlePokemon;
-  opponentTeam: BattleTeamMember[];
-  trainer: { name: string } | null;
+  opponentTeam: BattleOpponentTeamMember[];
+  trainer: { name: string; shortName: string } | null;
+  gym: BattleGym | null;
+  eliteFourRun: BattleEliteFourRun | null;
   payout: BattlePayout | null;
   pokeballs: BattlePokeball[];
   experienceGains: BattleExperienceGain[];

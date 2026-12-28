@@ -58,6 +58,12 @@ const router = createRouter({
       meta: { title: 'Trainers', authOnly: true },
     },
     {
+      path: '/gyms',
+      name: 'gyms',
+      component: () => import('@/app/gyms/pages/gyms/index.vue'),
+      meta: { title: 'Gyms', authOnly: true },
+    },
+    {
       path: '/party',
       name: 'party',
       component: () => import('@/app/party/pages/party/index.vue'),

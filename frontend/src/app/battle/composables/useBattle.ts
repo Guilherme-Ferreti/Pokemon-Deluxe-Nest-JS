@@ -21,6 +21,7 @@ type BattleActions = Reactive<{
   sendOutPokemon: (combatantIndex: number) => Promise<boolean>;
   throwBall: (pokeballId: string) => Promise<boolean>;
   forfeit: () => Promise<boolean>;
+  reload: () => Promise<void>;
 }>;
 
 const actionsKey: InjectionKey<BattleActions> = Symbol('battle-actions');
@@ -40,7 +41,7 @@ export function useBattle() {
     try {
       await apiPost(`/battle/${action}`, input);
       await battle.reload();
-      addPayoutToMoney();
+      addEarningsToMoney();
 
       return true;
     } catch (error) {
@@ -52,15 +53,17 @@ export function useBattle() {
     }
   }
 
-  /** Only the action that wins the battle gets here with a payout. */
-  function addPayoutToMoney() {
-    const payout = battle.data?.payout;
+  /** Only the action that wins the battle gets here with money earned. */
+  function addEarningsToMoney() {
+    const earned =
+      (battle.data?.payout?.amount ?? 0) +
+      (battle.data?.eliteFourRun?.championPrize ?? 0);
 
-    if (!payout || !session.user) return;
+    if (earned === 0 || !session.user) return;
 
     session.setSessionUser({
       ...session.user,
-      money: session.user.money + payout.amount,
+      money: session.user.money + earned,
     });
   }
 
@@ -75,6 +78,7 @@ export function useBattle() {
         act('send-out', { combatantIndex }),
       throwBall: (pokeballId: string) => act('throw-ball', { pokeballId }),
       forfeit: () => act('forfeit'),
+      reload: battle.reload,
     }),
   );
 

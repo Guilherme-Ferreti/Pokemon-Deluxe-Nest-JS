@@ -7,6 +7,14 @@ import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { BattleStartService, type Opponent } from './battle-start.service.js';
 
+interface TrainerBattleSetup {
+  type?: BattleType;
+  trainer: NonNullable<BattleState['trainer']>;
+  team: Opponent[];
+  area?: Area | null;
+  pokemonIds?: string[];
+}
+
 @Injectable()
 export class BattleStartTrainerService {
   constructor(private readonly battleStartService: BattleStartService) {}
@@ -14,16 +22,21 @@ export class BattleStartTrainerService {
   async startTrainerBattle(
     tx: Transaction,
     userId: string,
-    trainer: NonNullable<BattleState['trainer']>,
-    team: Opponent[],
-    area: Area | null = null,
+    {
+      type = BattleType.Trainer,
+      trainer,
+      team,
+      area = null,
+      pokemonIds,
+    }: TrainerBattleSetup,
   ) {
     const [first] = team;
     const firstName = displayName(first.species.name, first.isShiny);
 
-    await this.battleStartService.startBattle(tx, userId, {
-      type: BattleType.Trainer,
+    return this.battleStartService.startBattle(tx, userId, {
+      type,
       opponents: team,
+      pokemonIds,
       log: [
         { kind: BattleLogKind.Info, text: `${trainer.name} wants to battle!` },
         {

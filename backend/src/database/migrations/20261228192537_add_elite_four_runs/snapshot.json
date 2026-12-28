@@ -1,0 +1,375 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "5e13a96d-088a-4c31-ba51-954eb2dd6b9b",
+  "prevIds": [
+    "ad0346e1-5cad-444c-933b-2560362014e1"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "elite_four_run_status"
+      ],
+      "writes": [
+        "s|enum|public.elite_four_run_status",
+        "n|enum|public.elite_four_run_status",
+        "e|enum|public.elite_four_run_status",
+        "n|type|public.elite_four_run_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "elite_four_runs"
+      ],
+      "writes": [
+        "s|tbl|public.elite_four_runs",
+        "n|tbl|public.elite_four_runs",
+        "e|tbl|public.elite_four_runs",
+        "n|rel|public.elite_four_runs",
+        "n|type|public.elite_four_runs",
+        "n|rel|public.elite_four_runs_pkey",
+        "n|rel|public.elite_four_runs_battle_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.region",
+        "n|enum|public.elite_four_run_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "elite_four_runs",
+        "elite_four_runs_user_id_active_unique"
+      ],
+      "writes": [
+        "s|idx|public.elite_four_runs_user_id_active_unique",
+        "n|idx|public.elite_four_runs_user_id_active_unique",
+        "e|idx|public.elite_four_runs_user_id_active_unique",
+        "n|rel|public.elite_four_runs_user_id_active_unique"
+      ],
+      "reads": [
+        "n|tbl|public.elite_four_runs",
+        "n|sch|public",
+        "n|col|public.elite_four_runs.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "elite_four_runs"
+      ],
+      "writes": [
+        "s|fk|public.elite_four_runs.elite_four_runs_user_id_users_id_fkey",
+        "n|fk|public.elite_four_runs.elite_four_runs_user_id_users_id_fkey",
+        "e|fk|public.elite_four_runs.elite_four_runs_user_id_users_id_fkey",
+        "n|con|public.elite_four_runs.elite_four_runs_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.elite_four_runs",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.elite_four_runs.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "elite_four_runs"
+      ],
+      "writes": [
+        "s|fk|public.elite_four_runs.elite_four_runs_battle_id_battles_id_fkey",
+        "n|fk|public.elite_four_runs.elite_four_runs_battle_id_battles_id_fkey",
+        "e|fk|public.elite_four_runs.elite_four_runs_battle_id_battles_id_fkey",
+        "n|con|public.elite_four_runs.elite_four_runs_battle_id_battles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.elite_four_runs",
+        "n|sch|public",
+        "n|tbl|public.battles",
+        "n|sch|public",
+        "n|col|public.elite_four_runs.battle_id",
+        "n|col|public.battles.id",
+        "e|uniqueness|public.battles.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "elite_four_runs",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "elite_four_run_status",
+        "values": [
+          "active",
+          "won",
+          "lost",
+          "quit"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "battle_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "region",
+        "type": "region",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "stage",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "status",
+        "type": "elite_four_run_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "champion_prize",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "elite_four_runs_user_id_active_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'active'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "elite_four_runs_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "elite_four_runs_battle_id_battles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "battle_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "battles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "elite_four_runs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "elite_four_runs",
+        "name": "elite_four_runs_battle_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "battle_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import { HttpStatus, type INestApplication } from '@nestjs/common';
 import type { Server } from 'node:http';
 import { randomUUID } from 'node:crypto';
-import { eq, inArray } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import request from 'supertest';
 import {
   afterAll,
@@ -13,32 +13,25 @@ import {
   it,
 } from 'vitest';
 import type { BattleState } from '../../../../src/common/schemas/battle-state.schema.js';
-import { PokemonGender } from '../../../../src/common/types/pokemon-gender.enum.js';
 import { TrainerCategory } from '../../../../src/common/types/trainer-category.enum.js';
 import { TrainerRole } from '../../../../src/common/types/trainer-role.enum.js';
 import { battles } from '../../../../src/database/schemas/battles.schema.js';
-import { trainerPokemonMoves } from '../../../../src/database/schemas/trainer-pokemon-moves.schema.js';
-import {
-  type NewTrainerPokemon,
-  trainerPokemon,
-} from '../../../../src/database/schemas/trainer-pokemon.schema.js';
+import type { NewTrainerPokemon } from '../../../../src/database/schemas/trainer-pokemon.schema.js';
 import { trainerVictories } from '../../../../src/database/schemas/trainer-victories.schema.js';
-import {
-  type NewTrainer,
-  trainers,
-} from '../../../../src/database/schemas/trainers.schema.js';
+import type { NewTrainer } from '../../../../src/database/schemas/trainers.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBattleData } from '../battle/battle.data.js';
+import { trainerData } from './trainers.data.js';
 
 describe('Trainers (e2e)', () => {
   let app: INestApplication<Server> | undefined;
   let db: Database;
   let signedIn: { userId: string; cookie: string };
   let data: Awaited<ReturnType<typeof insertBattleData>>;
-  let trainerIds: string[];
+  let ownTrainers: ReturnType<typeof trainerData>;
 
   const get = (path: string) =>
     request(app!.getHttpServer()).get(path).set('Cookie', signedIn.cookie);
@@ -52,58 +45,24 @@ describe('Trainers (e2e)', () => {
   const challenge = (trainerId: string) =>
     post(`/trainers/${trainerId}/challenge`);
 
-  const addTrainer = async (
+  const addTrainer = (
     name: string,
     levels: number[],
     attributes: Partial<NewTrainer> = {},
     member: Partial<NewTrainerPokemon> = {},
-  ) => {
-    const [{ id }] = await db
-      .insert(trainers)
-      .values({
-        slug: `e2e-${name.toLowerCase()}`,
-        name,
-        trainerClass: 'Hiker',
-        role: TrainerRole.Trainer,
-        category: TrainerCategory.Outdoors,
-        payout: 1000,
-        ...attributes,
-      })
-      .returning({ id: trainers.id });
-
-    trainerIds.push(id);
-
-    if (levels.length === 0) return id;
-
-    const team = await db
-      .insert(trainerPokemon)
-      .values(
-        levels.map((level, index) => ({
-          trainerId: id,
-          speciesId: data.wildmon.id,
-          level,
-          gender: PokemonGender.Male,
-          position: index + 1,
-          ...member,
-        })),
-      )
-      .returning({ id: trainerPokemon.id });
-
-    await db.insert(trainerPokemonMoves).values(
-      team.flatMap(({ id: trainerPokemonId }) => [
-        { trainerPokemonId, moveId: data.waveIds[4], slot: 1 },
-        { trainerPokemonId, moveId: data.tapId, slot: 2 },
-      ]),
+  ) =>
+    ownTrainers.addTrainer(
+      name,
+      levels,
+      { category: TrainerCategory.Outdoors, ...attributes },
+      member,
     );
-
-    return id;
-  };
 
   const listOwnTrainers = async () => {
     const { body } = await get('/trainers').expect(HttpStatus.OK);
 
     return body.trainers.filter(({ id }: { id: string }) =>
-      trainerIds.includes(id),
+      ownTrainers.trainerIds.includes(id),
     );
   };
 
@@ -154,14 +113,14 @@ describe('Trainers (e2e)', () => {
   });
 
   beforeEach(async () => {
-    trainerIds = [];
     signedIn = await signInAsNewUser(app!, db);
     data = await insertBattleData(db);
+    ownTrainers = trainerData(db, data);
   });
 
   afterEach(async () => {
     await db.delete(users).where(eq(users.id, signedIn.userId));
-    await db.delete(trainers).where(inArray(trainers.id, trainerIds));
+    await ownTrainers.deleteTrainers();
     await data.deleteBattleData();
   });
 

@@ -9,6 +9,7 @@
     />
     <BattleBoard
       v-else-if="battle.data"
+      :key="battle.data.id"
       :battle="battle.data"
     />
     <AppSkeletonGroup

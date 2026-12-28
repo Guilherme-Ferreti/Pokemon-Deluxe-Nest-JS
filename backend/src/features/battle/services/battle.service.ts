@@ -18,8 +18,10 @@ import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { Turn } from '../engine/turn.js';
 import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.exception.js';
+import { BattleEliteFourRunService } from './battle-elite-four-run.service.js';
 import { BattleExperienceService } from './battle-experience.service.js';
 import { BattlePayoutService } from './battle-payout.service.js';
+import { BattleVictoryService } from './battle-victory.service.js';
 
 @Injectable()
 export class BattleService {
@@ -29,6 +31,8 @@ export class BattleService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly battleExperienceService: BattleExperienceService,
     private readonly battlePayoutService: BattlePayoutService,
+    private readonly battleVictoryService: BattleVictoryService,
+    private readonly battleEliteFourRunService: BattleEliteFourRunService,
   ) {}
 
   async play(
@@ -44,13 +48,7 @@ export class BattleService {
       const status = await playTurn(turn, tx);
 
       if (status !== BattleStatus.Ongoing) {
-        await this.battlePayoutService.payOut(tx, userId, turn, status);
-        await this.battleExperienceService.payExperience(
-          tx,
-          userId,
-          turn,
-          status,
-        );
+        await this.settleBattle(tx, battle, turn, status);
       }
 
       await tx
@@ -58,6 +56,29 @@ export class BattleService {
         .set({ status, state: turn.state })
         .where(eq(battles.id, battle.id));
     });
+  }
+
+  private async settleBattle(
+    tx: Transaction,
+    { id, userId }: Battle,
+    turn: Turn,
+    status: BattleStatus,
+  ) {
+    await this.battlePayoutService.payOut(tx, userId, turn, status);
+
+    const isFirstWin = await this.battleVictoryService.recordVictory(
+      tx,
+      userId,
+      turn.state,
+      status,
+    );
+
+    await this.battleEliteFourRunService.advanceRun(tx, userId, turn, {
+      id,
+      status,
+      isFirstWin,
+    });
+    await this.battleExperienceService.payExperience(tx, userId, turn, status);
   }
 
   private async lockOngoingBattle(tx: Transaction, userId: string) {

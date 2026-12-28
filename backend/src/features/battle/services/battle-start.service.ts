@@ -12,6 +12,7 @@ import type { Species } from '../../../database/schemas/species.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { ChosenPokemonNotInPartyException } from '../exceptions/chosen-pokemon-not-in-party.exception.js';
 import { EmptyPartyException } from '../exceptions/empty-party.exception.js';
 import {
   type CombatantInput,
@@ -30,6 +31,8 @@ export interface Opponent extends Omit<
 interface BattleSetup extends Pick<BattleState, 'area' | 'trainer'> {
   type: BattleType;
   opponents: Opponent[];
+  /** The Pokémon to bring, in order. Without it, the whole party goes. */
+  pokemonIds?: string[];
   log: Pick<BattleLogEntry, 'kind' | 'text'>[];
 }
 
@@ -45,54 +48,77 @@ export class BattleStartService {
   async startBattle(
     tx: Transaction,
     userId: string,
-    { type, opponents, log, area, trainer }: BattleSetup,
+    { type, opponents, pokemonIds, log, area, trainer }: BattleSetup,
   ) {
     await this.pokemonService.lockOwner(tx, userId);
     await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
 
-    const party = await this.listPartyMembers(tx, userId);
+    const party = await this.listBattlers(tx, userId, pokemonIds);
 
     if (party.length === 0) throw new EmptyPartyException();
 
     const [lead] = party;
     const leadName = displayName(lead.species.name, lead.isShiny);
 
-    await tx.insert(battles).values({
-      userId,
-      type,
-      state: {
-        turn: 1,
-        playerSide: createSide(
-          party.map(({ id, activePokemonMoves, ...member }) =>
-            createCombatant(
-              {
-                ...member,
-                pokemonId: id,
-                moveIds: activePokemonMoves.map(({ moveId }) => moveId),
-              },
-              this.game.pokemon,
+    const [{ id }] = await tx
+      .insert(battles)
+      .values({
+        userId,
+        type,
+        state: {
+          turn: 1,
+          playerSide: createSide(
+            party.map(({ id, activePokemonMoves, ...member }) =>
+              createCombatant(
+                {
+                  ...member,
+                  pokemonId: id,
+                  moveIds: activePokemonMoves.map(({ moveId }) => moveId),
+                },
+                this.game.pokemon,
+              ),
             ),
           ),
-        ),
-        opponentSide: createSide(
-          opponents.map((opponent) =>
-            createCombatant(
-              { ...opponent, pokemonId: null },
-              this.game.pokemon,
+          opponentSide: createSide(
+            opponents.map((opponent) =>
+              createCombatant(
+                { ...opponent, pokemonId: null },
+                this.game.pokemon,
+              ),
             ),
           ),
-        ),
-        isAwaitingSendOut: false,
-        log: [
-          ...log,
-          { kind: BattleLogKind.Event, text: `Go! ${leadName}!` },
-        ].map((entry) => ({ ...entry, turn: 0, moveName: null })),
-        experienceGains: [],
-        area,
-        caughtPokemonId: null,
-        trainer,
-        healsAfter: true,
-      },
+          isAwaitingSendOut: false,
+          log: [
+            ...log,
+            { kind: BattleLogKind.Event, text: `Go! ${leadName}!` },
+          ].map((entry) => ({ ...entry, turn: 0, moveName: null })),
+          experienceGains: [],
+          area,
+          caughtPokemonId: null,
+          trainer,
+          healsAfter: true,
+        },
+      })
+      .returning({ id: battles.id });
+
+    return id;
+  }
+
+  private async listBattlers(
+    tx: Transaction,
+    userId: string,
+    pokemonIds?: string[],
+  ) {
+    const party = await this.listPartyMembers(tx, userId);
+
+    if (!pokemonIds) return party;
+
+    return pokemonIds.map((pokemonId) => {
+      const chosen = party.find(({ id }) => id === pokemonId);
+
+      if (!chosen) throw new ChosenPokemonNotInPartyException();
+
+      return chosen;
     });
   }
 

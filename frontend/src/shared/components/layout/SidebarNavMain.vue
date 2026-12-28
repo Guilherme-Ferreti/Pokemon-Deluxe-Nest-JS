@@ -159,6 +159,7 @@ const items: NavItem[] = [
       },
       {
         title: 'Gyms',
+        to: { name: 'gyms' },
         icon: IconAward,
       },
       {

@@ -44,8 +44,9 @@
       <OpponentTeamRail
         v-if="battle.trainer"
         class="order-5 @5xl/main-content:order-0"
-        :trainer-name="battle.trainer.name"
+        :trainer-name="battle.trainer.shortName"
         :team="battle.opponentTeam"
+        :type="battle.type"
       />
       <BattleLogCard
         class="order-7 @5xl/main-content:order-0"

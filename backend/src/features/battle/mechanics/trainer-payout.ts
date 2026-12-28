@@ -3,6 +3,8 @@ import { BattleStatus } from '../../../common/types/battle-status.enum.js';
 import { BattleType } from '../../../common/types/battle-type.enum.js';
 import type gameConfig from '../../../config/game.config.js';
 
+const PAID_BATTLES = [BattleType.Trainer, BattleType.Gym];
+
 type TrainersConfig = Pick<
   ReturnType<typeof gameConfig>['trainers'],
   'minPayoutRatio'
@@ -38,7 +40,7 @@ export function battlePayout(
   const { trainer, playerSide, opponentSide } = state;
 
   if (
-    type !== BattleType.Trainer ||
+    !PAID_BATTLES.includes(type) ||
     status !== BattleStatus.Won ||
     !trainer?.payout
   ) {

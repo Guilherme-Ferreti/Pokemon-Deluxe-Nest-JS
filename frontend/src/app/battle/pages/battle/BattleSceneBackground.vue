@@ -1,63 +1,30 @@
 <template>
   <svg
-    v-if="type === 'trainer'"
     viewBox="0 0 600 300"
     preserveAspectRatio="xMidYMid slice"
     aria-hidden="true"
     focusable="false"
-    class="pointer-events-none absolute inset-0 size-full"
+    :class="[
+      'pointer-events-none absolute inset-0 size-full',
+      sceneColors[type],
+    ]"
+    :data-test="`battle-scene-background--${type}`"
   >
     <rect
-      class="fill-[oklch(0.96_0_0)] dark:fill-[oklch(0.25_0_0)]"
+      class="battle-scene-background__sky"
       width="600"
       height="174"
     />
     <rect
-      class="fill-[oklch(0.87_0_0)] dark:fill-[oklch(0.31_0_0)]"
+      class="battle-scene-background__ground"
       y="174"
       width="600"
       height="126"
     />
-    <rect
-      class="fill-[oklch(0.91_0_0)] dark:fill-[oklch(0.28_0_0)]"
-      y="132"
-      width="600"
-      height="42"
-    />
-    <g
-      class="fill-none stroke-[oklch(0.97_0_0)] stroke-3 dark:stroke-[oklch(0.38_0_0)]"
-    >
-      <path d="M110 190 H490 L560 290 H40 Z" />
-      <path d="M300 190 V290" />
-      <ellipse
-        cx="300"
-        cy="238"
-        rx="70"
-        ry="22"
-      />
-    </g>
-  </svg>
-  <svg
-    v-else
-    viewBox="0 0 600 300"
-    preserveAspectRatio="xMidYMid slice"
-    aria-hidden="true"
-    focusable="false"
-    class="pointer-events-none absolute inset-0 size-full"
-  >
-    <rect
-      class="fill-[oklch(0.94_0.03_145)] dark:fill-[oklch(0.27_0.03_145)]"
-      width="600"
-      height="174"
-    />
-    <rect
-      class="fill-[oklch(0.79_0.07_145)] dark:fill-[oklch(0.33_0.05_145)]"
-      y="174"
-      width="600"
-      height="126"
-    />
-    <g class="fill-[oklch(0.98_0.01_145)] dark:fill-[oklch(0.34_0.02_145)]">
+
+    <g v-if="type === 'wild'">
       <rect
+        class="battle-scene-background__light"
         x="70"
         y="34"
         width="96"
@@ -65,31 +32,99 @@
         rx="11"
       />
       <rect
+        class="battle-scene-background__light"
         x="380"
         y="58"
         width="128"
         height="26"
         rx="13"
       />
-    </g>
-    <g class="fill-[oklch(0.86_0.06_145)] dark:fill-[oklch(0.3_0.04_145)]">
       <ellipse
+        class="battle-scene-background__far"
         cx="130"
         cy="178"
         rx="210"
         ry="46"
       />
       <ellipse
+        class="battle-scene-background__far"
         cx="470"
         cy="180"
         rx="230"
         ry="40"
       />
+      <path
+        class="battle-scene-background__detail"
+        d="M60 236 l8 -16 l8 16 z M84 240 l7 -13 l7 13 z M300 262 l8 -16 l8 16 z M520 222 l8 -16 l8 16 z M542 226 l7 -13 l7 13 z M420 276 l8 -16 l8 16 z"
+      />
     </g>
-    <path
-      class="fill-[oklch(0.7_0.09_145)] dark:fill-[oklch(0.4_0.06_145)]"
-      d="M60 236 l8 -16 l8 16 z M84 240 l7 -13 l7 13 z M300 262 l8 -16 l8 16 z M520 222 l8 -16 l8 16 z M542 226 l7 -13 l7 13 z M420 276 l8 -16 l8 16 z"
-    />
+
+    <g v-else-if="type === 'trainer'">
+      <rect
+        class="battle-scene-background__far"
+        y="132"
+        width="600"
+        height="42"
+      />
+      <g class="battle-scene-background__line">
+        <path d="M110 190 H490 L560 290 H40 Z" />
+        <path d="M300 190 V290" />
+        <ellipse
+          cx="300"
+          cy="238"
+          rx="70"
+          ry="22"
+        />
+      </g>
+    </g>
+
+    <g v-else-if="type === 'gym'">
+      <rect
+        class="battle-scene-background__far"
+        y="20"
+        width="600"
+        height="16"
+      />
+      <rect
+        v-for="x in [40, 170, 300, 430, 560]"
+        :key="x"
+        class="battle-scene-background__far"
+        y="36"
+        width="28"
+        height="138"
+        :x="x - 14"
+      />
+      <g class="battle-scene-background__line">
+        <path
+          d="M0 210 H600 M0 252 H600 M100 174 L60 300 M240 174 L220 300 M360 174 L380 300 M500 174 L540 300"
+        />
+      </g>
+    </g>
+
+    <g v-else-if="type === 'elite-four'">
+      <path
+        class="battle-scene-background__far"
+        d="M0 174 L90 82 L170 150 L260 60 L360 156 L450 92 L600 174 Z"
+      />
+      <path
+        class="battle-scene-background__light"
+        d="M260 60 L284 84 L270 80 L258 92 L246 80 L236 84 Z M90 82 L110 102 L96 99 L84 108 L72 100 Z"
+      />
+      <ellipse
+        class="battle-scene-background__detail"
+        cx="300"
+        cy="238"
+        rx="120"
+        ry="34"
+      />
+      <ellipse
+        class="battle-scene-background__line"
+        cx="300"
+        cy="238"
+        rx="84"
+        ry="22"
+      />
+    </g>
   </svg>
 </template>
 
@@ -99,4 +134,43 @@ import type { BattleType } from '../../types/battle';
 defineProps<{
   type: BattleType;
 }>();
+
+const sceneColors: Record<BattleType, string> = {
+  wild: '[--scene-sky:oklch(0.94_0.03_145)] [--scene-ground:oklch(0.79_0.07_145)] [--scene-far:oklch(0.86_0.06_145)] [--scene-light:oklch(0.98_0.01_145)] [--scene-detail:oklch(0.7_0.09_145)] dark:[--scene-sky:oklch(0.27_0.03_145)] dark:[--scene-ground:oklch(0.33_0.05_145)] dark:[--scene-far:oklch(0.3_0.04_145)] dark:[--scene-light:oklch(0.34_0.02_145)] dark:[--scene-detail:oklch(0.4_0.06_145)]',
+  trainer:
+    '[--scene-sky:oklch(0.96_0_0)] [--scene-ground:oklch(0.87_0_0)] [--scene-far:oklch(0.91_0_0)] [--scene-line:oklch(0.97_0_0)] dark:[--scene-sky:oklch(0.25_0_0)] dark:[--scene-ground:oklch(0.31_0_0)] dark:[--scene-far:oklch(0.28_0_0)] dark:[--scene-line:oklch(0.38_0_0)]',
+  gym: '[--scene-sky:oklch(0.94_0.004_75)] [--scene-ground:oklch(0.72_0.01_60)] [--scene-far:oklch(0.88_0.008_75)] [--scene-line:oklch(0.66_0.01_60)] dark:[--scene-sky:oklch(0.26_0.004_75)] dark:[--scene-ground:oklch(0.33_0.01_60)] dark:[--scene-far:oklch(0.3_0.008_75)] dark:[--scene-line:oklch(0.28_0.01_60)]',
+  'elite-four':
+    '[--scene-sky:oklch(0.93_0.02_300)] [--scene-ground:oklch(0.72_0.05_300)] [--scene-far:oklch(0.84_0.04_300)] [--scene-light:oklch(0.97_0.01_300)] [--scene-detail:oklch(0.66_0.06_300)] [--scene-line:oklch(0.8_0.05_300)] dark:[--scene-sky:oklch(0.25_0.03_300)] dark:[--scene-ground:oklch(0.32_0.05_300)] dark:[--scene-far:oklch(0.3_0.04_300)] dark:[--scene-light:oklch(0.4_0.03_300)] dark:[--scene-detail:oklch(0.36_0.06_300)] dark:[--scene-line:oklch(0.44_0.06_300)]',
+};
 </script>
+
+<style scoped>
+@reference '@/css/app.css';
+
+.battle-scene-background__sky {
+  fill: var(--scene-sky);
+}
+
+.battle-scene-background__ground {
+  fill: var(--scene-ground);
+}
+
+.battle-scene-background__far {
+  fill: var(--scene-far);
+}
+
+.battle-scene-background__light {
+  fill: var(--scene-light);
+}
+
+.battle-scene-background__detail {
+  fill: var(--scene-detail);
+}
+
+.battle-scene-background__line {
+  fill: none;
+  stroke: var(--scene-line);
+  stroke-width: 3;
+}
+</style>

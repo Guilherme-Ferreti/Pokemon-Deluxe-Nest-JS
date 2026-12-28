@@ -6,6 +6,9 @@ import {
 } from '../../../common/schemas/battle-state.schema.js';
 import { BattleStatus } from '../../../common/types/battle-status.enum.js';
 import { BattleType } from '../../../common/types/battle-type.enum.js';
+import { EliteFourRunStatus } from '../../../common/types/elite-four-run-status.enum.js';
+import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
+import { Region } from '../../../common/types/region.enum.js';
 import { moveSchema } from '../../../database/schemas/moves.schema.js';
 import { speciesSchema } from '../../../database/schemas/species.schema.js';
 import {
@@ -60,14 +63,43 @@ const playerTeamMemberSchema = teamMemberSchema.transform(
   }),
 );
 
-const opponentTeamMemberSchema = teamMemberSchema.transform(
-  ({ species, ...rest }) => ({
+const opponentTeamMemberSchema = teamMemberSchema
+  .extend({ isRevealed: z.boolean() })
+  .transform(({ species, isRevealed, ...rest }) => ({
+    isRevealed,
     ...rest,
     name: displayName(species.name, rest.isShiny),
     portrait: displayPortrait(species.portraits, rest.isShiny),
     sprite: displayFrontSprite(species.sprites, rest.gender, rest.isShiny),
-  }),
-);
+  }));
+
+const gymSchema = z.object({
+  region: z.enum(Region),
+  position: z.number(),
+  type: z.enum(PokemonType).nullable(),
+  badge: z
+    .object({
+      name: z.string(),
+      earnedCount: z.number(),
+      totalCount: z.number(),
+      isNew: z.boolean(),
+    })
+    .nullable(),
+});
+
+const eliteFourRunSchema = z.object({
+  region: z.enum(Region),
+  status: z.enum(EliteFourRunStatus),
+  championPrize: z.number(),
+  battleNumber: z.number(),
+  steps: z.array(
+    z.object({
+      name: z.string(),
+      isBeaten: z.boolean(),
+      isCurrent: z.boolean(),
+    }),
+  ),
+});
 
 const pokeballSchema = z
   .object({
@@ -94,11 +126,14 @@ export const getBattleResponseSchema = battleStateSchema
     experienceGains: true,
   })
   .extend({
+    id: z.string(),
     type: z.enum(BattleType),
     status: z.enum(BattleStatus),
     team: z.array(playerTeamMemberSchema),
     opponentTeam: z.array(opponentTeamMemberSchema).min(1),
-    trainer: z.object({ name: z.string() }).nullable(),
+    trainer: z.object({ name: z.string(), shortName: z.string() }).nullable(),
+    gym: gymSchema.nullable(),
+    eliteFourRun: eliteFourRunSchema.nullable(),
     payout: z.object({ amount: z.number(), fullAmount: z.number() }).nullable(),
     pokeballs: z.array(pokeballSchema),
     caughtPokemon: z
@@ -131,7 +166,11 @@ export const getBattleResponseSchema = battleStateSchema
         team,
         opponent:
           opponentTeam.find(({ isActive }) => isActive) ?? opponentTeam[0],
-        opponentTeam,
+        opponentTeam: opponentTeam.map((member) =>
+          member.isRevealed
+            ? { ...member, isRevealed: true as const }
+            : { isActive: false, isRevealed: false as const },
+        ),
         pokeballs: pokeballs.toSorted(
           (a, b) =>
             Number(b.isBoosted) - Number(a.isBoosted) ||

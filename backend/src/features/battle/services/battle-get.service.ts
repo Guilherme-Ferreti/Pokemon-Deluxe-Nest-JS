@@ -20,8 +20,10 @@ import type { Database } from '../../../database/types.js';
 import { statMultipliers } from '../../pokemon/mechanics/stats.js';
 import { ballMultiplier } from '../mechanics/ball-multiplier.js';
 import { isFainted } from '../mechanics/combatants.js';
+import { isOpponentRevealed } from '../mechanics/opponent-reveal.js';
 import { battlePayout } from '../mechanics/trainer-payout.js';
 import { BattleCatchContextService } from './battle-catch-context.service.js';
+import { BattleTrainerDetailsService } from './battle-trainer-details.service.js';
 
 type LoadedMove = Awaited<ReturnType<BattleGetService['listMoves']>>[number];
 
@@ -36,6 +38,7 @@ export class BattleGetService {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly battleCatchContextService: BattleCatchContextService,
+    private readonly battleTrainerDetailsService: BattleTrainerDetailsService,
   ) {}
 
   async getBattle(userId: string) {
@@ -43,25 +46,33 @@ export class BattleGetService {
 
     if (!battle) throw new NotFoundException('Battle not found.');
 
-    const { type, status, state } = battle;
+    const { id, type, status, state } = battle;
     const { playerSide, opponentSide } = state;
     const combatants = [...playerSide.combatants, ...opponentSide.combatants];
 
-    const [loadedSpecies, loadedMoves, ownedBalls, caughtPokemon] =
-      await Promise.all([
-        this.listSpecies(combatants),
-        this.listMoves(combatants),
-        type === BattleType.Wild && status === BattleStatus.Ongoing
-          ? this.listBalls(userId, state)
-          : [],
-        this.findCaughtPokemon(userId, state),
-      ]);
+    const [
+      loadedSpecies,
+      loadedMoves,
+      ownedBalls,
+      caughtPokemon,
+      trainerDetails,
+    ] = await Promise.all([
+      this.listSpecies(combatants),
+      this.listMoves(combatants),
+      type === BattleType.Wild && status === BattleStatus.Ongoing
+        ? this.listBalls(userId, state)
+        : [],
+      this.findCaughtPokemon(userId, state),
+      this.battleTrainerDetailsService.getTrainerDetails(userId, battle),
+    ]);
 
     const describe = (combatant: Combatant) =>
       this.describeCombatant(combatant, loadedSpecies, loadedMoves);
 
     return {
       ...state,
+      ...trainerDetails,
+      id,
       type,
       status,
       team: playerSide.combatants.map((combatant, index) => ({
@@ -71,6 +82,7 @@ export class BattleGetService {
       opponentTeam: opponentSide.combatants.map((combatant, index) => ({
         ...describe(combatant),
         isActive: index === opponentSide.activeIndex,
+        isRevealed: isOpponentRevealed(type, opponentSide, index),
       })),
       payout: battlePayout(battle, this.game.trainers),
       pokeballs: ownedBalls,
@@ -85,6 +97,7 @@ export class BattleGetService {
 
     const [battle] = await this.db
       .select({
+        id: battles.id,
         type: battles.type,
         status: battles.status,
         state: battles.state,

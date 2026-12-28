@@ -69,7 +69,14 @@ describe('battlePayout', () => {
     });
   });
 
+  it('pays for a gym win too', () => {
+    expect(
+      battlePayout({ ...won, type: BattleType.Gym }, rules.trainers),
+    ).toEqual({ amount: 500, fullAmount: 1_000 });
+  });
+
   it.each([
+    ['an Elite Four battle', { type: BattleType.EliteFour }],
     ['a loss', { status: BattleStatus.Lost }],
     ['a forfeit', { status: BattleStatus.Forfeited }],
     ['a wild battle', { type: BattleType.Wild }],

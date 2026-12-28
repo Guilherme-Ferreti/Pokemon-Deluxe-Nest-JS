@@ -65,9 +65,8 @@ const wording = computed(() => {
   if (trainer) {
     return {
       action: 'Forfeit',
-      title: `Forfeit against ${trainer.name}?`,
-      description:
-        'Forfeiting counts as a loss: no money, but your Pokémon keep the XP for opponents they knocked out.',
+      title: `Forfeit against ${trainer.shortName}?`,
+      description: forfeitDescription(props.battle),
     };
   }
 
@@ -78,4 +77,14 @@ const wording = computed(() => {
       "You won't get anything for this battle. Your Pokémon are healed either way.",
   };
 });
+
+function forfeitDescription({ gym, eliteFourRun }: Battle) {
+  if (eliteFourRun) {
+    return `Forfeiting counts as a loss and ends your Elite Four run. Next time you start again from ${eliteFourRun.steps[0]?.name}.`;
+  }
+
+  return gym
+    ? 'Forfeiting counts as a loss: no money and no badge, but your Pokémon keep the XP for opponents they knocked out.'
+    : 'Forfeiting counts as a loss: no money, but your Pokémon keep the XP for opponents they knocked out.';
+}
 </script>

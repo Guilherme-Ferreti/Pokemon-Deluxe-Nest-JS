@@ -1,10 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
-import { sql } from 'drizzle-orm';
 import { BattleLogKind } from '../../../common/types/battle-log-kind.enum.js';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
+import type { BattleStatus } from '../../../common/types/battle-status.enum.js';
 import gameConfig from '../../../config/game.config.js';
-import { trainerVictories } from '../../../database/schemas/trainer-victories.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { MoneyService } from '../../economy/services/money.service.js';
 import type { Turn } from '../engine/turn.js';
@@ -36,23 +34,5 @@ export class BattlePayoutService {
         `You got ₽ ${payout.amount.toLocaleString('en-US')} for winning!`,
       );
     }
-
-    if (status === BattleStatus.Won && state.trainer?.id) {
-      await this.recordVictory(tx, userId, state.trainer.id);
-    }
-  }
-
-  private async recordVictory(
-    tx: Transaction,
-    userId: string,
-    trainerId: string,
-  ) {
-    await tx
-      .insert(trainerVictories)
-      .values({ userId, trainerId, wins: 1, firstWonAt: new Date() })
-      .onConflictDoUpdate({
-        target: [trainerVictories.userId, trainerVictories.trainerId],
-        set: { wins: sql`${trainerVictories.wins} + 1` },
-      });
   }
 }

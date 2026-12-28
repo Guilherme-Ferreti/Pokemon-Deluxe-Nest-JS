@@ -7,6 +7,9 @@ import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BattleController } from './battle.controller.js';
 import { BattleForfeitService } from './services/battle-forfeit.service.js';
 import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.service.js';
+import { BattleEliteFourRunService } from './services/battle-elite-four-run.service.js';
+import { BattleTrainerDetailsService } from './services/battle-trainer-details.service.js';
+import { BattleVictoryService } from './services/battle-victory.service.js';
 import { BattlePayoutService } from './services/battle-payout.service.js';
 import { BattleStartService } from './services/battle-start.service.js';
 import { BattleStartTrainerService } from './services/battle-start-trainer.service.js';
@@ -44,6 +47,9 @@ import { BattleService } from './services/battle.service.js';
     BattleOngoingService,
     BattleExperienceService,
     BattlePayoutService,
+    BattleVictoryService,
+    BattleEliteFourRunService,
+    BattleTrainerDetailsService,
     BattleDeleteEndedService,
   ],
   exports: [

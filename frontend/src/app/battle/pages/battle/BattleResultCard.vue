@@ -4,22 +4,28 @@
     data-test="battle-result-card"
   >
     <CardHeader>
-      <CardTitle
-        class="text-xl font-bold sm:text-2xl"
-        data-test="battle-result-card__title"
-      >
-        {{ heading.title }}
-      </CardTitle>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <CardTitle
+          class="text-xl font-bold sm:text-2xl"
+          data-test="battle-result-card__title"
+        >
+          {{ heading.title }}
+        </CardTitle>
+        <Badge
+          v-if="heading.badge"
+          variant="outline"
+          class="border-amber-400 bg-amber-50 text-amber-700 dark:border-amber-500 dark:bg-amber-950 dark:text-amber-300"
+          data-test="battle-result-card__badge-indicator"
+        >
+          {{ heading.badge }}
+        </Badge>
+      </div>
       <CardDescription v-if="heading.description">
         {{ heading.description }}
       </CardDescription>
     </CardHeader>
     <CardContent class="flex flex-col gap-4">
-      <BattlePayoutReward
-        v-if="battle.payout && battle.trainer"
-        :payout="battle.payout"
-        :trainer-name="battle.trainer.name"
-      />
+      <BattleRewards :battle="battle" />
       <section
         v-if="battle.experienceGains.length > 0"
         class="flex flex-col gap-2"
@@ -51,57 +57,14 @@
       </p>
     </CardContent>
     <CardFooter class="flex-wrap justify-end gap-2">
-      <Button
-        as-child
-        :variant="battle.area || battle.trainer ? 'outline' : 'default'"
-      >
-        <RouterLink
-          v-if="battle.caughtPokemon"
-          data-test="battle-result-card__view-pokemon-link"
-          :to="{
-            name: 'box-pokemon',
-            params: { pokemonId: battle.caughtPokemon.id },
-          }"
-        >
-          View {{ battle.opponent.name }}
-        </RouterLink>
-        <RouterLink
-          v-else
-          :to="{ name: 'dashboard' }"
-        >
-          Back to Dashboard
-        </RouterLink>
-      </Button>
-      <AppButton
-        v-if="battle.area"
-        type="button"
-        data-test="battle-result-card__keep-exploring-button"
-        :loading="keepExploring.isExploring"
-        @click="keepExploring.explore(battle.area)"
-      >
-        Keep exploring
-      </AppButton>
-      <Button
-        v-else-if="battle.trainer"
-        as-child
-      >
-        <RouterLink
-          data-test="battle-result-card__back-to-trainers-link"
-          :to="{ name: 'trainers' }"
-        >
-          Back to Trainers
-        </RouterLink>
-      </Button>
+      <BattleResultActions :battle="battle" />
     </CardFooter>
   </Card>
 </template>
 
 <script setup lang="ts">
 import { computed, useId } from 'vue';
-import { RouterLink } from 'vue-router';
-import { useKeepExploring } from '@/app/exploration/composables/useKeepExploring';
-import AppButton from '@/shared/components/form/AppButton.vue';
-import { Button } from '@/shared/components/ui/button';
+import { Badge } from '@/shared/components/ui/badge';
 import {
   Card,
   CardContent,
@@ -110,65 +73,26 @@ import {
   CardHeader,
   CardTitle,
 } from '@/shared/components/ui/card';
-import type { Battle, BattleStatus } from '../../types/battle';
+import { resultHeading, type EndedStatus } from '../../lib/result-heading';
+import type { Battle } from '../../types/battle';
 import BattleExperienceGainItem from './BattleExperienceGainItem.vue';
-import BattlePayoutReward from './BattlePayoutReward.vue';
-
-type EndedStatus = Exclude<BattleStatus, 'ongoing'>;
+import BattleResultActions from './BattleResultActions.vue';
+import BattleRewards from './BattleRewards.vue';
 
 const props = defineProps<{
   battle: Battle;
   status: EndedStatus;
 }>();
 
-const keepExploring = useKeepExploring();
-
 const experienceTitleId = useId();
 
-const caughtDescription = computed(() => {
-  if (!props.battle.caughtPokemon) return undefined;
-
-  const { pokeballName, inParty } = props.battle.caughtPokemon;
-  const article = /^[aeiou]/i.test(pokeballName) ? 'an' : 'a';
-  const destination = inParty ? "It's in your party." : "It's in your Box.";
-
-  return `Caught with ${article} ${pokeballName}. ${destination}`;
-});
+const heading = computed(() => resultHeading(props.battle, props.status));
 
 const noExperienceReason = computed(() => {
   const { trainer, opponent } = props.battle;
 
   return trainer
-    ? `none of ${trainer.name}'s Pokémon were knocked out.`
+    ? `none of ${trainer.shortName}'s Pokémon were knocked out.`
     : `the wild ${opponent.name} wasn't knocked out or caught.`;
-});
-
-const wildHeadings = computed<
-  Record<EndedStatus, { title: string; description?: string }>
->(() => {
-  const { name } = props.battle.opponent;
-
-  return {
-    won: { title: 'You won!', description: `The wild ${name} fainted.` },
-    lost: { title: `You lost to the wild ${name}` },
-    forfeited: { title: 'You got away safely' },
-    caught: {
-      title: `Gotcha! ${name} was caught`,
-      description: caughtDescription.value,
-    },
-  };
-});
-
-const heading = computed(() => {
-  const { trainer } = props.battle;
-
-  if (!trainer) return wildHeadings.value[props.status];
-
-  return props.status === 'won'
-    ? { title: `You beat ${trainer.name}!` }
-    : {
-        title: `You lost to ${trainer.name}`,
-        description: 'No money this time.',
-      };
 });
 </script>
