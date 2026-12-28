@@ -23,6 +23,7 @@ import { isFainted } from '../mechanics/combatants.js';
 import { isOpponentRevealed } from '../mechanics/opponent-reveal.js';
 import { battlePayout } from '../mechanics/trainer-payout.js';
 import { BattleCatchContextService } from './battle-catch-context.service.js';
+import { BattleTowerDetailsService } from './battle-tower-details.service.js';
 import { BattleTrainerDetailsService } from './battle-trainer-details.service.js';
 
 type LoadedMove = Awaited<ReturnType<BattleGetService['listMoves']>>[number];
@@ -39,6 +40,7 @@ export class BattleGetService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly battleCatchContextService: BattleCatchContextService,
     private readonly battleTrainerDetailsService: BattleTrainerDetailsService,
+    private readonly battleTowerDetailsService: BattleTowerDetailsService,
   ) {}
 
   async getBattle(userId: string) {
@@ -56,6 +58,7 @@ export class BattleGetService {
       ownedBalls,
       caughtPokemon,
       trainerDetails,
+      towerRun,
     ] = await Promise.all([
       this.listSpecies(combatants),
       this.listMoves(combatants),
@@ -64,6 +67,7 @@ export class BattleGetService {
         : [],
       this.findCaughtPokemon(userId, state),
       this.battleTrainerDetailsService.getTrainerDetails(userId, battle),
+      this.battleTowerDetailsService.getTowerRun(battle),
     ]);
 
     const describe = (combatant: Combatant) =>
@@ -72,6 +76,7 @@ export class BattleGetService {
     return {
       ...state,
       ...trainerDetails,
+      towerRun,
       id,
       type,
       status,

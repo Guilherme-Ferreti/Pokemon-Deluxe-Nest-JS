@@ -19,6 +19,7 @@ export const tradeablePokemonSchema = pokemonSchema
   .extend({
     isLastInParty: z.boolean(),
     isInBattle: z.boolean(),
+    isInTowerRun: z.boolean(),
     species: speciesSchema.pick({ name: true, types: true, portraits: true }),
   })
   .transform(({ isShiny, species, ...rest }) => ({

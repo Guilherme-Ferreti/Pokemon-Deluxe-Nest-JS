@@ -17,6 +17,15 @@ export class BattleOngoingService {
     return (await db.$count(battles, this.isOngoingOf(userId))) > 0;
   }
 
+  async findOngoingBattleId(db: Database | Transaction, userId: string) {
+    const [ongoing] = await db
+      .select({ id: battles.id })
+      .from(battles)
+      .where(this.isOngoingOf(userId));
+
+    return ongoing?.id;
+  }
+
   async listPokemonIdsInBattle(db: Database | Transaction, userId: string) {
     const [ongoing] = await db
       .select({ state: battles.state })

@@ -35,18 +35,25 @@
           :id="experienceTitleId"
           class="text-sm font-semibold"
         >
-          XP gained
+          {{ experienceTitle }}
         </h3>
         <ul
           class="flex flex-col gap-2"
           data-test="battle-result-card__xp-gains-list"
         >
-          <BattleExperienceGainItem
+          <ExperienceGainItem
             v-for="(gain, index) in battle.experienceGains"
             :key="index"
             :gain="gain"
+            :is-saved="isExperienceSaved"
           />
         </ul>
+        <p
+          v-if="isExperienceSaved"
+          class="text-xs text-muted-foreground"
+        >
+          Tower XP is paid when the run ends.
+        </p>
       </section>
       <p
         v-else
@@ -64,6 +71,7 @@
 
 <script setup lang="ts">
 import { computed, useId } from 'vue';
+import ExperienceGainItem from '@/shared/components/game/ExperienceGainItem.vue';
 import { Badge } from '@/shared/components/ui/badge';
 import {
   Card,
@@ -75,7 +83,6 @@ import {
 } from '@/shared/components/ui/card';
 import { resultHeading, type EndedStatus } from '../../lib/result-heading';
 import type { Battle } from '../../types/battle';
-import BattleExperienceGainItem from './BattleExperienceGainItem.vue';
 import BattleResultActions from './BattleResultActions.vue';
 import BattleRewards from './BattleRewards.vue';
 
@@ -87,6 +94,18 @@ const props = defineProps<{
 const experienceTitleId = useId();
 
 const heading = computed(() => resultHeading(props.battle, props.status));
+
+const isExperienceSaved = computed(() => {
+  const { towerRun } = props.battle;
+
+  return !!towerRun && !towerRun.hasBattleEndedRun;
+});
+
+const experienceTitle = computed(() => {
+  if (isExperienceSaved.value) return 'XP saved for the end of the run';
+
+  return props.battle.towerRun ? 'XP from this run, paid now' : 'XP gained';
+});
 
 const noExperienceReason = computed(() => {
   const { trainer, opponent } = props.battle;

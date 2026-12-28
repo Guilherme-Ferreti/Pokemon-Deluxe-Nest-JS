@@ -45,7 +45,7 @@ import PartySwapDialog from '@/app/party/components/PartySwapDialog.vue';
 import { usePartyMembership } from '@/app/party/composables/usePartyMembership';
 import AppButton from '@/shared/components/form/AppButton.vue';
 import { useReloadPokemon } from '../../composables/usePokemonDetails';
-import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
+import { TRADE_HOLD_REASON } from '../../lib/blocked-reasons';
 import type { PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 

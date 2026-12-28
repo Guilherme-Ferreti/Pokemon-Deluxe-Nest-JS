@@ -50,6 +50,7 @@ import {
   AlertDialogTrigger,
 } from '@/shared/components/ui/alert-dialog';
 import { Button } from '@/shared/components/ui/button';
+import { formatNumber } from '@/shared/lib/utils';
 import { useBattleActions } from '../../composables/useBattle';
 import type { Battle } from '../../types/battle';
 
@@ -60,12 +61,14 @@ const props = defineProps<{
 const actions = useBattleActions();
 
 const wording = computed(() => {
-  const { trainer, opponent } = props.battle;
+  const { trainer, towerRun, opponent } = props.battle;
 
   if (trainer) {
     return {
       action: 'Forfeit',
-      title: `Forfeit against ${trainer.shortName}?`,
+      title: towerRun
+        ? `Forfeit floor ${formatNumber(towerRun.floor)}?`
+        : `Forfeit against ${trainer.shortName}?`,
       description: forfeitDescription(props.battle),
     };
   }
@@ -78,7 +81,11 @@ const wording = computed(() => {
   };
 });
 
-function forfeitDescription({ gym, eliteFourRun }: Battle) {
+function forfeitDescription({ gym, eliteFourRun, towerRun }: Battle) {
+  if (towerRun) {
+    return 'Forfeiting counts as a loss and ends your Tower run. Your saved XP and Battle Points are paid out.';
+  }
+
   if (eliteFourRun) {
     return `Forfeiting counts as a loss and ends your Elite Four run. Next time you start again from ${eliteFourRun.steps[0]?.name}.`;
   }

@@ -1,14 +1,20 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { eq } from 'drizzle-orm';
 import type {
   BattleLogEntry,
+  BattleSide,
   BattleState,
+  Combatant,
 } from '../../../common/schemas/battle-state.schema.js';
 import { BattleLogKind } from '../../../common/types/battle-log-kind.enum.js';
 import type { BattleType } from '../../../common/types/battle-type.enum.js';
 import gameConfig from '../../../config/game.config.js';
 import { battles } from '../../../database/schemas/battles.schema.js';
-import type { Species } from '../../../database/schemas/species.schema.js';
+import {
+  type Species,
+  species,
+} from '../../../database/schemas/species.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
@@ -31,8 +37,9 @@ export interface Opponent extends Omit<
 interface BattleSetup extends Pick<BattleState, 'area' | 'trainer'> {
   type: BattleType;
   opponents: Opponent[];
-  /** The Pokémon to bring, in order. Without it, the whole party goes. */
   pokemonIds?: string[];
+  combatants?: Combatant[];
+  healsAfter?: boolean;
   log: Pick<BattleLogEntry, 'kind' | 'text'>[];
 }
 
@@ -48,17 +55,24 @@ export class BattleStartService {
   async startBattle(
     tx: Transaction,
     userId: string,
-    { type, opponents, pokemonIds, log, area, trainer }: BattleSetup,
+    {
+      type,
+      opponents,
+      pokemonIds,
+      combatants,
+      healsAfter = true,
+      log,
+      area,
+      trainer,
+    }: BattleSetup,
   ) {
     await this.pokemonService.lockOwner(tx, userId);
     await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
 
-    const party = await this.listBattlers(tx, userId, pokemonIds);
-
-    if (party.length === 0) throw new EmptyPartyException();
-
-    const [lead] = party;
-    const leadName = displayName(lead.species.name, lead.isShiny);
+    const playerSide = createSide(
+      combatants ?? (await this.createPartyCombatants(tx, userId, pokemonIds)),
+    );
+    const leadName = await this.getLeadName(tx, playerSide);
 
     const [{ id }] = await tx
       .insert(battles)
@@ -67,18 +81,7 @@ export class BattleStartService {
         type,
         state: {
           turn: 1,
-          playerSide: createSide(
-            party.map(({ id, activePokemonMoves, ...member }) =>
-              createCombatant(
-                {
-                  ...member,
-                  pokemonId: id,
-                  moveIds: activePokemonMoves.map(({ moveId }) => moveId),
-                },
-                this.game.pokemon,
-              ),
-            ),
-          ),
+          playerSide,
           opponentSide: createSide(
             opponents.map((opponent) =>
               createCombatant(
@@ -96,12 +99,46 @@ export class BattleStartService {
           area,
           caughtPokemonId: null,
           trainer,
-          healsAfter: true,
+          healsAfter,
         },
       })
       .returning({ id: battles.id });
 
     return id;
+  }
+
+  private async getLeadName(
+    tx: Transaction,
+    { combatants, activeIndex }: BattleSide,
+  ) {
+    const { speciesId, isShiny } = combatants[activeIndex];
+    const [{ name }] = await tx
+      .select({ name: species.name })
+      .from(species)
+      .where(eq(species.id, speciesId));
+
+    return displayName(name, isShiny);
+  }
+
+  private async createPartyCombatants(
+    tx: Transaction,
+    userId: string,
+    pokemonIds?: string[],
+  ) {
+    const party = await this.listBattlers(tx, userId, pokemonIds);
+
+    if (party.length === 0) throw new EmptyPartyException();
+
+    return party.map(({ id, activePokemonMoves, ...member }) =>
+      createCombatant(
+        {
+          ...member,
+          pokemonId: id,
+          moveIds: activePokemonMoves.map(({ moveId }) => moveId),
+        },
+        this.game.pokemon,
+      ),
+    );
   }
 
   private async listBattlers(

@@ -1,0 +1,388 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "398f0b11-b672-4b8d-8e07-6576291fe8d5",
+  "prevIds": [
+    "5e13a96d-088a-4c31-ba51-954eb2dd6b9b"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "tower_run_status"
+      ],
+      "writes": [
+        "s|enum|public.tower_run_status",
+        "n|enum|public.tower_run_status",
+        "e|enum|public.tower_run_status",
+        "n|type|public.tower_run_status"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "tower_runs"
+      ],
+      "writes": [
+        "s|tbl|public.tower_runs",
+        "n|tbl|public.tower_runs",
+        "e|tbl|public.tower_runs",
+        "n|rel|public.tower_runs",
+        "n|type|public.tower_runs",
+        "n|rel|public.tower_runs_pkey",
+        "n|rel|public.tower_runs_battle_id_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.tower_run_status"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "tower_runs",
+        "tower_runs_user_id_active_unique"
+      ],
+      "writes": [
+        "s|idx|public.tower_runs_user_id_active_unique",
+        "n|idx|public.tower_runs_user_id_active_unique",
+        "e|idx|public.tower_runs_user_id_active_unique",
+        "n|rel|public.tower_runs_user_id_active_unique"
+      ],
+      "reads": [
+        "n|tbl|public.tower_runs",
+        "n|sch|public",
+        "n|col|public.tower_runs.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tower_runs"
+      ],
+      "writes": [
+        "s|fk|public.tower_runs.tower_runs_user_id_users_id_fkey",
+        "n|fk|public.tower_runs.tower_runs_user_id_users_id_fkey",
+        "e|fk|public.tower_runs.tower_runs_user_id_users_id_fkey",
+        "n|con|public.tower_runs.tower_runs_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tower_runs",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.tower_runs.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "tower_runs"
+      ],
+      "writes": [
+        "s|fk|public.tower_runs.tower_runs_battle_id_battles_id_fkey",
+        "n|fk|public.tower_runs.tower_runs_battle_id_battles_id_fkey",
+        "e|fk|public.tower_runs.tower_runs_battle_id_battles_id_fkey",
+        "n|con|public.tower_runs.tower_runs_battle_id_battles_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.tower_runs",
+        "n|sch|public",
+        "n|tbl|public.battles",
+        "n|sch|public",
+        "n|col|public.tower_runs.battle_id",
+        "n|col|public.battles.id",
+        "e|uniqueness|public.battles.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tower_runs",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "tower_run_status",
+        "values": [
+          "active",
+          "ended"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "battle_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "status",
+        "type": "tower_run_status",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'active'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "floor",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "1",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "team",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "battle_points_earned",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "is_new_best",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "false",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "tower_runs_user_id_active_unique",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": true,
+        "where": "\"status\" = 'active'",
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "tower_runs_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "tower_runs_battle_id_battles_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "battle_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "battles",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "SET NULL",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "tower_runs_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "tower_runs",
+        "name": "tower_runs_battle_id_key",
+        "nameExplicit": false,
+        "columns": [
+          "battle_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

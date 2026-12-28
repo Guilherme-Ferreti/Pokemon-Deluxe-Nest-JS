@@ -24,11 +24,13 @@ export function untradeableReason({
   isLocked,
   isOnTradeHold,
   isInBattle,
+  isInTowerRun,
   isLastInParty,
 }: TradeablePokemon): string | null {
   if (isLocked) return 'Locked';
   if (isOnTradeHold) return 'In a trade';
   if (isInBattle) return 'In a battle';
+  if (isInTowerRun) return 'In a Tower run';
 
   return isLastInParty ? 'Last in party' : null;
 }

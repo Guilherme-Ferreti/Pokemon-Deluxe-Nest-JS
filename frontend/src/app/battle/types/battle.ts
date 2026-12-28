@@ -6,7 +6,8 @@ import type {
   Region,
 } from '@/shared/lib/labels';
 
-export type BattleType = 'wild' | 'trainer' | 'gym' | 'elite-four';
+export type BattleType =
+  'wild' | 'trainer' | 'gym' | 'elite-four' | 'battle-tower';
 
 export type BattleStatus = 'ongoing' | 'won' | 'lost' | 'forfeited' | 'caught';
 
@@ -102,6 +103,19 @@ export type BattleEliteFourRun = {
   steps: { name: string; isBeaten: boolean; isCurrent: boolean }[];
 };
 
+export type BattleTowerRun = {
+  floor: number;
+  topFloor: number;
+  isActive: boolean;
+  hasBattleEndedRun: boolean;
+  isCheckpointCleared: boolean;
+  floorBattlePoints: number;
+  floorsClimbed: number;
+  battlePointsEarned: number;
+  nextCheckpoint: number;
+  isNewBest: boolean;
+};
+
 export type Battle = {
   id: string;
   type: BattleType;
@@ -116,6 +130,7 @@ export type Battle = {
   trainer: { name: string; shortName: string } | null;
   gym: BattleGym | null;
   eliteFourRun: BattleEliteFourRun | null;
+  towerRun: BattleTowerRun | null;
   payout: BattlePayout | null;
   pokeballs: BattlePokeball[];
   experienceGains: BattleExperienceGain[];

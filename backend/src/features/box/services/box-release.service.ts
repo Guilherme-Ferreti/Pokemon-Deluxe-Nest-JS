@@ -3,6 +3,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../database/types.js';
+import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
 import { PartyCannotBeEmptyException } from '../../party/exceptions/party-cannot-be-empty.exception.js';
 import { PartyService } from '../../party/services/party.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
@@ -14,6 +15,7 @@ export class BoxReleaseService {
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
     private readonly partyService: PartyService,
+    private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
   async release(userId: string, pokemonId: string) {
@@ -30,6 +32,11 @@ export class BoxReleaseService {
         );
 
       if (isLocked) throw new PokemonLockedException(name);
+
+      await this.battleTowerRunService.ensurePokemonIsNotInRun(tx, userId, {
+        id: pokemonId,
+        name,
+      });
 
       if (partyPosition !== null && memberIds.length <= 1) {
         throw new PartyCannotBeEmptyException();

@@ -61,6 +61,7 @@ export type PokemonDetails = {
   isOnTradeHold: boolean;
   inParty: boolean;
   isLastInParty: boolean;
+  isInTowerRun: boolean;
   openListingId: string | null;
   species: { slug: string; types: PokemonType[] };
   pokeball: { name: string; sprite: string | null };

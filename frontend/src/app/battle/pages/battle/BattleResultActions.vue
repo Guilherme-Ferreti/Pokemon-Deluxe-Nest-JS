@@ -16,6 +16,28 @@
       Next: {{ activeRun.steps.find(({ isCurrent }) => isCurrent)?.name }}
     </AppButton>
   </template>
+  <template v-else-if="battle.towerRun">
+    <Button
+      as-child
+      :variant="battle.towerRun.isActive ? 'outline' : 'default'"
+    >
+      <RouterLink
+        data-test="battle-result-actions__back-to-tower-link"
+        :to="{ name: 'battle-tower' }"
+      >
+        Back to the Tower
+      </RouterLink>
+    </Button>
+    <AppButton
+      v-if="battle.towerRun.isActive"
+      type="button"
+      data-test="battle-result-actions__next-floor-button"
+      :loading="tower.running === 'climb'"
+      @click="climbNextFloor"
+    >
+      Next floor
+    </AppButton>
+  </template>
   <template v-else>
     <Button
       as-child
@@ -75,6 +97,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink, useRouter } from 'vue-router';
+import { useTowerRun } from '@/app/battle-tower/composables/useTowerRun';
 import { useKeepExploring } from '@/app/exploration/composables/useKeepExploring';
 import EliteFourQuitDialog from '@/app/gyms/components/EliteFourQuitDialog.vue';
 import { useEliteFourRun } from '@/app/gyms/composables/useEliteFourRun';
@@ -96,6 +119,8 @@ const keepExploring = useKeepExploring();
 
 const eliteFour = useEliteFourRun({ onConflict: actions.reload });
 
+const tower = useTowerRun({ onConflict: actions.reload });
+
 const activeRun = computed(() => {
   const { eliteFourRun } = props.battle;
 
@@ -108,6 +133,10 @@ const gymsRegion = computed(
 
 async function battleNextMember() {
   if (await eliteFour.continueRun()) await actions.reload();
+}
+
+async function climbNextFloor() {
+  if (await tower.climb()) await actions.reload();
 }
 
 async function goToGyms(region: Region) {

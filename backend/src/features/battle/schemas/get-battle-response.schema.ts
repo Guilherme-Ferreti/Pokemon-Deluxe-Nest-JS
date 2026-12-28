@@ -101,6 +101,19 @@ const eliteFourRunSchema = z.object({
   ),
 });
 
+const towerRunSchema = z.object({
+  floor: z.number(),
+  topFloor: z.number(),
+  isActive: z.boolean(),
+  hasBattleEndedRun: z.boolean(),
+  isCheckpointCleared: z.boolean(),
+  floorBattlePoints: z.number(),
+  floorsClimbed: z.number(),
+  battlePointsEarned: z.number(),
+  nextCheckpoint: z.number(),
+  isNewBest: z.boolean(),
+});
+
 const pokeballSchema = z
   .object({
     id: z.string(),
@@ -134,6 +147,7 @@ export const getBattleResponseSchema = battleStateSchema
     trainer: z.object({ name: z.string(), shortName: z.string() }).nullable(),
     gym: gymSchema.nullable(),
     eliteFourRun: eliteFourRunSchema.nullable(),
+    towerRun: towerRunSchema.nullable(),
     payout: z.object({ amount: z.number(), fullAmount: z.number() }).nullable(),
     pokeballs: z.array(pokeballSchema),
     caughtPokemon: z

@@ -12,7 +12,9 @@ import {
   it,
 } from 'vitest';
 import { PokemonGender } from '../../../../src/common/types/pokemon-gender.enum.js';
+import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
 import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
+import { towerRuns } from '../../../../src/database/schemas/tower-runs.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
 import { createApp } from '../../support/create-app.js';
@@ -458,6 +460,38 @@ describe('Box Pokémon (e2e)', () => {
       );
       expect(stone.body.message).toBe(
         "This Pokémon can't evolve yet. Needs a View Stone.",
+      );
+    });
+
+    it('refuses during a Battle Tower run', async () => {
+      const id = await add({ level: 30 });
+
+      await db.insert(towerRuns).values({
+        userId: signedIn.userId,
+        team: [
+          {
+            pokemonId: id,
+            speciesId: (await find(id)).speciesId,
+            level: 30,
+            boost: 0,
+            isShiny: false,
+            gender: PokemonGender.Male,
+            types: [PokemonType.Normal],
+            moveIds: [data.moveId('Alpha')],
+            maxHp: 100,
+            currentHp: 100,
+            savedExperience: 0,
+            payment: null,
+          },
+        ],
+      });
+
+      const { body } = await evolve(id, data.evolutionIds.byLevel).expect(
+        HttpStatus.CONFLICT,
+      );
+
+      expect(body.message).toBe(
+        'Viewmon is in a Battle Tower run. Quit the run first.',
       );
     });
 

@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
+import { BattleModule } from '../battle/battle.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
@@ -18,6 +19,7 @@ import { BoxReleaseService } from './services/box-release.service.js';
 @Module({
   imports: [
     ConfigModule.forFeature(gameConfig),
+    BattleModule,
     InventoryModule,
     PartyModule,
     PokemonModule,

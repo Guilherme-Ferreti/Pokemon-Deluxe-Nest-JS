@@ -38,10 +38,16 @@
 </template>
 
 <script setup lang="ts">
-import { IconAward, IconCoins, IconCrown, type Icon } from '@tabler/icons-vue';
+import {
+  IconAward,
+  IconBuildingCastle,
+  IconCoins,
+  IconCrown,
+  type Icon,
+} from '@tabler/icons-vue';
 import { computed, useId } from 'vue';
 import { regionLabels } from '@/shared/lib/labels';
-import { formatMoney } from '@/shared/lib/utils';
+import { countOf, formatMoney } from '@/shared/lib/utils';
 import type { Battle } from '../../types/battle';
 
 type Reward = { key: string; icon: Icon; title: string; note?: string };
@@ -101,9 +107,27 @@ const championReward = computed<Reward | undefined>(() => {
   };
 });
 
+const battlePointsReward = computed<Reward | undefined>(() => {
+  const { towerRun, status } = props.battle;
+
+  if (!towerRun || status !== 'won') return undefined;
+
+  const { floorBattlePoints, floorsClimbed, battlePointsEarned } = towerRun;
+
+  return {
+    key: 'battle-points',
+    icon: IconBuildingCastle,
+    title: `+ ${countOf(floorBattlePoints, 'Battle Point')}`,
+    note: `This run: ${countOf(floorsClimbed, 'floor')}, ${countOf(battlePointsEarned, 'Battle Point')}.`,
+  };
+});
+
 const rewards = computed(() =>
-  [badgeReward.value, moneyReward.value, championReward.value].filter(
-    (reward) => reward !== undefined,
-  ),
+  [
+    badgeReward.value,
+    moneyReward.value,
+    championReward.value,
+    battlePointsReward.value,
+  ].filter((reward) => reward !== undefined),
 );
 </script>

@@ -23,6 +23,7 @@ import TrainerAvatar from '@/shared/components/game/TrainerAvatar.vue';
 import AppPageHeader from '@/shared/components/layout/AppPageHeader.vue';
 import { pokemonTypeLabels, regionLabels } from '@/shared/lib/labels';
 import { setPageTitle } from '@/shared/lib/page-title';
+import { formatNumber } from '@/shared/lib/utils';
 import type { Battle } from '../../types/battle';
 import EliteFourSteps from './EliteFourSteps.vue';
 
@@ -30,10 +31,16 @@ const props = defineProps<{
   battle: Battle;
 }>();
 
-const title = computed(() => props.battle.trainer?.name ?? 'Wild battle');
+const title = computed(() => {
+  const { towerRun, trainer } = props.battle;
+
+  return towerRun
+    ? `Battle Tower · Floor ${formatNumber(towerRun.floor)}`
+    : (trainer?.name ?? 'Wild battle');
+});
 
 const description = computed(() => {
-  const { trainer, gym, eliteFourRun, opponent } = props.battle;
+  const { trainer, gym, eliteFourRun, towerRun, opponent } = props.battle;
 
   if (gym) {
     const type = gym.type ? ` · ${pokemonTypeLabels[gym.type]}` : '';
@@ -46,6 +53,8 @@ const description = computed(() => {
 
     return `${regionLabels[region]} Elite Four · battle ${battleNumber} of ${steps.length}`;
   }
+
+  if (towerRun && trainer) return trainer.name;
 
   return trainer ? 'Trainer battle' : `A wild ${opponent.name} appeared`;
 });

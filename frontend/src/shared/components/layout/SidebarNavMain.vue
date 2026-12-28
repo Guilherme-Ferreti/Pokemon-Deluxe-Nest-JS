@@ -164,6 +164,7 @@ const items: NavItem[] = [
       },
       {
         title: 'Battle Tower',
+        to: { name: 'battle-tower' },
         icon: IconBuildingCastle,
       },
     ],

@@ -5,6 +5,7 @@ import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../config/game.config.js';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../database/types.js';
+import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
 import { tmName } from '../../inventory/mechanics/tm.js';
 import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
 import { boostFailureChance } from '../../pokemon/mechanics/boost-stones.js';
@@ -34,16 +35,18 @@ export class BoxGetService {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
+    private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
   async getPokemon(userId: string, pokemonId: string) {
-    const [record, ownedItems, partySize] = await Promise.all([
+    const [record, ownedItems, partySize, idsInTowerRun] = await Promise.all([
       this.findPokemon(userId, pokemonId),
       this.listOwnedItems(userId),
       this.db.$count(
         pokemon,
         and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
       ),
+      this.battleTowerRunService.listPokemonIdsInRun(this.db, userId),
     ]);
 
     if (!record) throw new NotFoundException('Pokémon not found.');
@@ -51,6 +54,7 @@ export class BoxGetService {
     return {
       ...record,
       isLastInParty: record.inParty && partySize <= 1,
+      isInTowerRun: idsInTowerRun.includes(record.id),
       experience: experienceProgress(record, this.game.pokemon),
       stats: describeStats(record, this.game.pokemon),
       knownMoves: this.listKnownMoves(record),

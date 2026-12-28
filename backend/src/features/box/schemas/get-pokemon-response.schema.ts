@@ -42,6 +42,7 @@ export const getPokemonResponseSchema = pokemonSchema
       .object({ current: z.number(), needed: z.number() })
       .nullable(),
     isLastInParty: z.boolean(),
+    isInTowerRun: z.boolean(),
     openListing: z.object({ id: z.string() }).nullable(),
     species: speciesSchema.pick({
       slug: true,

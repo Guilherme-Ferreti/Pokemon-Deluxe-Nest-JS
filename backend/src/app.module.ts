@@ -12,6 +12,7 @@ import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PartyModule } from './features/party/party.module.js';
 import { TrainersModule } from './features/trainers/trainers.module.js';
+import { BattleTowerModule } from './features/battle-tower/battle-tower.module.js';
 import { EliteFourModule } from './features/elite-four/elite-four.module.js';
 import { GymsModule } from './features/gyms/gyms.module.js';
 import { PlayersModule } from './features/players/players.module.js';
@@ -71,6 +72,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     TrainersModule,
     GymsModule,
     EliteFourModule,
+    BattleTowerModule,
     AuthModule,
   ],
   providers: [

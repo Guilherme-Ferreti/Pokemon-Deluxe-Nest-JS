@@ -79,6 +79,22 @@
                 party, evolve, be released or use items until the trade is over.
               </TooltipContent>
             </Tooltip>
+            <Tooltip v-if="pokemon.isInTowerRun">
+              <TooltipTrigger as-child>
+                <Badge
+                  variant="outline"
+                  tabindex="0"
+                  data-test="pokemon-hero__tower-run-indicator"
+                >
+                  <IconBuildingCastle />
+                  In a Battle Tower run
+                </Badge>
+              </TooltipTrigger>
+              <TooltipContent>
+                Can't be released, traded or evolved during the run. Boosts and
+                TMs count from its next run.
+              </TooltipContent>
+            </Tooltip>
           </div>
         </div>
         <div class="flex max-w-md flex-col gap-1">
@@ -128,6 +144,7 @@
 <script setup lang="ts">
 import {
   IconArrowsExchange,
+  IconBuildingCastle,
   IconLock,
   IconStarFilled,
 } from '@tabler/icons-vue';

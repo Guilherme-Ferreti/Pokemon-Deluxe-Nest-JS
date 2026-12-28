@@ -164,7 +164,7 @@ import {
 import { FieldLegend, FieldSet } from '@/shared/components/ui/field';
 import { RadioGroup } from '@/shared/components/ui/radio-group';
 import { useBoostPokemon } from '../../composables/useBoostPokemon';
-import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
+import { TRADE_HOLD_REASON } from '../../lib/blocked-reasons';
 import type { BoostResult, PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 import PokemonBoostResult from './PokemonBoostResult.vue';

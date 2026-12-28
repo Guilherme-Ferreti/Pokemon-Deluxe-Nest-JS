@@ -12,6 +12,10 @@ export function formatNumber(value: number): string {
   return numberFormatter.format(value);
 }
 
+export function countOf(count: number, noun: string): string {
+  return `${formatNumber(count)} ${noun}${count === 1 ? '' : 's'}`;
+}
+
 export function formatMoney(amount: number): string {
   return `₽ ${formatNumber(amount)}`;
 }

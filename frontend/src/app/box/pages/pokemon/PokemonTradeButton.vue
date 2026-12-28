@@ -51,7 +51,7 @@ import { RouterLink, useRouter } from 'vue-router';
 import TradeListingDetailsDialog from '@/app/trading/components/TradeListingDetailsDialog.vue';
 import { useTradingRules } from '@/app/trading/composables/useTradingRules';
 import { Button } from '@/shared/components/ui/button';
-import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
+import { TOWER_RUN_REASON, TRADE_HOLD_REASON } from '../../lib/blocked-reasons';
 import type { PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 
@@ -72,6 +72,7 @@ const pokemonToList = computed(() => ({
 const blockedReason = computed(() => {
   if (props.pokemon.isLocked) return 'Unlock it first';
   if (props.pokemon.isOnTradeHold) return TRADE_HOLD_REASON;
+  if (props.pokemon.isInTowerRun) return TOWER_RUN_REASON;
 
   return props.pokemon.isLastInParty
     ? 'Your party needs at least one Pokémon'

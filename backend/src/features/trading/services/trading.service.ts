@@ -12,7 +12,9 @@ import { tradeOfferPokemon } from '../../../database/schemas/trade-offer-pokemon
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { PokemonInBattleException } from '../../battle/exceptions/pokemon-in-battle.exception.js';
+import { PokemonInTowerRunException } from '../../battle/exceptions/pokemon-in-tower-run.exception.js';
 import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
+import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
 import {
   type InventoryItemInput,
   InventoryService,
@@ -36,6 +38,7 @@ export class TradingService {
     private readonly partyService: PartyService,
     private readonly inventoryService: InventoryService,
     private readonly battleOngoingService: BattleOngoingService,
+    private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
   async lockListing(tx: Transaction, listingId: string) {
@@ -111,6 +114,10 @@ export class TradingService {
       tx,
       userId,
     );
+    const idsInTowerRun = await this.battleTowerRunService.listPokemonIdsInRun(
+      tx,
+      userId,
+    );
     const leavingPositions: number[] = [];
 
     for (const pokemonId of pokemonIds.toSorted()) {
@@ -125,6 +132,10 @@ export class TradingService {
 
       if (idsInBattle.includes(pokemonId)) {
         throw new PokemonInBattleException(name);
+      }
+
+      if (idsInTowerRun.includes(pokemonId)) {
+        throw new PokemonInTowerRunException(name);
       }
 
       if (partyPosition !== null) leavingPositions.push(partyPosition);

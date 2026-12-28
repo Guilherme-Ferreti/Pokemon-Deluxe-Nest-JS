@@ -1,5 +1,8 @@
 import { Injectable } from '@nestjs/common';
-import type { BattleState } from '../../../common/schemas/battle-state.schema.js';
+import type {
+  BattleState,
+  Combatant,
+} from '../../../common/schemas/battle-state.schema.js';
 import type { Area } from '../../../common/types/area.enum.js';
 import { BattleLogKind } from '../../../common/types/battle-log-kind.enum.js';
 import { BattleType } from '../../../common/types/battle-type.enum.js';
@@ -13,6 +16,8 @@ interface TrainerBattleSetup {
   team: Opponent[];
   area?: Area | null;
   pokemonIds?: string[];
+  combatants?: Combatant[];
+  healsAfter?: boolean;
 }
 
 @Injectable()
@@ -27,7 +32,7 @@ export class BattleStartTrainerService {
       trainer,
       team,
       area = null,
-      pokemonIds,
+      ...playerTeam
     }: TrainerBattleSetup,
   ) {
     const [first] = team;
@@ -35,8 +40,8 @@ export class BattleStartTrainerService {
 
     return this.battleStartService.startBattle(tx, userId, {
       type,
+      ...playerTeam,
       opponents: team,
-      pokemonIds,
       log: [
         { kind: BattleLogKind.Info, text: `${trainer.name} wants to battle!` },
         {

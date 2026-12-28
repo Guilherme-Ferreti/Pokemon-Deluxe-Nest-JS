@@ -7,6 +7,7 @@ import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js'
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import { speciesBaseMoves } from '../../../database/schemas/species-base-moves.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { unmetEvolutionRequirement } from '../../pokemon/mechanics/evolution.js';
@@ -20,16 +21,25 @@ export class BoxEvolveService {
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
+    private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
   async evolve(userId: string, pokemonId: string, speciesEvolutionId: string) {
     const evolution = await this.getEvolution(speciesEvolutionId);
 
     await this.db.transaction(async (tx) => {
+      await this.pokemonService.lockOwner(tx, userId);
+
       const owned = await this.pokemonService.lockPokemonNotOnTradeHold(
         tx,
         userId,
         pokemonId,
+      );
+
+      await this.battleTowerRunService.ensurePokemonIsNotInRun(
+        tx,
+        userId,
+        owned,
       );
 
       if (evolution.fromSpeciesId !== owned.speciesId) {

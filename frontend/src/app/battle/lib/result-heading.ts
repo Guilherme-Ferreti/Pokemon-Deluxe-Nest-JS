@@ -1,4 +1,5 @@
 import { regionLabels } from '@/shared/lib/labels';
+import { countOf, formatNumber } from '@/shared/lib/utils';
 import type { Battle, BattleStatus } from '../types/battle';
 
 export type EndedStatus = Exclude<BattleStatus, 'ongoing'>;
@@ -14,6 +15,7 @@ export function resultHeading(
   status: EndedStatus,
 ): ResultHeading {
   if (!battle.trainer) return wildHeading(battle, status);
+  if (battle.towerRun) return towerHeading(battle.towerRun);
 
   return battle.eliteFourRun
     ? eliteFourHeading(battle.eliteFourRun, battle.trainer, status)
@@ -89,4 +91,41 @@ function eliteFourHeading(
     title: `You beat ${shortName}!`,
     description: `${beatenCount} of ${steps.length} beaten. Your party is healed before the next battle.`,
   };
+}
+
+function towerHeading({
+  floor,
+  topFloor,
+  isActive,
+  hasBattleEndedRun,
+  isCheckpointCleared,
+  floorsClimbed,
+  battlePointsEarned,
+  nextCheckpoint,
+  isNewBest,
+}: NonNullable<Battle['towerRun']>): ResultHeading {
+  if (hasBattleEndedRun) {
+    return {
+      title:
+        floorsClimbed >= topFloor
+          ? 'You reached the top of the Tower!'
+          : `Run over at floor ${formatNumber(floor)}`,
+      description: `You climbed ${countOf(floorsClimbed, 'floor')} and earned ${countOf(battlePointsEarned, 'Battle Point')}.`,
+      badge: isNewBest ? 'New best floor!' : undefined,
+    };
+  }
+
+  const title = `Floor ${formatNumber(floor)} cleared!`;
+
+  if (!isActive) return { title };
+
+  const healing = isCheckpointCleared
+    ? 'Checkpoint! Your team was fully healed.'
+    : 'HP carries over.';
+  const upcoming =
+    nextCheckpoint > topFloor
+      ? `The top is floor ${formatNumber(topFloor)}.`
+      : `Next checkpoint at floor ${formatNumber(nextCheckpoint)}.`;
+
+  return { title, description: `${healing} ${upcoming}` };
 }

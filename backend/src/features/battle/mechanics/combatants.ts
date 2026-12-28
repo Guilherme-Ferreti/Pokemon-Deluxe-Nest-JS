@@ -33,18 +33,31 @@ export function createCombatant(
     types: species.types,
     maxHp: hp,
     currentHp: hp,
-    ailment: null,
-    ailmentTurnsLeft: 0,
-    confusionTurnsLeft: 0,
-    hasEnteredField: false,
-    usedOncePerBattleMoveIds: [],
-    knockedOutBy: null,
+    ...readyForBattle(),
   };
 }
 
-export function createSide([first, ...others]: Combatant[]): BattleSide {
+export const readyForBattle = () => ({
+  ailment: null,
+  ailmentTurnsLeft: 0,
+  confusionTurnsLeft: 0,
+  hasEnteredField: false,
+  usedOncePerBattleMoveIds: [],
+  knockedOutBy: null,
+});
+
+export function createSide(combatants: Combatant[]): BattleSide {
+  const activeIndex = combatants.findIndex(
+    (combatant) => !isFainted(combatant),
+  );
+
+  if (activeIndex === -1) throw new Error('A side needs a Pokémon with HP.');
+
   return {
-    combatants: [{ ...first, hasEnteredField: true }, ...others],
-    activeIndex: 0,
+    combatants: combatants.with(activeIndex, {
+      ...combatants[activeIndex],
+      hasEnteredField: true,
+    }),
+    activeIndex,
   };
 }

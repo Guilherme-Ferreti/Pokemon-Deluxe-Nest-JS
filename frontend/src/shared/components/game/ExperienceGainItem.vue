@@ -22,6 +22,7 @@
         class="font-semibold text-green-700 tabular-nums dark:text-green-400"
       >
         +{{ gain.earnedExperience.toLocaleString('en-US') }} XP
+        <template v-if="isSaved">saved</template>
       </span>
       <span
         v-if="gain.isFromExperienceShare"
@@ -41,12 +42,23 @@
 </template>
 
 <script setup lang="ts">
-import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
-import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
 import { Badge } from '@/shared/components/ui/badge';
-import type { BattleExperienceGain } from '../../types/battle';
+import type { PokemonGender } from '@/shared/lib/labels';
+import PokemonDisplayName from './PokemonDisplayName.vue';
+import SpeciesPortrait from './SpeciesPortrait.vue';
 
 defineProps<{
-  gain: BattleExperienceGain;
+  gain: {
+    name: string;
+    portrait: string | null;
+    gender: PokemonGender;
+    earnedExperience: number;
+    levelBefore: number;
+    levelAfter: number;
+    isAtMaxLevel: boolean;
+    isFromExperienceShare?: boolean;
+  };
+  /** It's only paid later. */
+  isSaved?: boolean;
 }>();
 </script>

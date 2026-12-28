@@ -125,6 +125,31 @@
         ry="22"
       />
     </g>
+
+    <g v-else-if="type === 'battle-tower'">
+      <rect
+        v-for="tower in towers"
+        :key="tower.x"
+        class="battle-scene-background__far"
+        :x="tower.x"
+        :y="HORIZON - tower.height"
+        :width="tower.width"
+        :height="tower.height"
+      />
+      <rect
+        v-for="towerWindow in towerWindows"
+        :key="`${towerWindow.x}-${towerWindow.y}`"
+        class="battle-scene-background__light"
+        width="8"
+        height="10"
+        :x="towerWindow.x"
+        :y="towerWindow.y"
+      />
+      <path
+        class="battle-scene-background__line"
+        d="M0 200 H600 M0 236 H600 M0 276 H600 M150 174 L90 300 M300 174 V300 M450 174 L510 300"
+      />
+    </g>
   </svg>
 </template>
 
@@ -142,7 +167,29 @@ const sceneColors: Record<BattleType, string> = {
   gym: '[--scene-sky:oklch(0.94_0.004_75)] [--scene-ground:oklch(0.72_0.01_60)] [--scene-far:oklch(0.88_0.008_75)] [--scene-line:oklch(0.66_0.01_60)] dark:[--scene-sky:oklch(0.26_0.004_75)] dark:[--scene-ground:oklch(0.33_0.01_60)] dark:[--scene-far:oklch(0.3_0.008_75)] dark:[--scene-line:oklch(0.28_0.01_60)]',
   'elite-four':
     '[--scene-sky:oklch(0.93_0.02_300)] [--scene-ground:oklch(0.72_0.05_300)] [--scene-far:oklch(0.84_0.04_300)] [--scene-light:oklch(0.97_0.01_300)] [--scene-detail:oklch(0.66_0.06_300)] [--scene-line:oklch(0.8_0.05_300)] dark:[--scene-sky:oklch(0.25_0.03_300)] dark:[--scene-ground:oklch(0.32_0.05_300)] dark:[--scene-far:oklch(0.3_0.04_300)] dark:[--scene-light:oklch(0.4_0.03_300)] dark:[--scene-detail:oklch(0.36_0.06_300)] dark:[--scene-line:oklch(0.44_0.06_300)]',
+  'battle-tower':
+    '[--scene-sky:oklch(0.94_0.02_250)] [--scene-ground:oklch(0.8_0.04_250)] [--scene-far:oklch(0.87_0.03_250)] [--scene-light:oklch(0.96_0.01_250)] [--scene-line:oklch(0.86_0.03_250)] dark:[--scene-sky:oklch(0.25_0.03_250)] dark:[--scene-ground:oklch(0.32_0.04_250)] dark:[--scene-far:oklch(0.3_0.03_250)] dark:[--scene-light:oklch(0.38_0.03_250)] dark:[--scene-line:oklch(0.37_0.04_250)]',
 };
+
+const HORIZON = 174;
+
+const towers = [
+  { x: 30, width: 70, height: 96 },
+  { x: 130, width: 54, height: 140 },
+  { x: 410, width: 60, height: 120 },
+  { x: 500, width: 80, height: 84 },
+];
+
+const towerWindows = towers.flatMap(({ x, width, height }) =>
+  Array.from({ length: Math.floor((height - 20) / 24) }, (_, row) => {
+    const y = HORIZON - height + 14 + row * 24;
+
+    return [
+      { x: x + 12, y },
+      { x: x + width - 20, y },
+    ];
+  }).flat(),
+);
 </script>
 
 <style scoped>

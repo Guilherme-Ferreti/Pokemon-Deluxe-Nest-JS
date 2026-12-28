@@ -96,7 +96,7 @@ import { Field, FieldLabel } from '@/shared/components/ui/field';
 import { Input } from '@/shared/components/ui/input';
 import { cn } from '@/shared/lib/utils';
 import { useReleasePokemon } from '../../composables/useReleasePokemon';
-import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
+import { TOWER_RUN_REASON, TRADE_HOLD_REASON } from '../../lib/blocked-reasons';
 import type { PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 
@@ -117,6 +117,7 @@ const isNameConfirmed = computed(
 
 const blockedReason = computed(() => {
   if (props.pokemon.isOnTradeHold) return TRADE_HOLD_REASON;
+  if (props.pokemon.isInTowerRun) return TOWER_RUN_REASON;
 
   return props.pokemon.isLocked ? 'Unlock it first' : null;
 });

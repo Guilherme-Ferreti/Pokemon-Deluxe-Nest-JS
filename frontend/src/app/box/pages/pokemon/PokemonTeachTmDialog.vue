@@ -142,7 +142,7 @@ import { RadioGroup } from '@/shared/components/ui/radio-group';
 import type { PokemonType } from '@/shared/lib/labels';
 import { toPresentTypeOptions } from '@/shared/lib/type-options';
 import { useTeachTm } from '../../composables/useTeachTm';
-import { TRADE_HOLD_REASON } from '../../lib/trade-hold';
+import { TRADE_HOLD_REASON } from '../../lib/blocked-reasons';
 import type { OwnedTm, PokemonDetails } from '../../types/pokemon-details';
 import PokemonBlockedButton from './PokemonBlockedButton.vue';
 

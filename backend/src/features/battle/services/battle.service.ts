@@ -21,6 +21,7 @@ import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.
 import { BattleEliteFourRunService } from './battle-elite-four-run.service.js';
 import { BattleExperienceService } from './battle-experience.service.js';
 import { BattlePayoutService } from './battle-payout.service.js';
+import { BattleTowerRunService } from './battle-tower-run.service.js';
 import { BattleVictoryService } from './battle-victory.service.js';
 
 @Injectable()
@@ -33,6 +34,7 @@ export class BattleService {
     private readonly battlePayoutService: BattlePayoutService,
     private readonly battleVictoryService: BattleVictoryService,
     private readonly battleEliteFourRunService: BattleEliteFourRunService,
+    private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
   async play(
@@ -79,6 +81,10 @@ export class BattleService {
       isFirstWin,
     });
     await this.battleExperienceService.payExperience(tx, userId, turn, status);
+    await this.battleTowerRunService.advanceRun(tx, userId, turn, {
+      id,
+      status,
+    });
   }
 
   private async lockOngoingBattle(tx: Transaction, userId: string) {

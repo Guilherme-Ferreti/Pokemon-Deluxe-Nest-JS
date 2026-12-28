@@ -124,6 +124,12 @@ const router = createRouter({
       meta: { title: 'Trade market', authOnly: true },
     },
     {
+      path: '/battle-tower',
+      name: 'battle-tower',
+      component: () => import('@/app/battle-tower/pages/tower/index.vue'),
+      meta: { title: 'Battle Tower', authOnly: true },
+    },
+    {
       path: '/players',
       name: 'players',
       component: () => import('@/app/players/pages/players/index.vue'),

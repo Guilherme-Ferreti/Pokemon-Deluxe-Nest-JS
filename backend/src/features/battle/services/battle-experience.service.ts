@@ -51,14 +51,22 @@ export class BattleExperienceService {
       earned.push(...sharedExperience(battle, this.game.experience));
     }
 
-    const earners = await this.lockEarners(tx, userId, turn);
+    const earners = await this.lockEarners(
+      tx,
+      userId,
+      state.playerSide.combatants.flatMap(({ pokemonId }) => pokemonId ?? []),
+    );
 
-    for (const share of earned) {
-      const { pokemonId } = state.playerSide.combatants[share.combatantIndex];
+    for (const { combatantIndex, amount, isFromExperienceShare } of earned) {
+      const { pokemonId } = state.playerSide.combatants[combatantIndex];
       const earner = earners.find(({ id }) => id === pokemonId);
 
       if (earner) {
-        state.experienceGains.push(await this.pay(tx, earner, share));
+        state.experienceGains.push({
+          ...(await this.pay(tx, earner, amount)),
+          combatantIndex,
+          isFromExperienceShare,
+        });
       }
     }
 
@@ -90,15 +98,11 @@ export class BattleExperienceService {
     return user.isXpShareEnabled;
   }
 
-  private lockEarners(
+  lockEarners(
     tx: Transaction,
     userId: string,
-    { state }: Turn,
+    pokemonIds: string[],
   ): Promise<Earner[]> {
-    const pokemonIds = state.playerSide.combatants.flatMap(
-      ({ pokemonId }) => pokemonId ?? [],
-    );
-
     return tx
       .select({
         id: pokemon.id,
@@ -111,21 +115,15 @@ export class BattleExperienceService {
       .for('update');
   }
 
-  private async pay(
-    tx: Transaction,
-    earner: Earner,
-    { combatantIndex, amount, isFromExperienceShare }: EarnedExperience,
-  ): Promise<ExperienceGain> {
+  async pay(tx: Transaction, earner: Earner, amount: number) {
     const after = gainExperience(earner.experience, amount, this.game.pokemon);
 
     await tx.update(pokemon).set(after).where(eq(pokemon.id, earner.id));
 
     return {
-      combatantIndex,
       earnedExperience: after.experience - earner.experience,
       levelBefore: earner.level,
       levelAfter: after.level,
-      isFromExperienceShare,
       isAtMaxLevel: amount > 0 && earner.level === this.game.pokemon.maxLevel,
     };
   }
