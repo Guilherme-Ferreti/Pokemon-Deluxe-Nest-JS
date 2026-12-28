@@ -1,4 +1,8 @@
-/** The hatched Pokémon was caught, which completes the egg. */
+import type { Capture } from '../../pokemon/events/capture.js';
+
 export class EggHatchedEvent {
-  constructor(readonly userId: string) {}
+  constructor(
+    readonly userId: string,
+    readonly capture: Capture,
+  ) {}
 }

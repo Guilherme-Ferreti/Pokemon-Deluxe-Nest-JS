@@ -7,6 +7,7 @@ import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { EventsService } from '../../../events/events.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { isLegendaryOrMythical } from '../../pokemon/mechanics/legendary.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { EggHatchedEvent } from '../events/egg-hatched.event.js';
 import { EggNotReadyToCatchException } from '../exceptions/egg-not-ready-to-catch.exception.js';
@@ -49,7 +50,14 @@ export class NurseryCatchPokemonService {
       return hatched;
     });
 
-    await this.eventsService.emit(new EggHatchedEvent(userId));
+    await this.eventsService.emit(
+      new EggHatchedEvent(userId, {
+        speciesId: caught.species.id,
+        level: HATCHED_LEVEL,
+        isShiny: caught.isShiny,
+        isLegendary: isLegendaryOrMythical(caught.species),
+      }),
+    );
 
     return caught;
   }
@@ -79,6 +87,7 @@ export class NurseryCatchPokemonService {
           id: species.id,
           name: species.name,
           genderRate: species.genderRate,
+          traits: species.traits,
         },
       });
 

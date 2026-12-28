@@ -18,7 +18,7 @@ export class TradingListRecentTradesService {
     private readonly game: ConfigType<typeof gameConfig>,
   ) {}
 
-  listRecentTrades() {
+  listRecentTrades(limit = this.game.trading.recentTradesSize) {
     return this.db.query.tradeListings.findMany({
       columns: { id: true, tradedAt: true },
       with: {
@@ -35,7 +35,7 @@ export class TradingListRecentTradesService {
       },
       where: { status: ListingStatus.Traded, acceptedOffer: true },
       orderBy: { tradedAt: 'desc', id: 'asc' },
-      limit: this.game.trading.recentTradesSize,
+      limit,
     });
   }
 }

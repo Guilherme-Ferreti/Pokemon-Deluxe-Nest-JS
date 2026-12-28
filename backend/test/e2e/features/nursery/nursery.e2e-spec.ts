@@ -339,7 +339,14 @@ describe('Nursery (e2e)', () => {
 
       const { body } = await catchPokemon(1).expect(HttpStatus.OK);
 
-      expect(emit).toHaveBeenCalledWith(new EggHatchedEvent(signedIn.userId));
+      expect(emit).toHaveBeenCalledWith(
+        new EggHatchedEvent(signedIn.userId, {
+          speciesId: data.speciesId,
+          level: 1,
+          isShiny: true,
+          isLegendary: false,
+        }),
+      );
       expect(body).toEqual({ name: 'Shiny Eggmon' });
       expect(await ballsLeft()).toBe(1);
       expect((await getNursery()).incubators[0].status).toBe('idle');

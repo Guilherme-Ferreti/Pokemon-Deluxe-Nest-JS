@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import type { BattleState } from '../../../common/schemas/battle-state.schema.js';
 import { BattleStatus } from '../../../common/types/battle-status.enum.js';
-import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
 import { EventsService } from '../../../events/events.service.js';
 import { PokemonCaughtEvent } from '../../pokemon/events/pokemon-caught.event.js';
 import { PokemonLevelledUpEvent } from '../../pokemon/events/pokemon-levelled-up.event.js';
+import { isLegendaryOrMythical } from '../../pokemon/mechanics/legendary.js';
 import type { Turn } from '../engine/turn.js';
 import { BattleEndedEvent } from '../events/battle-ended.event.js';
 import { TowerFloorClearedEvent } from '../events/tower-floor-cleared.event.js';
@@ -38,17 +38,15 @@ export class BattleEventsService {
     if (status !== BattleStatus.Caught) return [];
 
     const wild = turn.active(Side.Opponent);
-    const { traits } = turn.speciesOf(wild);
 
     return [
       new PokemonCaughtEvent(userId, {
+        speciesId: wild.speciesId,
         types: wild.types,
         area: turn.state.area,
         level: wild.level,
         isShiny: wild.isShiny,
-        isLegendary:
-          traits.includes(SpeciesTrait.Legendary) ||
-          traits.includes(SpeciesTrait.Mythical),
+        isLegendary: isLegendaryOrMythical(turn.speciesOf(wild)),
       }),
     ];
   }

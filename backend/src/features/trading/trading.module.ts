@@ -56,6 +56,6 @@ import { TradingController } from './trading.controller.js';
     TradingWithdrawOfferService,
     TradingService,
   ],
-  exports: [TradingListPlayerListingsService],
+  exports: [TradingListPlayerListingsService, TradingListRecentTradesService],
 })
 export class TradingModule {}

@@ -1,0 +1,335 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "f3456c18-02c4-4c53-aa9b-83462696a2f0",
+  "prevIds": [
+    "a12e41e0-8323-4587-998c-66f2cf2142af"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "catch_source"
+      ],
+      "writes": [
+        "s|enum|public.catch_source",
+        "n|enum|public.catch_source",
+        "e|enum|public.catch_source",
+        "n|type|public.catch_source"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "capture_feed_entries"
+      ],
+      "writes": [
+        "s|tbl|public.capture_feed_entries",
+        "n|tbl|public.capture_feed_entries",
+        "e|tbl|public.capture_feed_entries",
+        "n|rel|public.capture_feed_entries",
+        "n|type|public.capture_feed_entries",
+        "n|rel|public.capture_feed_entries_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.catch_source"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "capture_feed_entries",
+        "capture_feed_entries_created_at_idx"
+      ],
+      "writes": [
+        "s|idx|public.capture_feed_entries_created_at_idx",
+        "n|idx|public.capture_feed_entries_created_at_idx",
+        "e|idx|public.capture_feed_entries_created_at_idx",
+        "n|rel|public.capture_feed_entries_created_at_idx"
+      ],
+      "reads": [
+        "n|tbl|public.capture_feed_entries",
+        "n|sch|public",
+        "n|col|public.capture_feed_entries.created_at"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "capture_feed_entries"
+      ],
+      "writes": [
+        "s|fk|public.capture_feed_entries.capture_feed_entries_user_id_users_id_fkey",
+        "n|fk|public.capture_feed_entries.capture_feed_entries_user_id_users_id_fkey",
+        "e|fk|public.capture_feed_entries.capture_feed_entries_user_id_users_id_fkey",
+        "n|con|public.capture_feed_entries.capture_feed_entries_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.capture_feed_entries",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.capture_feed_entries.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "capture_feed_entries"
+      ],
+      "writes": [
+        "s|fk|public.capture_feed_entries.capture_feed_entries_species_id_species_id_fkey",
+        "n|fk|public.capture_feed_entries.capture_feed_entries_species_id_species_id_fkey",
+        "e|fk|public.capture_feed_entries.capture_feed_entries_species_id_species_id_fkey",
+        "n|con|public.capture_feed_entries.capture_feed_entries_species_id_species_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.capture_feed_entries",
+        "n|sch|public",
+        "n|tbl|public.species",
+        "n|sch|public",
+        "n|col|public.capture_feed_entries.species_id",
+        "n|col|public.species.id",
+        "e|uniqueness|public.species.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "capture_feed_entries",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "catch_source",
+        "values": [
+          "wild",
+          "egg"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "species_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "level",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "is_shiny",
+        "type": "boolean",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "source",
+        "type": "catch_source",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "capture_feed_entries_created_at_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "created_at",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "capture_feed_entries_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "capture_feed_entries_species_id_species_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "species_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "species",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "capture_feed_entries_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "capture_feed_entries",
+        "name": "capture_feed_entries_level_range",
+        "value": "\"level\" between 1 and 100",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

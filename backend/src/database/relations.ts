@@ -27,6 +27,7 @@ import { eliteFourRuns } from './schemas/elite-four-runs.schema.js';
 import { towerRuns } from './schemas/tower-runs.schema.js';
 import { battles } from './schemas/battles.schema.js';
 import { userMissions } from './schemas/user-missions.schema.js';
+import { captureFeedEntries } from './schemas/capture-feed-entries.schema.js';
 import { encounters } from './schemas/encounters.schema.js';
 
 export const relations = defineRelations(
@@ -58,6 +59,7 @@ export const relations = defineRelations(
     towerRuns,
     userMissions,
     encounters,
+    captureFeedEntries,
   },
   (r) => ({
     species: {

@@ -1,12 +1,10 @@
 import type { Area } from '../../../common/types/area.enum.js';
 import type { PokemonType } from '../../../common/types/pokemon-type.enum.js';
+import type { Capture } from './capture.js';
 
-export interface WildCatch {
+export interface WildCatch extends Capture {
   types: PokemonType[];
   area: Area | null;
-  level: number;
-  isShiny: boolean;
-  isLegendary: boolean;
 }
 
 export class PokemonCaughtEvent {

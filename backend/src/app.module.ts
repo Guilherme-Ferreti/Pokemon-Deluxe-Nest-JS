@@ -7,6 +7,8 @@ import gameConfig from './config/game.config.js';
 import { AttackdexModule } from './features/attackdex/attackdex.module.js';
 import { BattleModule } from './features/battle/battle.module.js';
 import { BoxModule } from './features/box/box.module.js';
+import { CapturesModule } from './features/captures/captures.module.js';
+import { DashboardModule } from './features/dashboard/dashboard.module.js';
 import { ExplorationModule } from './features/exploration/exploration.module.js';
 import { InventoryModule } from './features/inventory/inventory.module.js';
 import { MissionsModule } from './features/missions/missions.module.js';
@@ -77,6 +79,8 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     EliteFourModule,
     BattleTowerModule,
     MissionsModule,
+    CapturesModule,
+    DashboardModule,
     AuthModule,
   ],
   providers: [

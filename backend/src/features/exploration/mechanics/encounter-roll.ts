@@ -1,8 +1,8 @@
-import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
 import type { Random } from '../../../common/utils/random.js';
 import type gameConfig from '../../../config/game.config.js';
 import type { Species } from '../../../database/schemas/species.schema.js';
 import { rollGender } from '../../pokemon/mechanics/gender.js';
+import { isLegendaryOrMythical } from '../../pokemon/mechanics/legendary.js';
 
 export type AreaSpecies = Pick<
   Species,
@@ -63,10 +63,6 @@ function rollSpecies(
 
   return random.pick(speciesAtStage(regular, rollStage(stageWeights, random)));
 }
-
-const isLegendaryOrMythical = ({ traits }: Pick<Species, 'traits'>) =>
-  traits.includes(SpeciesTrait.Legendary) ||
-  traits.includes(SpeciesTrait.Mythical);
 
 function rollStage(weights: Record<number, number>, random: Random): number {
   const stages = Object.entries(weights);

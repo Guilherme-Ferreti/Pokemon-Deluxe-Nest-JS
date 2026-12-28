@@ -12,6 +12,7 @@ const mission = (
 ) => ({ goal, progress, target, goalParameters });
 
 const wildCatch = {
+  speciesId: 'species-id',
   types: [PokemonType.Water, PokemonType.Flying],
   area: Area.Coast,
   level: 50,

@@ -31,9 +31,9 @@
 
 <script setup lang="ts">
 import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
-import TradedPokemonBadge from '../../components/TradedPokemonBadge.vue';
-import { describeItem } from '../../lib/offer';
-import type { RecentTrade } from '../../types/trade';
+import TradedPokemonBadge from './TradedPokemonBadge.vue';
+import { describeItem } from '../lib/offer';
+import type { RecentTrade } from '../types/trade';
 
 defineProps<{
   trade: RecentTrade;
