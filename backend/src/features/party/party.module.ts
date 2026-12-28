@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
+import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { PartyController } from './party.controller.js';
 import { PartyAddPokemonService } from './services/party-add-pokemon.service.js';
@@ -11,7 +12,7 @@ import { PartySwapPokemonService } from './services/party-swap-pokemon.service.j
 import { PartyService } from './services/party.service.js';
 
 @Module({
-  imports: [ConfigModule.forFeature(gameConfig), PokemonModule],
+  imports: [ConfigModule.forFeature(gameConfig), BattleModule, PokemonModule],
   controllers: [PartyController],
   providers: [
     PartyService,

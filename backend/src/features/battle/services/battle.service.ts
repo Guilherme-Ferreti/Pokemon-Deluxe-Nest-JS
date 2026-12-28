@@ -18,6 +18,7 @@ import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { Turn } from '../engine/turn.js';
 import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.exception.js';
+import { BattleExperienceService } from './battle-experience.service.js';
 
 @Injectable()
 export class BattleService {
@@ -25,13 +26,29 @@ export class BattleService {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
+    private readonly battleExperienceService: BattleExperienceService,
   ) {}
 
-  async play(userId: string, playTurn: (turn: Turn) => BattleStatus) {
+  async play(
+    userId: string,
+    playTurn: (
+      turn: Turn,
+      tx: Transaction,
+    ) => BattleStatus | Promise<BattleStatus>,
+  ) {
     await this.db.transaction(async (tx) => {
       const battle = await this.lockOngoingBattle(tx, userId);
       const turn = await this.loadTurn(tx, battle);
-      const status = playTurn(turn);
+      const status = await playTurn(turn, tx);
+
+      if (status !== BattleStatus.Ongoing) {
+        await this.battleExperienceService.payExperience(
+          tx,
+          userId,
+          turn,
+          status,
+        );
+      }
 
       await tx
         .update(battles)

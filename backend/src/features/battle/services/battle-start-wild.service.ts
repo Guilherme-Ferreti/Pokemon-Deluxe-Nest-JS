@@ -1,9 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
-import { and, eq } from 'drizzle-orm';
 import type { Area } from '../../../common/types/area.enum.js';
 import { BattleLogKind } from '../../../common/types/battle-log-kind.enum.js';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
 import { BattleType } from '../../../common/types/battle-type.enum.js';
 import gameConfig from '../../../config/game.config.js';
 import { battles } from '../../../database/schemas/battles.schema.js';
@@ -12,9 +10,9 @@ import type { Species } from '../../../database/schemas/species.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { BattleAlreadyInProgressException } from '../exceptions/battle-already-in-progress.exception.js';
 import { EmptyPartyException } from '../exceptions/empty-party.exception.js';
 import { createCombatant, createSide } from '../mechanics/combatants.js';
+import { BattleOngoingService } from './battle-ongoing.service.js';
 
 export interface WildPokemon extends Pick<
   Pokemon,
@@ -29,6 +27,7 @@ export class BattleStartWildService {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
+    private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
   async startWildBattle(
@@ -38,7 +37,7 @@ export class BattleStartWildService {
     area: Area,
   ) {
     await this.pokemonService.lockOwner(tx, userId);
-    await this.ensureNoBattleIsOngoing(tx, userId);
+    await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
 
     const party = await this.listPartyMembers(tx, userId);
 
@@ -101,15 +100,6 @@ export class BattleStartWildService {
         healsAfter: true,
       },
     });
-  }
-
-  private async ensureNoBattleIsOngoing(tx: Transaction, userId: string) {
-    const ongoing = await tx.$count(
-      battles,
-      and(eq(battles.userId, userId), eq(battles.status, BattleStatus.Ongoing)),
-    );
-
-    if (ongoing > 0) throw new BattleAlreadyInProgressException();
   }
 
   private listPartyMembers(tx: Transaction, userId: string) {

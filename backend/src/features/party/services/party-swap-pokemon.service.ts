@@ -16,7 +16,7 @@ export class PartySwapPokemonService {
     { joiningPokemonId, leavingPokemonId }: SwapPokemonInput,
   ) {
     await this.db.transaction(async (tx) => {
-      await this.partyService.lockMemberIds(tx, userId);
+      await this.partyService.lockMemberIdsOutsideBattle(tx, userId);
 
       const joining = await this.partyService.getJoiningPokemon(
         tx,

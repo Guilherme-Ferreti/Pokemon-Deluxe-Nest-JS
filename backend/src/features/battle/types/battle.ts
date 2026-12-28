@@ -9,6 +9,8 @@ export type GameRules = Pick<
 
 export type BattleRules = GameRules['battle'];
 
+export type CatchRules = ReturnType<typeof gameConfig>['catching'];
+
 export type BattleMove = Pick<
   Move,
   | 'id'

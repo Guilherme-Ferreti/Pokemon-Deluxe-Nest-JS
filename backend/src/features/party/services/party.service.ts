@@ -2,13 +2,17 @@ import { Injectable } from '@nestjs/common';
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Transaction } from '../../../database/types.js';
+import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { PokemonAlreadyInPartyException } from '../exceptions/pokemon-already-in-party.exception.js';
 import { PokemonNotInPartyException } from '../exceptions/pokemon-not-in-party.exception.js';
 
 @Injectable()
 export class PartyService {
-  constructor(private readonly pokemonService: PokemonService) {}
+  constructor(
+    private readonly pokemonService: PokemonService,
+    private readonly battleOngoingService: BattleOngoingService,
+  ) {}
 
   /** Nobody else can change the party until the transaction ends. */
   async lockMemberIds(tx: Transaction, userId: string) {
@@ -21,6 +25,14 @@ export class PartyService {
       .orderBy(asc(pokemon.partyPosition));
 
     return members.map(({ id }) => id);
+  }
+
+  async lockMemberIdsOutsideBattle(tx: Transaction, userId: string) {
+    const memberIds = await this.lockMemberIds(tx, userId);
+
+    await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
+
+    return memberIds;
   }
 
   async getJoiningPokemon(tx: Transaction, userId: string, pokemonId: string) {

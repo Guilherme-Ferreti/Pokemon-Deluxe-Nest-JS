@@ -148,7 +148,7 @@ export class PokemonService {
     if (!owner) throw new Error(`User ${ownerId} does not exist.`);
   }
 
-  private async ensureBoxHasRoom(tx: Transaction, ownerId: string) {
+  async ensureBoxHasRoom(tx: Transaction, ownerId: string) {
     const owned = await tx.$count(pokemon, eq(pokemon.userId, ownerId));
 
     if (owned >= this.game.user.maxBoxSize) throw new BoxFullException();

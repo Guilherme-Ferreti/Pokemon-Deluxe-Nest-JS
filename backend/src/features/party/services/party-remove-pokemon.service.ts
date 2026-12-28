@@ -13,7 +13,10 @@ export class PartyRemovePokemonService {
 
   async removePokemon(userId: string, pokemonId: string) {
     await this.db.transaction(async (tx) => {
-      const memberIds = await this.partyService.lockMemberIds(tx, userId);
+      const memberIds = await this.partyService.lockMemberIdsOutsideBattle(
+        tx,
+        userId,
+      );
       const leaving = await this.partyService.getLeavingPokemon(
         tx,
         userId,

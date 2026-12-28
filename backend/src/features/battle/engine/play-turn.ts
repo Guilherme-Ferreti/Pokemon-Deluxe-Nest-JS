@@ -30,7 +30,7 @@ export function playSwitch(turn: Turn, combatantIndex: number): BattleStatus {
   return finishTurn(turn);
 }
 
-function finishTurn(turn: Turn): BattleStatus {
+export function finishTurn(turn: Turn): BattleStatus {
   takeActions(turn);
   applyEndOfTurnDamage(turn);
   creditOpponentKnockout(turn);

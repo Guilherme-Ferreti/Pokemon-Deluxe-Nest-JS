@@ -17,7 +17,10 @@ export class PartyAddPokemonService {
 
   async addPokemon(userId: string, pokemonId: string) {
     await this.db.transaction(async (tx) => {
-      const memberIds = await this.partyService.lockMemberIds(tx, userId);
+      const memberIds = await this.partyService.lockMemberIdsOutsideBattle(
+        tx,
+        userId,
+      );
       const joining = await this.partyService.getJoiningPokemon(
         tx,
         userId,

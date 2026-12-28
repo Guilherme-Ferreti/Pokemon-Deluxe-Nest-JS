@@ -10,15 +10,20 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import type { BattleState } from '../../../../src/common/schemas/battle-state.schema.js';
 import { Area } from '../../../../src/common/types/area.enum.js';
 import { BattleStatus } from '../../../../src/common/types/battle-status.enum.js';
 import { BattleType } from '../../../../src/common/types/battle-type.enum.js';
 import { PokemonGender } from '../../../../src/common/types/pokemon-gender.enum.js';
+import { random } from '../../../../src/common/utils/random.js';
+import { inventoryItems } from '../../../../src/database/schemas/inventory-items.schema.js';
+import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
 import { battles } from '../../../../src/database/schemas/battles.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
+import { BattleDeleteEndedService } from '../../../../src/features/battle/services/battle-delete-ended.service.js';
 import { BattleStartWildService } from '../../../../src/features/battle/services/battle-start-wild.service.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
@@ -78,6 +83,26 @@ describe('Battle (e2e)', () => {
     });
   };
 
+  const findPokemon = async (id: string) => {
+    const [found] = await db.select().from(pokemon).where(eq(pokemon.id, id));
+
+    return found;
+  };
+
+  const countBalls = async (itemId: string) => {
+    const [owned] = await db
+      .select({ quantity: inventoryItems.quantity })
+      .from(inventoryItems)
+      .where(eq(inventoryItems.itemId, itemId));
+
+    return owned?.quantity;
+  };
+
+  const weakenOpponent = () =>
+    changeState((state) => {
+      state.opponentSide.combatants[0].currentHp = 1;
+    });
+
   beforeAll(async () => {
     const created = await createApp();
     app = created.app;
@@ -90,6 +115,7 @@ describe('Battle (e2e)', () => {
   });
 
   afterEach(async () => {
+    vi.restoreAllMocks();
     await db.delete(users).where(eq(users.id, signedIn.userId));
     await data.deleteBattleData();
   });
@@ -98,7 +124,7 @@ describe('Battle (e2e)', () => {
     await app?.close();
   });
 
-  it.each(['/turn', '/switch', '/send-out', '/forfeit'])(
+  it.each(['/turn', '/switch', '/send-out', '/throw-ball', '/forfeit'])(
     'refuses guests on %s',
     async (path) => {
       await request(app!.getHttpServer())
@@ -232,7 +258,13 @@ describe('Battle (e2e)', () => {
       const { status, state } = await latestBattle();
 
       expect(status).toBe(BattleStatus.Won);
-      expect(state.log.at(-1)).toMatchObject({ turn: 2, text: 'You won!' });
+      expect(state.log.slice(-2)).toMatchObject([
+        { turn: 2, text: 'You won!' },
+        {
+          turn: 2,
+          text: 'Battlemon is at the max level and gained no XP.',
+        },
+      ]);
 
       await send('/turn', { moveSlot: 1 }).expect(HttpStatus.CONFLICT);
     });
@@ -371,5 +403,232 @@ describe('Battle (e2e)', () => {
 
       expect(body.message).toBe('This battle has already ended.');
     });
+  });
+
+  describe('throwing a ball', () => {
+    it('catches the wild Pokémon, which joins the party', async () => {
+      const activeId = await data.addPokemon(signedIn.userId, 1, {
+        level: 50,
+        experience: 50_000,
+      });
+      await data.addBalls(signedIn.userId, data.masterBallId, 2);
+      await startBattle();
+
+      await send('/throw-ball', { pokeballId: data.masterBallId }).expect(
+        HttpStatus.NO_CONTENT,
+      );
+
+      const { status, state } = await latestBattle();
+
+      expect(status).toBe(BattleStatus.Caught);
+      expect(state.log.slice(2).map(({ text }) => text)).toEqual([
+        'You threw a Master Ball!',
+        'Gotcha! Wildmon was caught!',
+        'Battlemon gained 375 XP!',
+      ]);
+      expect(await findPokemon(state.caughtPokemonId!)).toMatchObject({
+        userId: signedIn.userId,
+        speciesId: data.wildmon.id,
+        level: 50,
+        experience: 50_000,
+        gender: PokemonGender.Male,
+        partyPosition: 2,
+        pokeballId: data.masterBallId,
+      });
+      expect(await findPokemon(activeId)).toMatchObject({ experience: 50_375 });
+      expect(await countBalls(data.masterBallId)).toBe(1);
+    });
+
+    it('uses up the ball and a turn when the Pokémon breaks free', async () => {
+      await data.addPokemon(signedIn.userId, 1, { level: 50 });
+      await data.addBalls(signedIn.userId, data.ballId, 1);
+      await startBattle();
+      const chance = vi.spyOn(random, 'chance').mockReturnValueOnce(false);
+
+      await send('/throw-ball', { pokeballId: data.ballId }).expect(
+        HttpStatus.NO_CONTENT,
+      );
+
+      const { status, state } = await latestBattle();
+
+      expect(chance.mock.calls[0][0]).toBeCloseTo(17.647, 3);
+      expect(status).toBe(BattleStatus.Ongoing);
+      expect(state.turn).toBe(2);
+      expect(state.playerSide.combatants[0].currentHp).toBeLessThan(218);
+      expect(await countBalls(data.ballId)).toBe(0);
+
+      await send('/throw-ball', { pokeballId: data.ballId }).expect(
+        HttpStatus.CONFLICT,
+      );
+      expect((await latestBattle()).state).toEqual(state);
+    });
+
+    it('refuses a battle against a trainer, without using the ball', async () => {
+      await data.addPokemon(signedIn.userId, 1);
+      await data.addBalls(signedIn.userId, data.ballId, 1);
+      await startBattle();
+      await db.update(battles).set({ type: BattleType.Trainer });
+
+      await send('/throw-ball', { pokeballId: data.ballId }).expect(
+        HttpStatus.CONFLICT,
+      );
+      expect(await countBalls(data.ballId)).toBe(1);
+    });
+
+    it('refuses a ball that does not exist', async () => {
+      await send('/throw-ball', { pokeballId: data.tapId }).expect(
+        HttpStatus.NOT_FOUND,
+      );
+      await send('/throw-ball', { pokeballId: 'ball' }).expect(
+        HttpStatus.UNPROCESSABLE_ENTITY,
+      );
+    });
+  });
+
+  describe('experience', () => {
+    const winWithBench = async (isXpShareEnabled: boolean) => {
+      await db
+        .update(users)
+        .set({ isXpShareEnabled })
+        .where(eq(users.id, signedIn.userId));
+
+      const level = { level: 50, experience: 50_900 };
+      const activeId = await data.addPokemon(signedIn.userId, 1, level);
+      const benchedId = await data.addPokemon(signedIn.userId, 2, level);
+      await startBattle();
+      await weakenOpponent();
+      await send('/turn', { moveSlot: 1 }).expect(HttpStatus.NO_CONTENT);
+
+      return {
+        active: await findPokemon(activeId),
+        benched: await findPokemon(benchedId),
+        state: (await latestBattle()).state,
+      };
+    };
+
+    it('is paid to the Pokémon that fought, which can level up', async () => {
+      const { active, benched, state } = await winWithBench(false);
+
+      expect(active).toMatchObject({ experience: 51_275, level: 51 });
+      expect(benched).toMatchObject({ experience: 50_900, level: 50 });
+      expect(state.experienceGains).toEqual([
+        {
+          combatantIndex: 0,
+          earnedExperience: 375,
+          levelBefore: 50,
+          levelAfter: 51,
+          isFromExperienceShare: false,
+          isAtMaxLevel: false,
+        },
+      ]);
+      expect(state.log.at(-1)?.text).toBe(
+        'Battlemon gained 375 XP and grew to level 51!',
+      );
+    });
+
+    it('is shared with the rest of the party by the XP Share', async () => {
+      const { active, benched, state } = await winWithBench(true);
+
+      expect(active.experience).toBe(51_275);
+      expect(benched.experience).toBe(51_025);
+      expect(state.experienceGains).toHaveLength(2);
+    });
+
+    it('is not paid for running from an unbeaten Pokémon', async () => {
+      const id = await data.addPokemon(signedIn.userId, 1, {
+        level: 50,
+        experience: 50_000,
+      });
+      await startBattle();
+      await send('/forfeit').expect(HttpStatus.NO_CONTENT);
+
+      expect(await findPokemon(id)).toMatchObject({ experience: 50_000 });
+    });
+  });
+
+  describe('during a battle', () => {
+    const sendTo = (method: 'post' | 'delete', path: string, body?: object) =>
+      request(app!.getHttpServer())
+        [method](path)
+        .set('Cookie', signedIn.cookie)
+        .send(body);
+
+    it('refuses to change the party or release a Pokémon', async () => {
+      const firstId = await data.addPokemon(signedIn.userId, 1);
+      const secondId = await data.addPokemon(signedIn.userId, 2);
+      const boxedId = await data.addPokemon(signedIn.userId, null);
+      await startBattle();
+
+      const attempts = () => [
+        sendTo('post', '/party/order', { pokemonIds: [secondId, firstId] }),
+        sendTo('post', `/party/pokemon/${boxedId}`),
+        sendTo('delete', `/party/pokemon/${firstId}`),
+        sendTo('post', '/party/pokemon/swap', {
+          joiningPokemonId: boxedId,
+          leavingPokemonId: firstId,
+        }),
+        sendTo('delete', `/box/${boxedId}`),
+      ];
+
+      for (const attempt of attempts()) {
+        const { body } = await attempt.expect(HttpStatus.CONFLICT);
+
+        expect(body.message).toBe('You are already in a battle.');
+      }
+
+      await send('/forfeit').expect(HttpStatus.NO_CONTENT);
+
+      for (const attempt of attempts().slice(0, 1)) {
+        await attempt.expect(HttpStatus.NO_CONTENT);
+      }
+    });
+
+    it('refuses to trade only the Pokémon in the battle', async () => {
+      const activeId = await data.addPokemon(signedIn.userId, 1);
+      await data.addPokemon(signedIn.userId, 2);
+      const boxedId = await data.addPokemon(signedIn.userId, null);
+      await db
+        .update(users)
+        .set({ money: 5000 })
+        .where(eq(users.id, signedIn.userId));
+      await startBattle();
+
+      const { body } = await sendTo('post', '/trading/listings', {
+        pokemonId: activeId,
+      }).expect(HttpStatus.CONFLICT);
+
+      expect(body.message).toBe(
+        'Battlemon is taking part in a battle. Finish the battle first.',
+      );
+      await sendTo('post', '/trading/listings', {
+        pokemonId: boxedId,
+      }).expect(HttpStatus.CREATED);
+    });
+  });
+
+  it('deletes only battles that ended more than a week ago', async () => {
+    await data.addPokemon(signedIn.userId, 1);
+    const daysAgo = (days: number) => new Date(Date.now() - days * 86_400_000);
+
+    for (const updatedAt of [daysAgo(8), daysAgo(6)]) {
+      await startBattle();
+      await send('/forfeit').expect(HttpStatus.NO_CONTENT);
+      const { id } = await latestBattle();
+      await db.update(battles).set({ updatedAt }).where(eq(battles.id, id));
+    }
+
+    await startBattle();
+    const [, recent, ongoing] = await listBattles();
+    await db
+      .update(battles)
+      .set({ updatedAt: daysAgo(8) })
+      .where(eq(battles.id, ongoing.id));
+
+    await app!.get(BattleDeleteEndedService).deleteEndedBattles();
+
+    expect((await listBattles()).map(({ id }) => id)).toEqual([
+      recent.id,
+      ongoing.id,
+    ]);
   });
 });

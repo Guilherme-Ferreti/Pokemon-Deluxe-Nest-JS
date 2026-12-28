@@ -9,10 +9,15 @@ import {
   takeTurnInputSchema,
   type TakeTurnInput,
 } from './schemas/take-turn-input.schema.js';
+import {
+  throwBallInputSchema,
+  type ThrowBallInput,
+} from './schemas/throw-ball-input.schema.js';
 import { BattleForfeitService } from './services/battle-forfeit.service.js';
 import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.service.js';
 import { BattleSwitchPokemonService } from './services/battle-switch-pokemon.service.js';
 import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
+import { BattleThrowBallService } from './services/battle-throw-ball.service.js';
 
 @Controller('battle')
 export class BattleController {
@@ -20,6 +25,7 @@ export class BattleController {
     private readonly battleTakeTurnService: BattleTakeTurnService,
     private readonly battleSwitchPokemonService: BattleSwitchPokemonService,
     private readonly battleSendOutPokemonService: BattleSendOutPokemonService,
+    private readonly battleThrowBallService: BattleThrowBallService,
     private readonly battleForfeitService: BattleForfeitService,
   ) {}
 
@@ -54,6 +60,15 @@ export class BattleController {
       user.id,
       input.combatantIndex,
     );
+  }
+
+  @Post('throw-ball')
+  @HttpCode(HttpStatus.NO_CONTENT)
+  async throwBall(
+    @CurrentUser() user: AuthUser,
+    @Body({ schema: throwBallInputSchema }) input: ThrowBallInput,
+  ) {
+    await this.battleThrowBallService.throwBall(user.id, input.pokeballId);
   }
 
   @Post('forfeit')

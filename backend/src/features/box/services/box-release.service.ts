@@ -18,7 +18,10 @@ export class BoxReleaseService {
 
   async release(userId: string, pokemonId: string) {
     await this.db.transaction(async (tx) => {
-      const memberIds = await this.partyService.lockMemberIds(tx, userId);
+      const memberIds = await this.partyService.lockMemberIdsOutsideBattle(
+        tx,
+        userId,
+      );
       const { name, isLocked, partyPosition } =
         await this.pokemonService.lockPokemonNotOnTradeHold(
           tx,

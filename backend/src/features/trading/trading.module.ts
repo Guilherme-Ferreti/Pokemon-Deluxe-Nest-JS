@@ -1,6 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
+import { BattleModule } from '../battle/battle.module.js';
 import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
@@ -27,6 +28,7 @@ import { TradingController } from './trading.controller.js';
 @Module({
   imports: [
     ConfigModule.forFeature(gameConfig),
+    BattleModule,
     EconomyModule,
     InventoryModule,
     PartyModule,

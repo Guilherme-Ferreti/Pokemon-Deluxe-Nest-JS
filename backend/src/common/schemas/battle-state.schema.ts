@@ -79,4 +79,5 @@ export const battleStateSchema = z.object({
 export type Combatant = z.infer<typeof combatantSchema>;
 export type BattleSide = z.infer<typeof battleSideSchema>;
 export type BattleLogEntry = z.infer<typeof battleLogEntrySchema>;
+export type ExperienceGain = z.infer<typeof experienceGainSchema>;
 export type BattleState = z.infer<typeof battleStateSchema>;

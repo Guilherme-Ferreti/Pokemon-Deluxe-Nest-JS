@@ -11,6 +11,8 @@ import { tradeOfferItems } from '../../../database/schemas/trade-offer-items.sch
 import { tradeOfferPokemon } from '../../../database/schemas/trade-offer-pokemon.schema.js';
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import type { Transaction } from '../../../database/types.js';
+import { PokemonInBattleException } from '../../battle/exceptions/pokemon-in-battle.exception.js';
+import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
 import {
   type InventoryItemInput,
   InventoryService,
@@ -33,6 +35,7 @@ export class TradingService {
     private readonly pokemonService: PokemonService,
     private readonly partyService: PartyService,
     private readonly inventoryService: InventoryService,
+    private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
   async lockListing(tx: Transaction, listingId: string) {
@@ -104,6 +107,10 @@ export class TradingService {
     if (pokemonIds.length === 0) return;
 
     const memberIds = await this.partyService.lockMemberIds(tx, userId);
+    const idsInBattle = await this.battleOngoingService.listPokemonIdsInBattle(
+      tx,
+      userId,
+    );
     const leavingPositions: number[] = [];
 
     for (const pokemonId of pokemonIds.toSorted()) {
@@ -115,6 +122,11 @@ export class TradingService {
         );
 
       if (isLocked) throw new PokemonLockedException(name);
+
+      if (idsInBattle.includes(pokemonId)) {
+        throw new PokemonInBattleException(name);
+      }
+
       if (partyPosition !== null) leavingPositions.push(partyPosition);
     }
 

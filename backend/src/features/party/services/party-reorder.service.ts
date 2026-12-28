@@ -14,7 +14,10 @@ export class PartyReorderService {
 
   async reorderParty(userId: string, pokemonIds: string[]) {
     await this.db.transaction(async (tx) => {
-      const memberIds = await this.partyService.lockMemberIds(tx, userId);
+      const memberIds = await this.partyService.lockMemberIdsOutsideBattle(
+        tx,
+        userId,
+      );
 
       if (!haveSameIds(pokemonIds, memberIds)) {
         throw new PartyOrderMismatchException();
