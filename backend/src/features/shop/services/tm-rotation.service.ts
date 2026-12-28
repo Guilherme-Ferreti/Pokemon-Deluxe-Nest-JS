@@ -2,6 +2,7 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, asc, eq, inArray, sql } from 'drizzle-orm';
+import { todayInUtc } from '../../../common/utils/day.js';
 import gameConfig from '../../../config/game.config.js';
 import { moves } from '../../../database/schemas/moves.schema.js';
 import { tmRotations } from '../../../database/schemas/tm-rotations.schema.js';
@@ -17,7 +18,7 @@ export class TmRotationService {
 
   /** Every player gets the same TMs until midnight UTC. */
   async listTodaysTms() {
-    const today = new Date().toISOString().slice(0, 10);
+    const today = todayInUtc();
 
     const moveIds =
       (await this.findMoveIds(today)) ?? (await this.createRotation(today));

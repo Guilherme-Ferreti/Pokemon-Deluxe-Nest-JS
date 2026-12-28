@@ -1,4 +1,5 @@
 import { registerAs } from '@nestjs/config';
+import { InventoryItemType } from '../common/types/inventory-item-type.enum.js';
 
 export default registerAs('game', () => ({
   user: {
@@ -167,7 +168,13 @@ export default registerAs('game', () => ({
     streakBonusReward: {
       // Reward of each streak bonus, in the stored MissionReward format.
       money: 0,
-      items: [{ itemType: 'special-item', slug: 'boost-stone', quantity: 1 }],
+      items: [
+        {
+          itemType: InventoryItemType.SpecialItem,
+          slug: 'boost-stone',
+          quantity: 1,
+        },
+      ],
     },
   },
 

@@ -12,7 +12,9 @@ import { tradeOfferPokemon } from '../../../database/schemas/trade-offer-pokemon
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import { users } from '../../../database/schemas/users.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { TradeCompletedEvent } from '../events/trade-completed.event.js';
 import { TradeBoxFullException } from '../exceptions/trade-box-full.exception.js';
 import { TradingService } from './trading.service.js';
 
@@ -29,10 +31,11 @@ export class TradingAcceptOfferService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly tradingService: TradingService,
     private readonly inventoryService: InventoryService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async acceptOffer(sellerId: string, offerId: string) {
-    await this.db.transaction(async (tx) => {
+    const offererId = await this.db.transaction(async (tx) => {
       const { listing, offer } = await this.tradingService.lockListingOfOffer(
         tx,
         offerId,
@@ -56,7 +59,11 @@ export class TradingAcceptOfferService {
       await this.closeTrade(tx, listing.id, offerId);
       await this.giveItems(tx, offerId, sellerId);
       await this.tradingService.declinePendingOffers(tx, listing.id);
+
+      return offer.userId;
     });
+
+    await this.eventsService.emit(new TradeCompletedEvent(sellerId, offererId));
   }
 
   private async listOfferedPokemonIds(tx: Transaction, offerId: string) {

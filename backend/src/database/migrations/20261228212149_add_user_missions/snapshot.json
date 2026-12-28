@@ -1,0 +1,559 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "a12e41e0-8323-4587-998c-66f2cf2142af",
+  "prevIds": [
+    "398f0b11-b672-4b8d-8e07-6576291fe8d5"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "mission_difficulty"
+      ],
+      "writes": [
+        "s|enum|public.mission_difficulty",
+        "n|enum|public.mission_difficulty",
+        "e|enum|public.mission_difficulty",
+        "n|type|public.mission_difficulty"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "mission_goal"
+      ],
+      "writes": [
+        "s|enum|public.mission_goal",
+        "n|enum|public.mission_goal",
+        "e|enum|public.mission_goal",
+        "n|type|public.mission_goal"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "mission_kind"
+      ],
+      "writes": [
+        "s|enum|public.mission_kind",
+        "n|enum|public.mission_kind",
+        "e|enum|public.mission_kind",
+        "n|type|public.mission_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_missions"
+      ],
+      "writes": [
+        "s|tbl|public.user_missions",
+        "n|tbl|public.user_missions",
+        "e|tbl|public.user_missions",
+        "n|rel|public.user_missions",
+        "n|type|public.user_missions",
+        "n|rel|public.user_missions_pkey",
+        "n|rel|public.user_missions_user_id_achievement_slug_unique",
+        "n|rel|public.user_missions_user_id_date_difficulty_unique"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.mission_kind",
+        "n|enum|public.mission_difficulty",
+        "n|enum|public.mission_goal"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "user_missions",
+        "user_missions_user_id_kind_idx"
+      ],
+      "writes": [
+        "s|idx|public.user_missions_user_id_kind_idx",
+        "n|idx|public.user_missions_user_id_kind_idx",
+        "e|idx|public.user_missions_user_id_kind_idx",
+        "n|rel|public.user_missions_user_id_kind_idx"
+      ],
+      "reads": [
+        "n|tbl|public.user_missions",
+        "n|sch|public",
+        "n|col|public.user_missions.user_id",
+        "n|col|public.user_missions.kind"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "user_missions"
+      ],
+      "writes": [
+        "s|fk|public.user_missions.user_missions_user_id_users_id_fkey",
+        "n|fk|public.user_missions.user_missions_user_id_users_id_fkey",
+        "e|fk|public.user_missions.user_missions_user_id_users_id_fkey",
+        "n|con|public.user_missions.user_missions_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.user_missions",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.user_missions.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "user_missions",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "mission_difficulty",
+        "values": [
+          "easy",
+          "medium",
+          "hard"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "mission_goal",
+        "values": [
+          "catch-pokemon",
+          "catch-pokemon-of-type",
+          "catch-pokemon-in-area",
+          "catch-shiny",
+          "catch-legendary",
+          "catch-pokemon-at-level",
+          "win-battles",
+          "win-wild-battles",
+          "win-trainer-battles",
+          "beat-gym",
+          "earn-region-badges",
+          "become-champion",
+          "climb-tower-floors",
+          "hatch-eggs",
+          "evolve-pokemon",
+          "mega-evolve",
+          "reach-level",
+          "reach-boost",
+          "teach-tms",
+          "spend-money",
+          "make-trades",
+          "keep-daily-streak"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "mission_kind",
+        "values": [
+          "daily",
+          "achievement",
+          "streak-bonus"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "kind",
+        "type": "mission_kind",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "achievement_slug",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "date",
+        "type": "date",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "difficulty",
+        "type": "mission_difficulty",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "description",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "goal",
+        "type": "mission_goal",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "goal_parameters",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "'{}'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "target",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "progress",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "reward",
+        "type": "jsonb",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "completed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "claimed_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_user_id_kind_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "user_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "kind",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_user_id_achievement_slug_unique",
+        "nameExplicit": true,
+        "columns": [
+          "user_id",
+          "achievement_slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_user_id_date_difficulty_unique",
+        "nameExplicit": true,
+        "columns": [
+          "user_id",
+          "date",
+          "difficulty"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "user_missions",
+        "name": "user_missions_progress_range",
+        "value": "\"progress\" between 0 and \"target\"",
+        "entityType": "checks"
+      }
+    }
+  ]
+}

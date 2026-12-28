@@ -21,6 +21,7 @@ import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
 import { BattleCatchContextService } from './services/battle-catch-context.service.js';
 import { BattleGetService } from './services/battle-get.service.js';
 import { BattleDeleteEndedService } from './services/battle-delete-ended.service.js';
+import { BattleEventsService } from './services/battle-events.service.js';
 import { BattleExperienceService } from './services/battle-experience.service.js';
 import { BattleOngoingService } from './services/battle-ongoing.service.js';
 import { BattleThrowBallService } from './services/battle-throw-ball.service.js';
@@ -48,6 +49,7 @@ import { BattleService } from './services/battle.service.js';
     BattleThrowBallService,
     BattleOngoingService,
     BattleExperienceService,
+    BattleEventsService,
     BattlePayoutService,
     BattleVictoryService,
     BattleEliteFourRunService,

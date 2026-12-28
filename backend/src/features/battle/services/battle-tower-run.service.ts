@@ -63,19 +63,20 @@ export class BattleTowerRunService {
     if (idsInRun.includes(id)) throw new PokemonInTowerRunException(name);
   }
 
+  /** Tells which floor was cleared, if any. */
   async advanceRun(
     tx: Transaction,
     userId: string,
     turn: Turn,
     { id, status }: { id: string; status: BattleStatus },
   ) {
-    if (turn.battle.type !== BattleType.BattleTower) return;
+    if (turn.battle.type !== BattleType.BattleTower) return undefined;
 
     await this.pokemonService.lockOwner(tx, userId);
 
     const run = await this.findActiveRun(tx, userId);
 
-    if (run?.battleId !== id) return;
+    if (run?.battleId !== id) return undefined;
 
     const team = teamAfterBattle(run.team, turn.state);
     const isWon = status === BattleStatus.Won;
@@ -89,6 +90,8 @@ export class BattleTowerRunService {
       turn.state.experienceGains = paidExperienceGains(paidTeam, turn.state);
       logExperienceGains(turn);
     }
+
+    return isWon ? run.floor : undefined;
   }
 
   /** The Battle Points and the XP saved during the run are paid now. */

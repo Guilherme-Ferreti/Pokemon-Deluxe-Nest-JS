@@ -8,11 +8,13 @@ import { inventoryItems } from '../../../database/schemas/inventory-items.schema
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import { specialItems } from '../../../database/schemas/special-items.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { InsufficientInventoryException } from '../../inventory/exceptions/insufficient-inventory.exception.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
 import { rollBoostStones } from '../../pokemon/mechanics/boost-stones.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { PokemonBoostedEvent } from '../events/pokemon-boosted.event.js';
 import { MaxBoostReachedException } from '../exceptions/max-boost-reached.exception.js';
 import type { UseBoostStonesInput } from '../schemas/use-boost-stones-input.schema.js';
 
@@ -24,6 +26,7 @@ export class BoxUseBoostStonesService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async useBoostStones(
@@ -33,7 +36,7 @@ export class BoxUseBoostStonesService {
   ) {
     const { maxBoost } = this.game.pokemon;
 
-    return this.db.transaction(async (tx) => {
+    const result = await this.db.transaction(async (tx) => {
       const { boost, name } =
         await this.pokemonService.lockPokemonNotOnTradeHold(
           tx,
@@ -45,27 +48,33 @@ export class BoxUseBoostStonesService {
 
       const stones = await this.lockOwnedStones(tx, userId);
 
-      const result = rollBoostStones(
+      const rolled = rollBoostStones(
         { boost, targetBoost, maxStones: Math.min(maxStones, stones.quantity) },
         { maxBoost, ...this.game.boost },
       );
 
-      if (result.stonesUsed > 0) {
+      if (rolled.stonesUsed > 0) {
         await this.inventoryService.removeItem(tx, {
           userId,
           itemType: InventoryItemType.SpecialItem,
           itemId: stones.itemId,
-          quantity: result.stonesUsed,
+          quantity: rolled.stonesUsed,
         });
 
         await tx
           .update(pokemon)
-          .set({ boost: result.boostAfter })
+          .set({ boost: rolled.boostAfter })
           .where(eq(pokemon.id, pokemonId));
       }
 
-      return result;
+      return rolled;
     });
+
+    await this.eventsService.emit(
+      new PokemonBoostedEvent(userId, result.boostAfter),
+    );
+
+    return result;
   }
 
   private async lockOwnedStones(tx: Transaction, userId: string) {

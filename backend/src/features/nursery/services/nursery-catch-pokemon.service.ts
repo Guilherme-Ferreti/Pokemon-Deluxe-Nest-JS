@@ -5,8 +5,10 @@ import { InventoryItemType } from '../../../common/types/inventory-item-type.enu
 import { incubations } from '../../../database/schemas/incubations.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { EggHatchedEvent } from '../events/egg-hatched.event.js';
 import { EggNotReadyToCatchException } from '../exceptions/egg-not-ready-to-catch.exception.js';
 
 const HATCHED_LEVEL = 1;
@@ -17,6 +19,7 @@ export class NurseryCatchPokemonService {
     @InjectDrizzle() private readonly db: Database,
     private readonly inventoryService: InventoryService,
     private readonly pokemonService: PokemonService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async catchPokemon(
@@ -24,7 +27,7 @@ export class NurseryCatchPokemonService {
     incubatorIndex: number,
     pokeballId: string,
   ) {
-    return this.db.transaction(async (tx) => {
+    const caught = await this.db.transaction(async (tx) => {
       const hatched = await this.completeIncubation(tx, userId, incubatorIndex);
 
       await this.inventoryService.removeItem(tx, {
@@ -45,6 +48,10 @@ export class NurseryCatchPokemonService {
 
       return hatched;
     });
+
+    await this.eventsService.emit(new EggHatchedEvent(userId));
+
+    return caught;
   }
 
   private async completeIncubation(

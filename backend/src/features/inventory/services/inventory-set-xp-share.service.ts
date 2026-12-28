@@ -7,6 +7,7 @@ import { specialItems } from '../../../database/schemas/special-items.schema.js'
 import { users } from '../../../database/schemas/users.schema.js';
 import type { Database } from '../../../database/types.js';
 import { XpShareNotOwnedException } from '../exceptions/xp-share-not-owned.exception.js';
+import { XP_SHARE_SLUG } from '../special-item-slugs.js';
 
 @Injectable()
 export class InventorySetXpShareService {
@@ -31,7 +32,7 @@ export class InventorySetXpShareService {
           eq(inventoryItems.userId, userId),
           eq(inventoryItems.itemType, InventoryItemType.SpecialItem),
           gt(inventoryItems.quantity, 0),
-          eq(specialItems.slug, 'xp-share'),
+          eq(specialItems.slug, XP_SHARE_SLUG),
         ),
       );
 

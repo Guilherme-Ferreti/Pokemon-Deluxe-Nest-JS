@@ -130,6 +130,12 @@ const router = createRouter({
       meta: { title: 'Battle Tower', authOnly: true },
     },
     {
+      path: '/missions',
+      name: 'missions',
+      component: () => import('@/app/missions/pages/missions/index.vue'),
+      meta: { title: 'Missions', authOnly: true },
+    },
+    {
       path: '/players',
       name: 'players',
       component: () => import('@/app/players/pages/players/index.vue'),

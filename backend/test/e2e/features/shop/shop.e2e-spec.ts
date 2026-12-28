@@ -10,12 +10,15 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import { InventoryItemType } from '../../../../src/common/types/inventory-item-type.enum.js';
 import { inventoryItems } from '../../../../src/database/schemas/inventory-items.schema.js';
 import { tmRotations } from '../../../../src/database/schemas/tm-rotations.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
+import { EventsService } from '../../../../src/events/events.service.js';
+import { MoneySpentEvent } from '../../../../src/features/economy/events/money-spent.event.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertShopData } from './shop.data.js';
@@ -224,9 +227,14 @@ describe('Shop (e2e)', () => {
     });
 
     it('adds to the items the player already has', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       await give('shop-ultra-ball', 2);
 
       await buy('pokeball', 'shop-ultra-ball', 3).expect(HttpStatus.OK);
+
+      expect(emit).toHaveBeenCalledWith(
+        new MoneySpentEvent(signedIn.userId, 3600),
+      );
 
       expect(await ownedItems()).toMatchObject([{ quantity: 5 }]);
     });

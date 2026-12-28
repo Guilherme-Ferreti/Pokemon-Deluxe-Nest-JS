@@ -15,6 +15,7 @@
               :title="item.title"
               :to="item.to"
               :icon="item.icon"
+              :notice="item.notice"
             />
           </SidebarMenuButton>
         </SidebarMenuItem>
@@ -87,7 +88,9 @@ import {
   IconUsers,
   type Icon,
 } from '@tabler/icons-vue';
+import { computed, onMounted } from 'vue';
 import { useRoute, useRouter, type RouteLocationRaw } from 'vue-router';
+import { useClaimableMissions } from '@/app/missions/composables/useClaimableMissions';
 import AppNavLink from '@/shared/components/layout/AppNavLink.vue';
 import {
   Collapsible,
@@ -103,12 +106,14 @@ import {
   SidebarMenuSubItem,
   SidebarMenuSubButton,
 } from '@/shared/components/ui/sidebar';
+import { countOf } from '@/shared/lib/utils';
 
 type NavLink = {
   title: string;
   icon: Icon;
   /** Missing while the page doesn't exist, which disables the link. */
   to?: RouteLocationRaw;
+  notice?: string;
 };
 
 type NavItem = NavLink & { subItems?: NavLink[] };
@@ -116,7 +121,15 @@ type NavItem = NavLink & { subItems?: NavLink[] };
 const route = useRoute();
 const router = useRouter();
 
-const items: NavItem[] = [
+const claimableMissions = useClaimableMissions();
+
+const missionsNotice = computed(() =>
+  claimableMissions.count > 0
+    ? `${countOf(claimableMissions.count, 'reward')} to claim`
+    : undefined,
+);
+
+const items = computed<NavItem[]>(() => [
   {
     title: 'Dashboard',
     to: { name: 'dashboard' },
@@ -171,6 +184,8 @@ const items: NavItem[] = [
   },
   {
     title: 'Missions',
+    to: { name: 'missions' },
+    notice: missionsNotice.value,
     icon: IconTargetArrow,
   },
   {
@@ -203,7 +218,9 @@ const items: NavItem[] = [
     to: { name: 'attackdex' },
     icon: IconSword,
   },
-];
+]);
+
+onMounted(claimableMissions.loadCount);
 
 function isCurrentPage(to?: RouteLocationRaw) {
   return !!to && router.resolve(to).path === route.path;

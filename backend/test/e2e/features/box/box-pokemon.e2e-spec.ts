@@ -10,6 +10,7 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import { PokemonGender } from '../../../../src/common/types/pokemon-gender.enum.js';
 import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
@@ -17,6 +18,10 @@ import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
 import { towerRuns } from '../../../../src/database/schemas/tower-runs.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
+import { EventsService } from '../../../../src/events/events.service.js';
+import { PokemonBoostedEvent } from '../../../../src/features/box/events/pokemon-boosted.event.js';
+import { PokemonEvolvedEvent } from '../../../../src/features/box/events/pokemon-evolved.event.js';
+import { TmTaughtEvent } from '../../../../src/features/box/events/tm-taught.event.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBoxPokemonData } from './box-pokemon.data.js';
@@ -314,12 +319,14 @@ describe('Box Pokémon (e2e)', () => {
       post(`${id}/teach-tm`, { moveId: data.moveId(name) });
 
     it('uses up the TM and fills the first empty slot', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const id = await add({}, { Alpha: 1, Bravo: 3 });
       await data.give(signedIn.userId, data.items.tm('Delta'), 2);
 
       await teach(id, 'Delta').expect(HttpStatus.NO_CONTENT);
 
       expect(await data.movesOf(id)).toEqual({ Alpha: 1, Bravo: 3, Delta: 2 });
+      expect(emit).toHaveBeenCalledWith(new TmTaughtEvent(signedIn.userId));
       expect(
         await data.countItem(signedIn.userId, data.items.tm('Delta')),
       ).toBe(1);
@@ -377,6 +384,7 @@ describe('Box Pokémon (e2e)', () => {
     const stones = () => data.countItem(signedIn.userId, data.items.boostStone);
 
     it('uses the stones and returns the result', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const id = await add({ boost: 5 });
       await data.give(signedIn.userId, data.items.boostStone, 20);
 
@@ -394,6 +402,9 @@ describe('Box Pokémon (e2e)', () => {
       });
       expect((await find(id)).boost).toBe(8);
       expect(await stones()).toBe(17);
+      expect(emit).toHaveBeenCalledWith(
+        new PokemonBoostedEvent(signedIn.userId, 8),
+      );
     });
 
     it('never uses more stones than the player owns', async () => {
@@ -428,6 +439,7 @@ describe('Box Pokémon (e2e)', () => {
       post(`${id}/evolve`, { speciesEvolutionId });
 
     it('evolves and learns the new base moves', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const id = await add({ level: 30 }, { Alpha: 1 });
 
       await evolve(id, data.evolutionIds.byLevel).expect(HttpStatus.NO_CONTENT);
@@ -436,6 +448,9 @@ describe('Box Pokémon (e2e)', () => {
 
       expect(body).toMatchObject({ name: 'Viewchar', evolutionOptions: [] });
       expect(await data.movesOf(id)).toEqual({ Alpha: 1, Echo: null });
+      expect(emit).toHaveBeenCalledWith(
+        new PokemonEvolvedEvent(signedIn.userId, false),
+      );
     });
 
     it('uses up the evolution item', async () => {

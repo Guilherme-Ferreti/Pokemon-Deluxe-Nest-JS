@@ -21,6 +21,9 @@ import { inventoryItems } from '../../../../src/database/schemas/inventory-items
 import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
+import { EventsService } from '../../../../src/events/events.service.js';
+import { MoneySpentEvent } from '../../../../src/features/economy/events/money-spent.event.js';
+import { EggHatchedEvent } from '../../../../src/features/nursery/events/egg-hatched.event.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertNurseryData } from './nursery.data.js';
@@ -184,9 +187,13 @@ describe('Nursery (e2e)', () => {
 
   describe('purchase', () => {
     it('charges the price and returns the money left', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const { body } = await post(7, 'purchase').expect(HttpStatus.OK);
 
       expect(body).toEqual({ money: 0 });
+      expect(emit).toHaveBeenCalledWith(
+        new MoneySpentEvent(signedIn.userId, 20_000),
+      );
       expect(await findUser()).toMatchObject({
         money: 0,
         purchasedIncubatorIndexes: [1, 2, 3, 4, 7],
@@ -327,10 +334,12 @@ describe('Nursery (e2e)', () => {
 
   describe('catch Pokémon', () => {
     it('adds the Pokémon to the box and spends a ball', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       await addIncubation(1, { ...readyToCatch, isShiny: true });
 
       const { body } = await catchPokemon(1).expect(HttpStatus.OK);
 
+      expect(emit).toHaveBeenCalledWith(new EggHatchedEvent(signedIn.userId));
       expect(body).toEqual({ name: 'Shiny Eggmon' });
       expect(await ballsLeft()).toBe(1);
       expect((await getNursery()).incubators[0].status).toBe('idle');

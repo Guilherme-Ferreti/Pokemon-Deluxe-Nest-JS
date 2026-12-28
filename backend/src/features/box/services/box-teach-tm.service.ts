@@ -7,9 +7,11 @@ import gameConfig from '../../../config/game.config.js';
 import { moves } from '../../../database/schemas/moves.schema.js';
 import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
 import type { Database } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { tmName } from '../../inventory/mechanics/tm.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { TmTaughtEvent } from '../events/tm-taught.event.js';
 import { MoveAlreadyKnownException } from '../exceptions/move-already-known.exception.js';
 import { TmLevelTooLowException } from '../exceptions/tm-level-too-low.exception.js';
 import { isTmLevelTooLow } from '../mechanics/tm-level.js';
@@ -22,6 +24,7 @@ export class BoxTeachTmService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async teachTm(userId: string, pokemonId: string, moveId: string) {
@@ -60,6 +63,8 @@ export class BoxTeachTmService {
         slot: this.firstEmptySlot(knownMoves.map(({ slot }) => slot)),
       });
     });
+
+    await this.eventsService.emit(new TmTaughtEvent(userId));
   }
 
   private async getMove(moveId: string) {

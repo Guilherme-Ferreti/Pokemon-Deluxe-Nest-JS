@@ -2,16 +2,19 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, gt } from 'drizzle-orm';
 import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
+import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
 import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
 import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import { speciesBaseMoves } from '../../../database/schemas/species-base-moves.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { unmetEvolutionRequirement } from '../../pokemon/mechanics/evolution.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import { PokemonEvolvedEvent } from '../events/pokemon-evolved.event.js';
 import { EvolutionNotAllowedException } from '../exceptions/evolution-not-allowed.exception.js';
 import { EvolutionNotOfSpeciesException } from '../exceptions/evolution-not-of-species.exception.js';
 
@@ -22,6 +25,7 @@ export class BoxEvolveService {
     private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
     private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async evolve(userId: string, pokemonId: string, speciesEvolutionId: string) {
@@ -75,6 +79,13 @@ export class BoxEvolveService {
 
       await this.addNewBaseMoves(tx, pokemonId, evolution.intoSpeciesId);
     });
+
+    await this.eventsService.emit(
+      new PokemonEvolvedEvent(
+        userId,
+        evolution.into.traits.includes(SpeciesTrait.Mega),
+      ),
+    );
   }
 
   private async getEvolution(id: string) {
@@ -87,7 +98,7 @@ export class BoxEvolveService {
       },
       where: { id },
       with: {
-        into: { columns: { name: true } },
+        into: { columns: { name: true, traits: true } },
         evolutionItem: { columns: { id: true, name: true } },
       },
     });

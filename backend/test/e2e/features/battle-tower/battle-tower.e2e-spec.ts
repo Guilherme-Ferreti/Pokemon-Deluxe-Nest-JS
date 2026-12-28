@@ -10,6 +10,7 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import type { BattleState } from '../../../../src/common/schemas/battle-state.schema.js';
 import { BattleStatus } from '../../../../src/common/types/battle-status.enum.js';
@@ -24,6 +25,11 @@ import {
 } from '../../../../src/database/schemas/tower-runs.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
+import { EventsService } from '../../../../src/events/events.service.js';
+import { BattleType } from '../../../../src/common/types/battle-type.enum.js';
+import { BattleEndedEvent } from '../../../../src/features/battle/events/battle-ended.event.js';
+import { TowerFloorClearedEvent } from '../../../../src/features/battle/events/tower-floor-cleared.event.js';
+import { PokemonLevelledUpEvent } from '../../../../src/features/pokemon/events/pokemon-levelled-up.event.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBattleData } from '../battle/battle.data.js';
@@ -356,6 +362,8 @@ describe('Battle Tower (e2e)', () => {
   });
 
   it('pays the saved XP and the points when the run is lost', async () => {
+    const emit = vi.spyOn(app!.get(EventsService), 'emit');
+
     await startRun();
 
     const { team } = await getRun();
@@ -407,10 +415,20 @@ describe('Battle Tower (e2e)', () => {
       .where(eq(pokemon.id, teamIds[0]));
 
     expect(leader.level).toBe(92);
+    expect(emit).toHaveBeenCalledWith(
+      new BattleEndedEvent(
+        signedIn.userId,
+        BattleType.BattleTower,
+        BattleStatus.Forfeited,
+      ),
+      new PokemonLevelledUpEvent(signedIn.userId, 92),
+    );
     await climb().expect(HttpStatus.CONFLICT);
   });
 
   it('pays when the player quits, and keeps a better best floor', async () => {
+    const emit = vi.spyOn(app!.get(EventsService), 'emit');
+
     await quitRun().expect(HttpStatus.CONFLICT);
     await db
       .update(users)
@@ -419,7 +437,19 @@ describe('Battle Tower (e2e)', () => {
     await startRun();
     await climb();
     await winBattle();
+
+    const { team } = await getRun();
+
+    team[0].savedExperience = 2500;
+    await setRun({ team });
     await quitRun().expect(HttpStatus.NO_CONTENT);
+
+    expect(emit.mock.calls.flat()).toEqual(
+      expect.arrayContaining([
+        new TowerFloorClearedEvent(signedIn.userId, 1),
+        new PokemonLevelledUpEvent(signedIn.userId, 92),
+      ]),
+    );
 
     expect(await getTower()).toMatchObject({
       bestTowerFloor: 20,

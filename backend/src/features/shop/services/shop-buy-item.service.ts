@@ -7,6 +7,8 @@ import gameConfig from '../../../config/game.config.js';
 import { evolutionItems } from '../../../database/schemas/evolutions-items.schema.js';
 import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
 import type { Database } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
+import { MoneySpentEvent } from '../../economy/events/money-spent.event.js';
 import { MoneyService } from '../../economy/services/money.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
 import { ItemNotForSaleException } from '../exceptions/item-not-for-sale.exception.js';
@@ -24,13 +26,14 @@ export class ShopBuyItemService {
     private readonly tmRotationService: TmRotationService,
     private readonly moneyService: MoneyService,
     private readonly inventoryService: InventoryService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async buyItem(userId: string, { itemType, itemId, quantity }: BuyItemInput) {
-    const price = await this.getPrice(itemType, itemId);
+    const cost = (await this.getPrice(itemType, itemId)) * quantity;
 
-    return this.db.transaction(async (tx) => {
-      const money = await this.moneyService.spend(tx, userId, price * quantity);
+    const money = await this.db.transaction(async (tx) => {
+      const moneyLeft = await this.moneyService.spend(tx, userId, cost);
 
       await this.inventoryService.addItem(tx, {
         userId,
@@ -39,8 +42,12 @@ export class ShopBuyItemService {
         quantity,
       });
 
-      return { money };
+      return moneyLeft;
     });
+
+    await this.eventsService.emit(new MoneySpentEvent(userId, cost));
+
+    return { money };
   }
 
   private getPrice(itemType: BuyItemInput['itemType'], itemId: string) {

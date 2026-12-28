@@ -5,6 +5,8 @@ import { days } from '@nestjs/throttler';
 import gameConfig from '../../../config/game.config.js';
 import { tradeListings } from '../../../database/schemas/trade-listings.schema.js';
 import type { Database } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
+import { MoneySpentEvent } from '../../economy/events/money-spent.event.js';
 import { MoneyService } from '../../economy/services/money.service.js';
 import type { CreateListingInput } from '../schemas/create-listing-input.schema.js';
 import { TradingService } from './trading.service.js';
@@ -17,6 +19,7 @@ export class TradingCreateListingService {
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly tradingService: TradingService,
     private readonly moneyService: MoneyService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async createListing(
@@ -25,7 +28,7 @@ export class TradingCreateListingService {
   ) {
     const { listingFee, listingDays } = this.game.trading;
 
-    return this.db.transaction(async (tx) => {
+    const listing = await this.db.transaction(async (tx) => {
       await this.tradingService.putPokemonOnHold(tx, userId, [pokemonId]);
 
       const money = await this.moneyService.spend(tx, userId, listingFee);
@@ -43,5 +46,9 @@ export class TradingCreateListingService {
 
       return { id, money };
     });
+
+    await this.eventsService.emit(new MoneySpentEvent(userId, listingFee));
+
+    return listing;
   }
 }

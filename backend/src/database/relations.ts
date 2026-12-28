@@ -26,6 +26,7 @@ import { trainerVictories } from './schemas/trainer-victories.schema.js';
 import { eliteFourRuns } from './schemas/elite-four-runs.schema.js';
 import { towerRuns } from './schemas/tower-runs.schema.js';
 import { battles } from './schemas/battles.schema.js';
+import { userMissions } from './schemas/user-missions.schema.js';
 import { encounters } from './schemas/encounters.schema.js';
 
 export const relations = defineRelations(
@@ -55,6 +56,7 @@ export const relations = defineRelations(
     battles,
     eliteFourRuns,
     towerRuns,
+    userMissions,
     encounters,
   },
   (r) => ({

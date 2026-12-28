@@ -18,6 +18,10 @@ import { species } from '../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { Turn } from '../engine/turn.js';
 import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.exception.js';
+import {
+  BattleEventsService,
+  type EndedBattle,
+} from './battle-events.service.js';
 import { BattleEliteFourRunService } from './battle-elite-four-run.service.js';
 import { BattleExperienceService } from './battle-experience.service.js';
 import { BattlePayoutService } from './battle-payout.service.js';
@@ -35,6 +39,7 @@ export class BattleService {
     private readonly battleVictoryService: BattleVictoryService,
     private readonly battleEliteFourRunService: BattleEliteFourRunService,
     private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly battleEventsService: BattleEventsService,
   ) {}
 
   async play(
@@ -44,20 +49,27 @@ export class BattleService {
       tx: Transaction,
     ) => BattleStatus | Promise<BattleStatus>,
   ) {
-    await this.db.transaction(async (tx) => {
+    const endedBattle = await this.db.transaction(async (tx) => {
       const battle = await this.lockOngoingBattle(tx, userId);
       const turn = await this.loadTurn(tx, battle);
       const status = await playTurn(turn, tx);
 
-      if (status !== BattleStatus.Ongoing) {
-        await this.settleBattle(tx, battle, turn, status);
-      }
+      const ended =
+        status === BattleStatus.Ongoing
+          ? undefined
+          : await this.settleBattle(tx, battle, turn, status);
 
       await tx
         .update(battles)
         .set({ status, state: turn.state })
         .where(eq(battles.id, battle.id));
+
+      return ended;
     });
+
+    if (endedBattle) {
+      await this.battleEventsService.announceEnd(userId, endedBattle);
+    }
   }
 
   private async settleBattle(
@@ -65,7 +77,7 @@ export class BattleService {
     { id, userId }: Battle,
     turn: Turn,
     status: BattleStatus,
-  ) {
+  ): Promise<EndedBattle> {
     await this.battlePayoutService.payOut(tx, userId, turn, status);
 
     const isFirstWin = await this.battleVictoryService.recordVictory(
@@ -81,10 +93,15 @@ export class BattleService {
       isFirstWin,
     });
     await this.battleExperienceService.payExperience(tx, userId, turn, status);
-    await this.battleTowerRunService.advanceRun(tx, userId, turn, {
-      id,
-      status,
-    });
+
+    const clearedTowerFloor = await this.battleTowerRunService.advanceRun(
+      tx,
+      userId,
+      turn,
+      { id, status },
+    );
+
+    return { turn, status, clearedTowerFloor };
   }
 
   private async lockOngoingBattle(tx: Transaction, userId: string) {

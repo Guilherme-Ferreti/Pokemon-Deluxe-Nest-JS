@@ -28,6 +28,11 @@ export class ApiConflictError extends ApiError {
   }
 }
 
+let sentChanges = 0;
+
+/** Tells whether the player did something since a previous count. */
+export const countSentChanges = () => sentChanges;
+
 async function sendRequest<T>(path: string, init: RequestInit): Promise<T> {
   const response = await fetch(`${import.meta.env.VITE_API_URL}${path}`, {
     ...init,
@@ -53,6 +58,8 @@ async function sendRequest<T>(path: string, init: RequestInit): Promise<T> {
       response.status,
     );
   }
+
+  if (init.method !== 'GET') sentChanges++;
 
   if (response.status === 204) return undefined as T;
 

@@ -11,6 +11,7 @@ import {
   describe,
   expect,
   it,
+  vi,
 } from 'vitest';
 import { InventoryItemType } from '../../../../src/common/types/inventory-item-type.enum.js';
 import { SpecialItemCategory } from '../../../../src/common/types/special-item-category.enum.js';
@@ -23,6 +24,9 @@ import { tradeOffers } from '../../../../src/database/schemas/trade-offers.schem
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
 import { TradingExpireListingsService } from '../../../../src/features/trading/services/trading-expire-listings.service.js';
+import { EventsService } from '../../../../src/events/events.service.js';
+import { MoneySpentEvent } from '../../../../src/features/economy/events/money-spent.event.js';
+import { TradeCompletedEvent } from '../../../../src/features/trading/events/trade-completed.event.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBoxPokemonData } from '../box/box-pokemon.data.js';
@@ -276,6 +280,7 @@ describe('Trading (e2e)', () => {
 
   describe('POST /trading/listings', () => {
     it('charges the fee and puts the Pokémon on hold', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const id = await data.addPokemon(seller.userId);
 
       const { body } = await send(seller, 'post', '/listings', {
@@ -284,6 +289,9 @@ describe('Trading (e2e)', () => {
       }).expect(HttpStatus.CREATED);
 
       expect(body).toEqual({ id: expect.any(String), money: 1500 });
+      expect(emit).toHaveBeenCalledWith(
+        new MoneySpentEvent(seller.userId, 500),
+      );
       expect(await moneyOf(seller)).toBe(1500);
       expect(await findPokemon(id)).toMatchObject({ isOnTradeHold: true });
 
@@ -633,6 +641,7 @@ describe('Trading (e2e)', () => {
 
   describe('POST /trading/offers/:offerId/accept', () => {
     it('swaps the Pokémon and items, and declines the other offers', async () => {
+      const emit = vi.spyOn(app!.get(EventsService), 'emit');
       const { listingId, pokemonId: listed } = await listNew();
       const offered = await data.addPokemon(offerer.userId);
       await data.give(offerer.userId, data.items.boostStone, 10);
@@ -647,6 +656,10 @@ describe('Trading (e2e)', () => {
 
       await send(seller, 'post', `/offers/${accepted}/accept`).expect(
         HttpStatus.NO_CONTENT,
+      );
+
+      expect(emit).toHaveBeenCalledWith(
+        new TradeCompletedEvent(seller.userId, offerer.userId),
       );
 
       expect(await findPokemon(listed)).toMatchObject({

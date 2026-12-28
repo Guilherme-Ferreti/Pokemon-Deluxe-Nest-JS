@@ -5,6 +5,8 @@ import { eq } from 'drizzle-orm';
 import gameConfig from '../../../config/game.config.js';
 import { users } from '../../../database/schemas/users.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
+import { MoneySpentEvent } from '../../economy/events/money-spent.event.js';
 import { MoneyService } from '../../economy/services/money.service.js';
 import { IncubatorAlreadyPurchasedException } from '../exceptions/incubator-already-purchased.exception.js';
 import { incubatorPrice } from '../mechanics/incubator-price.js';
@@ -16,10 +18,11 @@ export class NurseryPurchaseIncubatorService {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly moneyService: MoneyService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async purchaseIncubator(userId: string, incubatorIndex: number) {
-    return this.db.transaction(async (tx) => {
+    const { money, price } = await this.db.transaction(async (tx) => {
       const purchasedIndexes = await this.lockPurchasedIndexes(tx, userId);
 
       if (purchasedIndexes.includes(incubatorIndex)) {
@@ -41,8 +44,14 @@ export class NurseryPurchaseIncubatorService {
         .where(eq(users.id, userId))
         .returning({ money: users.money });
 
-      return user;
+      return { ...user, price };
     });
+
+    if (price > 0) {
+      await this.eventsService.emit(new MoneySpentEvent(userId, price));
+    }
+
+    return { money };
   }
 
   private async lockPurchasedIndexes(tx: Transaction, userId: string) {

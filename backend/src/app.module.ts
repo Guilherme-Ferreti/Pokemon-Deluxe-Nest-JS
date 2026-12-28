@@ -9,6 +9,7 @@ import { BattleModule } from './features/battle/battle.module.js';
 import { BoxModule } from './features/box/box.module.js';
 import { ExplorationModule } from './features/exploration/exploration.module.js';
 import { InventoryModule } from './features/inventory/inventory.module.js';
+import { MissionsModule } from './features/missions/missions.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PartyModule } from './features/party/party.module.js';
 import { TrainersModule } from './features/trainers/trainers.module.js';
@@ -29,6 +30,7 @@ import { ScheduleModule } from '@nestjs/schedule';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import rateLimitConfig from './config/rate-limit.config.js';
 import redisConfig from './config/redis.config.js';
+import { EventsModule } from './events/events.module.js';
 import { AppCacheModule } from './cache/app-cache.module.js';
 import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
 
@@ -48,6 +50,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     }),
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
     AppCacheModule,
+    EventsModule,
     ThrottlerModule.forRootAsync({
       imports: [ConfigModule.forFeature(rateLimitConfig)],
       inject: [rateLimitConfig.KEY, RedisThrottlerStorage],
@@ -73,6 +76,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     GymsModule,
     EliteFourModule,
     BattleTowerModule,
+    MissionsModule,
     AuthModule,
   ],
   providers: [

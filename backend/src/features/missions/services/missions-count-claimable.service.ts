@@ -1,0 +1,29 @@
+import { Injectable } from '@nestjs/common';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { and, eq, isNotNull, isNull, ne, or } from 'drizzle-orm';
+import { MissionKind } from '../../../common/types/mission-kind.enum.js';
+import { todayInUtc } from '../../../common/utils/day.js';
+import { userMissions } from '../../../database/schemas/user-missions.schema.js';
+import type { Database } from '../../../database/types.js';
+
+@Injectable()
+export class MissionsCountClaimableService {
+  constructor(@InjectDrizzle() private readonly db: Database) {}
+
+  async countClaimable(userId: string) {
+    const count = await this.db.$count(
+      userMissions,
+      and(
+        eq(userMissions.userId, userId),
+        isNotNull(userMissions.completedAt),
+        isNull(userMissions.claimedAt),
+        or(
+          ne(userMissions.kind, MissionKind.Daily),
+          eq(userMissions.date, todayInUtc()),
+        ),
+      ),
+    );
+
+    return { count };
+  }
+}
