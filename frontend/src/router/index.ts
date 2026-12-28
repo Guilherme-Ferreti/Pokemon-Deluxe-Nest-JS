@@ -94,6 +94,18 @@ const router = createRouter({
       meta: { title: 'Trade market', authOnly: true },
     },
     {
+      path: '/players',
+      name: 'players',
+      component: () => import('@/app/players/pages/players/index.vue'),
+      meta: { title: 'Players', authOnly: true },
+    },
+    {
+      path: '/players/:playerId',
+      name: 'player',
+      component: () => import('@/app/players/pages/player/index.vue'),
+      meta: { title: 'Players', authOnly: true },
+    },
+    {
       path: '/pokedex',
       name: 'pokedex',
       component: () => import('@/app/pokedex/pages/pokedex/index.vue'),

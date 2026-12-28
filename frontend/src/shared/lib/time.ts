@@ -38,3 +38,18 @@ export function formatDate(date: string): string {
     year: 'numeric',
   });
 }
+
+export function formatJoinDate(date: string): string {
+  const joinedAt = new Date(date);
+
+  if (joinedAt.toDateString() === new Date().toDateString()) {
+    return 'Joined today';
+  }
+
+  const month = joinedAt.toLocaleDateString('en-US', {
+    month: 'short',
+    year: 'numeric',
+  });
+
+  return `Joined ${month}`;
+}

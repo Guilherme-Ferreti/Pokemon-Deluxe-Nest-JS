@@ -1,0 +1,754 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "222cf2bb-ad9b-45ab-98d9-2242fea83f3f",
+  "prevIds": [
+    "bc4ca15d-6cee-4773-a267-c5953a82f9d6"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "region"
+      ],
+      "writes": [
+        "s|enum|public.region",
+        "n|enum|public.region",
+        "e|enum|public.region",
+        "n|type|public.region"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "trainer_category"
+      ],
+      "writes": [
+        "s|enum|public.trainer_category",
+        "n|enum|public.trainer_category",
+        "e|enum|public.trainer_category",
+        "n|type|public.trainer_category"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "trainer_role"
+      ],
+      "writes": [
+        "s|enum|public.trainer_role",
+        "n|enum|public.trainer_role",
+        "e|enum|public.trainer_role",
+        "n|type|public.trainer_role"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_victories"
+      ],
+      "writes": [
+        "s|tbl|public.trainer_victories",
+        "n|tbl|public.trainer_victories",
+        "e|tbl|public.trainer_victories",
+        "n|rel|public.trainer_victories",
+        "n|type|public.trainer_victories",
+        "n|rel|public.trainer_victories_pkey",
+        "n|rel|public.trainer_victories_user_id_trainer_id_unique"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainers"
+      ],
+      "writes": [
+        "s|tbl|public.trainers",
+        "n|tbl|public.trainers",
+        "e|tbl|public.trainers",
+        "n|rel|public.trainers",
+        "n|type|public.trainers",
+        "n|rel|public.trainers_pkey",
+        "n|rel|public.trainers_slug_key"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.trainer_role",
+        "n|enum|public.trainer_category",
+        "n|enum|public.region",
+        "n|enum|public.pokemon_type"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trainer_victories",
+        "trainer_victories_trainer_id_idx"
+      ],
+      "writes": [
+        "s|idx|public.trainer_victories_trainer_id_idx",
+        "n|idx|public.trainer_victories_trainer_id_idx",
+        "e|idx|public.trainer_victories_trainer_id_idx",
+        "n|rel|public.trainer_victories_trainer_id_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_victories",
+        "n|sch|public",
+        "n|col|public.trainer_victories.trainer_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "trainers",
+        "trainers_role_region_position_idx"
+      ],
+      "writes": [
+        "s|idx|public.trainers_role_region_position_idx",
+        "n|idx|public.trainers_role_region_position_idx",
+        "e|idx|public.trainers_role_region_position_idx",
+        "n|rel|public.trainers_role_region_position_idx"
+      ],
+      "reads": [
+        "n|tbl|public.trainers",
+        "n|sch|public",
+        "n|col|public.trainers.role",
+        "n|col|public.trainers.region",
+        "n|col|public.trainers.position"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_victories"
+      ],
+      "writes": [
+        "s|fk|public.trainer_victories.trainer_victories_user_id_users_id_fkey",
+        "n|fk|public.trainer_victories.trainer_victories_user_id_users_id_fkey",
+        "e|fk|public.trainer_victories.trainer_victories_user_id_users_id_fkey",
+        "n|con|public.trainer_victories.trainer_victories_user_id_users_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_victories",
+        "n|sch|public",
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.trainer_victories.user_id",
+        "n|col|public.users.id",
+        "e|uniqueness|public.users.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "trainer_victories"
+      ],
+      "writes": [
+        "s|fk|public.trainer_victories.trainer_victories_trainer_id_trainers_id_fkey",
+        "n|fk|public.trainer_victories.trainer_victories_trainer_id_trainers_id_fkey",
+        "e|fk|public.trainer_victories.trainer_victories_trainer_id_trainers_id_fkey",
+        "n|con|public.trainer_victories.trainer_victories_trainer_id_trainers_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.trainer_victories",
+        "n|sch|public",
+        "n|tbl|public.trainers",
+        "n|sch|public",
+        "n|col|public.trainer_victories.trainer_id",
+        "n|col|public.trainers.id",
+        "e|uniqueness|public.trainers.id"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainer_victories",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainers",
+        "isRlsEnabled": false,
+        "entityType": "tables"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "region",
+        "values": [
+          "kanto",
+          "johto",
+          "hoenn",
+          "sinnoh",
+          "unova",
+          "kalos",
+          "alola",
+          "galar",
+          "paldea"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainer_category",
+        "values": [
+          "townsfolk",
+          "outdoors",
+          "water",
+          "fighters",
+          "mystics",
+          "experts"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "name": "trainer_role",
+        "values": [
+          "trainer",
+          "gym-leader",
+          "elite-four",
+          "champion"
+        ],
+        "entityType": "enums"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "user_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "wins",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "first_won_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "id",
+        "type": "uuid",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "uuidv7()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "slug",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "name",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "trainer_class",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "sprite",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "role",
+        "type": "trainer_role",
+        "typeSchema": "public",
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "category",
+        "type": "trainer_category",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "region",
+        "type": "region",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "badge_name",
+        "type": "varchar(50)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "gym_type",
+        "type": "pokemon_type",
+        "typeSchema": "public",
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "position",
+        "type": "smallint",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "payout",
+        "type": "integer",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "created_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": true,
+        "dimensions": 0,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "updated_at",
+        "type": "timestamp with time zone",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": "NULL",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_victories_trainer_id_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "trainer_id",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "trainers_role_region_position_idx",
+        "nameExplicit": true,
+        "columns": [
+          {
+            "value": "role",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "region",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          },
+          {
+            "value": "position",
+            "isExpression": false,
+            "asc": true,
+            "nullsFirst": false,
+            "opclass": null
+          }
+        ],
+        "isUnique": false,
+        "where": null,
+        "with": "",
+        "method": "btree",
+        "entityType": "indexes"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_victories_user_id_users_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "user_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "users",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_victories_trainer_id_trainers_id_fkey",
+        "nameExplicit": false,
+        "columns": [
+          "trainer_id"
+        ],
+        "schemaTo": "public",
+        "tableTo": "trainers",
+        "columnsTo": [
+          "id"
+        ],
+        "onUpdate": "NO ACTION",
+        "onDelete": "CASCADE",
+        "entityType": "fks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_victories_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "trainers_pkey",
+        "columns": [
+          "id"
+        ],
+        "nameExplicit": false,
+        "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainer_victories",
+        "name": "trainer_victories_user_id_trainer_id_unique",
+        "nameExplicit": true,
+        "columns": [
+          "user_id",
+          "trainer_id"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "trainers",
+        "name": "trainers_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
+      }
+    }
+  ]
+}

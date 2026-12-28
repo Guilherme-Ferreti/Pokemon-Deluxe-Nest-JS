@@ -406,6 +406,7 @@ describe('Trading (e2e)', () => {
       expect(listings[1].id).toBe(older.listingId);
       expect(listings[0]).toMatchObject({
         id: newer,
+        sellerId: seller.userId,
         sellerName: 'Signed In',
         pendingOfferCount: 1,
         pokemon: {
@@ -610,6 +611,7 @@ describe('Trading (e2e)', () => {
           {
             id: offerId,
             isOwn: false,
+            offererId: offerer.userId,
             offererName: 'Other Viewer',
             pokemon: [{ id: pokemonId, name: 'Viewmon' }],
             items: [],
@@ -680,6 +682,7 @@ describe('Trading (e2e)', () => {
       );
       expect(trade).toMatchObject({
         status: 'traded',
+        tradedToId: offerer.userId,
         tradedTo: 'Other Viewer',
         canMakeOffer: false,
         offers: [{ id: accepted, status: 'accepted' }],
@@ -690,7 +693,9 @@ describe('Trading (e2e)', () => {
         {
           id: listingId,
           tradedAt: expect.any(String),
+          sellerId: seller.userId,
           sellerName: 'Signed In',
+          buyerId: offerer.userId,
           buyerName: 'Other Viewer',
           pokemon: expect.objectContaining({ name: 'Viewmon' }),
           offered: {

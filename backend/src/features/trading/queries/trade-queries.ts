@@ -4,6 +4,8 @@ import type gameConfig from '../../../config/game.config.js';
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import { describeStats } from '../../pokemon/mechanics/stats.js';
 
+export const PLAYER_COLUMNS = { id: true, name: true } as const;
+
 const MOVE_COLUMNS = {
   id: true,
   name: true,
@@ -54,6 +56,17 @@ export const ITEM_STACK = {
 
 export const countPendingOffers = (listingId: AnyColumn) =>
   sql<number>`(select count(*)::int from ${tradeOffers} where ${tradeOffers.listingId} = ${listingId} and ${tradeOffers.status} = ${OfferStatus.Pending})`;
+
+export const MARKET_LISTING = {
+  columns: { id: true, expiresAt: true },
+  with: {
+    user: { columns: PLAYER_COLUMNS },
+    pokemon: POKEMON_DETAILS,
+  },
+  extras: {
+    pendingOfferCount: ({ id }: { id: AnyColumn }) => countPendingOffers(id),
+  },
+} as const;
 
 type PokemonStrength = Parameters<typeof describeStats>[0];
 

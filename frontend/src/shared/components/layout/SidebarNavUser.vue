@@ -50,11 +50,13 @@
           <DropdownMenuSeparator />
           <DropdownMenuGroup>
             <DropdownMenuItem
-              disabled
+              as-child
               data-test="sidebar__profile-link"
             >
-              <IconUser />
-              My profile
+              <RouterLink :to="profileRoute">
+                <IconUser />
+                My profile
+              </RouterLink>
             </DropdownMenuItem>
             <DropdownMenuSub>
               <DropdownMenuSubTrigger>
@@ -105,7 +107,7 @@ import {
 } from '@tabler/icons-vue';
 import { useColorMode } from '@vueuse/core';
 import { computed } from 'vue';
-import { useRouter } from 'vue-router';
+import { RouterLink, useRouter } from 'vue-router';
 import { useSession } from '@/app/auth/composables/useSession';
 import {
   Avatar,
@@ -147,6 +149,12 @@ const user = computed(() => ({
   avatar: '',
   initials: nameInitials(session.user?.name ?? ''),
 }));
+
+const profileRoute = computed(() =>
+  session.user
+    ? { name: 'player', params: { playerId: session.user.id } }
+    : { name: 'players' },
+);
 
 async function logout() {
   await session.logout();

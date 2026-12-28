@@ -8,6 +8,7 @@ import type { Database } from '../../../database/types.js';
 import {
   countPendingOffers,
   ITEM_STACK,
+  PLAYER_COLUMNS,
   POKEMON_DETAILS,
   withStats,
 } from '../queries/trade-queries.js';
@@ -64,11 +65,11 @@ export class TradingGetListingService {
         tradedAt: true,
       },
       with: {
-        user: { columns: { name: true } },
+        user: { columns: PLAYER_COLUMNS },
         pokemon: POKEMON_DETAILS,
         acceptedOffer: {
           columns: { id: true },
-          with: { user: { columns: { name: true } } },
+          with: { user: { columns: PLAYER_COLUMNS } },
         },
       },
       extras: { pendingOfferCount: (table) => countPendingOffers(table.id) },
@@ -85,7 +86,7 @@ export class TradingGetListingService {
     return this.db.query.tradeOffers.findMany({
       columns: { id: true, userId: true, status: true, createdAt: true },
       with: {
-        user: { columns: { name: true } },
+        user: { columns: PLAYER_COLUMNS },
         pokemon: POKEMON_DETAILS,
         items: ITEM_STACK,
       },

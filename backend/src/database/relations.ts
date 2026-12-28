@@ -19,6 +19,8 @@ import { tradeListings } from './schemas/trade-listings.schema.js';
 import { tradeOffers } from './schemas/trade-offers.schema.js';
 import { tradeOfferPokemon } from './schemas/trade-offer-pokemon.schema.js';
 import { tradeOfferItems } from './schemas/trade-offer-items.schema.js';
+import { trainers } from './schemas/trainers.schema.js';
+import { trainerVictories } from './schemas/trainer-victories.schema.js';
 
 export const relations = defineRelations(
   {
@@ -40,6 +42,8 @@ export const relations = defineRelations(
     tradeOffers,
     tradeOfferPokemon,
     tradeOfferItems,
+    trainers,
+    trainerVictories,
   },
   (r) => ({
     species: {

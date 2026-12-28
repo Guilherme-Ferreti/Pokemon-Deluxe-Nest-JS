@@ -62,13 +62,21 @@
         data-test="trade-listing-hero__meta"
       >
         Listed by
-        <strong class="text-foreground">{{ listing.sellerName }}</strong>
+        <PlayerNameLink
+          :id="listing.sellerId"
+          data-test="trade-listing-hero__seller-link"
+          :name="listing.sellerName"
+        />
         <template v-if="listing.status === 'open'">
           · {{ timeLeft ? `Expires in ${timeLeft}` : 'Expiring now' }}
         </template>
         <template v-else-if="listing.tradedTo && listing.tradedAt">
           · Traded to
-          <strong class="text-foreground">{{ listing.tradedTo }}</strong>
+          <PlayerNameLink
+            v-if="listing.tradedToId"
+            :id="listing.tradedToId"
+            :name="listing.tradedTo"
+          />
           on {{ formatDate(listing.tradedAt) }}
         </template>
       </p>
@@ -98,6 +106,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';

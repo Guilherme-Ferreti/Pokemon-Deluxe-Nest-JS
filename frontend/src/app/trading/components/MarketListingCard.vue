@@ -40,8 +40,15 @@
       class="justify-center"
       :types="listing.pokemon.types"
     />
-    <span class="text-xs text-muted-foreground">
-      by <strong class="text-foreground">{{ listing.sellerName }}</strong>
+    <span
+      v-if="!hideSeller"
+      class="text-xs text-muted-foreground"
+    >
+      by
+      <PlayerNameLink
+        :id="listing.sellerId"
+        :name="listing.sellerName"
+      />
     </span>
     <div
       class="flex w-full justify-between text-xs text-muted-foreground"
@@ -83,6 +90,7 @@
 <script setup lang="ts">
 import { computed } from 'vue';
 import { RouterLink } from 'vue-router';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import PokemonTypeBadges from '@/shared/components/game/PokemonTypeBadges.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
@@ -90,11 +98,12 @@ import { Badge } from '@/shared/components/ui/badge';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { formatTimeLeft } from '@/shared/lib/time';
-import TradedPokemonDialog from '../../components/TradedPokemonDialog.vue';
-import type { MarketListing } from '../../types/trade';
+import TradedPokemonDialog from './TradedPokemonDialog.vue';
+import type { MarketListing } from '../types/trade';
 
 const props = defineProps<{
   listing: MarketListing;
+  hideSeller?: boolean;
 }>();
 
 const testId = computed(() => `market-listing-${props.listing.id}-card`);

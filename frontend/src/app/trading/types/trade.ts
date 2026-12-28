@@ -72,6 +72,7 @@ export type MarketListing = {
   id: string;
   expiresAt: string;
   pendingOfferCount: number;
+  sellerId: string;
   sellerName: string;
   pokemon: TradedPokemonDetails;
 };
@@ -81,6 +82,7 @@ export type TradeOffer = {
   status: OfferStatus;
   createdAt: string;
   isOwn: boolean;
+  offererId: string;
   offererName: string;
   pokemon: TradedPokemonDetails[];
   items: TradedItem[];
@@ -91,6 +93,7 @@ export type TradeListing = MarketListing & {
   lookingFor: string | null;
   fee: number;
   tradedAt: string | null;
+  tradedToId: string | null;
   tradedTo: string | null;
   isSeller: boolean;
   canMakeOffer: boolean;
@@ -105,7 +108,9 @@ export type OfferContents = {
 export type RecentTrade = {
   id: string;
   tradedAt: string;
+  sellerId: string;
   sellerName: string;
+  buyerId: string;
   buyerName: string;
   pokemon: TradedPokemon;
   offered: OfferContents;

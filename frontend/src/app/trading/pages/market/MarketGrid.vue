@@ -75,9 +75,9 @@ import AppPagination from '@/shared/components/list/AppPagination.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Skeleton } from '@/shared/components/ui/skeleton';
 import { toQuery } from '@/shared/lib/query';
+import MarketListingCard from '../../components/MarketListingCard.vue';
 import { useMarketFilters } from '../../composables/useMarketFilters';
 import type { useMarketListings } from '../../composables/useMarketListings';
-import MarketListingCard from './MarketListingCard.vue';
 
 defineProps<{
   market: ReturnType<typeof useMarketListings>;

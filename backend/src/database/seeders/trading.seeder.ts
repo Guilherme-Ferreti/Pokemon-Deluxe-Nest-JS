@@ -30,6 +30,7 @@ import {
   pickRandom,
   pickRandomItems,
   rollPercentage,
+  YEAR_IN_MS,
 } from './seeder.helpers.js';
 import type { SeedDatabase } from './seeder.types.js';
 
@@ -121,6 +122,7 @@ async function createTraders(db: SeedDatabase, boostStoneId: string) {
         emailVerifiedAt: new Date(),
         password,
         money: 50_000,
+        createdAt: fromNow(-randomInt(30 * DAY_IN_MS, YEAR_IN_MS)),
       })),
     )
     .returning({ id: users.id });

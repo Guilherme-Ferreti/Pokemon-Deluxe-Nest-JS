@@ -42,6 +42,18 @@ export const generationLabels = {
   '9': 'Gen IX',
 };
 
+export const regionLabels = {
+  kanto: 'Kanto',
+  johto: 'Johto',
+  hoenn: 'Hoenn',
+  sinnoh: 'Sinnoh',
+  unova: 'Unova',
+  kalos: 'Kalos',
+  alola: 'Alola',
+  galar: 'Galar',
+  paldea: 'Paldea',
+};
+
 export const pokemonGenderLabels = {
   genderless: 'Genderless',
   male: 'Male',
@@ -66,6 +78,7 @@ export const sortDirectionLabels = {
 export type PokemonType = keyof typeof pokemonTypeLabels;
 export type SpeciesTrait = keyof typeof speciesTraitLabels;
 export type Generation = `${keyof typeof generationLabels}`;
+export type Region = keyof typeof regionLabels;
 export type PokemonGender = keyof typeof pokemonGenderLabels;
 export type Ailment = keyof typeof ailmentLabels;
 export type SortDirection = keyof typeof sortDirectionLabels;

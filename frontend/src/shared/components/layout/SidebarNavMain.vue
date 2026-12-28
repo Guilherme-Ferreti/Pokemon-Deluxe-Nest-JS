@@ -186,6 +186,7 @@ const items: NavItem[] = [
   },
   {
     title: 'Players',
+    to: { name: 'players' },
     icon: IconUserSearch,
   },
   {

@@ -13,6 +13,7 @@ import { TradingExpireListingsService } from './services/trading-expire-listings
 import { TradingGetListingService } from './services/trading-get-listing.service.js';
 import { TradingGetMyTradesService } from './services/trading-get-my-trades.service.js';
 import { TradingListListingsService } from './services/trading-list-listings.service.js';
+import { TradingListPlayerListingsService } from './services/trading-list-player-listings.service.js';
 import { TradingListRecentTradesService } from './services/trading-list-recent-trades.service.js';
 import { TradingListTradeableItemsService } from './services/trading-list-tradeable-items.service.js';
 import { TradingListTradeablePokemonService } from './services/trading-list-tradeable-pokemon.service.js';
@@ -45,6 +46,7 @@ import { TradingController } from './trading.controller.js';
     TradingGetListingService,
     TradingGetMyTradesService,
     TradingListListingsService,
+    TradingListPlayerListingsService,
     TradingListRecentTradesService,
     TradingListTradeableItemsService,
     TradingListTradeablePokemonService,
@@ -52,5 +54,6 @@ import { TradingController } from './trading.controller.js';
     TradingWithdrawOfferService,
     TradingService,
   ],
+  exports: [TradingListPlayerListingsService],
 })
 export class TradingModule {}

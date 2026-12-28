@@ -22,11 +22,7 @@ import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import { tradeListings } from '../../../database/schemas/trade-listings.schema.js';
 import type { Database } from '../../../database/types.js';
-import {
-  countPendingOffers,
-  POKEMON_DETAILS,
-  withStats,
-} from '../queries/trade-queries.js';
+import { MARKET_LISTING, withStats } from '../queries/trade-queries.js';
 import type { ListListingsQuery } from '../schemas/list-listings-query.schema.js';
 
 @Injectable()
@@ -85,12 +81,7 @@ export class TradingListListingsService {
     if (ids.length === 0) return [];
 
     const listings = await this.db.query.tradeListings.findMany({
-      columns: { id: true, expiresAt: true },
-      with: {
-        user: { columns: { name: true } },
-        pokemon: POKEMON_DETAILS,
-      },
-      extras: { pendingOfferCount: ({ id }) => countPendingOffers(id) },
+      ...MARKET_LISTING,
       where: { id: { in: ids } },
       orderBy: { createdAt: 'desc', id: 'asc' },
     });

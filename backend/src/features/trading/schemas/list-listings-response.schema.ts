@@ -1,15 +1,4 @@
-import z from 'zod';
 import { paginated } from '../../../common/schemas/paginated.schema.js';
-import { pokemonDetailsSchema } from './traded-pokemon.schema.js';
+import { marketListingSchema } from './market-listing.schema.js';
 
-export const listListingsResponseSchema = paginated(
-  z
-    .object({
-      id: z.string(),
-      expiresAt: z.date(),
-      pendingOfferCount: z.number(),
-      user: z.object({ name: z.string() }),
-      pokemon: pokemonDetailsSchema,
-    })
-    .transform(({ user, ...rest }) => ({ ...rest, sellerName: user.name })),
-);
+export const listListingsResponseSchema = paginated(marketListingSchema);

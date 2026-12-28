@@ -1,10 +1,16 @@
 <template>
   <span class="contents">
-    <strong>{{ trade.sellerName }}</strong>
+    <PlayerNameLink
+      :id="trade.sellerId"
+      :name="trade.sellerName"
+    />
     traded
     <TradedPokemonBadge :pokemon="trade.pokemon" />
     to
-    <strong>{{ trade.buyerName }}</strong>
+    <PlayerNameLink
+      :id="trade.buyerId"
+      :name="trade.buyerName"
+    />
     for
     <template
       v-for="(pokemon, index) in trade.offered.pokemon"
@@ -24,6 +30,7 @@
 </template>
 
 <script setup lang="ts">
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import TradedPokemonBadge from '../../components/TradedPokemonBadge.vue';
 import { describeItem } from '../../lib/offer';
 import type { RecentTrade } from '../../types/trade';

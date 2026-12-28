@@ -5,7 +5,10 @@
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span class="text-sm">
-        <strong>{{ offer.offererName }}</strong>
+        <PlayerNameLink
+          :id="offer.offererId"
+          :name="offer.offererName"
+        />
         <span class="text-muted-foreground">
           · {{ formatTimeAgo(offer.createdAt) }}
         </span>
@@ -98,6 +101,7 @@
 import { computed } from 'vue';
 import AppButton from '@/shared/components/form/AppButton.vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
+import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
 import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
 import { Button } from '@/shared/components/ui/button';

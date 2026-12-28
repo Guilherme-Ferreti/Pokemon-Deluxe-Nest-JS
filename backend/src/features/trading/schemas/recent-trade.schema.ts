@@ -1,8 +1,7 @@
 import z from 'zod';
+import { playerSchema } from './player.schema.js';
 import { tradedItemSchema } from './traded-item.schema.js';
 import { pokemonSummarySchema } from './traded-pokemon.schema.js';
-
-const playerSchema = z.object({ name: z.string() });
 
 export const recentTradeSchema = z
   .object({
@@ -18,7 +17,9 @@ export const recentTradeSchema = z
   })
   .transform(({ user, acceptedOffer, ...rest }) => ({
     ...rest,
+    sellerId: user.id,
     sellerName: user.name,
+    buyerId: acceptedOffer.user.id,
     buyerName: acceptedOffer.user.name,
     offered: { pokemon: acceptedOffer.pokemon, items: acceptedOffer.items },
   }));

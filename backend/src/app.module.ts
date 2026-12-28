@@ -9,6 +9,7 @@ import { BoxModule } from './features/box/box.module.js';
 import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
 import { PartyModule } from './features/party/party.module.js';
+import { PlayersModule } from './features/players/players.module.js';
 import { PokedexModule } from './features/pokedex/pokedex.module.js';
 import { ShopModule } from './features/shop/shop.module.js';
 import { TradingModule } from './features/trading/trading.module.js';
@@ -59,6 +60,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     InventoryModule,
     ShopModule,
     TradingModule,
+    PlayersModule,
     AuthModule,
   ],
   providers: [
