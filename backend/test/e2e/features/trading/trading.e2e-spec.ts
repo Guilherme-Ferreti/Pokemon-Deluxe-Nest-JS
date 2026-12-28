@@ -659,7 +659,7 @@ describe('Trading (e2e)', () => {
       );
 
       expect(emit).toHaveBeenCalledWith(
-        new TradeCompletedEvent(seller.userId, offerer.userId),
+        new TradeCompletedEvent(seller.userId, offerer.userId, listingId),
       );
 
       expect(await findPokemon(listed)).toMatchObject({

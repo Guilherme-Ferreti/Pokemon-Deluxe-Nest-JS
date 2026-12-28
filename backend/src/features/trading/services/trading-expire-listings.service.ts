@@ -5,7 +5,10 @@ import { and, eq, lte } from 'drizzle-orm';
 import { ListingStatus } from '../../../common/types/listing-status.enum.js';
 import { tradeListings } from '../../../database/schemas/trade-listings.schema.js';
 import type { Database } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { MoneyService } from '../../economy/services/money.service.js';
+import { ListingExpiredEvent } from '../events/listing-expired.event.js';
+import { OffersReturnedEvent } from '../events/offers-returned.event.js';
 import { TradingService } from './trading.service.js';
 
 @Injectable()
@@ -16,6 +19,7 @@ export class TradingExpireListingsService {
     @InjectDrizzle() private readonly db: Database,
     private readonly tradingService: TradingService,
     private readonly moneyService: MoneyService,
+    private readonly eventsService: EventsService,
   ) {}
 
   @Cron(CronExpression.EVERY_5_MINUTES, { waitForCompletion: true })
@@ -42,12 +46,12 @@ export class TradingExpireListingsService {
   }
 
   private async expireListing(listingId: string) {
-    await this.db.transaction(async (tx) => {
+    const events = await this.db.transaction(async (tx) => {
       const listing = await this.tradingService.lockListing(tx, listingId);
       const { status, userId, pokemonId, fee } = listing;
 
       // Another instance of the app may have expired it meanwhile.
-      if (status !== ListingStatus.Open) return;
+      if (status !== ListingStatus.Open) return [];
 
       await this.tradingService.lockPlayers(tx, listing);
 
@@ -59,7 +63,17 @@ export class TradingExpireListingsService {
       if (fee > 0) await this.moneyService.add(tx, userId, fee);
 
       await this.tradingService.releasePokemon(tx, pokemonId);
-      await this.tradingService.declinePendingOffers(tx, listingId);
+      const declinedIds = await this.tradingService.declinePendingOffers(
+        tx,
+        listingId,
+      );
+
+      return [
+        new ListingExpiredEvent(userId, listingId, fee),
+        new OffersReturnedEvent(userId, declinedIds, listingId),
+      ];
     });
+
+    await this.eventsService.emit(...events);
   }
 }

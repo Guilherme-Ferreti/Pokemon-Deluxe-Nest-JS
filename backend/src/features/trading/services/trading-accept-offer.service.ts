@@ -14,6 +14,7 @@ import { users } from '../../../database/schemas/users.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
 import { EventsService } from '../../../events/events.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { OffersReturnedEvent } from '../events/offers-returned.event.js';
 import { TradeCompletedEvent } from '../events/trade-completed.event.js';
 import { TradeBoxFullException } from '../exceptions/trade-box-full.exception.js';
 import { TradingService } from './trading.service.js';
@@ -35,35 +36,43 @@ export class TradingAcceptOfferService {
   ) {}
 
   async acceptOffer(sellerId: string, offerId: string) {
-    const offererId = await this.db.transaction(async (tx) => {
-      const { listing, offer } = await this.tradingService.lockListingOfOffer(
-        tx,
-        offerId,
-      );
+    const { offererId, listingId, declinedIds } = await this.db.transaction(
+      async (tx) => {
+        const { listing, offer } = await this.tradingService.lockListingOfOffer(
+          tx,
+          offerId,
+        );
 
-      if (listing.userId !== sellerId) {
-        throw new NotFoundException('Offer not found.');
-      }
+        if (listing.userId !== sellerId) {
+          throw new NotFoundException('Offer not found.');
+        }
 
-      this.tradingService.ensureListingIsOpen(listing);
-      this.tradingService.ensureOfferIsPending(offer);
+        this.tradingService.ensureListingIsOpen(listing);
+        this.tradingService.ensureOfferIsPending(offer);
 
-      const players = { sellerId, offererId: offer.userId };
-      const offeredIds = await this.listOfferedPokemonIds(tx, offerId);
+        const players = { sellerId, offererId: offer.userId };
+        const offeredIds = await this.listOfferedPokemonIds(tx, offerId);
 
-      await this.tradingService.lockPlayers(tx, listing);
-      await this.ensureBoxesHaveRoom(tx, players, offeredIds.length);
+        await this.tradingService.lockPlayers(tx, listing);
+        await this.ensureBoxesHaveRoom(tx, players, offeredIds.length);
 
-      await this.givePokemon(tx, [listing.pokemonId], offer.userId);
-      await this.givePokemon(tx, offeredIds, sellerId);
-      await this.closeTrade(tx, listing.id, offerId);
-      await this.giveItems(tx, offerId, sellerId);
-      await this.tradingService.declinePendingOffers(tx, listing.id);
+        await this.givePokemon(tx, [listing.pokemonId], offer.userId);
+        await this.givePokemon(tx, offeredIds, sellerId);
+        await this.closeTrade(tx, listing.id, offerId);
+        await this.giveItems(tx, offerId, sellerId);
+        const declinedIds = await this.tradingService.declinePendingOffers(
+          tx,
+          listing.id,
+        );
 
-      return offer.userId;
-    });
+        return { offererId: offer.userId, listingId: listing.id, declinedIds };
+      },
+    );
 
-    await this.eventsService.emit(new TradeCompletedEvent(sellerId, offererId));
+    await this.eventsService.emit(
+      new TradeCompletedEvent(sellerId, offererId, listingId),
+      new OffersReturnedEvent(sellerId, declinedIds, listingId),
+    );
   }
 
   private async listOfferedPokemonIds(tx: Transaction, offerId: string) {

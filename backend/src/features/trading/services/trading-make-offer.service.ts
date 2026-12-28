@@ -9,7 +9,9 @@ import { tradeOfferItems } from '../../../database/schemas/trade-offer-items.sch
 import { tradeOfferPokemon } from '../../../database/schemas/trade-offer-pokemon.schema.js';
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import type { Database, Transaction } from '../../../database/types.js';
+import { EventsService } from '../../../events/events.service.js';
 import { InventoryService } from '../../inventory/services/inventory.service.js';
+import { OfferMadeEvent } from '../events/offer-made.event.js';
 import { ItemNotTradeableException } from '../exceptions/item-not-tradeable.exception.js';
 import { OfferAlreadyMadeException } from '../exceptions/offer-already-made.exception.js';
 import { OwnListingOfferException } from '../exceptions/own-listing-offer.exception.js';
@@ -24,6 +26,7 @@ export class TradingMakeOfferService {
     @InjectDrizzle() private readonly db: Database,
     private readonly tradingService: TradingService,
     private readonly inventoryService: InventoryService,
+    private readonly eventsService: EventsService,
   ) {}
 
   async makeOffer(
@@ -31,7 +34,7 @@ export class TradingMakeOfferService {
     listingId: string,
     { pokemonIds, items }: MakeOfferInput,
   ) {
-    await this.db.transaction(async (tx) => {
+    const sellerId = await this.db.transaction(async (tx) => {
       const listing = await this.tradingService.lockListing(tx, listingId);
 
       if (listing.userId === userId) throw new OwnListingOfferException();
@@ -54,7 +57,13 @@ export class TradingMakeOfferService {
       }
 
       await this.setItemsAside(tx, userId, offerId, items);
+
+      return listing.userId;
     });
+
+    await this.eventsService.emit(
+      new OfferMadeEvent(sellerId, userId, listingId),
+    );
   }
 
   private async ensureNoOfferIsPending(

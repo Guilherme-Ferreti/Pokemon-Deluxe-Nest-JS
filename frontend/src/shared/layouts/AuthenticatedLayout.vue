@@ -28,9 +28,9 @@
 
 <script setup lang="ts">
 import type { RouteLocationRaw } from 'vue-router';
+import NotificationBell from '@/app/notifications/components/NotificationBell.vue';
 import AppBreadcrumbs from '@/shared/components/layout/AppBreadcrumbs.vue';
 import AppSidebar from '@/shared/components/layout/AppSidebar.vue';
-import NotificationBell from '@/shared/components/layout/NotificationBell.vue';
 import { SidebarInset, SidebarProvider } from '@/shared/components/ui/sidebar';
 
 interface AuthenticatedLayoutProps {

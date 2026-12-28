@@ -11,6 +11,7 @@ import * as trainersSeeder from './trainers.seeder.js';
 import * as usersSeeder from './users.seeder.js';
 import * as tradingSeeder from './trading.seeder.js';
 import * as capturesSeeder from './captures.seeder.js';
+import * as notificationsSeeder from './notifications.seeder.js';
 import * as playerProgressSeeder from './player-progress.seeder.js';
 
 const db = drizzle({ connection: databaseConfig().connection });
@@ -31,6 +32,7 @@ try {
 
       await tradingSeeder.run(tx, userId);
       await capturesSeeder.run(tx, userId);
+      await notificationsSeeder.run(tx, userId);
       await playerProgressSeeder.run(tx);
     }
   });

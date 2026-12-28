@@ -110,13 +110,18 @@ async function handleUnauthenticated() {
   });
 }
 
-async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
+async function apiRequest<T>(
+  path: string,
+  init: RequestInit,
+  { isSilent = false } = {},
+): Promise<T> {
   try {
     return await sendRequest<T>(path, init);
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
       void handleUnauthenticated();
     } else if (
+      !isSilent &&
       !(error instanceof ApiValidationError) &&
       !isMissingResource(error, init)
     ) {
@@ -127,8 +132,9 @@ async function apiRequest<T>(path: string, init: RequestInit): Promise<T> {
   }
 }
 
-export const apiGet = <T>(path: string) =>
-  apiRequest<T>(path, { method: 'GET' });
+/** `isSilent` is for background requests: their errors show no toast. */
+export const apiGet = <T>(path: string, options?: { isSilent?: boolean }) =>
+  apiRequest<T>(path, { method: 'GET' }, options);
 
 const jsonRequest = (method: string, data: unknown): RequestInit => ({
   method,

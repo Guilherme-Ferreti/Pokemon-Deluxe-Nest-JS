@@ -179,7 +179,7 @@ export class TradingService {
 
   async declinePendingOffers(tx: Transaction, listingId: string) {
     const pending = await tx
-      .select({ id: tradeOffers.id })
+      .select({ id: tradeOffers.id, userId: tradeOffers.userId })
       .from(tradeOffers)
       .where(
         and(
@@ -192,6 +192,8 @@ export class TradingService {
       tx,
       pending.map(({ id }) => id),
     );
+
+    return pending.map(({ userId }) => userId);
   }
 
   private async closeOffers(
