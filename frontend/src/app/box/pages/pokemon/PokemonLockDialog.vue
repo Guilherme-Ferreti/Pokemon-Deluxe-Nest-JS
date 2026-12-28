@@ -7,7 +7,7 @@
     :loading="lock.isRunning"
     @click="lock.run(false)"
   >
-    <IconLock v-if="!lock.isRunning" />
+    <IconLock />
     Locked
   </AppButton>
   <AlertDialog

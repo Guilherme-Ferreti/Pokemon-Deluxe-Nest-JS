@@ -52,9 +52,9 @@
         :key="pokemon.id"
         class="flex items-center gap-2 rounded-lg border p-2"
       >
-        <SpeciesSprite
-          class="size-10"
-          :url="pokemon.frontSprite"
+        <SpeciesPortrait
+          class="size-10 shrink-0"
+          :url="pokemon.portrait"
           :name="pokemon.name"
         />
         <span class="flex flex-col">
@@ -103,7 +103,7 @@ import AppButton from '@/shared/components/form/AppButton.vue';
 import ItemSprite from '@/shared/components/game/ItemSprite.vue';
 import PlayerNameLink from '@/shared/components/game/PlayerNameLink.vue';
 import PokemonDisplayName from '@/shared/components/game/PokemonDisplayName.vue';
-import SpeciesSprite from '@/shared/components/game/SpeciesSprite.vue';
+import SpeciesPortrait from '@/shared/components/game/SpeciesPortrait.vue';
 import { Button } from '@/shared/components/ui/button';
 import { Card } from '@/shared/components/ui/card';
 import { formatTimeAgo } from '@/shared/lib/time';

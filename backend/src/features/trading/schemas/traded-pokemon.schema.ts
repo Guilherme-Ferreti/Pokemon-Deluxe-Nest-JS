@@ -26,7 +26,12 @@ const byName = <T extends { name: string }>(a: T, b: T) =>
 export const pokemonDetailsSchema = pokemonSchema
   .pick({ id: true, gender: true, isShiny: true, level: true, boost: true })
   .extend({
-    species: speciesSchema.pick({ name: true, types: true, sprites: true }),
+    species: speciesSchema.pick({
+      name: true,
+      types: true,
+      sprites: true,
+      portraits: true,
+    }),
     stats: z.object({
       hp: z.number(),
       attack: z.number(),
@@ -40,6 +45,7 @@ export const pokemonDetailsSchema = pokemonSchema
     ...rest,
     name: displayName(species.name, rest.isShiny),
     frontSprite: displayFrontSprite(species.sprites, rest.gender, rest.isShiny),
+    portrait: displayPortrait(species.portraits, rest.isShiny),
     types: species.types,
     originalTrainerName: originalUser?.name ?? null,
     activeMoves: pokemonMoves

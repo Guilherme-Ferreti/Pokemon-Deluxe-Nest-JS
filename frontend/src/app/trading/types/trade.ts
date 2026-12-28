@@ -27,6 +27,7 @@ export type TradedPokemonDetails = {
   gender: PokemonGender;
   isShiny: boolean;
   frontSprite: string | null;
+  portrait: string | null;
   types: PokemonType[];
   level: number;
   boost: number;

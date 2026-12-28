@@ -19,7 +19,9 @@ const MOVE_COLUMNS = {
 export const POKEMON_DETAILS = {
   columns: { id: true, gender: true, isShiny: true, level: true, boost: true },
   with: {
-    species: { columns: { name: true, types: true, sprites: true } },
+    species: {
+      columns: { name: true, types: true, sprites: true, portraits: true },
+    },
     pokeball: { columns: { name: true, sprite: true } },
     originalUser: { columns: { name: true } },
     pokemonMoves: {

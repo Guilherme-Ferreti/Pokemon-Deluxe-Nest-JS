@@ -165,6 +165,12 @@ const router = createRouter({
       component: () => import('@/app/attackdex/pages/attackdex/index.vue'),
       meta: { title: 'Attackdex', authOnly: true },
     },
+    {
+      path: '/:pathMatch(.*)*',
+      name: 'not-found',
+      component: () => import('@/app/public/pages/not-found/index.vue'),
+      meta: { title: 'Page not found' },
+    },
   ],
 });
 

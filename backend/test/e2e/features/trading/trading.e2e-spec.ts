@@ -420,6 +420,7 @@ describe('Trading (e2e)', () => {
         pokemon: {
           id: pokemonId,
           name: 'Shiny Viewmon',
+          portrait: 'viewmon-shiny.png',
           level: 40,
           boost: 10,
           types: ['fire'],

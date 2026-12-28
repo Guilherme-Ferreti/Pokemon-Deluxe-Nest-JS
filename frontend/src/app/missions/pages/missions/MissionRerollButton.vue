@@ -24,7 +24,7 @@
     :disabled="!!actions.busyId"
     @click="actions.reroll(mission)"
   >
-    <IconRefresh v-if="actions.busyId !== mission.id" />
+    <IconRefresh />
     Reroll
   </AppButton>
 </template>
