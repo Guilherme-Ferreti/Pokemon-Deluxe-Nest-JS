@@ -116,6 +116,7 @@ describe('a turn', () => {
       'move: The wild Pidgey used Tackle!',
       'damage: It dealt 30 HP damage.',
       'event: Shiny Pikachu fainted!',
+      'result: You lost...',
     ]);
   });
 
@@ -135,6 +136,7 @@ describe('a turn', () => {
       "detail: It's super effective!",
       'damage: It dealt 10 HP damage.',
       'event: The wild Pidgey fainted!',
+      'result: You won!',
     ]);
   });
 
@@ -238,6 +240,7 @@ describe('move results', () => {
         'detail: It hit once!',
         'damage: It dealt 5 HP damage.',
         'event: The wild Pidgey fainted!',
+        'result: You won!',
       ],
     ],
   ])('deals each hit of a move: %s', (_, currentHp, rolls, hpLeft, log) => {
@@ -475,6 +478,7 @@ describe('ailments of the attacker', () => {
       'damage: It dealt 5 HP damage.',
       'event: Pikachu fainted!',
       'move: The wild Pidgey used Growl!',
+      'result: You lost...',
     ]);
   });
 });
@@ -647,6 +651,7 @@ describe('the end of a turn', () => {
         'detail: Pikachu is hurt by its burn!',
         'damage: It dealt 5 HP damage.',
         'event: Pikachu fainted!',
+        'result: You lost...',
       ],
     },
     {
@@ -659,6 +664,7 @@ describe('the end of a turn', () => {
         'detail: The wild Pidgey is hurt by poison!',
         'damage: It dealt 5 HP damage.',
         'event: The wild Pidgey fainted!',
+        'result: You won!',
       ],
     },
   ])('$name', ({ isPlayerFirst, currentHp, status, hpLeft, log }) => {
@@ -766,6 +772,10 @@ describe('the end of a turn', () => {
 
     expect(playMove(turn, 1)).toBe(BattleStatus.Won);
     expect(turn.state.opponentSide.activeIndex).toBe(1);
-    expect(logOf(turn).at(-1)).toBe('event: Spearow fainted!');
+    expect(logOf(turn).slice(-2)).toEqual([
+      'event: Spearow fainted!',
+      'result: You won!',
+    ]);
+    expect(turn.state.log.at(-1)?.turn).toBe(2);
   });
 });

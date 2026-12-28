@@ -126,6 +126,18 @@ export class PokemonService {
       .where(eq(pokemonMoves.pokemonId, pokemonId));
   }
 
+  async listStartingMoveIds(tx: Transaction, speciesId: string) {
+    const baseMoves = await tx
+      .select({ id: moves.id })
+      .from(speciesBaseMoves)
+      .innerJoin(moves, eq(moves.id, speciesBaseMoves.moveId))
+      .where(eq(speciesBaseMoves.speciesId, speciesId))
+      .orderBy(asc(moves.name))
+      .limit(this.game.pokemon.maxActiveMoves);
+
+    return baseMoves.map(({ id }) => id);
+  }
+
   async lockOwner(tx: Transaction, ownerId: string) {
     const [owner] = await tx
       .select({ id: users.id })
@@ -158,20 +170,14 @@ export class PokemonService {
     pokemonId: string,
     speciesId: string,
   ) {
-    const baseMoves = await tx
-      .select({ id: moves.id })
-      .from(speciesBaseMoves)
-      .innerJoin(moves, eq(moves.id, speciesBaseMoves.moveId))
-      .where(eq(speciesBaseMoves.speciesId, speciesId))
-      .orderBy(asc(moves.name))
-      .limit(this.game.pokemon.maxActiveMoves);
+    const moveIds = await this.listStartingMoveIds(tx, speciesId);
 
-    if (baseMoves.length === 0) return;
+    if (moveIds.length === 0) return;
 
     await tx.insert(pokemonMoves).values(
-      baseMoves.map(({ id }, index) => ({
+      moveIds.map((moveId, index) => ({
         pokemonId,
-        moveId: id,
+        moveId,
         slot: index + 1,
       })),
     );

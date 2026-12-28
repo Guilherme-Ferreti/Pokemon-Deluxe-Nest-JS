@@ -1,0 +1,116 @@
+import { Inject, Injectable } from '@nestjs/common';
+import type { ConfigType } from '@nestjs/config';
+import { InjectDrizzle } from '@nestjs/drizzle';
+import { and, eq, inArray } from 'drizzle-orm';
+import {
+  type BattleState,
+  battleStateSchema,
+} from '../../../common/schemas/battle-state.schema.js';
+import { BattleStatus } from '../../../common/types/battle-status.enum.js';
+import { random } from '../../../common/utils/random.js';
+import gameConfig from '../../../config/game.config.js';
+import {
+  type Battle,
+  battles,
+} from '../../../database/schemas/battles.schema.js';
+import { moves } from '../../../database/schemas/moves.schema.js';
+import { species } from '../../../database/schemas/species.schema.js';
+import type { Database, Transaction } from '../../../database/types.js';
+import { Turn } from '../engine/turn.js';
+import { BattleAlreadyEndedException } from '../exceptions/battle-already-ended.exception.js';
+
+@Injectable()
+export class BattleService {
+  constructor(
+    @InjectDrizzle() private readonly db: Database,
+    @Inject(gameConfig.KEY)
+    private readonly game: ConfigType<typeof gameConfig>,
+  ) {}
+
+  async play(userId: string, playTurn: (turn: Turn) => BattleStatus) {
+    await this.db.transaction(async (tx) => {
+      const battle = await this.lockOngoingBattle(tx, userId);
+      const turn = await this.loadTurn(tx, battle);
+      const status = playTurn(turn);
+
+      await tx
+        .update(battles)
+        .set({ status, state: turn.state })
+        .where(eq(battles.id, battle.id));
+    });
+  }
+
+  private async lockOngoingBattle(tx: Transaction, userId: string) {
+    const [battle] = await tx
+      .select()
+      .from(battles)
+      .where(
+        and(
+          eq(battles.userId, userId),
+          eq(battles.status, BattleStatus.Ongoing),
+        ),
+      )
+      .for('update');
+
+    if (!battle) throw new BattleAlreadyEndedException();
+
+    return battle;
+  }
+
+  private async loadTurn(tx: Transaction, { type, status, state }: Battle) {
+    return new Turn({
+      battle: { type, status, state: battleStateSchema.parse(state) },
+      moves: await this.listMoves(tx, state),
+      species: await this.listSpecies(tx, state),
+      rules: this.game,
+      random,
+    });
+  }
+
+  private listMoves(
+    tx: Transaction,
+    { playerSide, opponentSide }: BattleState,
+  ) {
+    const combatants = [...playerSide.combatants, ...opponentSide.combatants];
+
+    return tx
+      .select({
+        id: moves.id,
+        name: moves.name,
+        type: moves.type,
+        power: moves.power,
+        accuracy: moves.accuracy,
+        ailment: moves.ailment,
+        ailmentChance: moves.ailmentChance,
+        flinchChance: moves.flinchChance,
+        minHits: moves.minHits,
+        maxHits: moves.maxHits,
+        isZMove: moves.isZMove,
+        isDynamaxMove: moves.isDynamaxMove,
+      })
+      .from(moves)
+      .where(
+        inArray(
+          moves.id,
+          combatants.flatMap(({ moveIds }) => moveIds),
+        ),
+      );
+  }
+
+  private listSpecies(
+    tx: Transaction,
+    { playerSide, opponentSide }: BattleState,
+  ) {
+    const combatants = [...playerSide.combatants, ...opponentSide.combatants];
+
+    return tx
+      .select({ id: species.id, name: species.name, traits: species.traits })
+      .from(species)
+      .where(
+        inArray(
+          species.id,
+          combatants.map(({ speciesId }) => speciesId),
+        ),
+      );
+  }
+}

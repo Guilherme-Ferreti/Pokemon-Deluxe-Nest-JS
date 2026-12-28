@@ -5,6 +5,7 @@ import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
 import gameConfig from './config/game.config.js';
 import { AttackdexModule } from './features/attackdex/attackdex.module.js';
+import { BattleModule } from './features/battle/battle.module.js';
 import { BoxModule } from './features/box/box.module.js';
 import { InventoryModule } from './features/inventory/inventory.module.js';
 import { NurseryModule } from './features/nursery/nursery.module.js';
@@ -61,6 +62,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     ShopModule,
     TradingModule,
     PlayersModule,
+    BattleModule,
     AuthModule,
   ],
   providers: [

@@ -1,20 +1,13 @@
 import { PokemonAlreadyActiveException } from '../../../exceptions/pokemon-already-active.exception.js';
-import { PokemonHasFaintedException } from '../../../exceptions/pokemon-has-fainted.exception.js';
-import { PokemonNotInBattleException } from '../../../exceptions/pokemon-not-in-battle.exception.js';
-import { isFainted } from '../../../mechanics/combatants.js';
 import type { Turn } from '../../turn.js';
+import { ensureCanBattle, findPlayerCombatant } from './player-combatants.js';
 
 export function ensureSwitchIsAllowed(turn: Turn, combatantIndex: number) {
-  const { combatants, activeIndex } = turn.state.playerSide;
-  const combatant = combatants[combatantIndex];
+  const combatant = findPlayerCombatant(turn, combatantIndex);
 
-  if (!combatant) throw new PokemonNotInBattleException();
-
-  const name = turn.pokemonName(combatant);
-
-  if (combatantIndex === activeIndex) {
-    throw new PokemonAlreadyActiveException(name);
+  if (combatantIndex === turn.state.playerSide.activeIndex) {
+    throw new PokemonAlreadyActiveException(turn.pokemonName(combatant));
   }
 
-  if (isFainted(combatant)) throw new PokemonHasFaintedException(name);
+  ensureCanBattle(turn, combatant);
 }

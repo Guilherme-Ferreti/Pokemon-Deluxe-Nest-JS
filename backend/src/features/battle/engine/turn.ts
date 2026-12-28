@@ -102,6 +102,15 @@ export class Turn {
     this.state.log.push({ turn: this.state.turn, kind, text, moveName });
   }
 
+  logInLastTurn(kind: BattleLogKind, text: string) {
+    this.state.log.push({
+      turn: this.state.turn - 1,
+      kind,
+      text,
+      moveName: null,
+    });
+  }
+
   logDamage(hpLost: number) {
     this.log(
       BattleLogKind.Damage,
