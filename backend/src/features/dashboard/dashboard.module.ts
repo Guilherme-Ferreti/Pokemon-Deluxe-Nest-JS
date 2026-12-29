@@ -2,11 +2,11 @@ import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { DashboardController } from './dashboard.controller.js';
-import { DashboardGetWaitingService } from './services/dashboard-get-waiting.service.js';
+import { GetWaitingHandler } from './queries/get-waiting/get-waiting.handler.js';
 
 @Module({
   imports: [ConfigModule.forFeature(gameConfig)],
   controllers: [DashboardController],
-  providers: [DashboardGetWaitingService],
+  providers: [GetWaitingHandler],
 })
 export class DashboardModule {}

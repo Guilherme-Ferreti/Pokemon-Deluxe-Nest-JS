@@ -1,30 +1,30 @@
-import { Injectable } from '@nestjs/common';
-import { QueryBus } from '@nestjs/cqrs';
+import { QueryBus, QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNotNull, isNull, lte } from 'drizzle-orm';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
-import { BattleType } from '../../../common/types/battle-type.enum.js';
-import { ListingStatus } from '../../../common/types/listing-status.enum.js';
-import { OfferStatus } from '../../../common/types/offer-status.enum.js';
-import { TowerRunStatus } from '../../../common/types/tower-run-status.enum.js';
-import { battles } from '../../../database/schemas/battles.schema.js';
-import { incubations } from '../../../database/schemas/incubations.schema.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
-import type { Database } from '../../../database/types.js';
-import { CountClaimableQuery } from '../../missions/queries/count-claimable/count-claimable.query.js';
-import { countPendingOffers } from '../../trading/trade-queries.js';
+import { BattleStatus } from '../../../../common/types/battle-status.enum.js';
+import { BattleType } from '../../../../common/types/battle-type.enum.js';
+import { ListingStatus } from '../../../../common/types/listing-status.enum.js';
+import { OfferStatus } from '../../../../common/types/offer-status.enum.js';
+import { TowerRunStatus } from '../../../../common/types/tower-run-status.enum.js';
+import { battles } from '../../../../database/schemas/battles.schema.js';
+import { incubations } from '../../../../database/schemas/incubations.schema.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { CountClaimableQuery } from '../../../missions/queries/count-claimable/count-claimable.query.js';
+import { countPendingOffers } from '../../../trading/trade-queries.js';
+import { GetWaitingQuery } from './get-waiting.query.js';
 
 /** Everything that waits for the player to do something. */
-@Injectable()
-export class DashboardGetWaitingService {
+@QueryHandler(GetWaitingQuery)
+export class GetWaitingHandler implements IQueryHandler<GetWaitingQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly queryBus: QueryBus,
   ) {}
 
-  async getWaiting(userId: string) {
+  async execute({ userId }: GetWaitingQuery) {
     const [
       isNewPlayer,
       battle,

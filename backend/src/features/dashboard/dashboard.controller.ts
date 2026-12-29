@@ -17,8 +17,8 @@ import { getDailiesResponseSchema } from '../missions/schemas/responses/get-dail
 import { GetDailiesQuery } from '../missions/queries/get-dailies/get-dailies.query.js';
 import { recentTradeSchema } from '../trading/schemas/responses/recent-trade.schema.js';
 import { ListRecentTradesQuery } from '../trading/queries/list-recent-trades/list-recent-trades.query.js';
-import { getWaitingResponseSchema } from './schemas/get-waiting-response.schema.js';
-import { DashboardGetWaitingService } from './services/dashboard-get-waiting.service.js';
+import { getWaitingResponseSchema } from './schemas/responses/get-waiting-response.schema.js';
+import { GetWaitingQuery } from './queries/get-waiting/get-waiting.query.js';
 
 /** One endpoint per card, so each one loads by itself. */
 @Controller('dashboard')
@@ -27,14 +27,13 @@ export class DashboardController {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly dashboardGetWaitingService: DashboardGetWaitingService,
     private readonly queryBus: QueryBus,
   ) {}
 
   @Get('waiting')
   @SerializeOptions({ schema: getWaitingResponseSchema })
   getWaiting(@CurrentUser() user: AuthUser) {
-    return this.dashboardGetWaitingService.getWaiting(user.id);
+    return this.queryBus.execute(new GetWaitingQuery(user.id));
   }
 
   @Get('daily-missions')

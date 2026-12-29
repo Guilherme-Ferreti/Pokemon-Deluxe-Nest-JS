@@ -1,6 +1,6 @@
 import z from 'zod';
-import { BattleType } from '../../../common/types/battle-type.enum.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
+import { BattleType } from '../../../../common/types/battle-type.enum.js';
+import { displayName } from '../../../pokemon/mechanics/appearance.js';
 
 const pokemonSchema = z
   .object({ isShiny: z.boolean(), species: z.object({ name: z.string() }) })
