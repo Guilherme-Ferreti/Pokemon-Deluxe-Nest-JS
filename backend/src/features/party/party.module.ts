@@ -4,11 +4,11 @@ import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { PartyController } from './party.controller.js';
-import { PartyAddPokemonService } from './services/party-add-pokemon.service.js';
-import { PartyGetService } from './services/party-get.service.js';
-import { PartyRemovePokemonService } from './services/party-remove-pokemon.service.js';
-import { PartyReorderService } from './services/party-reorder.service.js';
-import { PartySwapPokemonService } from './services/party-swap-pokemon.service.js';
+import { AddPokemonHandler } from './commands/add-pokemon/add-pokemon.handler.js';
+import { GetPartyHandler } from './queries/get-party/get-party.handler.js';
+import { RemovePokemonHandler } from './commands/remove-pokemon/remove-pokemon.handler.js';
+import { ReorderPartyHandler } from './commands/reorder-party/reorder-party.handler.js';
+import { SwapPokemonHandler } from './commands/swap-pokemon/swap-pokemon.handler.js';
 import { PartyService } from './services/party.service.js';
 
 @Module({
@@ -16,11 +16,11 @@ import { PartyService } from './services/party.service.js';
   controllers: [PartyController],
   providers: [
     PartyService,
-    PartyGetService,
-    PartyReorderService,
-    PartyAddPokemonService,
-    PartyRemovePokemonService,
-    PartySwapPokemonService,
+    GetPartyHandler,
+    ReorderPartyHandler,
+    AddPokemonHandler,
+    RemovePokemonHandler,
+    SwapPokemonHandler,
   ],
   exports: [PartyService],
 })

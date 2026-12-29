@@ -11,39 +11,37 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import { getPartyResponseSchema } from './schemas/get-party-response.schema.js';
+import { getPartyResponseSchema } from './schemas/responses/get-party-response.schema.js';
 import {
   reorderPartyInputSchema,
   type ReorderPartyInput,
-} from './schemas/reorder-party-input.schema.js';
+} from './schemas/inputs/reorder-party-input.schema.js';
 import {
   swapPokemonInputSchema,
   type SwapPokemonInput,
-} from './schemas/swap-pokemon-input.schema.js';
-import { PartyAddPokemonService } from './services/party-add-pokemon.service.js';
-import { PartyGetService } from './services/party-get.service.js';
-import { PartyRemovePokemonService } from './services/party-remove-pokemon.service.js';
-import { PartyReorderService } from './services/party-reorder.service.js';
-import { PartySwapPokemonService } from './services/party-swap-pokemon.service.js';
+} from './schemas/inputs/swap-pokemon-input.schema.js';
+import { AddPokemonCommand } from './commands/add-pokemon/add-pokemon.command.js';
+import { GetPartyQuery } from './queries/get-party/get-party.query.js';
+import { RemovePokemonCommand } from './commands/remove-pokemon/remove-pokemon.command.js';
+import { ReorderPartyCommand } from './commands/reorder-party/reorder-party.command.js';
+import { SwapPokemonCommand } from './commands/swap-pokemon/swap-pokemon.command.js';
 
 @Controller('party')
 export class PartyController {
   constructor(
-    private readonly partyGetService: PartyGetService,
-    private readonly partyReorderService: PartyReorderService,
-    private readonly partyAddPokemonService: PartyAddPokemonService,
-    private readonly partyRemovePokemonService: PartyRemovePokemonService,
-    private readonly partySwapPokemonService: PartySwapPokemonService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: getPartyResponseSchema })
   getParty(@CurrentUser() user: AuthUser) {
-    return this.partyGetService.getParty(user.id);
+    return this.queryBus.execute(new GetPartyQuery(user.id));
   }
 
   @Post('order')
@@ -52,7 +50,9 @@ export class PartyController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: reorderPartyInputSchema }) input: ReorderPartyInput,
   ) {
-    await this.partyReorderService.reorderParty(user.id, input.pokemonIds);
+    await this.commandBus.execute(
+      new ReorderPartyCommand(user.id, input.pokemonIds),
+    );
   }
 
   @Post('pokemon/swap')
@@ -61,7 +61,7 @@ export class PartyController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: swapPokemonInputSchema }) input: SwapPokemonInput,
   ) {
-    await this.partySwapPokemonService.swapPokemon(user.id, input);
+    await this.commandBus.execute(new SwapPokemonCommand(user.id, input));
   }
 
   @Post('pokemon/:pokemonId')
@@ -70,7 +70,7 @@ export class PartyController {
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
-    await this.partyAddPokemonService.addPokemon(user.id, pokemonId);
+    await this.commandBus.execute(new AddPokemonCommand(user.id, pokemonId));
   }
 
   @Delete('pokemon/:pokemonId')
@@ -79,6 +79,6 @@ export class PartyController {
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
-    await this.partyRemovePokemonService.removePokemon(user.id, pokemonId);
+    await this.commandBus.execute(new RemovePokemonCommand(user.id, pokemonId));
   }
 }

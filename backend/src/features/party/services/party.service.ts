@@ -14,7 +14,6 @@ export class PartyService {
     private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
-  /** Nobody else can change the party until the transaction ends. */
   async lockMemberIds(tx: Transaction, userId: string) {
     await this.pokemonService.lockOwner(tx, userId);
 

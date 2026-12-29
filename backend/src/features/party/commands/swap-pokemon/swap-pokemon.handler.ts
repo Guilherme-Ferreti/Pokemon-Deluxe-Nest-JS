@@ -1,20 +1,20 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { Database } from '../../../database/types.js';
-import type { SwapPokemonInput } from '../schemas/swap-pokemon-input.schema.js';
-import { PartyService } from './party.service.js';
+import type { Database } from '../../../../database/types.js';
+import { PartyService } from '../../services/party.service.js';
+import { SwapPokemonCommand } from './swap-pokemon.command.js';
 
-@Injectable()
-export class PartySwapPokemonService {
+@CommandHandler(SwapPokemonCommand)
+export class SwapPokemonHandler implements ICommandHandler<SwapPokemonCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly partyService: PartyService,
   ) {}
 
-  async swapPokemon(
-    userId: string,
-    { joiningPokemonId, leavingPokemonId }: SwapPokemonInput,
-  ) {
+  async execute({
+    userId,
+    input: { joiningPokemonId, leavingPokemonId },
+  }: SwapPokemonCommand) {
     await this.db.transaction(async (tx) => {
       await this.partyService.lockMemberIdsOutsideBattle(tx, userId);
 

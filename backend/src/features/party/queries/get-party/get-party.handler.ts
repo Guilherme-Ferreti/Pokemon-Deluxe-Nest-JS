@@ -1,12 +1,14 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import gameConfig from '../../../config/game.config.js';
-import type { Database } from '../../../database/types.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
+import gameConfig from '../../../../config/game.config.js';
+import type { Database } from '../../../../database/types.js';
+import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { GetPartyQuery } from './get-party.query.js';
 
-@Injectable()
-export class PartyGetService {
+@QueryHandler(GetPartyQuery)
+export class GetPartyHandler implements IQueryHandler<GetPartyQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -14,7 +16,7 @@ export class PartyGetService {
     private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
-  async getParty(userId: string) {
+  async execute({ userId }: GetPartyQuery) {
     const [members, isBattleOngoing] = await Promise.all([
       this.listMembers(userId),
       this.battleOngoingService.isBattleOngoing(this.db, userId),

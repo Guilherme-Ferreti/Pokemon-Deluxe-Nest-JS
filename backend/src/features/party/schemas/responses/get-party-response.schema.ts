@@ -1,10 +1,10 @@
 import z from 'zod';
-import { pokemonSchema } from '../../../database/schemas/pokemon.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { pokemonSchema } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 export const getPartyResponseSchema = z.object({
   members: z.array(
