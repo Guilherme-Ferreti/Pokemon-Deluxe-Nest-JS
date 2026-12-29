@@ -1,5 +1,5 @@
 import z from 'zod';
-import { NotificationKind } from '../../../common/types/notification-kind.enum.js';
+import { NotificationKind } from '../../../../common/types/notification-kind.enum.js';
 
 const aboutListing = { listingId: z.string(), pokemonName: z.string() };
 
