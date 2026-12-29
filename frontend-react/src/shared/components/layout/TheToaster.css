@@ -1,0 +1,53 @@
+@reference '../../../css/app.css';
+
+.the-toaster [data-sonner-toast] {
+  @apply overflow-y-hidden;
+
+  &::before {
+    @apply absolute left-0 h-full w-1 content-[''];
+  }
+
+  &[data-type='success'] {
+    &::before {
+      @apply bg-(--success-text);
+    }
+
+    & [data-icon],
+    [data-title] {
+      @apply text-(--success-text);
+    }
+  }
+
+  &[data-type='error'] {
+    &::before {
+      @apply bg-(--error-text);
+    }
+
+    & [data-icon],
+    [data-title] {
+      @apply text-(--error-text);
+    }
+  }
+
+  &[data-type='info'] {
+    &::before {
+      @apply bg-(--info-text);
+    }
+
+    & [data-icon],
+    [data-title] {
+      @apply text-(--info-text);
+    }
+  }
+
+  &[data-type='warning'] {
+    &::before {
+      @apply bg-(--warning-text);
+    }
+
+    & [data-icon],
+    [data-title] {
+      @apply text-(--warning-text);
+    }
+  }
+}
