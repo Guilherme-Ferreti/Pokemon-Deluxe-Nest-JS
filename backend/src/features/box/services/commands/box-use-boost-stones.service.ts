@@ -2,21 +2,21 @@ import { Inject, Injectable } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, gt } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { specialItems } from '../../../database/schemas/special-items.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { EventsService } from '../../../events/events.service.js';
-import { InsufficientInventoryException } from '../../inventory/exceptions/insufficient-inventory.exception.js';
-import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
-import { rollBoostStones } from '../../pokemon/mechanics/boost-stones.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { PokemonBoostedEvent } from '../events/pokemon-boosted.event.js';
-import { MaxBoostReachedException } from '../exceptions/max-boost-reached.exception.js';
-import type { UseBoostStonesInput } from '../schemas/use-boost-stones-input.schema.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { inventoryItems } from '../../../../database/schemas/inventory-items.schema.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { specialItems } from '../../../../database/schemas/special-items.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { EventsService } from '../../../../events/events.service.js';
+import { InsufficientInventoryException } from '../../../inventory/exceptions/insufficient-inventory.exception.js';
+import { InventoryService } from '../../../inventory/services/inventory.service.js';
+import { BOOST_STONE_SLUG } from '../../../inventory/special-item-slugs.js';
+import { rollBoostStones } from '../../../pokemon/mechanics/boost-stones.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { PokemonBoostedEvent } from '../../events/pokemon-boosted.event.js';
+import { MaxBoostReachedException } from '../../exceptions/max-boost-reached.exception.js';
+import type { UseBoostStonesInput } from '../../schemas/use-boost-stones-input.schema.js';
 
 @Injectable()
 export class BoxUseBoostStonesService {

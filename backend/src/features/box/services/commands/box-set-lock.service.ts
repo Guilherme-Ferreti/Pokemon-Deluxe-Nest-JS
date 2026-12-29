@@ -1,8 +1,8 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq } from 'drizzle-orm';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import type { Database } from '../../../database/types.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import type { Database } from '../../../../database/types.js';
 
 @Injectable()
 export class BoxSetLockService {

@@ -11,17 +11,17 @@ import {
   inArray,
   isNotNull,
 } from 'drizzle-orm';
-import { PokemonTrait } from '../../../common/types/pokemon-trait.enum.js';
+import { PokemonTrait } from '../../../../common/types/pokemon-trait.enum.js';
 import {
   buildPaginationData,
   paginationOffset,
-} from '../../../common/utils/pagination.js';
-import { moves } from '../../../database/schemas/moves.schema.js';
-import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { ListBoxQuery } from '../schemas/list-box-query.schema.js';
+} from '../../../../common/utils/pagination.js';
+import { moves } from '../../../../database/schemas/moves.schema.js';
+import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import type { ListBoxQuery } from '../../schemas/list-box-query.schema.js';
 
 const PER_PAGE = 12;
 

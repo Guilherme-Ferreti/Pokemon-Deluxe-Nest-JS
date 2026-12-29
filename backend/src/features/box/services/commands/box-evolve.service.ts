@@ -1,22 +1,22 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, gt } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
-import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
-import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { speciesBaseMoves } from '../../../database/schemas/species-base-moves.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { EventsService } from '../../../events/events.service.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
-import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
-import { unmetEvolutionRequirement } from '../../pokemon/mechanics/evolution.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { PokemonEvolvedEvent } from '../events/pokemon-evolved.event.js';
-import { EvolutionNotAllowedException } from '../exceptions/evolution-not-allowed.exception.js';
-import { EvolutionNotOfSpeciesException } from '../exceptions/evolution-not-of-species.exception.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import { SpeciesTrait } from '../../../../common/types/species-trait.enum.js';
+import { inventoryItems } from '../../../../database/schemas/inventory-items.schema.js';
+import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesBaseMoves } from '../../../../database/schemas/species-base-moves.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { EventsService } from '../../../../events/events.service.js';
+import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { InventoryService } from '../../../inventory/services/inventory.service.js';
+import { displayName } from '../../../pokemon/mechanics/appearance.js';
+import { unmetEvolutionRequirement } from '../../../pokemon/mechanics/evolution.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { PokemonEvolvedEvent } from '../../events/pokemon-evolved.event.js';
+import { EvolutionNotAllowedException } from '../../exceptions/evolution-not-allowed.exception.js';
+import { EvolutionNotOfSpeciesException } from '../../exceptions/evolution-not-of-species.exception.js';
 
 @Injectable()
 export class BoxEvolveService {

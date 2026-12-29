@@ -1,13 +1,13 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import type { Database } from '../../../database/types.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
-import { PartyCannotBeEmptyException } from '../../party/exceptions/party-cannot-be-empty.exception.js';
-import { PartyService } from '../../party/services/party.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { PokemonLockedException } from '../../pokemon/exceptions/pokemon-locked.exception.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { PartyCannotBeEmptyException } from '../../../party/exceptions/party-cannot-be-empty.exception.js';
+import { PartyService } from '../../../party/services/party.service.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { PokemonLockedException } from '../../../pokemon/exceptions/pokemon-locked.exception.js';
 
 @Injectable()
 export class BoxReleaseService {

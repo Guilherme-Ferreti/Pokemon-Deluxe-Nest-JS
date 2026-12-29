@@ -6,15 +6,15 @@ import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BoxController } from './box.controller.js';
-import { BoxListService } from './services/box-list.service.js';
-import { BoxGetService } from './services/box-get.service.js';
-import { BoxSetActiveMoveService } from './services/box-set-active-move.service.js';
-import { BoxReorderActiveMovesService } from './services/box-reorder-active-moves.service.js';
-import { BoxTeachTmService } from './services/box-teach-tm.service.js';
-import { BoxUseBoostStonesService } from './services/box-use-boost-stones.service.js';
-import { BoxEvolveService } from './services/box-evolve.service.js';
-import { BoxSetLockService } from './services/box-set-lock.service.js';
-import { BoxReleaseService } from './services/box-release.service.js';
+import { BoxListService } from './services/queries/box-list.service.js';
+import { BoxGetService } from './services/queries/box-get.service.js';
+import { BoxSetActiveMoveService } from './services/commands/box-set-active-move.service.js';
+import { BoxReorderActiveMovesService } from './services/commands/box-reorder-active-moves.service.js';
+import { BoxTeachTmService } from './services/commands/box-teach-tm.service.js';
+import { BoxUseBoostStonesService } from './services/commands/box-use-boost-stones.service.js';
+import { BoxEvolveService } from './services/commands/box-evolve.service.js';
+import { BoxSetLockService } from './services/commands/box-set-lock.service.js';
+import { BoxReleaseService } from './services/commands/box-release.service.js';
 
 @Module({
   imports: [

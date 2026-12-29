@@ -1,10 +1,10 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq } from 'drizzle-orm';
-import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { MoveNotKnownException } from '../exceptions/move-not-known.exception.js';
+import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { MoveNotKnownException } from '../../exceptions/move-not-known.exception.js';
 
 @Injectable()
 export class BoxSetActiveMoveService {

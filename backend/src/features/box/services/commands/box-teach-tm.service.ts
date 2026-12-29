@@ -2,19 +2,19 @@ import { Inject, Injectable, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { moves } from '../../../database/schemas/moves.schema.js';
-import { pokemonMoves } from '../../../database/schemas/pokemon-moves.schema.js';
-import type { Database } from '../../../database/types.js';
-import { EventsService } from '../../../events/events.service.js';
-import { tmName } from '../../inventory/mechanics/tm.js';
-import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { TmTaughtEvent } from '../events/tm-taught.event.js';
-import { MoveAlreadyKnownException } from '../exceptions/move-already-known.exception.js';
-import { TmLevelTooLowException } from '../exceptions/tm-level-too-low.exception.js';
-import { isTmLevelTooLow } from '../mechanics/tm-level.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { moves } from '../../../../database/schemas/moves.schema.js';
+import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { EventsService } from '../../../../events/events.service.js';
+import { tmName } from '../../../inventory/mechanics/tm.js';
+import { InventoryService } from '../../../inventory/services/inventory.service.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { TmTaughtEvent } from '../../events/tm-taught.event.js';
+import { MoveAlreadyKnownException } from '../../exceptions/move-already-known.exception.js';
+import { TmLevelTooLowException } from '../../exceptions/tm-level-too-low.exception.js';
+import { isTmLevelTooLow } from '../../mechanics/tm-level.js';
 
 @Injectable()
 export class BoxTeachTmService {
