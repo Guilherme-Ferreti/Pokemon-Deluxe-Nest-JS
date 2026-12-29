@@ -1,12 +1,12 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { SpecialItemCategory } from '../../../common/types/special-item-category.enum.js';
-import type { Database } from '../../../database/types.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
-import { toTmItem } from '../mechanics/tm.js';
+import { SpecialItemCategory } from '../../../../common/types/special-item-category.enum.js';
+import type { Database } from '../../../../database/types.js';
+import { toTmItem } from '../../mechanics/tm.js';
+import { GetInventoryQuery } from './get-inventory.query.js';
 
 type OwnedStack = Awaited<
-  ReturnType<InventoryGetService['listOwnedStacks']>
+  ReturnType<GetInventoryHandler['listOwnedStacks']>
 >[number];
 
 type Item = {
@@ -23,11 +23,11 @@ const ITEM_COLUMNS = {
   description: true,
 } as const;
 
-@Injectable()
-export class InventoryGetService {
+@QueryHandler(GetInventoryQuery)
+export class GetInventoryHandler implements IQueryHandler<GetInventoryQuery> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async getInventory(user: AuthUser) {
+  async execute({ user }: GetInventoryQuery) {
     const stacks = await this.listOwnedStacks(user.id);
 
     return {
