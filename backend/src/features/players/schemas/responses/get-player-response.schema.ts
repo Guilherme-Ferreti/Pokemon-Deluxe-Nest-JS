@@ -1,7 +1,7 @@
 import z from 'zod';
-import { Region } from '../../../common/types/region.enum.js';
-import { marketListingSchema } from '../../trading/schemas/responses/market-listing.schema.js';
-import { pokedexPercentage } from '../mechanics/pokedex-percentage.js';
+import { Region } from '../../../../common/types/region.enum.js';
+import { marketListingSchema } from '../../../trading/schemas/responses/market-listing.schema.js';
+import { pokedexPercentage } from '../../mechanics/pokedex-percentage.js';
 
 export const getPlayerResponseSchema = z
   .object({

@@ -1,5 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
-import { QueryBus } from '@nestjs/cqrs';
+import { NotFoundException } from '@nestjs/common';
+import { QueryBus, QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   and,
@@ -10,22 +10,23 @@ import {
   isNotNull,
   sql,
 } from 'drizzle-orm';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { trainerVictories } from '../../../database/schemas/trainer-victories.schema.js';
-import { trainers } from '../../../database/schemas/trainers.schema.js';
-import type { Database } from '../../../database/types.js';
-import { ListPlayerListingsQuery } from '../../trading/queries/list-player-listings/list-player-listings.query.js';
-import { describeRegionProgress } from '../mechanics/region-progress.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { trainerVictories } from '../../../../database/schemas/trainer-victories.schema.js';
+import { trainers } from '../../../../database/schemas/trainers.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { ListPlayerListingsQuery } from '../../../trading/queries/list-player-listings/list-player-listings.query.js';
+import { describeRegionProgress } from '../../mechanics/region-progress.js';
+import { GetPlayerQuery } from './get-player.query.js';
 
-@Injectable()
-export class PlayersGetService {
+@QueryHandler(GetPlayerQuery)
+export class GetPlayerHandler implements IQueryHandler<GetPlayerQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly queryBus: QueryBus,
   ) {}
 
-  async getPlayer(viewerId: string, playerId: string) {
+  async execute({ viewerId, playerId }: GetPlayerQuery) {
     const player = await this.findPlayer(playerId);
 
     if (!player) throw new NotFoundException('Player not found.');

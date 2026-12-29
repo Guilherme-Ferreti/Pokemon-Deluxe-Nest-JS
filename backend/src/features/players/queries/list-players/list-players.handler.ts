@@ -1,27 +1,28 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { asc, countDistinct, desc, ilike, inArray, sql } from 'drizzle-orm';
 import {
   buildPaginationData,
   paginationOffset,
-} from '../../../common/utils/pagination.js';
-import gameConfig from '../../../config/game.config.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { ListPlayersQuery } from '../schemas/list-players-query.schema.js';
+} from '../../../../common/utils/pagination.js';
+import gameConfig from '../../../../config/game.config.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { ListPlayersQuery } from './list-players.query.js';
 
-@Injectable()
-export class PlayersListService {
+@QueryHandler(ListPlayersQuery)
+export class ListPlayersHandler implements IQueryHandler<ListPlayersQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
   ) {}
 
-  async listPlayers({ search, page }: ListPlayersQuery) {
+  async execute({ filters: { search, page } }: ListPlayersQuery) {
     const perPage = this.game.social.playersPageSize;
     const where = search ? ilike(users.name, `%${search}%`) : undefined;
 

@@ -1,6 +1,6 @@
 import z from 'zod';
-import { paginated } from '../../../common/schemas/paginated.schema.js';
-import { pokedexPercentage } from '../mechanics/pokedex-percentage.js';
+import { paginated } from '../../../../common/schemas/paginated.schema.js';
+import { pokedexPercentage } from '../../mechanics/pokedex-percentage.js';
 
 export const listPlayersResponseSchema = paginated(
   z

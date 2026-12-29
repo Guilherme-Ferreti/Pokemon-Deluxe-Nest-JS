@@ -7,32 +7,30 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import type { AuthUser } from '../auth/session-auth.provider.js';
-import { getPlayerResponseSchema } from './schemas/get-player-response.schema.js';
+import { getPlayerResponseSchema } from './schemas/responses/get-player-response.schema.js';
 import {
-  listPlayersQuerySchema,
-  type ListPlayersQuery,
-} from './schemas/list-players-query.schema.js';
-import { listPlayersResponseSchema } from './schemas/list-players-response.schema.js';
-import { PlayersGetService } from './services/players-get.service.js';
-import { PlayersListService } from './services/players-list.service.js';
+  listPlayersFiltersSchema,
+  type ListPlayersFilters,
+} from './schemas/filters/list-players-filters.schema.js';
+import { listPlayersResponseSchema } from './schemas/responses/list-players-response.schema.js';
+import { GetPlayerQuery } from './queries/get-player/get-player.query.js';
+import { ListPlayersQuery } from './queries/list-players/list-players.query.js';
 
 @Controller('players')
 @UseInterceptors(StandardSchemaSerializerInterceptor)
 export class PlayersController {
-  constructor(
-    private readonly playersListService: PlayersListService,
-    private readonly playersGetService: PlayersGetService,
-  ) {}
+  constructor(private readonly queryBus: QueryBus) {}
 
   @Get()
   @SerializeOptions({ schema: listPlayersResponseSchema })
   listPlayers(
-    @Query({ schema: listPlayersQuerySchema }) query: ListPlayersQuery,
+    @Query({ schema: listPlayersFiltersSchema }) filters: ListPlayersFilters,
   ) {
-    return this.playersListService.listPlayers(query);
+    return this.queryBus.execute(new ListPlayersQuery(filters));
   }
 
   @Get(':playerId')
@@ -41,6 +39,6 @@ export class PlayersController {
     @CurrentUser() user: AuthUser,
     @Param('playerId', uuidParamPipe) playerId: string,
   ) {
-    return this.playersGetService.getPlayer(user.id, playerId);
+    return this.queryBus.execute(new GetPlayerQuery(user.id, playerId));
   }
 }
