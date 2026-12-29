@@ -5,14 +5,14 @@ import { MissionKind } from '../../../../common/types/mission-kind.enum.js';
 import { todayInUtc } from '../../../../common/utils/day.js';
 import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { MissionsAssignService } from '../../services/missions-assign.service.js';
+import { AssignMissionsService } from '../../services/assign-missions.service.js';
 import { CountClaimableQuery } from './count-claimable.query.js';
 
 @QueryHandler(CountClaimableQuery)
 export class CountClaimableHandler implements IQueryHandler<CountClaimableQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly missionsAssignService: MissionsAssignService,
+    private readonly assignMissionsService: AssignMissionsService,
   ) {}
 
   /** Achievements can already be reached when they are assigned. */
@@ -20,7 +20,7 @@ export class CountClaimableHandler implements IQueryHandler<CountClaimableQuery>
     const today = todayInUtc();
 
     await this.db.transaction((tx) =>
-      this.missionsAssignService.assignMissions(tx, userId, today),
+      this.assignMissionsService.assignMissions(tx, userId, today),
     );
 
     const count = await this.db.$count(

@@ -2,7 +2,7 @@ import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import type { Database } from '../../../../database/types.js';
 import { EventsService } from '../../../../events/events.service.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { PokemonLevelledUpEvent } from '../../../pokemon/events/pokemon-levelled-up.event.js';
 import { BattleTowerService } from '../../services/battle-tower.service.js';
 import { QuitRunCommand } from './quit-run.command.js';
@@ -12,7 +12,7 @@ export class QuitRunHandler implements ICommandHandler<QuitRunCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly battleTowerService: BattleTowerService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly towerRunService: TowerRunService,
     private readonly eventsService: EventsService,
   ) {}
 
@@ -23,7 +23,7 @@ export class QuitRunHandler implements ICommandHandler<QuitRunCommand> {
         userId,
       );
 
-      return this.battleTowerRunService.endRun(tx, run);
+      return this.towerRunService.endRun(tx, run);
     });
 
     await this.eventsService.emit(

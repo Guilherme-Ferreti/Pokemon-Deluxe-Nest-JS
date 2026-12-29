@@ -15,11 +15,11 @@ import { describeSteps, stageOf } from '../mechanics/elite-four.js';
 type ShownBattle = Pick<Battle, 'id' | 'type' | 'status' | 'state'>;
 
 type LoadedTrainer = NonNullable<
-  Awaited<ReturnType<BattleTrainerDetailsService['findTrainer']>>
+  Awaited<ReturnType<TrainerDetailsService['findTrainer']>>
 >;
 
 @Injectable()
-export class BattleTrainerDetailsService {
+export class TrainerDetailsService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
   async getTrainerDetails(userId: string, battle: ShownBattle) {

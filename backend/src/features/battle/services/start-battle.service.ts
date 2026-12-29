@@ -25,7 +25,7 @@ import {
   createCombatant,
   createSide,
 } from '../mechanics/combatants.js';
-import { BattleOngoingService } from './battle-ongoing.service.js';
+import { OngoingBattleService } from './ongoing-battle.service.js';
 
 export interface Opponent extends Omit<
   CombatantInput,
@@ -44,12 +44,12 @@ interface BattleSetup extends Pick<BattleState, 'area' | 'trainer'> {
 }
 
 @Injectable()
-export class BattleStartService {
+export class StartBattleService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   async startBattle(
@@ -67,7 +67,7 @@ export class BattleStartService {
     }: BattleSetup,
   ) {
     await this.pokemonService.lockOwner(tx, userId);
-    await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
+    await this.ongoingBattleService.ensureNoBattleIsOngoing(tx, userId);
 
     const playerSide = createSide(
       combatants ?? (await this.createPartyCombatants(tx, userId, pokemonIds)),

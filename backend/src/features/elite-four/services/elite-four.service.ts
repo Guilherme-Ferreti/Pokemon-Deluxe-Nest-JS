@@ -9,17 +9,17 @@ import {
 } from '../../../database/schemas/elite-four-runs.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { CHAMPION_STAGE } from '../../battle/mechanics/elite-four.js';
-import { BattleStartTrainerService } from '../../battle/services/battle-start-trainer.service.js';
+import { StartTrainerBattleService } from '../../battle/services/start-trainer-battle.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { TrainersOpponentService } from '../../trainers/services/trainers-opponent.service.js';
+import { TrainerOpponentService } from '../../trainers/services/trainer-opponent.service.js';
 import { RunNotActiveException } from '../exceptions/run-not-active.exception.js';
 
 @Injectable()
 export class EliteFourService {
   constructor(
     private readonly pokemonService: PokemonService,
-    private readonly trainersOpponentService: TrainersOpponentService,
-    private readonly battleStartTrainerService: BattleStartTrainerService,
+    private readonly trainerOpponentService: TrainerOpponentService,
+    private readonly startTrainerBattleService: StartTrainerBattleService,
   ) {}
 
   /** A run only changes while its player is locked. */
@@ -51,7 +51,7 @@ export class EliteFourService {
     tx: Transaction,
     { id, userId, region, stage }: EliteFourRun,
   ) {
-    const opponent = await this.trainersOpponentService.findOpponent(
+    const opponent = await this.trainerOpponentService.findOpponent(
       tx,
       stage === CHAMPION_STAGE
         ? { region, role: TrainerRole.Champion }
@@ -62,7 +62,7 @@ export class EliteFourService {
       throw new Error(`The ${region} Elite Four has no opponent ${stage}.`);
     }
 
-    const battleId = await this.battleStartTrainerService.startTrainerBattle(
+    const battleId = await this.startTrainerBattleService.startTrainerBattle(
       tx,
       userId,
       {

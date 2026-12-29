@@ -12,7 +12,7 @@ interface TrainerFilter {
 }
 
 @Injectable()
-export class TrainersOpponentService {
+export class TrainerOpponentService {
   /** Finds a trainer with a team, ready to start a battle against. */
   async findOpponent(db: Database | Transaction, filter: TrainerFilter) {
     const found = await db.query.trainers.findFirst({

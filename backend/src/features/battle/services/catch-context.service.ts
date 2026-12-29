@@ -18,7 +18,7 @@ const activeOf = ({ combatants, activeIndex }: BattleSide) =>
   combatants[activeIndex];
 
 @Injectable()
-export class BattleCatchContextService {
+export class CatchContextService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,

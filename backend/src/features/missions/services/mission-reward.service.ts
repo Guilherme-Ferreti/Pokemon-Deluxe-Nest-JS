@@ -47,7 +47,7 @@ const overflowingItemsOf = (items: GivenItem[]) =>
     .map((item) => rewardItemLabel(item, item.quantity - item.fittingQuantity));
 
 @Injectable()
-export class MissionsRewardService {
+export class MissionRewardService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,

@@ -9,7 +9,7 @@ import type { Capture } from '../../pokemon/events/capture.js';
 import { isNotableCapture } from '../mechanics/notable-capture.js';
 
 @Injectable()
-export class CapturesRecordService {
+export class RecordCaptureService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)

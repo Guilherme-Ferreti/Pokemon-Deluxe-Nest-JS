@@ -6,17 +6,15 @@ import { OfferDeclinedEvent } from '../../trading/events/offer-declined.event.js
 import { OfferMadeEvent } from '../../trading/events/offer-made.event.js';
 import { OffersReturnedEvent } from '../../trading/events/offers-returned.event.js';
 import { TradeCompletedEvent } from '../../trading/events/trade-completed.event.js';
-import { NotificationsNotifyTraderService } from '../services/notifications-notify-trader.service.js';
+import { NotifyTraderService } from '../services/notify-trader.service.js';
 
 @Injectable()
 export class NotificationsListener {
-  constructor(
-    private readonly notificationsNotifyTraderService: NotificationsNotifyTraderService,
-  ) {}
+  constructor(private readonly notifyTraderService: NotifyTraderService) {}
 
   @OnEvent(OfferMadeEvent.name)
   async onOfferMade({ sellerId, offererId, listingId }: OfferMadeEvent) {
-    await this.notificationsNotifyTraderService.notifyAboutOffer(sellerId, {
+    await this.notifyTraderService.notifyAboutOffer(sellerId, {
       kind: NotificationKind.OfferReceived,
       listingId,
       otherPlayerId: offererId,
@@ -29,7 +27,7 @@ export class NotificationsListener {
     offererId,
     listingId,
   }: TradeCompletedEvent) {
-    await this.notificationsNotifyTraderService.notifyAboutOffer(offererId, {
+    await this.notifyTraderService.notifyAboutOffer(offererId, {
       kind: NotificationKind.OfferAccepted,
       listingId,
       otherPlayerId: sellerId,
@@ -42,7 +40,7 @@ export class NotificationsListener {
     offererId,
     listingId,
   }: OfferDeclinedEvent) {
-    await this.notificationsNotifyTraderService.notifyAboutOffer(offererId, {
+    await this.notifyTraderService.notifyAboutOffer(offererId, {
       kind: NotificationKind.OfferDeclined,
       listingId,
       otherPlayerId: sellerId,
@@ -56,7 +54,7 @@ export class NotificationsListener {
     listingId,
   }: OffersReturnedEvent) {
     for (const offererId of offererIds) {
-      await this.notificationsNotifyTraderService.notifyAboutOffer(offererId, {
+      await this.notifyTraderService.notifyAboutOffer(offererId, {
         kind: NotificationKind.OfferReturned,
         listingId,
         otherPlayerId: sellerId,
@@ -66,9 +64,9 @@ export class NotificationsListener {
 
   @OnEvent(ListingExpiredEvent.name)
   async onListingExpired({ sellerId, listingId, refund }: ListingExpiredEvent) {
-    await this.notificationsNotifyTraderService.notifyAboutExpiredListing(
-      sellerId,
-      { listingId, refund },
-    );
+    await this.notifyTraderService.notifyAboutExpiredListing(sellerId, {
+      listingId,
+      refund,
+    });
   }
 }

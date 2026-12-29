@@ -5,7 +5,7 @@ import type { Area } from '../../../../common/types/area.enum.js';
 import type { EncounterTrainer } from '../../../../common/types/encounter-trainer.js';
 import { species } from '../../../../database/schemas/species.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
 import { AREA_TYPES } from '../../mechanics/area-types.js';
 import { GetAreaQuery } from './get-area.query.js';
 
@@ -13,13 +13,13 @@ import { GetAreaQuery } from './get-area.query.js';
 export class GetAreaHandler implements IQueryHandler<GetAreaQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   async execute({ userId, area }: GetAreaQuery) {
     const [encounter, isBattleOngoing] = await Promise.all([
       this.findEncounter(userId, area),
-      this.battleOngoingService.isBattleOngoing(this.db, userId),
+      this.ongoingBattleService.isBattleOngoing(this.db, userId),
     ]);
 
     return { slug: area, types: AREA_TYPES[area], isBattleOngoing, encounter };

@@ -62,9 +62,16 @@ Commands and queries:
 
 Keep these as services:
 
-- Code that several handlers or features share, above all methods that take the caller's transaction (`tx`), such as `PokemonService` and `BattleStartTrainerService`.
+- Code that several handlers or features share, above all methods that take the caller's transaction (`tx`), such as `PokemonService` and `StartTrainerBattleService`.
 - Scheduled jobs, and what only listeners or pipes use.
 - Work on the HTTP response itself, such as the sign-in cookie in `LoginService`.
+
+Naming services:
+
+- Name a service after what it does, without the feature's name as a prefix: `NotifyTraderService` in `notifications`, not `NotificationsNotifyTraderService`. The file name matches: `notify-trader.service.ts`.
+- Keep the feature's noun where the name would be vague without it, above all when other modules use the service: `OngoingBattleService`, not `OngoingService`.
+- A feature's main service is named after the feature: `BattleService`, `PartyService`.
+- Keep the prefix when the short name is already taken by an app-wide service: `BattleEventsService`, because `EventsService` exists.
 
 Domain events go through `EventsService` and `@OnEvent` listeners, not through the `EventBus` of `@nestjs/cqrs`, which doesn't wait for its handlers.
 

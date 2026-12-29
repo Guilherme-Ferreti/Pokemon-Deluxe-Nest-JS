@@ -23,7 +23,7 @@ import {
 type Earner = Pick<Pokemon, 'id' | 'level' | 'experience'>;
 
 @Injectable()
-export class BattleExperienceService {
+export class ExperienceService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,

@@ -14,22 +14,22 @@ import {
   progressAfter,
 } from '../mechanics/mission-progress.js';
 import { streakAfterFinishing } from '../mechanics/mission-streak.js';
-import { MissionsAssignService } from './missions-assign.service.js';
+import { AssignMissionsService } from './assign-missions.service.js';
 
 @Injectable()
-export class MissionsAdvanceService {
+export class AdvanceMissionsService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly missionsAssignService: MissionsAssignService,
+    private readonly assignMissionsService: AssignMissionsService,
   ) {}
 
   async advanceMissions(userId: string, advances: MissionAdvance[]) {
     const today = todayInUtc();
 
     await this.db.transaction(async (tx) => {
-      await this.missionsAssignService.assignMissions(tx, userId, today);
+      await this.assignMissionsService.assignMissions(tx, userId, today);
 
       const missions = await this.listOpenMissions(tx, userId, today, advances);
       let hasCompletedDaily = false;

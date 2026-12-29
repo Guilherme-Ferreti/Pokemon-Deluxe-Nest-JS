@@ -6,7 +6,7 @@ import type { TowerTeamMember } from '../../../../common/types/tower-team-member
 import gameConfig from '../../../../config/game.config.js';
 import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
 import type { Database, Transaction } from '../../../../database/types.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { PokemonOnTradeHoldException } from '../../../pokemon/exceptions/pokemon-on-trade-hold.exception.js';
 import { displayName } from '../../../pokemon/mechanics/appearance.js';
 import { calculateStats } from '../../../pokemon/mechanics/stats.js';
@@ -25,14 +25,14 @@ export class StartRunHandler implements ICommandHandler<StartRunCommand> {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async execute({ userId, pokemonIds }: StartRunCommand) {
     await this.db.transaction(async (tx) => {
       await this.pokemonService.lockOwner(tx, userId);
 
-      if (await this.battleTowerRunService.findActiveRun(tx, userId)) {
+      if (await this.towerRunService.findActiveRun(tx, userId)) {
         throw new TowerRunAlreadyActiveException();
       }
 

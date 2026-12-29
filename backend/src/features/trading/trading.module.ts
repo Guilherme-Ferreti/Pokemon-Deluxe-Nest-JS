@@ -10,7 +10,7 @@ import { AcceptOfferHandler } from './commands/accept-offer/accept-offer.handler
 import { CancelListingHandler } from './commands/cancel-listing/cancel-listing.handler.js';
 import { CreateListingHandler } from './commands/create-listing/create-listing.handler.js';
 import { DeclineOfferHandler } from './commands/decline-offer/decline-offer.handler.js';
-import { TradingExpireListingsService } from './services/trading-expire-listings.service.js';
+import { ExpireListingsService } from './services/expire-listings.service.js';
 import { GetListingHandler } from './queries/get-listing/get-listing.handler.js';
 import { GetMyTradesHandler } from './queries/get-my-trades/get-my-trades.handler.js';
 import { ListListingsHandler } from './queries/list-listings/list-listings.handler.js';
@@ -44,7 +44,7 @@ import { TradingController } from './controllers/trading.controller.js';
     CancelListingHandler,
     CreateListingHandler,
     DeclineOfferHandler,
-    TradingExpireListingsService,
+    ExpireListingsService,
     GetListingHandler,
     GetMyTradesHandler,
     ListListingsHandler,

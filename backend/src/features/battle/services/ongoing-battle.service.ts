@@ -6,7 +6,7 @@ import type { Database, Transaction } from '../../../database/types.js';
 import { BattleAlreadyInProgressException } from '../exceptions/battle-already-in-progress.exception.js';
 
 @Injectable()
-export class BattleOngoingService {
+export class OngoingBattleService {
   async ensureNoBattleIsOngoing(tx: Transaction, userId: string) {
     if (await this.isBattleOngoing(tx, userId)) {
       throw new BattleAlreadyInProgressException();

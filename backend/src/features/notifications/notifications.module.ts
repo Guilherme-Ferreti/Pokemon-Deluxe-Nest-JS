@@ -6,7 +6,7 @@ import { NotificationsController } from './controllers/notifications.controller.
 import { CountUnreadHandler } from './queries/count-unread/count-unread.handler.js';
 import { ListNotificationsHandler } from './queries/list-notifications/list-notifications.handler.js';
 import { MarkAllAsReadHandler } from './commands/mark-all-as-read/mark-all-as-read.handler.js';
-import { NotificationsNotifyTraderService } from './services/notifications-notify-trader.service.js';
+import { NotifyTraderService } from './services/notify-trader.service.js';
 
 @Module({
   imports: [ConfigModule.forFeature(gameConfig)],
@@ -15,7 +15,7 @@ import { NotificationsNotifyTraderService } from './services/notifications-notif
     ListNotificationsHandler,
     CountUnreadHandler,
     MarkAllAsReadHandler,
-    NotificationsNotifyTraderService,
+    NotifyTraderService,
     NotificationsListener,
   ],
 })

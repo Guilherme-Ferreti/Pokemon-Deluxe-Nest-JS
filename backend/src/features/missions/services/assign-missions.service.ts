@@ -8,14 +8,14 @@ import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { type Achievement, ACHIEVEMENTS } from '../content/achievements.js';
 import { DAILY_MISSION_TEMPLATES } from '../content/daily-mission-templates.js';
 import { rollDailyMissions } from '../mechanics/daily-mission-roll.js';
-import { MissionsStandingService } from './missions-standing.service.js';
+import { MissionStandingService } from './mission-standing.service.js';
 
 /** Missions only change while their player is locked. */
 @Injectable()
-export class MissionsAssignService {
+export class AssignMissionsService {
   constructor(
     private readonly pokemonService: PokemonService,
-    private readonly missionsStandingService: MissionsStandingService,
+    private readonly missionStandingService: MissionStandingService,
   ) {}
 
   /** Locks the player and gives them today's dailies and any new achievement. */
@@ -61,7 +61,7 @@ export class MissionsAssignService {
     userId: string,
     achievements: Achievement[],
   ) {
-    const standing = await this.missionsStandingService.getStanding(tx, userId);
+    const standing = await this.missionStandingService.getStanding(tx, userId);
 
     await tx.insert(userMissions).values(
       achievements.map(({ slug, name, goal, target, reward }) => {

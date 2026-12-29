@@ -5,7 +5,7 @@ import { userMissions } from '../../../../database/schemas/user-missions.schema.
 import { users } from '../../../../database/schemas/users.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { MissionNotClaimableException } from '../../exceptions/mission-not-claimable.exception.js';
-import { MissionsRewardService } from '../../services/missions-reward.service.js';
+import { MissionRewardService } from '../../services/mission-reward.service.js';
 import { MissionsService } from '../../services/missions.service.js';
 import { ClaimMissionCommand } from './claim-mission.command.js';
 
@@ -14,7 +14,7 @@ export class ClaimMissionHandler implements ICommandHandler<ClaimMissionCommand>
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly missionsService: MissionsService,
-    private readonly missionsRewardService: MissionsRewardService,
+    private readonly missionRewardService: MissionRewardService,
   ) {}
 
   async execute({
@@ -33,7 +33,7 @@ export class ClaimMissionHandler implements ICommandHandler<ClaimMissionCommand>
         throw new MissionNotClaimableException(mission.claimedAt !== null);
       }
 
-      const reward = await this.missionsRewardService.giveReward(
+      const reward = await this.missionRewardService.giveReward(
         tx,
         userId,
         mission.reward,

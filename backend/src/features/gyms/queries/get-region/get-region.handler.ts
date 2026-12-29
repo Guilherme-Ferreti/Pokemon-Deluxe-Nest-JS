@@ -12,7 +12,7 @@ import { trainerVictories } from '../../../../database/schemas/trainer-victories
 import { trainers } from '../../../../database/schemas/trainers.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { stageOf } from '../../../battle/mechanics/elite-four.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
 import { GetRegionQuery } from './get-region.query.js';
 
 @QueryHandler(GetRegionQuery)
@@ -21,7 +21,7 @@ export class GetRegionHandler implements IQueryHandler<GetRegionQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   async execute({ userId, region }: GetRegionQuery) {
@@ -32,7 +32,7 @@ export class GetRegionHandler implements IQueryHandler<GetRegionQuery> {
         this.listBeatenTrainerIds(userId, region),
         this.findActiveRun(userId),
         this.listParty(userId),
-        this.battleOngoingService.isBattleOngoing(this.db, userId),
+        this.ongoingBattleService.isBattleOngoing(this.db, userId),
       ]);
 
     return {

@@ -12,8 +12,8 @@ import { OffersReturnedEvent } from '../events/offers-returned.event.js';
 import { TradingService } from './trading.service.js';
 
 @Injectable()
-export class TradingExpireListingsService {
-  private readonly logger = new Logger(TradingExpireListingsService.name);
+export class ExpireListingsService {
+  private readonly logger = new Logger(ExpireListingsService.name);
 
   constructor(
     @InjectDrizzle() private readonly db: Database,

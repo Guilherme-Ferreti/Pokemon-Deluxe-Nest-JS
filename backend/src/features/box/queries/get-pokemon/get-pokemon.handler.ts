@@ -6,7 +6,7 @@ import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../../config/game.config.js';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { tmName } from '../../../inventory/mechanics/tm.js';
 import { BOOST_STONE_SLUG } from '../../../inventory/utils/special-item-slugs.js';
 import { boostFailureChance } from '../../../pokemon/mechanics/boost-stones.js';
@@ -39,7 +39,7 @@ export class GetPokemonHandler implements IQueryHandler<GetPokemonQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async execute({ userId, pokemonId }: GetPokemonQuery) {
@@ -50,7 +50,7 @@ export class GetPokemonHandler implements IQueryHandler<GetPokemonQuery> {
         pokemon,
         and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
       ),
-      this.battleTowerRunService.listPokemonIdsInRun(this.db, userId),
+      this.towerRunService.listPokemonIdsInRun(this.db, userId),
     ]);
 
     if (!record) throw new NotFoundException('Pokémon not found.');

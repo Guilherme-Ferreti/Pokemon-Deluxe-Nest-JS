@@ -15,8 +15,8 @@ import {
 import { users } from '../../../../database/schemas/users.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { describeFloor } from '../../../battle/mechanics/tower-floor.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { GetTowerQuery } from './get-tower.query.js';
 
 @QueryHandler(GetTowerQuery)
@@ -25,8 +25,8 @@ export class GetTowerHandler implements IQueryHandler<GetTowerQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleOngoingService: BattleOngoingService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly ongoingBattleService: OngoingBattleService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async execute({ userId }: GetTowerQuery) {
@@ -38,8 +38,8 @@ export class GetTowerHandler implements IQueryHandler<GetTowerQuery> {
         })
         .from(users)
         .where(eq(users.id, userId)),
-      this.battleTowerRunService.findActiveRun(this.db, userId),
-      this.battleOngoingService.findOngoingBattleId(this.db, userId),
+      this.towerRunService.findActiveRun(this.db, userId),
+      this.ongoingBattleService.findOngoingBattleId(this.db, userId),
     ]);
 
     const { topFloor, playerTeamSize, boxPickerSize } = this.game.battleTower;

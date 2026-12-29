@@ -8,7 +8,7 @@ import gameConfig from '../../../../config/game.config.js';
 import { encounters } from '../../../../database/schemas/encounters.schema.js';
 import { species } from '../../../../database/schemas/species.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import {
   type AreaSpecies,
@@ -25,7 +25,7 @@ export class ExploreAreaHandler implements ICommandHandler<ExploreAreaCommand> {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   /** A player has one encounter at a time, so the new one replaces the last. */
@@ -34,7 +34,7 @@ export class ExploreAreaHandler implements ICommandHandler<ExploreAreaCommand> {
 
     await this.db.transaction(async (tx) => {
       await this.pokemonService.lockOwner(tx, userId);
-      await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
+      await this.ongoingBattleService.ensureNoBattleIsOngoing(tx, userId);
 
       const encounter = { area, ...this.rollMeeting(areaSpecies) };
 

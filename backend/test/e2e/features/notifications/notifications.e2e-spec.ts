@@ -21,7 +21,7 @@ import { tradeListings } from '../../../../src/database/schemas/trade-listings.s
 import { tradeOffers } from '../../../../src/database/schemas/trade-offers.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
-import { TradingExpireListingsService } from '../../../../src/features/trading/services/trading-expire-listings.service.js';
+import { ExpireListingsService } from '../../../../src/features/trading/services/expire-listings.service.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBoxPokemonData } from '../box/box-pokemon.data.js';
@@ -194,8 +194,8 @@ describe('Notifications (e2e)', () => {
     const listingId = await addListing();
     await makePastDue(listingId);
 
-    await app!.get(TradingExpireListingsService).expireListings();
-    await app!.get(TradingExpireListingsService).expireListings();
+    await app!.get(ExpireListingsService).expireListings();
+    await app!.get(ExpireListingsService).expireListings();
 
     expect((await list(seller)).notifications).toMatchObject([
       { kind: 'listing-expired', listingId, refund: 1500 },
@@ -214,7 +214,7 @@ describe('Notifications (e2e)', () => {
       'expired',
       async (listingId: string) => {
         await makePastDue(listingId);
-        await app!.get(TradingExpireListingsService).expireListings();
+        await app!.get(ExpireListingsService).expireListings();
       },
     ],
   ])(

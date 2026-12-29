@@ -7,23 +7,23 @@ import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BattleController } from './controllers/battle.controller.js';
 import { ForfeitBattleHandler } from './commands/forfeit-battle/forfeit-battle.handler.js';
 import { SendOutPokemonHandler } from './commands/send-out-pokemon/send-out-pokemon.handler.js';
-import { BattleEliteFourRunService } from './services/battle-elite-four-run.service.js';
-import { BattleTowerDetailsService } from './services/battle-tower-details.service.js';
-import { BattleTowerRunService } from './services/battle-tower-run.service.js';
-import { BattleTrainerDetailsService } from './services/battle-trainer-details.service.js';
-import { BattleVictoryService } from './services/battle-victory.service.js';
-import { BattlePayoutService } from './services/battle-payout.service.js';
-import { BattleStartService } from './services/battle-start.service.js';
-import { BattleStartTrainerService } from './services/battle-start-trainer.service.js';
-import { BattleStartWildService } from './services/battle-start-wild.service.js';
+import { EliteFourRunService } from './services/elite-four-run.service.js';
+import { TowerDetailsService } from './services/tower-details.service.js';
+import { TowerRunService } from './services/tower-run.service.js';
+import { TrainerDetailsService } from './services/trainer-details.service.js';
+import { VictoryService } from './services/victory.service.js';
+import { PayoutService } from './services/payout.service.js';
+import { StartBattleService } from './services/start-battle.service.js';
+import { StartTrainerBattleService } from './services/start-trainer-battle.service.js';
+import { StartWildBattleService } from './services/start-wild-battle.service.js';
 import { SwitchPokemonHandler } from './commands/switch-pokemon/switch-pokemon.handler.js';
 import { TakeTurnHandler } from './commands/take-turn/take-turn.handler.js';
-import { BattleCatchContextService } from './services/battle-catch-context.service.js';
+import { CatchContextService } from './services/catch-context.service.js';
 import { GetBattleHandler } from './queries/get-battle/get-battle.handler.js';
-import { BattleDeleteEndedService } from './services/battle-delete-ended.service.js';
+import { DeleteEndedBattlesService } from './services/delete-ended-battles.service.js';
 import { BattleEventsService } from './services/battle-events.service.js';
-import { BattleExperienceService } from './services/battle-experience.service.js';
-import { BattleOngoingService } from './services/battle-ongoing.service.js';
+import { ExperienceService } from './services/experience.service.js';
+import { OngoingBattleService } from './services/ongoing-battle.service.js';
 import { ThrowBallHandler } from './commands/throw-ball/throw-ball.handler.js';
 import { BattleService } from './services/battle.service.js';
 
@@ -38,31 +38,31 @@ import { BattleService } from './services/battle.service.js';
   providers: [
     BattleService,
     GetBattleHandler,
-    BattleCatchContextService,
-    BattleStartService,
-    BattleStartWildService,
-    BattleStartTrainerService,
+    CatchContextService,
+    StartBattleService,
+    StartWildBattleService,
+    StartTrainerBattleService,
     TakeTurnHandler,
     SwitchPokemonHandler,
     SendOutPokemonHandler,
     ForfeitBattleHandler,
     ThrowBallHandler,
-    BattleOngoingService,
-    BattleExperienceService,
+    OngoingBattleService,
+    ExperienceService,
     BattleEventsService,
-    BattlePayoutService,
-    BattleVictoryService,
-    BattleEliteFourRunService,
-    BattleTrainerDetailsService,
-    BattleTowerRunService,
-    BattleTowerDetailsService,
-    BattleDeleteEndedService,
+    PayoutService,
+    VictoryService,
+    EliteFourRunService,
+    TrainerDetailsService,
+    TowerRunService,
+    TowerDetailsService,
+    DeleteEndedBattlesService,
   ],
   exports: [
-    BattleOngoingService,
-    BattleStartWildService,
-    BattleStartTrainerService,
-    BattleTowerRunService,
+    OngoingBattleService,
+    StartWildBattleService,
+    StartTrainerBattleService,
+    TowerRunService,
   ],
 })
 export class BattleModule {}

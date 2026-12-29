@@ -12,7 +12,7 @@ import type { Database } from '../../../database/types.js';
 import { describeFloor } from '../mechanics/tower-floor.js';
 
 @Injectable()
-export class BattleTowerDetailsService {
+export class TowerDetailsService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)

@@ -8,7 +8,7 @@ import { BattleLogKind } from '../../../common/types/battle-log-kind.enum.js';
 import { BattleType } from '../../../common/types/battle-type.enum.js';
 import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
-import { BattleStartService, type Opponent } from './battle-start.service.js';
+import { StartBattleService, type Opponent } from './start-battle.service.js';
 
 interface TrainerBattleSetup {
   type?: BattleType;
@@ -21,8 +21,8 @@ interface TrainerBattleSetup {
 }
 
 @Injectable()
-export class BattleStartTrainerService {
-  constructor(private readonly battleStartService: BattleStartService) {}
+export class StartTrainerBattleService {
+  constructor(private readonly startBattleService: StartBattleService) {}
 
   async startTrainerBattle(
     tx: Transaction,
@@ -38,7 +38,7 @@ export class BattleStartTrainerService {
     const [first] = team;
     const firstName = displayName(first.species.name, first.isShiny);
 
-    return this.battleStartService.startBattle(tx, userId, {
+    return this.startBattleService.startBattle(tx, userId, {
       type,
       ...playerTeam,
       opponents: team,

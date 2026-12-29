@@ -7,21 +7,21 @@ import { addDays, todayInUtc } from '../../../../common/utils/day.js';
 import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { currentStreak } from '../../mechanics/mission-streak.js';
-import { MissionsAssignService } from '../../services/missions-assign.service.js';
+import { AssignMissionsService } from '../../services/assign-missions.service.js';
 import { GetDailiesQuery } from './get-dailies.query.js';
 
 @QueryHandler(GetDailiesQuery)
 export class GetDailiesHandler implements IQueryHandler<GetDailiesQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly missionsAssignService: MissionsAssignService,
+    private readonly assignMissionsService: AssignMissionsService,
   ) {}
 
   async execute({ user }: GetDailiesQuery) {
     const today = todayInUtc();
 
     await this.db.transaction((tx) =>
-      this.missionsAssignService.assignMissions(tx, user.id, today),
+      this.assignMissionsService.assignMissions(tx, user.id, today),
     );
 
     return {

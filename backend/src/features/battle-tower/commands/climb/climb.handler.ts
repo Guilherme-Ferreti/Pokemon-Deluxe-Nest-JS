@@ -21,8 +21,8 @@ import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
 import type { Database, Transaction } from '../../../../database/types.js';
 import { describeFloor } from '../../../battle/mechanics/tower-floor.js';
 import { towerCombatants } from '../../../battle/mechanics/tower-team.js';
-import { BattleStartTrainerService } from '../../../battle/services/battle-start-trainer.service.js';
-import type { Opponent } from '../../../battle/services/battle-start.service.js';
+import { StartTrainerBattleService } from '../../../battle/services/start-trainer-battle.service.js';
+import type { Opponent } from '../../../battle/services/start-battle.service.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { rollTowerOpponent } from '../../mechanics/tower-opponent-roll.js';
 import { BattleTowerService } from '../../services/battle-tower.service.js';
@@ -37,7 +37,7 @@ export class ClimbHandler implements ICommandHandler<ClimbCommand> {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
-    private readonly battleStartTrainerService: BattleStartTrainerService,
+    private readonly startTrainerBattleService: StartTrainerBattleService,
     private readonly battleTowerService: BattleTowerService,
   ) {}
 
@@ -46,7 +46,7 @@ export class ClimbHandler implements ICommandHandler<ClimbCommand> {
       const run = await this.battleTowerService.lockActiveRun(tx, userId);
       const opponent = await this.rollOpponent(tx, run.floor);
 
-      const battleId = await this.battleStartTrainerService.startTrainerBattle(
+      const battleId = await this.startTrainerBattleService.startTrainerBattle(
         tx,
         userId,
         {

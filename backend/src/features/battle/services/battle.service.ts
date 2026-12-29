@@ -22,11 +22,11 @@ import {
   BattleEventsService,
   type EndedBattle,
 } from './battle-events.service.js';
-import { BattleEliteFourRunService } from './battle-elite-four-run.service.js';
-import { BattleExperienceService } from './battle-experience.service.js';
-import { BattlePayoutService } from './battle-payout.service.js';
-import { BattleTowerRunService } from './battle-tower-run.service.js';
-import { BattleVictoryService } from './battle-victory.service.js';
+import { EliteFourRunService } from './elite-four-run.service.js';
+import { ExperienceService } from './experience.service.js';
+import { PayoutService } from './payout.service.js';
+import { TowerRunService } from './tower-run.service.js';
+import { VictoryService } from './victory.service.js';
 
 @Injectable()
 export class BattleService {
@@ -34,11 +34,11 @@ export class BattleService {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleExperienceService: BattleExperienceService,
-    private readonly battlePayoutService: BattlePayoutService,
-    private readonly battleVictoryService: BattleVictoryService,
-    private readonly battleEliteFourRunService: BattleEliteFourRunService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly experienceService: ExperienceService,
+    private readonly payoutService: PayoutService,
+    private readonly victoryService: VictoryService,
+    private readonly eliteFourRunService: EliteFourRunService,
+    private readonly towerRunService: TowerRunService,
     private readonly battleEventsService: BattleEventsService,
   ) {}
 
@@ -78,23 +78,23 @@ export class BattleService {
     turn: Turn,
     status: BattleStatus,
   ): Promise<EndedBattle> {
-    await this.battlePayoutService.payOut(tx, userId, turn, status);
+    await this.payoutService.payOut(tx, userId, turn, status);
 
-    const isFirstWin = await this.battleVictoryService.recordVictory(
+    const isFirstWin = await this.victoryService.recordVictory(
       tx,
       userId,
       turn.state,
       status,
     );
 
-    await this.battleEliteFourRunService.advanceRun(tx, userId, turn, {
+    await this.eliteFourRunService.advanceRun(tx, userId, turn, {
       id,
       status,
       isFirstWin,
     });
-    await this.battleExperienceService.payExperience(tx, userId, turn, status);
+    await this.experienceService.payExperience(tx, userId, turn, status);
 
-    const clearedTowerFloor = await this.battleTowerRunService.advanceRun(
+    const clearedTowerFloor = await this.towerRunService.advanceRun(
       tx,
       userId,
       turn,

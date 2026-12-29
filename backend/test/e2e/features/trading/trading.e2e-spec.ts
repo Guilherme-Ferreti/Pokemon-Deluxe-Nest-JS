@@ -23,7 +23,7 @@ import { tradeListings } from '../../../../src/database/schemas/trade-listings.s
 import { tradeOffers } from '../../../../src/database/schemas/trade-offers.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
-import { TradingExpireListingsService } from '../../../../src/features/trading/services/trading-expire-listings.service.js';
+import { ExpireListingsService } from '../../../../src/features/trading/services/expire-listings.service.js';
 import { EventsService } from '../../../../src/events/events.service.js';
 import { MoneySpentEvent } from '../../../../src/features/economy/events/money-spent.event.js';
 import { TradeCompletedEvent } from '../../../../src/features/trading/events/trade-completed.event.js';
@@ -918,7 +918,7 @@ describe('Trading (e2e)', () => {
       const offered = await offerNew(pastDue.listingId);
       await makePastDue(pastDue.listingId);
 
-      await app!.get(TradingExpireListingsService).expireListings();
+      await app!.get(ExpireListingsService).expireListings();
 
       expect(await listingStatus(pastDue.listingId)).toBe('expired');
       expect(await listingStatus(open.listingId)).toBe('open');

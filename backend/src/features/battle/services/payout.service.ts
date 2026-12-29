@@ -9,7 +9,7 @@ import type { Turn } from '../engine/turn.js';
 import { battlePayout } from '../mechanics/trainer-payout.js';
 
 @Injectable()
-export class BattlePayoutService {
+export class PayoutService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,

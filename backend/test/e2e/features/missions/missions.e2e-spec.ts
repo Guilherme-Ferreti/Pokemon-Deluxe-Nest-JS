@@ -39,8 +39,8 @@ import {
 } from '../../../../src/database/schemas/user-missions.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
-import { BattleStartWildService } from '../../../../src/features/battle/services/battle-start-wild.service.js';
-import { MissionsAdvanceService } from '../../../../src/features/missions/services/missions-advance.service.js';
+import { StartWildBattleService } from '../../../../src/features/battle/services/start-wild-battle.service.js';
+import { AdvanceMissionsService } from '../../../../src/features/missions/services/advance-missions.service.js';
 import { ACHIEVEMENTS } from '../../../../src/features/missions/content/achievements.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
@@ -165,7 +165,7 @@ describe('Missions (e2e)', () => {
     await db.delete(pokemon).where(eq(pokemon.userId, signedIn.userId));
     await data.addPokemon(signedIn.userId, 1, { level: 50 });
     await db.transaction((tx) =>
-      app!.get(BattleStartWildService).startWildBattle(
+      app!.get(StartWildBattleService).startWildBattle(
         tx,
         signedIn.userId,
         {
@@ -654,7 +654,7 @@ describe('Missions (e2e)', () => {
     it('never fails the battle when the missions fail', async () => {
       await startBattle();
       vi.spyOn(
-        app!.get(MissionsAdvanceService),
+        app!.get(AdvanceMissionsService),
         'advanceMissions',
       ).mockRejectedValue(new Error('Expected in this test.'));
       await attack();

@@ -6,8 +6,8 @@ import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../../config/game.config.js';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { ListTradeablePokemonQuery } from './list-tradeable-pokemon.query.js';
 
 @QueryHandler(ListTradeablePokemonQuery)
@@ -16,8 +16,8 @@ export class ListTradeablePokemonHandler implements IQueryHandler<ListTradeableP
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleOngoingService: BattleOngoingService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly ongoingBattleService: OngoingBattleService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async execute({ userId, filters: { search } }: ListTradeablePokemonQuery) {
@@ -28,8 +28,8 @@ export class ListTradeablePokemonHandler implements IQueryHandler<ListTradeableP
           pokemon,
           and(eq(pokemon.userId, userId), eq(pokemon.inParty, true)),
         ),
-        this.battleOngoingService.listPokemonIdsInBattle(this.db, userId),
-        this.battleTowerRunService.listPokemonIdsInRun(this.db, userId),
+        this.ongoingBattleService.listPokemonIdsInBattle(this.db, userId),
+        this.towerRunService.listPokemonIdsInRun(this.db, userId),
       ]);
 
     return candidates.map(({ inParty, ...candidate }) => ({

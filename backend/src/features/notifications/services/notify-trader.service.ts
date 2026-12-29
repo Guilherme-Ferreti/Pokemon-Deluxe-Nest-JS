@@ -12,7 +12,7 @@ import type { Database } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 
 @Injectable()
-export class NotificationsNotifyTraderService {
+export class NotifyTraderService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
   async notifyAboutOffer(

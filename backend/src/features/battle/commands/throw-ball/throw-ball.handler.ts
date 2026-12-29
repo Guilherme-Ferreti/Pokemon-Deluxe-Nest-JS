@@ -25,7 +25,7 @@ import {
 } from '../../mechanics/ball-multiplier.js';
 import { catchChance } from '../../mechanics/catch-chance.js';
 import { Side } from '../../types/side.enum.js';
-import { BattleCatchContextService } from '../../services/battle-catch-context.service.js';
+import { CatchContextService } from '../../services/catch-context.service.js';
 import { BattleService } from '../../services/battle.service.js';
 import { ThrowBallCommand } from './throw-ball.command.js';
 
@@ -38,7 +38,7 @@ export class ThrowBallHandler implements ICommandHandler<ThrowBallCommand> {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly battleService: BattleService,
-    private readonly battleCatchContextService: BattleCatchContextService,
+    private readonly catchContextService: CatchContextService,
     private readonly inventoryService: InventoryService,
     private readonly pokemonService: PokemonService,
   ) {}
@@ -122,7 +122,7 @@ export class ThrowBallHandler implements ICommandHandler<ThrowBallCommand> {
     if (catchRate === null) throw new Error(`Species ${id} has no catch rate.`);
 
     const { catching } = this.game;
-    const context = await this.battleCatchContextService.getCatchContext(
+    const context = await this.catchContextService.getCatchContext(
       tx,
       userId,
       turn.state,

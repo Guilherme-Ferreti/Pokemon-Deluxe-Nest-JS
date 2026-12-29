@@ -25,8 +25,8 @@ import { pokemon } from '../../../../src/database/schemas/pokemon.schema.js';
 import { battles } from '../../../../src/database/schemas/battles.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
-import { BattleDeleteEndedService } from '../../../../src/features/battle/services/battle-delete-ended.service.js';
-import { BattleStartWildService } from '../../../../src/features/battle/services/battle-start-wild.service.js';
+import { DeleteEndedBattlesService } from '../../../../src/features/battle/services/delete-ended-battles.service.js';
+import { StartWildBattleService } from '../../../../src/features/battle/services/start-wild-battle.service.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 import { insertBattleData } from './battle.data.js';
@@ -45,7 +45,7 @@ describe('Battle (e2e)', () => {
 
   const startBattle = (level = 50) =>
     db.transaction((tx) =>
-      app!.get(BattleStartWildService).startWildBattle(
+      app!.get(StartWildBattleService).startWildBattle(
         tx,
         signedIn.userId,
         {
@@ -829,7 +829,7 @@ describe('Battle (e2e)', () => {
       .set({ updatedAt: daysAgo(8) })
       .where(eq(battles.id, ongoing.id));
 
-    await app!.get(BattleDeleteEndedService).deleteEndedBattles();
+    await app!.get(DeleteEndedBattlesService).deleteEndedBattles();
 
     expect((await listBattles()).map(({ id }) => id)).toEqual([
       recent.id,

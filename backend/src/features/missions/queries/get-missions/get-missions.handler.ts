@@ -13,8 +13,8 @@ import {
   ACHIEVEMENTS,
 } from '../../content/achievements.js';
 import { currentStreak } from '../../mechanics/mission-streak.js';
-import { MissionsAssignService } from '../../services/missions-assign.service.js';
-import { MissionsRewardService } from '../../services/missions-reward.service.js';
+import { AssignMissionsService } from '../../services/assign-missions.service.js';
+import { MissionRewardService } from '../../services/mission-reward.service.js';
 import { GetMissionsQuery } from './get-missions.query.js';
 
 type DescribedMission = Awaited<
@@ -27,15 +27,15 @@ export class GetMissionsHandler implements IQueryHandler<GetMissionsQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly missionsAssignService: MissionsAssignService,
-    private readonly missionsRewardService: MissionsRewardService,
+    private readonly assignMissionsService: AssignMissionsService,
+    private readonly missionRewardService: MissionRewardService,
   ) {}
 
   async execute({ user }: GetMissionsQuery) {
     const today = todayInUtc();
 
     await this.db.transaction((tx) =>
-      this.missionsAssignService.assignMissions(tx, user.id, today),
+      this.assignMissionsService.assignMissions(tx, user.id, today),
     );
 
     const missions = await this.listMissions(user.id, today);
@@ -89,7 +89,7 @@ export class GetMissionsHandler implements IQueryHandler<GetMissionsQuery> {
       )
       .orderBy(asc(userMissions.difficulty), asc(userMissions.createdAt));
 
-    const rewards = await this.missionsRewardService.describeRewards(
+    const rewards = await this.missionRewardService.describeRewards(
       this.db,
       userId,
       missions.map(({ reward }) => reward),

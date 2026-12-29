@@ -12,7 +12,7 @@ export type Standing = Partial<Record<MissionGoal, number>>;
 
 /** How far the player already is in the goals that saved data can answer. */
 @Injectable()
-export class MissionsStandingService {
+export class MissionStandingService {
   async getStanding(
     db: Database | Transaction,
     userId: string,

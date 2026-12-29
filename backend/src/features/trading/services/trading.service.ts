@@ -13,8 +13,8 @@ import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import type { Transaction } from '../../../database/types.js';
 import { PokemonInBattleException } from '../../battle/exceptions/pokemon-in-battle.exception.js';
 import { PokemonInTowerRunException } from '../../battle/exceptions/pokemon-in-tower-run.exception.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
+import { OngoingBattleService } from '../../battle/services/ongoing-battle.service.js';
+import { TowerRunService } from '../../battle/services/tower-run.service.js';
 import {
   type InventoryItemInput,
   InventoryService,
@@ -37,8 +37,8 @@ export class TradingService {
     private readonly pokemonService: PokemonService,
     private readonly partyService: PartyService,
     private readonly inventoryService: InventoryService,
-    private readonly battleOngoingService: BattleOngoingService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly ongoingBattleService: OngoingBattleService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async lockListing(tx: Transaction, listingId: string) {
@@ -110,11 +110,11 @@ export class TradingService {
     if (pokemonIds.length === 0) return;
 
     const memberIds = await this.partyService.lockMemberIds(tx, userId);
-    const idsInBattle = await this.battleOngoingService.listPokemonIdsInBattle(
+    const idsInBattle = await this.ongoingBattleService.listPokemonIdsInBattle(
       tx,
       userId,
     );
-    const idsInTowerRun = await this.battleTowerRunService.listPokemonIdsInRun(
+    const idsInTowerRun = await this.towerRunService.listPokemonIdsInRun(
       tx,
       userId,
     );

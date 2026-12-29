@@ -10,7 +10,7 @@ import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import { speciesBaseMoves } from '../../../../database/schemas/species-base-moves.schema.js';
 import type { Database, Transaction } from '../../../../database/types.js';
 import { EventsService } from '../../../../events/events.service.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { InventoryService } from '../../../inventory/services/inventory.service.js';
 import { displayName } from '../../../pokemon/mechanics/appearance.js';
 import { unmetEvolutionRequirement } from '../../../pokemon/mechanics/evolution.js';
@@ -26,7 +26,7 @@ export class EvolvePokemonHandler implements ICommandHandler<EvolvePokemonComman
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
     private readonly inventoryService: InventoryService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly towerRunService: TowerRunService,
     private readonly eventsService: EventsService,
   ) {}
 
@@ -46,11 +46,7 @@ export class EvolvePokemonHandler implements ICommandHandler<EvolvePokemonComman
         pokemonId,
       );
 
-      await this.battleTowerRunService.ensurePokemonIsNotInRun(
-        tx,
-        userId,
-        owned,
-      );
+      await this.towerRunService.ensurePokemonIsNotInRun(tx, userId, owned);
 
       if (evolution.fromSpeciesId !== owned.speciesId) {
         throw new EvolutionNotOfSpeciesException(

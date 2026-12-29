@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { and, asc, eq, gt, sql } from 'drizzle-orm';
 import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import type { Transaction } from '../../../database/types.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
+import { OngoingBattleService } from '../../battle/services/ongoing-battle.service.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
 import { PokemonAlreadyInPartyException } from '../exceptions/pokemon-already-in-party.exception.js';
 import { PokemonNotInPartyException } from '../exceptions/pokemon-not-in-party.exception.js';
@@ -11,7 +11,7 @@ import { PokemonNotInPartyException } from '../exceptions/pokemon-not-in-party.e
 export class PartyService {
   constructor(
     private readonly pokemonService: PokemonService,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   async lockMemberIds(tx: Transaction, userId: string) {
@@ -29,7 +29,7 @@ export class PartyService {
   async lockMemberIdsOutsideBattle(tx: Transaction, userId: string) {
     const memberIds = await this.lockMemberIds(tx, userId);
 
-    await this.battleOngoingService.ensureNoBattleIsOngoing(tx, userId);
+    await this.ongoingBattleService.ensureNoBattleIsOngoing(tx, userId);
 
     return memberIds;
   }

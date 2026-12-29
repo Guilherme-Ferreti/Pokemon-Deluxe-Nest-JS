@@ -23,9 +23,9 @@ import { ballMultiplier } from '../../mechanics/ball-multiplier.js';
 import { isFainted } from '../../mechanics/combatants.js';
 import { isOpponentRevealed } from '../../mechanics/opponent-reveal.js';
 import { battlePayout } from '../../mechanics/trainer-payout.js';
-import { BattleCatchContextService } from '../../services/battle-catch-context.service.js';
-import { BattleTowerDetailsService } from '../../services/battle-tower-details.service.js';
-import { BattleTrainerDetailsService } from '../../services/battle-trainer-details.service.js';
+import { CatchContextService } from '../../services/catch-context.service.js';
+import { TowerDetailsService } from '../../services/tower-details.service.js';
+import { TrainerDetailsService } from '../../services/trainer-details.service.js';
 import { GetBattleQuery } from './get-battle.query.js';
 
 type LoadedMove = Awaited<ReturnType<GetBattleHandler['listMoves']>>[number];
@@ -40,9 +40,9 @@ export class GetBattleHandler implements IQueryHandler<GetBattleQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleCatchContextService: BattleCatchContextService,
-    private readonly battleTrainerDetailsService: BattleTrainerDetailsService,
-    private readonly battleTowerDetailsService: BattleTowerDetailsService,
+    private readonly catchContextService: CatchContextService,
+    private readonly trainerDetailsService: TrainerDetailsService,
+    private readonly towerDetailsService: TowerDetailsService,
   ) {}
 
   async execute({ userId }: GetBattleQuery) {
@@ -68,8 +68,8 @@ export class GetBattleHandler implements IQueryHandler<GetBattleQuery> {
         ? this.listBalls(userId, state)
         : [],
       this.findCaughtPokemon(userId, state),
-      this.battleTrainerDetailsService.getTrainerDetails(userId, battle),
-      this.battleTowerDetailsService.getTowerRun(battle),
+      this.trainerDetailsService.getTrainerDetails(userId, battle),
+      this.towerDetailsService.getTowerRun(battle),
     ]);
 
     const describe = (combatant: Combatant) =>
@@ -164,7 +164,7 @@ export class GetBattleHandler implements IQueryHandler<GetBattleQuery> {
   private async listBalls(userId: string, state: BattleState) {
     const [owned, context] = await Promise.all([
       this.listOwnedBalls(userId),
-      this.battleCatchContextService.getCatchContext(this.db, userId, state),
+      this.catchContextService.getCatchContext(this.db, userId, state),
     ]);
 
     return owned.map((ball) => ({

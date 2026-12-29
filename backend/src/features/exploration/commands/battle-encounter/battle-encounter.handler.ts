@@ -6,9 +6,9 @@ import type { EncounterTrainer } from '../../../../common/types/encounter-traine
 import { encounters } from '../../../../database/schemas/encounters.schema.js';
 import { species } from '../../../../database/schemas/species.schema.js';
 import type { Database, Transaction } from '../../../../database/types.js';
-import { BattleStartTrainerService } from '../../../battle/services/battle-start-trainer.service.js';
-import type { Opponent } from '../../../battle/services/battle-start.service.js';
-import { BattleStartWildService } from '../../../battle/services/battle-start-wild.service.js';
+import { StartTrainerBattleService } from '../../../battle/services/start-trainer-battle.service.js';
+import type { Opponent } from '../../../battle/services/start-battle.service.js';
+import { StartWildBattleService } from '../../../battle/services/start-wild-battle.service.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { NoEncounterException } from '../../exceptions/no-encounter.exception.js';
 import { BattleEncounterCommand } from './battle-encounter.command.js';
@@ -20,8 +20,8 @@ export class BattleEncounterHandler implements ICommandHandler<BattleEncounterCo
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
-    private readonly battleStartWildService: BattleStartWildService,
-    private readonly battleStartTrainerService: BattleStartTrainerService,
+    private readonly startWildBattleService: StartWildBattleService,
+    private readonly startTrainerBattleService: StartTrainerBattleService,
   ) {}
 
   async execute({ userId }: BattleEncounterCommand) {
@@ -68,7 +68,7 @@ export class BattleEncounterHandler implements ICommandHandler<BattleEncounterCo
       throw new Error(`Encounter ${id} has no wild Pokémon.`);
     }
 
-    await this.battleStartWildService.startWildBattle(
+    await this.startWildBattleService.startWildBattle(
       tx,
       userId,
       { species, level, gender, isShiny },
@@ -93,7 +93,7 @@ export class BattleEncounterHandler implements ICommandHandler<BattleEncounterCo
       });
     }
 
-    await this.battleStartTrainerService.startTrainerBattle(tx, userId, {
+    await this.startTrainerBattleService.startTrainerBattle(tx, userId, {
       trainer: { id: null, name, payout },
       team: opponents,
       area,

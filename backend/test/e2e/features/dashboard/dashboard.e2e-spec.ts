@@ -36,7 +36,7 @@ import { userMissions } from '../../../../src/database/schemas/user-missions.sch
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
 import { EventsService } from '../../../../src/events/events.service.js';
-import { BattleStartWildService } from '../../../../src/features/battle/services/battle-start-wild.service.js';
+import { StartWildBattleService } from '../../../../src/features/battle/services/start-wild-battle.service.js';
 import { EggHatchedEvent } from '../../../../src/features/nursery/events/egg-hatched.event.js';
 import { PokemonCaughtEvent } from '../../../../src/features/pokemon/events/pokemon-caught.event.js';
 import { createApp } from '../../support/create-app.js';
@@ -76,7 +76,7 @@ describe('Dashboard (e2e)', () => {
 
   const startWildBattle = () =>
     db.transaction((tx) =>
-      app!.get(BattleStartWildService).startWildBattle(
+      app!.get(StartWildBattleService).startWildBattle(
         tx,
         signedIn.userId,
         {

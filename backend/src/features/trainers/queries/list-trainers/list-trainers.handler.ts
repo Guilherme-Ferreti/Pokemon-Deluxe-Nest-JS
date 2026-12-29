@@ -8,7 +8,7 @@ import gameConfig from '../../../../config/game.config.js';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { trainerPayout } from '../../../battle/mechanics/trainer-payout.js';
-import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { OngoingBattleService } from '../../../battle/services/ongoing-battle.service.js';
 import { ListTrainersQuery } from './list-trainers.query.js';
 
 @QueryHandler(ListTrainersQuery)
@@ -17,14 +17,14 @@ export class ListTrainersHandler implements IQueryHandler<ListTrainersQuery> {
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
-    private readonly battleOngoingService: BattleOngoingService,
+    private readonly ongoingBattleService: OngoingBattleService,
   ) {}
 
   async execute({ userId }: ListTrainersQuery) {
     const [found, playerLevels, isBattleOngoing] = await Promise.all([
       this.findTrainers(),
       this.listPartyLevels(userId),
-      this.battleOngoingService.isBattleOngoing(this.db, userId),
+      this.ongoingBattleService.isBattleOngoing(this.db, userId),
     ]);
 
     const trainers = found.map((trainer) => {

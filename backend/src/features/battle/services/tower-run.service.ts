@@ -22,15 +22,15 @@ import {
   paidExperienceGains,
   teamAfterBattle,
 } from '../mechanics/tower-team.js';
-import { BattleExperienceService } from './battle-experience.service.js';
+import { ExperienceService } from './experience.service.js';
 
 @Injectable()
-export class BattleTowerRunService {
+export class TowerRunService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly pokemonService: PokemonService,
-    private readonly battleExperienceService: BattleExperienceService,
+    private readonly experienceService: ExperienceService,
   ) {}
 
   async findActiveRun(db: Database | Transaction, userId: string) {
@@ -137,7 +137,7 @@ export class BattleTowerRunService {
   }
 
   private async payExperience(tx: Transaction, { userId, team }: TowerRun) {
-    const earners = await this.battleExperienceService.lockEarners(
+    const earners = await this.experienceService.lockEarners(
       tx,
       userId,
       team.map(({ pokemonId }) => pokemonId),
@@ -150,11 +150,7 @@ export class BattleTowerRunService {
       paidTeam.push({
         ...member,
         payment: earner
-          ? await this.battleExperienceService.pay(
-              tx,
-              earner,
-              member.savedExperience,
-            )
+          ? await this.experienceService.pay(tx, earner, member.savedExperience)
           : null,
       });
     }

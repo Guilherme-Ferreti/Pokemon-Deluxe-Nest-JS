@@ -5,15 +5,15 @@ import { BattleType } from '../../../common/types/battle-type.enum.js';
 import type { Transaction } from '../../../database/types.js';
 import { displayName } from '../../pokemon/mechanics/appearance.js';
 import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { BattleStartService, type Opponent } from './battle-start.service.js';
+import { StartBattleService, type Opponent } from './start-battle.service.js';
 
 export type WildPokemon = Omit<Opponent, 'boost' | 'moveIds'>;
 
 @Injectable()
-export class BattleStartWildService {
+export class StartWildBattleService {
   constructor(
     private readonly pokemonService: PokemonService,
-    private readonly battleStartService: BattleStartService,
+    private readonly startBattleService: StartBattleService,
   ) {}
 
   async startWildBattle(
@@ -28,7 +28,7 @@ export class BattleStartWildService {
       species.id,
     );
 
-    await this.battleStartService.startBattle(tx, userId, {
+    await this.startBattleService.startBattle(tx, userId, {
       type: BattleType.Wild,
       opponents: [{ ...wildPokemon, boost: 0, moveIds }],
       log: [

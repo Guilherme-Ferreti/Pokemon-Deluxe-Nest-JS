@@ -4,7 +4,7 @@ import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { ChallengeTrainerHandler } from './commands/challenge-trainer/challenge-trainer.handler.js';
 import { ListTrainersHandler } from './queries/list-trainers/list-trainers.handler.js';
-import { TrainersOpponentService } from './services/trainers-opponent.service.js';
+import { TrainerOpponentService } from './services/trainer-opponent.service.js';
 import { TrainersController } from './controllers/trainers.controller.js';
 
 @Module({
@@ -13,8 +13,8 @@ import { TrainersController } from './controllers/trainers.controller.js';
   providers: [
     ListTrainersHandler,
     ChallengeTrainerHandler,
-    TrainersOpponentService,
+    TrainerOpponentService,
   ],
-  exports: [TrainersOpponentService],
+  exports: [TrainerOpponentService],
 })
 export class TrainersModule {}

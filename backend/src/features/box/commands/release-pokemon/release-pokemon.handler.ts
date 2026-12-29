@@ -3,7 +3,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { TowerRunService } from '../../../battle/services/tower-run.service.js';
 import { PartyCannotBeEmptyException } from '../../../party/exceptions/party-cannot-be-empty.exception.js';
 import { PartyService } from '../../../party/services/party.service.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
@@ -16,7 +16,7 @@ export class ReleasePokemonHandler implements ICommandHandler<ReleasePokemonComm
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
     private readonly partyService: PartyService,
-    private readonly battleTowerRunService: BattleTowerRunService,
+    private readonly towerRunService: TowerRunService,
   ) {}
 
   async execute({ userId, pokemonId }: ReleasePokemonCommand) {
@@ -34,7 +34,7 @@ export class ReleasePokemonHandler implements ICommandHandler<ReleasePokemonComm
 
       if (isLocked) throw new PokemonLockedException(name);
 
-      await this.battleTowerRunService.ensurePokemonIsNotInRun(tx, userId, {
+      await this.towerRunService.ensurePokemonIsNotInRun(tx, userId, {
         id: pokemonId,
         name,
       });

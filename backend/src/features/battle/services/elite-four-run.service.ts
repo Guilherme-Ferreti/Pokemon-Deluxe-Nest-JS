@@ -24,7 +24,7 @@ interface EndedBattle {
 }
 
 @Injectable()
-export class BattleEliteFourRunService {
+export class EliteFourRunService {
   constructor(
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,

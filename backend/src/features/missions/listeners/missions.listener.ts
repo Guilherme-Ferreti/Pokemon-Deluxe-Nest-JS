@@ -16,15 +16,15 @@ import { PokemonCaughtEvent } from '../../pokemon/events/pokemon-caught.event.js
 import { PokemonLevelledUpEvent } from '../../pokemon/events/pokemon-levelled-up.event.js';
 import { TradeCompletedEvent } from '../../trading/events/trade-completed.event.js';
 import type { MissionAdvance } from '../mechanics/mission-progress.js';
-import { MissionsAdvanceService } from '../services/missions-advance.service.js';
-import { MissionsStandingService } from '../services/missions-standing.service.js';
+import { AdvanceMissionsService } from '../services/advance-missions.service.js';
+import { MissionStandingService } from '../services/mission-standing.service.js';
 
 @Injectable()
 export class MissionsListener {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly missionsAdvanceService: MissionsAdvanceService,
-    private readonly missionsStandingService: MissionsStandingService,
+    private readonly advanceMissionsService: AdvanceMissionsService,
+    private readonly missionStandingService: MissionStandingService,
   ) {}
 
   /** A catch counts as winning the wild battle. */
@@ -42,12 +42,12 @@ export class MissionsListener {
       advances.push(...(await this.listTrainerAdvances(userId)));
     }
 
-    await this.missionsAdvanceService.advanceMissions(userId, advances);
+    await this.advanceMissionsService.advanceMissions(userId, advances);
   }
 
   @OnEvent(TowerFloorClearedEvent.name)
   async onTowerFloorCleared({ userId, floor }: TowerFloorClearedEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.ClimbTowerFloors, amount: floor },
     ]);
   }
@@ -64,7 +64,7 @@ export class MissionsListener {
     if (wildCatch.isShiny) goals.push(MissionGoal.CatchShiny);
     if (wildCatch.isLegendary) goals.push(MissionGoal.CatchLegendary);
 
-    await this.missionsAdvanceService.advanceMissions(
+    await this.advanceMissionsService.advanceMissions(
       userId,
       goals.map((goal) => ({ goal, wildCatch })),
     );
@@ -72,28 +72,28 @@ export class MissionsListener {
 
   @OnEvent(EggHatchedEvent.name)
   async onEggHatched({ userId }: EggHatchedEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.HatchEggs },
     ]);
   }
 
   @OnEvent(PokemonLevelledUpEvent.name)
   async onPokemonLevelledUp({ userId, level }: PokemonLevelledUpEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.ReachLevel, amount: level },
     ]);
   }
 
   @OnEvent(PokemonBoostedEvent.name)
   async onPokemonBoosted({ userId, boost }: PokemonBoostedEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.ReachBoost, amount: boost },
     ]);
   }
 
   @OnEvent(PokemonEvolvedEvent.name)
   async onPokemonEvolved({ userId, isMega }: PokemonEvolvedEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.EvolvePokemon },
       ...(isMega ? [{ goal: MissionGoal.MegaEvolve }] : []),
     ]);
@@ -101,14 +101,14 @@ export class MissionsListener {
 
   @OnEvent(TmTaughtEvent.name)
   async onTmTaught({ userId }: TmTaughtEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.TeachTms },
     ]);
   }
 
   @OnEvent(MoneySpentEvent.name)
   async onMoneySpent({ userId, amount }: MoneySpentEvent) {
-    await this.missionsAdvanceService.advanceMissions(userId, [
+    await this.advanceMissionsService.advanceMissions(userId, [
       { goal: MissionGoal.SpendMoney, amount },
     ]);
   }
@@ -116,14 +116,14 @@ export class MissionsListener {
   @OnEvent(TradeCompletedEvent.name)
   async onTradeCompleted({ sellerId, offererId }: TradeCompletedEvent) {
     for (const userId of [sellerId, offererId]) {
-      await this.missionsAdvanceService.advanceMissions(userId, [
+      await this.advanceMissionsService.advanceMissions(userId, [
         { goal: MissionGoal.MakeTrades },
       ]);
     }
   }
 
   private async listTrainerAdvances(userId: string): Promise<MissionAdvance[]> {
-    const standing = await this.missionsStandingService.getTrainerStanding(
+    const standing = await this.missionStandingService.getTrainerStanding(
       this.db,
       userId,
     );

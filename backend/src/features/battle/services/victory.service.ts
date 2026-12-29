@@ -6,7 +6,7 @@ import { trainerVictories } from '../../../database/schemas/trainer-victories.sc
 import type { Transaction } from '../../../database/types.js';
 
 @Injectable()
-export class BattleVictoryService {
+export class VictoryService {
   /** Tells whether it's the player's first win against the trainer. */
   async recordVictory(
     tx: Transaction,

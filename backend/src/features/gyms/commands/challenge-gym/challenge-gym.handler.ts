@@ -4,8 +4,8 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { BattleType } from '../../../../common/types/battle-type.enum.js';
 import { TrainerRole } from '../../../../common/types/trainer-role.enum.js';
 import type { Database } from '../../../../database/types.js';
-import { BattleStartTrainerService } from '../../../battle/services/battle-start-trainer.service.js';
-import { TrainersOpponentService } from '../../../trainers/services/trainers-opponent.service.js';
+import { StartTrainerBattleService } from '../../../battle/services/start-trainer-battle.service.js';
+import { TrainerOpponentService } from '../../../trainers/services/trainer-opponent.service.js';
 import { GymTeamTooBigException } from '../../exceptions/gym-team-too-big.exception.js';
 import { NotAGymLeaderException } from '../../exceptions/not-a-gym-leader.exception.js';
 import { ChallengeGymCommand } from './challenge-gym.command.js';
@@ -14,12 +14,12 @@ import { ChallengeGymCommand } from './challenge-gym.command.js';
 export class ChallengeGymHandler implements ICommandHandler<ChallengeGymCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly trainersOpponentService: TrainersOpponentService,
-    private readonly battleStartTrainerService: BattleStartTrainerService,
+    private readonly trainerOpponentService: TrainerOpponentService,
+    private readonly startTrainerBattleService: StartTrainerBattleService,
   ) {}
 
   async execute({ userId, leaderId, pokemonIds }: ChallengeGymCommand) {
-    const leader = await this.trainersOpponentService.findOpponent(this.db, {
+    const leader = await this.trainerOpponentService.findOpponent(this.db, {
       id: leaderId,
     });
 
@@ -34,7 +34,7 @@ export class ChallengeGymHandler implements ICommandHandler<ChallengeGymCommand>
     }
 
     await this.db.transaction((tx) =>
-      this.battleStartTrainerService.startTrainerBattle(tx, userId, {
+      this.startTrainerBattleService.startTrainerBattle(tx, userId, {
         type: BattleType.Gym,
         trainer,
         team,

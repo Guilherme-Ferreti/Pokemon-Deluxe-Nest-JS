@@ -10,7 +10,7 @@ import { battles } from '../../../database/schemas/battles.schema.js';
 import type { Database } from '../../../database/types.js';
 
 @Injectable()
-export class BattleDeleteEndedService {
+export class DeleteEndedBattlesService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
