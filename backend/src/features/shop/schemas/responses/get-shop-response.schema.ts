@@ -1,6 +1,6 @@
 import z from 'zod';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import { PokemonType } from '../../../../common/types/pokemon-type.enum.js';
 
 const buyableItemSchema = z.object({
   id: z.string(),

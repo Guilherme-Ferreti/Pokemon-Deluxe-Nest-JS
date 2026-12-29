@@ -1,6 +1,6 @@
 import z from 'zod';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
 
 const { maxStack } = gameConfig().inventory;
 

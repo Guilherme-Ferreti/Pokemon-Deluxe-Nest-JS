@@ -9,29 +9,30 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import {
   buyItemInputSchema,
   type BuyItemInput,
-} from './schemas/buy-item-input.schema.js';
-import { buyItemResponseSchema } from './schemas/buy-item-response.schema.js';
-import { getShopResponseSchema } from './schemas/get-shop-response.schema.js';
-import { ShopBuyItemService } from './services/shop-buy-item.service.js';
-import { ShopGetService } from './services/shop-get.service.js';
+} from './schemas/inputs/buy-item-input.schema.js';
+import { buyItemResponseSchema } from './schemas/responses/buy-item-response.schema.js';
+import { getShopResponseSchema } from './schemas/responses/get-shop-response.schema.js';
+import { BuyItemCommand } from './commands/buy-item/buy-item.command.js';
+import { GetShopQuery } from './queries/get-shop/get-shop.query.js';
 
 @Controller('shop')
 export class ShopController {
   constructor(
-    private readonly shopGetService: ShopGetService,
-    private readonly shopBuyItemService: ShopBuyItemService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: getShopResponseSchema })
   getShop(@CurrentUser() user: AuthUser) {
-    return this.shopGetService.getShop(user.id);
+    return this.queryBus.execute(new GetShopQuery(user.id));
   }
 
   @Post('buy')
@@ -42,6 +43,6 @@ export class ShopController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: buyItemInputSchema }) input: BuyItemInput,
   ) {
-    return this.shopBuyItemService.buyItem(user.id, input);
+    return this.commandBus.execute(new BuyItemCommand(user.id, input));
   }
 }

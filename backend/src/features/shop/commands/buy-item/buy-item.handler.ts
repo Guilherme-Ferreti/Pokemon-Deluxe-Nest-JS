@@ -1,24 +1,26 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { evolutionItems } from '../../../database/schemas/evolutions-items.schema.js';
-import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
-import type { Database } from '../../../database/types.js';
-import { EventsService } from '../../../events/events.service.js';
-import { MoneySpentEvent } from '../../economy/events/money-spent.event.js';
-import { MoneyService } from '../../economy/services/money.service.js';
-import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { ItemNotForSaleException } from '../exceptions/item-not-for-sale.exception.js';
-import { TmNotForSaleTodayException } from '../exceptions/tm-not-for-sale-today.exception.js';
-import { tmPrice } from '../mechanics/tm-price.js';
-import type { BuyItemInput } from '../schemas/buy-item-input.schema.js';
-import { TmRotationService } from './tm-rotation.service.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { evolutionItems } from '../../../../database/schemas/evolutions-items.schema.js';
+import { pokeballs } from '../../../../database/schemas/pokeballs.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { EventsService } from '../../../../events/events.service.js';
+import { MoneySpentEvent } from '../../../economy/events/money-spent.event.js';
+import { MoneyService } from '../../../economy/services/money.service.js';
+import { InventoryService } from '../../../inventory/services/inventory.service.js';
+import { ItemNotForSaleException } from '../../exceptions/item-not-for-sale.exception.js';
+import { TmNotForSaleTodayException } from '../../exceptions/tm-not-for-sale-today.exception.js';
+import { tmPrice } from '../../mechanics/tm-price.js';
+import type { BuyItemInput } from '../../schemas/inputs/buy-item-input.schema.js';
+import { TmRotationService } from '../../services/tm-rotation.service.js';
+import { BuyItemCommand } from './buy-item.command.js';
 
-@Injectable()
-export class ShopBuyItemService {
+@CommandHandler(BuyItemCommand)
+export class BuyItemHandler implements ICommandHandler<BuyItemCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -29,7 +31,10 @@ export class ShopBuyItemService {
     private readonly eventsService: EventsService,
   ) {}
 
-  async buyItem(userId: string, { itemType, itemId, quantity }: BuyItemInput) {
+  async execute({
+    userId,
+    input: { itemType, itemId, quantity },
+  }: BuyItemCommand) {
     const cost = (await this.getPrice(itemType, itemId)) * quantity;
 
     const money = await this.db.transaction(async (tx) => {

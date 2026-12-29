@@ -1,19 +1,21 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { asc, eq, isNotNull } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { evolutionItems } from '../../../database/schemas/evolutions-items.schema.js';
-import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
-import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
-import type { Database } from '../../../database/types.js';
-import { toTmItem } from '../../inventory/mechanics/tm.js';
-import { tmPrice } from '../mechanics/tm-price.js';
-import { TmRotationService } from './tm-rotation.service.js';
+import { asc, eq, isNotNull, sql } from 'drizzle-orm';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { evolutionItems } from '../../../../database/schemas/evolutions-items.schema.js';
+import { inventoryItems } from '../../../../database/schemas/inventory-items.schema.js';
+import { pokeballs } from '../../../../database/schemas/pokeballs.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { toTmItem } from '../../../inventory/mechanics/tm.js';
+import { tmPrice } from '../../mechanics/tm-price.js';
+import { TmRotationService } from '../../services/tm-rotation.service.js';
+import { GetShopQuery } from './get-shop.query.js';
 
-@Injectable()
-export class ShopGetService {
+@QueryHandler(GetShopQuery)
+export class GetShopHandler implements IQueryHandler<GetShopQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -21,7 +23,7 @@ export class ShopGetService {
     private readonly tmRotationService: TmRotationService,
   ) {}
 
-  async getShop(userId: string) {
+  async execute({ userId }: GetShopQuery) {
     const owned = await this.getOwnedQuantities(userId);
 
     const toShopItems = <T extends { id: string }>(
@@ -69,7 +71,8 @@ export class ShopGetService {
         name: table.name,
         sprite: table.sprite,
         description: table.description,
-        price: table.price,
+        // Never null: only items with a price are selected.
+        price: sql<number>`${table.price}`,
       })
       .from(table)
       .where(isNotNull(table.price))
