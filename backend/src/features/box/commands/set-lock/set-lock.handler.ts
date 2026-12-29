@@ -1,14 +1,16 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq } from 'drizzle-orm';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
+import { SetLockCommand } from './set-lock.command.js';
 
-@Injectable()
-export class BoxSetLockService {
+@CommandHandler(SetLockCommand)
+export class SetLockHandler implements ICommandHandler<SetLockCommand> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async setLock(userId: string, pokemonId: string, isLocked: boolean) {
+  async execute({ userId, pokemonId, isLocked }: SetLockCommand) {
     const updated = await this.db
       .update(pokemon)
       .set({ isLocked })

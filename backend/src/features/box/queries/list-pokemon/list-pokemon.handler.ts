@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   and,
@@ -21,7 +21,8 @@ import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import { species } from '../../../../database/schemas/species.schema.js';
 import type { Database } from '../../../../database/types.js';
-import type { ListBoxQuery } from '../../schemas/list-box-query.schema.js';
+import type { ListPokemonFilters } from '../../schemas/filters/list-pokemon-filters.schema.js';
+import { ListPokemonQuery } from './list-pokemon.query.js';
 
 const PER_PAGE = 12;
 
@@ -32,13 +33,13 @@ const SORT_COLUMNS = {
   pokedexOrder: species.pokedexOrder,
 };
 
-@Injectable()
-export class BoxListService {
+@QueryHandler(ListPokemonQuery)
+export class ListPokemonHandler implements IQueryHandler<ListPokemonQuery> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async listPokemon(userId: string, query: ListBoxQuery) {
-    const where = this.buildFilters(userId, query);
-    const direction = query.dir === 'desc' ? desc : asc;
+  async execute({ userId, filters }: ListPokemonQuery) {
+    const where = this.buildFilters(userId, filters);
+    const direction = filters.dir === 'desc' ? desc : asc;
 
     const rows = await this.db
       .select({
@@ -59,9 +60,9 @@ export class BoxListService {
       .from(pokemon)
       .innerJoin(species, eq(species.id, pokemon.speciesId))
       .where(where)
-      .orderBy(direction(SORT_COLUMNS[query.sort]), asc(pokemon.id))
+      .orderBy(direction(SORT_COLUMNS[filters.sort]), asc(pokemon.id))
       .limit(PER_PAGE)
-      .offset(paginationOffset({ page: query.page, perPage: PER_PAGE }));
+      .offset(paginationOffset({ page: filters.page, perPage: PER_PAGE }));
 
     const [{ total }] = await this.db
       .select({ total: count() })
@@ -72,7 +73,7 @@ export class BoxListService {
     const activeMoves = await this.listActiveMoves(rows.map(({ id }) => id));
 
     return buildPaginationData({
-      page: query.page,
+      page: filters.page,
       perPage: PER_PAGE,
       total,
       rows: rows.map((row) => ({
@@ -82,21 +83,21 @@ export class BoxListService {
     });
   }
 
-  private buildFilters(userId: string, query: ListBoxQuery) {
-    const speciesTraits = query.traits?.filter(
+  private buildFilters(userId: string, filters: ListPokemonFilters) {
+    const speciesTraits = filters.traits?.filter(
       (trait) => trait !== PokemonTrait.Shiny,
     );
 
     return and(
       eq(pokemon.userId, userId),
-      query.search ? ilike(species.name, `%${query.search}%`) : undefined,
-      query.types?.length
-        ? arrayContains(species.types, query.types)
+      filters.search ? ilike(species.name, `%${filters.search}%`) : undefined,
+      filters.types?.length
+        ? arrayContains(species.types, filters.types)
         : undefined,
-      query.generations?.length
-        ? inArray(species.generation, query.generations)
+      filters.generations?.length
+        ? inArray(species.generation, filters.generations)
         : undefined,
-      query.traits?.includes(PokemonTrait.Shiny)
+      filters.traits?.includes(PokemonTrait.Shiny)
         ? eq(pokemon.isShiny, true)
         : undefined,
       speciesTraits?.length

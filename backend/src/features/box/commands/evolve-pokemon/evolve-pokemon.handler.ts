@@ -1,4 +1,5 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, gt } from 'drizzle-orm';
 import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
@@ -17,9 +18,10 @@ import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { PokemonEvolvedEvent } from '../../events/pokemon-evolved.event.js';
 import { EvolutionNotAllowedException } from '../../exceptions/evolution-not-allowed.exception.js';
 import { EvolutionNotOfSpeciesException } from '../../exceptions/evolution-not-of-species.exception.js';
+import { EvolvePokemonCommand } from './evolve-pokemon.command.js';
 
-@Injectable()
-export class BoxEvolveService {
+@CommandHandler(EvolvePokemonCommand)
+export class EvolvePokemonHandler implements ICommandHandler<EvolvePokemonCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
@@ -28,7 +30,11 @@ export class BoxEvolveService {
     private readonly eventsService: EventsService,
   ) {}
 
-  async evolve(userId: string, pokemonId: string, speciesEvolutionId: string) {
+  async execute({
+    userId,
+    pokemonId,
+    speciesEvolutionId,
+  }: EvolvePokemonCommand) {
     const evolution = await this.getEvolution(speciesEvolutionId);
 
     await this.db.transaction(async (tx) => {

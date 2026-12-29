@@ -13,73 +13,67 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import { getPokemonResponseSchema } from './schemas/get-pokemon-response.schema.js';
+import { getPokemonResponseSchema } from './schemas/responses/get-pokemon-response.schema.js';
 import {
-  listBoxQuerySchema,
-  type ListBoxQuery,
-} from './schemas/list-box-query.schema.js';
-import { listBoxResponseSchema } from './schemas/list-box-response.schema.js';
+  listPokemonFiltersSchema,
+  type ListPokemonFilters,
+} from './schemas/filters/list-pokemon-filters.schema.js';
+import { listPokemonResponseSchema } from './schemas/responses/list-pokemon-response.schema.js';
 import { ActiveMoveSlotPipe } from './pipes/active-move-slot.pipe.js';
 import {
-  evolveInputSchema,
-  type EvolveInput,
-} from './schemas/evolve-input.schema.js';
+  evolvePokemonInputSchema,
+  type EvolvePokemonInput,
+} from './schemas/inputs/evolve-pokemon-input.schema.js';
 import {
   reorderActiveMovesInputSchema,
   type ReorderActiveMovesInput,
-} from './schemas/reorder-active-moves-input.schema.js';
+} from './schemas/inputs/reorder-active-moves-input.schema.js';
 import {
   setActiveMoveInputSchema,
   type SetActiveMoveInput,
-} from './schemas/set-active-move-input.schema.js';
+} from './schemas/inputs/set-active-move-input.schema.js';
 import {
   setLockInputSchema,
   type SetLockInput,
-} from './schemas/set-lock-input.schema.js';
+} from './schemas/inputs/set-lock-input.schema.js';
 import {
   teachTmInputSchema,
   type TeachTmInput,
-} from './schemas/teach-tm-input.schema.js';
+} from './schemas/inputs/teach-tm-input.schema.js';
 import {
   useBoostStonesInputSchema,
   type UseBoostStonesInput,
-} from './schemas/use-boost-stones-input.schema.js';
-import { useBoostStonesResponseSchema } from './schemas/use-boost-stones-response.schema.js';
-import { BoxEvolveService } from './services/commands/box-evolve.service.js';
-import { BoxGetService } from './services/queries/box-get.service.js';
-import { BoxListService } from './services/queries/box-list.service.js';
-import { BoxReleaseService } from './services/commands/box-release.service.js';
-import { BoxReorderActiveMovesService } from './services/commands/box-reorder-active-moves.service.js';
-import { BoxSetActiveMoveService } from './services/commands/box-set-active-move.service.js';
-import { BoxSetLockService } from './services/commands/box-set-lock.service.js';
-import { BoxTeachTmService } from './services/commands/box-teach-tm.service.js';
-import { BoxUseBoostStonesService } from './services/commands/box-use-boost-stones.service.js';
+} from './schemas/inputs/use-boost-stones-input.schema.js';
+import { useBoostStonesResponseSchema } from './schemas/responses/use-boost-stones-response.schema.js';
+import { EvolvePokemonCommand } from './commands/evolve-pokemon/evolve-pokemon.command.js';
+import { GetPokemonQuery } from './queries/get-pokemon/get-pokemon.query.js';
+import { ListPokemonQuery } from './queries/list-pokemon/list-pokemon.query.js';
+import { ReleasePokemonCommand } from './commands/release-pokemon/release-pokemon.command.js';
+import { ReorderActiveMovesCommand } from './commands/reorder-active-moves/reorder-active-moves.command.js';
+import { SetActiveMoveCommand } from './commands/set-active-move/set-active-move.command.js';
+import { SetLockCommand } from './commands/set-lock/set-lock.command.js';
+import { TeachTmCommand } from './commands/teach-tm/teach-tm.command.js';
+import { UseBoostStonesCommand } from './commands/use-boost-stones/use-boost-stones.command.js';
 
 @Controller('box')
 export class BoxController {
   constructor(
-    private readonly boxListService: BoxListService,
-    private readonly boxGetService: BoxGetService,
-    private readonly boxSetActiveMoveService: BoxSetActiveMoveService,
-    private readonly boxReorderActiveMovesService: BoxReorderActiveMovesService,
-    private readonly boxTeachTmService: BoxTeachTmService,
-    private readonly boxUseBoostStonesService: BoxUseBoostStonesService,
-    private readonly boxEvolveService: BoxEvolveService,
-    private readonly boxSetLockService: BoxSetLockService,
-    private readonly boxReleaseService: BoxReleaseService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
-  @SerializeOptions({ schema: listBoxResponseSchema })
+  @SerializeOptions({ schema: listPokemonResponseSchema })
   listPokemon(
     @CurrentUser() user: AuthUser,
-    @Query({ schema: listBoxQuerySchema }) query: ListBoxQuery,
+    @Query({ schema: listPokemonFiltersSchema }) filters: ListPokemonFilters,
   ) {
-    return this.boxListService.listPokemon(user.id, query);
+    return this.queryBus.execute(new ListPokemonQuery(user.id, filters));
   }
 
   @Get(':pokemonId')
@@ -89,7 +83,7 @@ export class BoxController {
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
-    return this.boxGetService.getPokemon(user.id, pokemonId);
+    return this.queryBus.execute(new GetPokemonQuery(user.id, pokemonId));
   }
 
   @Put(':pokemonId/active-moves/:slot')
@@ -100,11 +94,8 @@ export class BoxController {
     @Param('slot', ActiveMoveSlotPipe) slot: number,
     @Body({ schema: setActiveMoveInputSchema }) input: SetActiveMoveInput,
   ) {
-    await this.boxSetActiveMoveService.setActiveMove(
-      user.id,
-      pokemonId,
-      slot,
-      input.moveId,
+    await this.commandBus.execute(
+      new SetActiveMoveCommand(user.id, pokemonId, slot, input.moveId),
     );
   }
 
@@ -116,10 +107,8 @@ export class BoxController {
     @Body({ schema: reorderActiveMovesInputSchema })
     input: ReorderActiveMovesInput,
   ) {
-    await this.boxReorderActiveMovesService.reorderActiveMoves(
-      user.id,
-      pokemonId,
-      input.moveIds,
+    await this.commandBus.execute(
+      new ReorderActiveMovesCommand(user.id, pokemonId, input.moveIds),
     );
   }
 
@@ -130,7 +119,9 @@ export class BoxController {
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: teachTmInputSchema }) input: TeachTmInput,
   ) {
-    await this.boxTeachTmService.teachTm(user.id, pokemonId, input.moveId);
+    await this.commandBus.execute(
+      new TeachTmCommand(user.id, pokemonId, input.moveId),
+    );
   }
 
   @Post(':pokemonId/boost')
@@ -142,10 +133,8 @@ export class BoxController {
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: useBoostStonesInputSchema }) input: UseBoostStonesInput,
   ) {
-    return this.boxUseBoostStonesService.useBoostStones(
-      user.id,
-      pokemonId,
-      input,
+    return this.commandBus.execute(
+      new UseBoostStonesCommand(user.id, pokemonId, input),
     );
   }
 
@@ -154,12 +143,10 @@ export class BoxController {
   async evolve(
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
-    @Body({ schema: evolveInputSchema }) input: EvolveInput,
+    @Body({ schema: evolvePokemonInputSchema }) input: EvolvePokemonInput,
   ) {
-    await this.boxEvolveService.evolve(
-      user.id,
-      pokemonId,
-      input.speciesEvolutionId,
+    await this.commandBus.execute(
+      new EvolvePokemonCommand(user.id, pokemonId, input.speciesEvolutionId),
     );
   }
 
@@ -170,7 +157,9 @@ export class BoxController {
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
     @Body({ schema: setLockInputSchema }) input: SetLockInput,
   ) {
-    await this.boxSetLockService.setLock(user.id, pokemonId, input.isLocked);
+    await this.commandBus.execute(
+      new SetLockCommand(user.id, pokemonId, input.isLocked),
+    );
   }
 
   @Delete(':pokemonId')
@@ -179,6 +168,8 @@ export class BoxController {
     @CurrentUser() user: AuthUser,
     @Param('pokemonId', uuidParamPipe) pokemonId: string,
   ) {
-    await this.boxReleaseService.release(user.id, pokemonId);
+    await this.commandBus.execute(
+      new ReleasePokemonCommand(user.id, pokemonId),
+    );
   }
 }

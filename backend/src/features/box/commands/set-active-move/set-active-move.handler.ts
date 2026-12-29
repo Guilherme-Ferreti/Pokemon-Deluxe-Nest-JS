@@ -1,24 +1,20 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq } from 'drizzle-orm';
 import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.js';
 import type { Database, Transaction } from '../../../../database/types.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { MoveNotKnownException } from '../../exceptions/move-not-known.exception.js';
+import { SetActiveMoveCommand } from './set-active-move.command.js';
 
-@Injectable()
-export class BoxSetActiveMoveService {
+@CommandHandler(SetActiveMoveCommand)
+export class SetActiveMoveHandler implements ICommandHandler<SetActiveMoveCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
   ) {}
 
-  async setActiveMove(
-    userId: string,
-    pokemonId: string,
-    slot: number,
-    moveId: string,
-  ) {
+  async execute({ userId, pokemonId, slot, moveId }: SetActiveMoveCommand) {
     await this.db.transaction(async (tx) => {
       const owned = await this.pokemonService.lockPokemonNotOnTradeHold(
         tx,

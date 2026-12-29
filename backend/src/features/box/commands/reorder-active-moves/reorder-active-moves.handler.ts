@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNotNull } from 'drizzle-orm';
 import { haveSameIds } from '../../../../common/utils/have-same-ids.js';
@@ -6,19 +6,16 @@ import { pokemonMoves } from '../../../../database/schemas/pokemon-moves.schema.
 import type { Database, Transaction } from '../../../../database/types.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { ActiveMovesMismatchException } from '../../exceptions/active-moves-mismatch.exception.js';
+import { ReorderActiveMovesCommand } from './reorder-active-moves.command.js';
 
-@Injectable()
-export class BoxReorderActiveMovesService {
+@CommandHandler(ReorderActiveMovesCommand)
+export class ReorderActiveMovesHandler implements ICommandHandler<ReorderActiveMovesCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
   ) {}
 
-  async reorderActiveMoves(
-    userId: string,
-    pokemonId: string,
-    moveIds: string[],
-  ) {
+  async execute({ userId, pokemonId, moveIds }: ReorderActiveMovesCommand) {
     await this.db.transaction(async (tx) => {
       await this.pokemonService.lockPokemonNotOnTradeHold(
         tx,

@@ -1,5 +1,6 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
 import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
@@ -15,9 +16,10 @@ import { TmTaughtEvent } from '../../events/tm-taught.event.js';
 import { MoveAlreadyKnownException } from '../../exceptions/move-already-known.exception.js';
 import { TmLevelTooLowException } from '../../exceptions/tm-level-too-low.exception.js';
 import { isTmLevelTooLow } from '../../mechanics/tm-level.js';
+import { TeachTmCommand } from './teach-tm.command.js';
 
-@Injectable()
-export class BoxTeachTmService {
+@CommandHandler(TeachTmCommand)
+export class TeachTmHandler implements ICommandHandler<TeachTmCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -27,7 +29,7 @@ export class BoxTeachTmService {
     private readonly eventsService: EventsService,
   ) {}
 
-  async teachTm(userId: string, pokemonId: string, moveId: string) {
+  async execute({ userId, pokemonId, moveId }: TeachTmCommand) {
     const move = await this.getMove(moveId);
     const { maxLevel } = this.game.pokemon;
 

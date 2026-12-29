@@ -1,13 +1,13 @@
 import z from 'zod';
-import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
-import { moveSchema } from '../../../database/schemas/moves.schema.js';
-import { pokemonSchema } from '../../../database/schemas/pokemon.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { PokemonGender } from '../../../../common/types/pokemon-gender.enum.js';
+import { moveSchema } from '../../../../database/schemas/moves.schema.js';
+import { pokemonSchema } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayFrontSprite,
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 const statSchema = z.object({
   value: z.number(),

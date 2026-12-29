@@ -1,5 +1,6 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq } from 'drizzle-orm';
 import gameConfig from '../../../../config/game.config.js';
@@ -13,12 +14,15 @@ import { unmetEvolutionRequirement } from '../../../pokemon/mechanics/evolution.
 import { experienceProgress } from '../../../pokemon/mechanics/experience.js';
 import { describeStats } from '../../../pokemon/mechanics/stats.js';
 import { isTmLevelTooLow } from '../../mechanics/tm-level.js';
+import { GetPokemonQuery } from './get-pokemon.query.js';
 
 type PokemonRecord = NonNullable<
-  Awaited<ReturnType<BoxGetService['findPokemon']>>
+  Awaited<ReturnType<GetPokemonHandler['findPokemon']>>
 >;
 
-type OwnedItem = Awaited<ReturnType<BoxGetService['listOwnedItems']>>[number];
+type OwnedItem = Awaited<
+  ReturnType<GetPokemonHandler['listOwnedItems']>
+>[number];
 
 const MOVE_COLUMNS = {
   id: true,
@@ -29,8 +33,8 @@ const MOVE_COLUMNS = {
   isDynamaxMove: true,
 } as const;
 
-@Injectable()
-export class BoxGetService {
+@QueryHandler(GetPokemonQuery)
+export class GetPokemonHandler implements IQueryHandler<GetPokemonQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -38,7 +42,7 @@ export class BoxGetService {
     private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
-  async getPokemon(userId: string, pokemonId: string) {
+  async execute({ userId, pokemonId }: GetPokemonQuery) {
     const [record, ownedItems, partySize, idsInTowerRun] = await Promise.all([
       this.findPokemon(userId, pokemonId),
       this.listOwnedItems(userId),

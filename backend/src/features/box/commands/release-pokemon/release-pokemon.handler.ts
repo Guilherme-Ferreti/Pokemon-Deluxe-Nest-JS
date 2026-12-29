@@ -1,4 +1,4 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
 import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
@@ -8,9 +8,10 @@ import { PartyCannotBeEmptyException } from '../../../party/exceptions/party-can
 import { PartyService } from '../../../party/services/party.service.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { PokemonLockedException } from '../../../pokemon/exceptions/pokemon-locked.exception.js';
+import { ReleasePokemonCommand } from './release-pokemon.command.js';
 
-@Injectable()
-export class BoxReleaseService {
+@CommandHandler(ReleasePokemonCommand)
+export class ReleasePokemonHandler implements ICommandHandler<ReleasePokemonCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
@@ -18,7 +19,7 @@ export class BoxReleaseService {
     private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
-  async release(userId: string, pokemonId: string) {
+  async execute({ userId, pokemonId }: ReleasePokemonCommand) {
     await this.db.transaction(async (tx) => {
       const memberIds = await this.partyService.lockMemberIdsOutsideBattle(
         tx,

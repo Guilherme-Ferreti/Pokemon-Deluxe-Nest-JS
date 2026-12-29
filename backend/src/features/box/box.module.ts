@@ -6,15 +6,15 @@ import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BoxController } from './box.controller.js';
-import { BoxListService } from './services/queries/box-list.service.js';
-import { BoxGetService } from './services/queries/box-get.service.js';
-import { BoxSetActiveMoveService } from './services/commands/box-set-active-move.service.js';
-import { BoxReorderActiveMovesService } from './services/commands/box-reorder-active-moves.service.js';
-import { BoxTeachTmService } from './services/commands/box-teach-tm.service.js';
-import { BoxUseBoostStonesService } from './services/commands/box-use-boost-stones.service.js';
-import { BoxEvolveService } from './services/commands/box-evolve.service.js';
-import { BoxSetLockService } from './services/commands/box-set-lock.service.js';
-import { BoxReleaseService } from './services/commands/box-release.service.js';
+import { ListPokemonHandler } from './queries/list-pokemon/list-pokemon.handler.js';
+import { GetPokemonHandler } from './queries/get-pokemon/get-pokemon.handler.js';
+import { SetActiveMoveHandler } from './commands/set-active-move/set-active-move.handler.js';
+import { ReorderActiveMovesHandler } from './commands/reorder-active-moves/reorder-active-moves.handler.js';
+import { TeachTmHandler } from './commands/teach-tm/teach-tm.handler.js';
+import { UseBoostStonesHandler } from './commands/use-boost-stones/use-boost-stones.handler.js';
+import { EvolvePokemonHandler } from './commands/evolve-pokemon/evolve-pokemon.handler.js';
+import { SetLockHandler } from './commands/set-lock/set-lock.handler.js';
+import { ReleasePokemonHandler } from './commands/release-pokemon/release-pokemon.handler.js';
 
 @Module({
   imports: [
@@ -26,15 +26,15 @@ import { BoxReleaseService } from './services/commands/box-release.service.js';
   ],
   controllers: [BoxController],
   providers: [
-    BoxListService,
-    BoxGetService,
-    BoxSetActiveMoveService,
-    BoxReorderActiveMovesService,
-    BoxTeachTmService,
-    BoxUseBoostStonesService,
-    BoxEvolveService,
-    BoxSetLockService,
-    BoxReleaseService,
+    ListPokemonHandler,
+    GetPokemonHandler,
+    SetActiveMoveHandler,
+    ReorderActiveMovesHandler,
+    TeachTmHandler,
+    UseBoostStonesHandler,
+    EvolvePokemonHandler,
+    SetLockHandler,
+    ReleasePokemonHandler,
   ],
 })
 export class BoxModule {}

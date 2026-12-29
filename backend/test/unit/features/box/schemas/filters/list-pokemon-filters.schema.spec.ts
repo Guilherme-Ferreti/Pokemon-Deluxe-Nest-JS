@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { listBoxQuerySchema } from '../../../../../src/features/box/schemas/list-box-query.schema.js';
+import { listPokemonFiltersSchema } from '../../../../../../src/features/box/schemas/filters/list-pokemon-filters.schema.js';
 
-describe('listBoxQuerySchema', () => {
+describe('listPokemonFiltersSchema', () => {
   it('applies the defaults', () => {
-    expect(listBoxQuerySchema.parse({})).toEqual({
+    expect(listPokemonFiltersSchema.parse({})).toEqual({
       sort: 'caughtAt',
       dir: 'desc',
       page: 1,
@@ -12,7 +12,7 @@ describe('listBoxQuerySchema', () => {
 
   it('parses every filter', () => {
     expect(
-      listBoxQuerySchema.parse({
+      listPokemonFiltersSchema.parse({
         search: ' 5% ',
         types: 'fire,flying',
         traits: 'shiny,mega',
@@ -41,7 +41,7 @@ describe('listBoxQuerySchema', () => {
     ['dir', 'up'],
     ['page', '0'],
   ])('rejects %s set to "%s"', (key, value) => {
-    const { error } = listBoxQuerySchema.safeParse({ [key]: value });
+    const { error } = listPokemonFiltersSchema.safeParse({ [key]: value });
 
     expect(error?.issues[0]?.path[0]).toBe(key);
   });

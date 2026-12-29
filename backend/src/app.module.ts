@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule, type ConfigType } from '@nestjs/config';
+import { CqrsModule } from '@nestjs/cqrs';
 import { DrizzleModule } from '@nestjs/drizzle';
 import databaseConfig from './config/database.config.js';
 import { envSchema } from './config/env.schema.js';
@@ -54,6 +55,7 @@ import { RedisThrottlerStorage } from './cache/redis-throttler.storage.js';
     DrizzleModule.forRootAsync(databaseConfig.asProvider()),
     AppCacheModule,
     EventsModule,
+    CqrsModule.forRoot(),
     ThrottlerModule.forRootAsync({
       imports: [ConfigModule.forFeature(rateLimitConfig)],
       inject: [rateLimitConfig.KEY, RedisThrottlerStorage],

@@ -1,14 +1,14 @@
 import z from 'zod';
-import { paginated } from '../../../common/schemas/paginated.schema.js';
-import { moveSchema } from '../../../database/schemas/moves.schema.js';
-import { pokemonSchema } from '../../../database/schemas/pokemon.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { paginated } from '../../../../common/schemas/paginated.schema.js';
+import { moveSchema } from '../../../../database/schemas/moves.schema.js';
+import { pokemonSchema } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayFrontSprite,
   displayName,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
-export const listBoxResponseSchema = paginated(
+export const listPokemonResponseSchema = paginated(
   pokemonSchema
     .pick({
       id: true,

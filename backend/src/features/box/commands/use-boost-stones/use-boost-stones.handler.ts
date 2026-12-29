@@ -1,5 +1,6 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, gt } from 'drizzle-orm';
 import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
@@ -16,10 +17,10 @@ import { rollBoostStones } from '../../../pokemon/mechanics/boost-stones.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { PokemonBoostedEvent } from '../../events/pokemon-boosted.event.js';
 import { MaxBoostReachedException } from '../../exceptions/max-boost-reached.exception.js';
-import type { UseBoostStonesInput } from '../../schemas/use-boost-stones-input.schema.js';
+import { UseBoostStonesCommand } from './use-boost-stones.command.js';
 
-@Injectable()
-export class BoxUseBoostStonesService {
+@CommandHandler(UseBoostStonesCommand)
+export class UseBoostStonesHandler implements ICommandHandler<UseBoostStonesCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -29,11 +30,11 @@ export class BoxUseBoostStonesService {
     private readonly eventsService: EventsService,
   ) {}
 
-  async useBoostStones(
-    userId: string,
-    pokemonId: string,
-    { maxStones, targetBoost }: UseBoostStonesInput,
-  ) {
+  async execute({
+    userId,
+    pokemonId,
+    input: { maxStones, targetBoost },
+  }: UseBoostStonesCommand) {
     const { maxBoost } = this.game.pokemon;
 
     const result = await this.db.transaction(async (tx) => {
