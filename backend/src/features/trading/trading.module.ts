@@ -6,20 +6,20 @@ import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { TradingAcceptOfferService } from './services/trading-accept-offer.service.js';
-import { TradingCancelListingService } from './services/trading-cancel-listing.service.js';
-import { TradingCreateListingService } from './services/trading-create-listing.service.js';
-import { TradingDeclineOfferService } from './services/trading-decline-offer.service.js';
+import { AcceptOfferHandler } from './commands/accept-offer/accept-offer.handler.js';
+import { CancelListingHandler } from './commands/cancel-listing/cancel-listing.handler.js';
+import { CreateListingHandler } from './commands/create-listing/create-listing.handler.js';
+import { DeclineOfferHandler } from './commands/decline-offer/decline-offer.handler.js';
 import { TradingExpireListingsService } from './services/trading-expire-listings.service.js';
-import { TradingGetListingService } from './services/trading-get-listing.service.js';
-import { TradingGetMyTradesService } from './services/trading-get-my-trades.service.js';
-import { TradingListListingsService } from './services/trading-list-listings.service.js';
-import { TradingListPlayerListingsService } from './services/trading-list-player-listings.service.js';
-import { TradingListRecentTradesService } from './services/trading-list-recent-trades.service.js';
-import { TradingListTradeableItemsService } from './services/trading-list-tradeable-items.service.js';
-import { TradingListTradeablePokemonService } from './services/trading-list-tradeable-pokemon.service.js';
-import { TradingMakeOfferService } from './services/trading-make-offer.service.js';
-import { TradingWithdrawOfferService } from './services/trading-withdraw-offer.service.js';
+import { GetListingHandler } from './queries/get-listing/get-listing.handler.js';
+import { GetMyTradesHandler } from './queries/get-my-trades/get-my-trades.handler.js';
+import { ListListingsHandler } from './queries/list-listings/list-listings.handler.js';
+import { ListPlayerListingsHandler } from './queries/list-player-listings/list-player-listings.handler.js';
+import { ListRecentTradesHandler } from './queries/list-recent-trades/list-recent-trades.handler.js';
+import { ListTradeableItemsHandler } from './queries/list-tradeable-items/list-tradeable-items.handler.js';
+import { ListTradeablePokemonHandler } from './queries/list-tradeable-pokemon/list-tradeable-pokemon.handler.js';
+import { MakeOfferHandler } from './commands/make-offer/make-offer.handler.js';
+import { WithdrawOfferHandler } from './commands/withdraw-offer/withdraw-offer.handler.js';
 import { TradingService } from './services/trading.service.js';
 import { TradeListingsController } from './trade-listings.controller.js';
 import { TradeOffersController } from './trade-offers.controller.js';
@@ -40,22 +40,21 @@ import { TradingController } from './trading.controller.js';
     TradeOffersController,
   ],
   providers: [
-    TradingAcceptOfferService,
-    TradingCancelListingService,
-    TradingCreateListingService,
-    TradingDeclineOfferService,
+    AcceptOfferHandler,
+    CancelListingHandler,
+    CreateListingHandler,
+    DeclineOfferHandler,
     TradingExpireListingsService,
-    TradingGetListingService,
-    TradingGetMyTradesService,
-    TradingListListingsService,
-    TradingListPlayerListingsService,
-    TradingListRecentTradesService,
-    TradingListTradeableItemsService,
-    TradingListTradeablePokemonService,
-    TradingMakeOfferService,
-    TradingWithdrawOfferService,
+    GetListingHandler,
+    GetMyTradesHandler,
+    ListListingsHandler,
+    ListPlayerListingsHandler,
+    ListRecentTradesHandler,
+    ListTradeableItemsHandler,
+    ListTradeablePokemonHandler,
+    MakeOfferHandler,
+    WithdrawOfferHandler,
     TradingService,
   ],
-  exports: [TradingListPlayerListingsService, TradingListRecentTradesService],
 })
 export class TradingModule {}

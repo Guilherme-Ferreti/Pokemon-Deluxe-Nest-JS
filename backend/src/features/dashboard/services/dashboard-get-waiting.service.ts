@@ -13,7 +13,7 @@ import { species } from '../../../database/schemas/species.schema.js';
 import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
 import type { Database } from '../../../database/types.js';
 import { MissionsCountClaimableService } from '../../missions/services/missions-count-claimable.service.js';
-import { countPendingOffers } from '../../trading/queries/trade-queries.js';
+import { countPendingOffers } from '../../trading/trade-queries.js';
 
 /** Everything that waits for the player to do something. */
 @Injectable()

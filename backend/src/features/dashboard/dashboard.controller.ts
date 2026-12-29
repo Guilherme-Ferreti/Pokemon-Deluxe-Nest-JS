@@ -6,6 +6,7 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
@@ -14,8 +15,8 @@ import { latestCaptureSchema } from '../captures/schemas/latest-capture.schema.j
 import { CapturesListLatestService } from '../captures/services/captures-list-latest.service.js';
 import { getDailiesResponseSchema } from '../missions/schemas/get-dailies-response.schema.js';
 import { MissionsGetDailiesService } from '../missions/services/missions-get-dailies.service.js';
-import { recentTradeSchema } from '../trading/schemas/recent-trade.schema.js';
-import { TradingListRecentTradesService } from '../trading/services/trading-list-recent-trades.service.js';
+import { recentTradeSchema } from '../trading/schemas/responses/recent-trade.schema.js';
+import { ListRecentTradesQuery } from '../trading/queries/list-recent-trades/list-recent-trades.query.js';
 import { getWaitingResponseSchema } from './schemas/get-waiting-response.schema.js';
 import { DashboardGetWaitingService } from './services/dashboard-get-waiting.service.js';
 
@@ -29,7 +30,7 @@ export class DashboardController {
     private readonly dashboardGetWaitingService: DashboardGetWaitingService,
     private readonly missionsGetDailiesService: MissionsGetDailiesService,
     private readonly capturesListLatestService: CapturesListLatestService,
-    private readonly tradingListRecentTradesService: TradingListRecentTradesService,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get('waiting')
@@ -55,8 +56,8 @@ export class DashboardController {
   @Get('recent-trades')
   @SerializeOptions({ schema: recentTradeSchema })
   listRecentTrades() {
-    return this.tradingListRecentTradesService.listRecentTrades(
-      this.game.dashboard.recentTrades,
+    return this.queryBus.execute(
+      new ListRecentTradesQuery(this.game.dashboard.recentTrades),
     );
   }
 }

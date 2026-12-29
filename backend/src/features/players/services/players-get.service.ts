@@ -1,4 +1,5 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
+import { QueryBus } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   and,
@@ -14,14 +15,14 @@ import { species } from '../../../database/schemas/species.schema.js';
 import { trainerVictories } from '../../../database/schemas/trainer-victories.schema.js';
 import { trainers } from '../../../database/schemas/trainers.schema.js';
 import type { Database } from '../../../database/types.js';
-import { TradingListPlayerListingsService } from '../../trading/services/trading-list-player-listings.service.js';
+import { ListPlayerListingsQuery } from '../../trading/queries/list-player-listings/list-player-listings.query.js';
 import { describeRegionProgress } from '../mechanics/region-progress.js';
 
 @Injectable()
 export class PlayersGetService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly tradingListPlayerListingsService: TradingListPlayerListingsService,
+    private readonly queryBus: QueryBus,
   ) {}
 
   async getPlayer(viewerId: string, playerId: string) {
@@ -34,7 +35,7 @@ export class PlayersGetService {
         this.countPokemon(playerId),
         this.db.$count(species),
         this.listRegionTrainers(playerId),
-        this.tradingListPlayerListingsService.listPlayerListings(playerId),
+        this.queryBus.execute(new ListPlayerListingsQuery(playerId)),
       ]);
 
     return {

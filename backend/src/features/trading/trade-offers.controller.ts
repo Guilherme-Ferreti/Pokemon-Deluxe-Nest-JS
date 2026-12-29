@@ -6,20 +6,17 @@ import {
   Param,
   Post,
 } from '@nestjs/common';
+import { CommandBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import type { AuthUser } from '../auth/session-auth.provider.js';
-import { TradingAcceptOfferService } from './services/trading-accept-offer.service.js';
-import { TradingDeclineOfferService } from './services/trading-decline-offer.service.js';
-import { TradingWithdrawOfferService } from './services/trading-withdraw-offer.service.js';
+import { AcceptOfferCommand } from './commands/accept-offer/accept-offer.command.js';
+import { DeclineOfferCommand } from './commands/decline-offer/decline-offer.command.js';
+import { WithdrawOfferCommand } from './commands/withdraw-offer/withdraw-offer.command.js';
 
 @Controller('trading/offers')
 export class TradeOffersController {
-  constructor(
-    private readonly tradingAcceptOfferService: TradingAcceptOfferService,
-    private readonly tradingDeclineOfferService: TradingDeclineOfferService,
-    private readonly tradingWithdrawOfferService: TradingWithdrawOfferService,
-  ) {}
+  constructor(private readonly commandBus: CommandBus) {}
 
   @Post(':offerId/accept')
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -27,7 +24,7 @@ export class TradeOffersController {
     @CurrentUser() user: AuthUser,
     @Param('offerId', uuidParamPipe) offerId: string,
   ) {
-    await this.tradingAcceptOfferService.acceptOffer(user.id, offerId);
+    await this.commandBus.execute(new AcceptOfferCommand(user.id, offerId));
   }
 
   @Post(':offerId/decline')
@@ -36,7 +33,7 @@ export class TradeOffersController {
     @CurrentUser() user: AuthUser,
     @Param('offerId', uuidParamPipe) offerId: string,
   ) {
-    await this.tradingDeclineOfferService.declineOffer(user.id, offerId);
+    await this.commandBus.execute(new DeclineOfferCommand(user.id, offerId));
   }
 
   @Delete(':offerId')
@@ -45,6 +42,6 @@ export class TradeOffersController {
     @CurrentUser() user: AuthUser,
     @Param('offerId', uuidParamPipe) offerId: string,
   ) {
-    await this.tradingWithdrawOfferService.withdrawOffer(user.id, offerId);
+    await this.commandBus.execute(new WithdrawOfferCommand(user.id, offerId));
   }
 }

@@ -12,47 +12,45 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import {
   createListingInputSchema,
   type CreateListingInput,
-} from './schemas/create-listing-input.schema.js';
-import { createListingResponseSchema } from './schemas/create-listing-response.schema.js';
-import { getListingResponseSchema } from './schemas/get-listing-response.schema.js';
+} from './schemas/inputs/create-listing-input.schema.js';
+import { createListingResponseSchema } from './schemas/responses/create-listing-response.schema.js';
+import { getListingResponseSchema } from './schemas/responses/get-listing-response.schema.js';
 import {
-  listListingsQuerySchema,
-  type ListListingsQuery,
-} from './schemas/list-listings-query.schema.js';
-import { listListingsResponseSchema } from './schemas/list-listings-response.schema.js';
+  listListingsFiltersSchema,
+  type ListListingsFilters,
+} from './schemas/filters/list-listings-filters.schema.js';
+import { listListingsResponseSchema } from './schemas/responses/list-listings-response.schema.js';
 import {
   makeOfferInputSchema,
   type MakeOfferInput,
-} from './schemas/make-offer-input.schema.js';
-import { TradingCancelListingService } from './services/trading-cancel-listing.service.js';
-import { TradingCreateListingService } from './services/trading-create-listing.service.js';
-import { TradingGetListingService } from './services/trading-get-listing.service.js';
-import { TradingListListingsService } from './services/trading-list-listings.service.js';
-import { TradingMakeOfferService } from './services/trading-make-offer.service.js';
+} from './schemas/inputs/make-offer-input.schema.js';
+import { CancelListingCommand } from './commands/cancel-listing/cancel-listing.command.js';
+import { CreateListingCommand } from './commands/create-listing/create-listing.command.js';
+import { GetListingQuery } from './queries/get-listing/get-listing.query.js';
+import { ListListingsQuery } from './queries/list-listings/list-listings.query.js';
+import { MakeOfferCommand } from './commands/make-offer/make-offer.command.js';
 
 @Controller('trading/listings')
 export class TradeListingsController {
   constructor(
-    private readonly tradingListListingsService: TradingListListingsService,
-    private readonly tradingGetListingService: TradingGetListingService,
-    private readonly tradingCreateListingService: TradingCreateListingService,
-    private readonly tradingCancelListingService: TradingCancelListingService,
-    private readonly tradingMakeOfferService: TradingMakeOfferService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: listListingsResponseSchema })
   listListings(
-    @Query({ schema: listListingsQuerySchema }) query: ListListingsQuery,
+    @Query({ schema: listListingsFiltersSchema }) filters: ListListingsFilters,
   ) {
-    return this.tradingListListingsService.listListings(query);
+    return this.queryBus.execute(new ListListingsQuery(filters));
   }
 
   @Post()
@@ -62,7 +60,7 @@ export class TradeListingsController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: createListingInputSchema }) input: CreateListingInput,
   ) {
-    return this.tradingCreateListingService.createListing(user.id, input);
+    return this.commandBus.execute(new CreateListingCommand(user.id, input));
   }
 
   @Get(':listingId')
@@ -72,7 +70,7 @@ export class TradeListingsController {
     @CurrentUser() user: AuthUser,
     @Param('listingId', uuidParamPipe) listingId: string,
   ) {
-    return this.tradingGetListingService.getListing(user.id, listingId);
+    return this.queryBus.execute(new GetListingQuery(user.id, listingId));
   }
 
   @Delete(':listingId')
@@ -81,7 +79,7 @@ export class TradeListingsController {
     @CurrentUser() user: AuthUser,
     @Param('listingId', uuidParamPipe) listingId: string,
   ) {
-    await this.tradingCancelListingService.cancelListing(user.id, listingId);
+    await this.commandBus.execute(new CancelListingCommand(user.id, listingId));
   }
 
   @Post(':listingId/offers')
@@ -91,6 +89,8 @@ export class TradeListingsController {
     @Param('listingId', uuidParamPipe) listingId: string,
     @Body({ schema: makeOfferInputSchema }) input: MakeOfferInput,
   ) {
-    await this.tradingMakeOfferService.makeOffer(user.id, listingId, input);
+    await this.commandBus.execute(
+      new MakeOfferCommand(user.id, listingId, input),
+    );
   }
 }
