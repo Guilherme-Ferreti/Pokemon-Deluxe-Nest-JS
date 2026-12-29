@@ -1,5 +1,5 @@
 import { Command } from '@nestjs/cqrs';
-import type { AuthUser } from '../../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../../auth/session/session-auth.provider.js';
 
 export class PlaceEggCommand extends Command<void> {
   constructor(

@@ -5,8 +5,8 @@ import {
   type SessionRecord,
 } from '@nestjs/authentication';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { User } from '../../database/schemas/users.schema.js';
-import type { Database } from '../../database/types.js';
+import type { User } from '../../../database/schemas/users.schema.js';
+import type { Database } from '../../../database/types.js';
 
 export type AuthUser = Omit<User, 'password'>;
 

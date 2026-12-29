@@ -9,7 +9,7 @@ import {
 } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { autocompleteSpeciesFiltersSchema } from '../schemas/filters/autocomplete-species-filters.schema.js';
 import type { AutocompleteSpeciesFilters } from '../schemas/filters/autocomplete-species-filters.schema.js';
 import { getSpeciesResponseSchema } from '../schemas/responses/get-species-response.schema.js';

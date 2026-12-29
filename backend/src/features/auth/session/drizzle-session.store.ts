@@ -9,8 +9,8 @@ import { and, eq, lt, lte } from 'drizzle-orm';
 import {
   sessions,
   type Session,
-} from '../../database/schemas/sessions.schema.js';
-import type { Database } from '../../database/types.js';
+} from '../../../database/schemas/sessions.schema.js';
+import type { Database } from '../../../database/types.js';
 
 @Injectable()
 export class DrizzleSessionStore implements SessionStore {

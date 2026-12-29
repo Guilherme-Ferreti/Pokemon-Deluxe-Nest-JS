@@ -7,7 +7,7 @@ import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { sessions } from '../../../../src/database/schemas/sessions.schema.js';
 import { users } from '../../../../src/database/schemas/users.schema.js';
 import type { Database } from '../../../../src/database/types.js';
-import { DrizzleSessionStore } from '../../../../src/features/auth/drizzle-session.store.js';
+import { DrizzleSessionStore } from '../../../../src/features/auth/session/drizzle-session.store.js';
 import { createApp } from '../../support/create-app.js';
 import { signInAsNewUser } from '../../support/sign-in.js';
 

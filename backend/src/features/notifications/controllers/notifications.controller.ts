@@ -10,7 +10,7 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { countUnreadResponseSchema } from '../schemas/responses/count-unread-response.schema.js';
 import { listNotificationsResponseSchema } from '../schemas/responses/list-notifications-response.schema.js';
 import { CountUnreadQuery } from '../queries/count-unread/count-unread.query.js';

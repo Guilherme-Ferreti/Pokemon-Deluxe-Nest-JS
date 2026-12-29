@@ -11,7 +11,7 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import {
   chooseCombatantInputSchema,
   type ChooseCombatantInput,

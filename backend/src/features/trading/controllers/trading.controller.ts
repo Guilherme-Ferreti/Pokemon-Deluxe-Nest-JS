@@ -11,7 +11,7 @@ import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
 import gameConfig from '../../../config/game.config.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { getMyTradesResponseSchema } from '../schemas/responses/get-my-trades-response.schema.js';
 import { getRulesResponseSchema } from '../schemas/responses/get-rules-response.schema.js';
 import {

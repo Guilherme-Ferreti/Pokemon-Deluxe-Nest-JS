@@ -31,7 +31,7 @@ import {
   type LoginInput,
 } from '../schemas/inputs/login-input.schema.js';
 import type { RegisterInput } from '../schemas/inputs/register-input.schema.js';
-import type { AuthUser } from '../session-auth.provider.js';
+import type { AuthUser } from '../session/session-auth.provider.js';
 
 @Controller('auth')
 export class AuthController {

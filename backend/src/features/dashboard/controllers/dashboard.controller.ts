@@ -10,7 +10,7 @@ import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
 import gameConfig from '../../../config/game.config.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { latestCaptureSchema } from '../../captures/schemas/responses/latest-capture.schema.js';
 import { ListLatestCapturesQuery } from '../../captures/queries/list-latest-captures/list-latest-captures.query.js';
 import { getDailiesResponseSchema } from '../../missions/schemas/responses/get-dailies-response.schema.js';

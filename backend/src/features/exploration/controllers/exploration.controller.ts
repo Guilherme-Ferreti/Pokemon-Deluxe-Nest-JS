@@ -12,7 +12,7 @@ import {
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { Area } from '../../../common/types/area.enum.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { areaPipe } from '../pipes/area.pipe.js';
 import { areaSpeciesSchema } from '../schemas/responses/area-species.schema.js';
 import { getAreaResponseSchema } from '../schemas/responses/get-area-response.schema.js';

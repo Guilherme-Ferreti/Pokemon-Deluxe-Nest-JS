@@ -14,7 +14,7 @@ import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
 import type { Region } from '../../../common/types/region.enum.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { regionPipe } from '../pipes/region.pipe.js';
 import {
   challengeGymInputSchema,
