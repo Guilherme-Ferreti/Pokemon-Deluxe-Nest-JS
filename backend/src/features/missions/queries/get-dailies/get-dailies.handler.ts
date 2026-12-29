@@ -1,22 +1,23 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { and, asc, eq } from 'drizzle-orm';
-import { MissionKind } from '../../../common/types/mission-kind.enum.js';
-import { addDays, todayInUtc } from '../../../common/utils/day.js';
-import { userMissions } from '../../../database/schemas/user-missions.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
-import { currentStreak } from '../mechanics/mission-streak.js';
-import { MissionsAssignService } from './missions-assign.service.js';
+import { and, asc, eq, sql } from 'drizzle-orm';
+import type { MissionDifficulty } from '../../../../common/types/mission-difficulty.enum.js';
+import { MissionKind } from '../../../../common/types/mission-kind.enum.js';
+import { addDays, todayInUtc } from '../../../../common/utils/day.js';
+import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { currentStreak } from '../../mechanics/mission-streak.js';
+import { MissionsAssignService } from '../../services/missions-assign.service.js';
+import { GetDailiesQuery } from './get-dailies.query.js';
 
-@Injectable()
-export class MissionsGetDailiesService {
+@QueryHandler(GetDailiesQuery)
+export class GetDailiesHandler implements IQueryHandler<GetDailiesQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly missionsAssignService: MissionsAssignService,
   ) {}
 
-  async getDailies(user: AuthUser) {
+  async execute({ user }: GetDailiesQuery) {
     const today = todayInUtc();
 
     await this.db.transaction((tx) =>
@@ -34,7 +35,8 @@ export class MissionsGetDailiesService {
     return this.db
       .select({
         id: userMissions.id,
-        difficulty: userMissions.difficulty,
+        // Never null: every daily has a difficulty.
+        difficulty: sql<MissionDifficulty>`${userMissions.difficulty}`,
         description: userMissions.description,
         progress: userMissions.progress,
         target: userMissions.target,

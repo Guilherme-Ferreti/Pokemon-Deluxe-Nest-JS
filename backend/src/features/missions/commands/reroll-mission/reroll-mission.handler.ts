@@ -1,25 +1,26 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { todayInUtc } from '../../../common/utils/day.js';
-import { random } from '../../../common/utils/random.js';
-import { userMissions } from '../../../database/schemas/user-missions.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { DAILY_MISSION_TEMPLATES } from '../content/daily-mission-templates.js';
-import { MissionNotRerollableException } from '../exceptions/mission-not-rerollable.exception.js';
-import { RerollAlreadyUsedException } from '../exceptions/reroll-already-used.exception.js';
-import { rollReplacement } from '../mechanics/daily-mission-roll.js';
-import { MissionsService } from './missions.service.js';
+import { todayInUtc } from '../../../../common/utils/day.js';
+import { random } from '../../../../common/utils/random.js';
+import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { DAILY_MISSION_TEMPLATES } from '../../content/daily-mission-templates.js';
+import { MissionNotRerollableException } from '../../exceptions/mission-not-rerollable.exception.js';
+import { RerollAlreadyUsedException } from '../../exceptions/reroll-already-used.exception.js';
+import { rollReplacement } from '../../mechanics/daily-mission-roll.js';
+import { MissionsService } from '../../services/missions.service.js';
+import { RerollMissionCommand } from './reroll-mission.command.js';
 
-@Injectable()
-export class MissionsRerollService {
+@CommandHandler(RerollMissionCommand)
+export class RerollMissionHandler implements ICommandHandler<RerollMissionCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly missionsService: MissionsService,
   ) {}
 
-  async rerollMission(userId: string, missionId: string) {
+  async execute({ userId, missionId }: RerollMissionCommand) {
     const today = todayInUtc();
 
     return this.db.transaction(async (tx) => {

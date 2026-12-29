@@ -1,24 +1,28 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, asc, eq, isNull, or } from 'drizzle-orm';
-import { MissionKind } from '../../../common/types/mission-kind.enum.js';
-import { addDays, todayInUtc } from '../../../common/utils/day.js';
-import gameConfig from '../../../config/game.config.js';
-import { userMissions } from '../../../database/schemas/user-missions.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
-import { AchievementCategory, ACHIEVEMENTS } from '../content/achievements.js';
-import { currentStreak } from '../mechanics/mission-streak.js';
-import { MissionsAssignService } from './missions-assign.service.js';
-import { MissionsRewardService } from './missions-reward.service.js';
+import { MissionKind } from '../../../../common/types/mission-kind.enum.js';
+import { addDays, todayInUtc } from '../../../../common/utils/day.js';
+import gameConfig from '../../../../config/game.config.js';
+import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
+import type { Database } from '../../../../database/types.js';
+import {
+  AchievementCategory,
+  ACHIEVEMENTS,
+} from '../../content/achievements.js';
+import { currentStreak } from '../../mechanics/mission-streak.js';
+import { MissionsAssignService } from '../../services/missions-assign.service.js';
+import { MissionsRewardService } from '../../services/missions-reward.service.js';
+import { GetMissionsQuery } from './get-missions.query.js';
 
 type DescribedMission = Awaited<
-  ReturnType<MissionsGetService['listMissions']>
+  ReturnType<GetMissionsHandler['listMissions']>
 >[number];
 
-@Injectable()
-export class MissionsGetService {
+@QueryHandler(GetMissionsQuery)
+export class GetMissionsHandler implements IQueryHandler<GetMissionsQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -27,7 +31,7 @@ export class MissionsGetService {
     private readonly missionsRewardService: MissionsRewardService,
   ) {}
 
-  async getMissions(user: AuthUser) {
+  async execute({ user }: GetMissionsQuery) {
     const today = todayInUtc();
 
     await this.db.transaction((tx) =>

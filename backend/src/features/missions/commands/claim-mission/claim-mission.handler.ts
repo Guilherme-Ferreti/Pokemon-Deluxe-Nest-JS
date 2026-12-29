@@ -1,27 +1,27 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { userMissions } from '../../../database/schemas/user-missions.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database } from '../../../database/types.js';
-import { MissionNotClaimableException } from '../exceptions/mission-not-claimable.exception.js';
-import type { ClaimMissionInput } from '../schemas/claim-mission-input.schema.js';
-import { MissionsRewardService } from './missions-reward.service.js';
-import { MissionsService } from './missions.service.js';
+import { userMissions } from '../../../../database/schemas/user-missions.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { MissionNotClaimableException } from '../../exceptions/mission-not-claimable.exception.js';
+import { MissionsRewardService } from '../../services/missions-reward.service.js';
+import { MissionsService } from '../../services/missions.service.js';
+import { ClaimMissionCommand } from './claim-mission.command.js';
 
-@Injectable()
-export class MissionsClaimService {
+@CommandHandler(ClaimMissionCommand)
+export class ClaimMissionHandler implements ICommandHandler<ClaimMissionCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly missionsService: MissionsService,
     private readonly missionsRewardService: MissionsRewardService,
   ) {}
 
-  async claimMission(
-    userId: string,
-    missionId: string,
-    { acceptOverflow }: ClaimMissionInput,
-  ) {
+  async execute({
+    userId,
+    missionId,
+    input: { acceptOverflow },
+  }: ClaimMissionCommand) {
     return this.db.transaction(async (tx) => {
       const mission = await this.missionsService.lockMission(
         tx,

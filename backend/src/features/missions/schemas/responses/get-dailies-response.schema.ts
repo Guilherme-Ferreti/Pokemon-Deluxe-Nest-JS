@@ -1,5 +1,5 @@
 import z from 'zod';
-import { MissionDifficulty } from '../../../common/types/mission-difficulty.enum.js';
+import { MissionDifficulty } from '../../../../common/types/mission-difficulty.enum.js';
 
 export const getDailiesResponseSchema = z.object({
   missions: z.array(

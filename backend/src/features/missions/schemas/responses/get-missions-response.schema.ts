@@ -1,6 +1,6 @@
 import z from 'zod';
-import { MissionDifficulty } from '../../../common/types/mission-difficulty.enum.js';
-import { AchievementCategory } from '../content/achievements.js';
+import { MissionDifficulty } from '../../../../common/types/mission-difficulty.enum.js';
+import { AchievementCategory } from '../../content/achievements.js';
 import { rewardSchema } from './reward.schema.js';
 
 const missionSchema = z

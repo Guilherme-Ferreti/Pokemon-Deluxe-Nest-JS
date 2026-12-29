@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { QueryBus } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNotNull, isNull, lte } from 'drizzle-orm';
 import { BattleStatus } from '../../../common/types/battle-status.enum.js';
@@ -12,7 +13,7 @@ import { pokemon } from '../../../database/schemas/pokemon.schema.js';
 import { species } from '../../../database/schemas/species.schema.js';
 import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
 import type { Database } from '../../../database/types.js';
-import { MissionsCountClaimableService } from '../../missions/services/missions-count-claimable.service.js';
+import { CountClaimableQuery } from '../../missions/queries/count-claimable/count-claimable.query.js';
 import { countPendingOffers } from '../../trading/trade-queries.js';
 
 /** Everything that waits for the player to do something. */
@@ -20,7 +21,7 @@ import { countPendingOffers } from '../../trading/trade-queries.js';
 export class DashboardGetWaitingService {
   constructor(
     @InjectDrizzle() private readonly db: Database,
-    private readonly missionsCountClaimableService: MissionsCountClaimableService,
+    private readonly queryBus: QueryBus,
   ) {}
 
   async getWaiting(userId: string) {
@@ -37,7 +38,7 @@ export class DashboardGetWaitingService {
       this.findOngoingBattle(userId),
       this.countEggsToHatch(userId),
       this.countPokemonToCatch(userId),
-      this.missionsCountClaimableService.countClaimable(userId),
+      this.queryBus.execute(new CountClaimableQuery(userId)),
       this.listListingsWithOffers(userId),
       this.findTowerFloor(userId),
     ]);

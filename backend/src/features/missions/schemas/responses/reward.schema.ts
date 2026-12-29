@@ -1,7 +1,7 @@
 import z from 'zod';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import { RewardItemPool } from '../../../common/types/reward-item-pool.enum.js';
-import { poolLabel, rewardItemLabel } from '../mechanics/reward-label.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import { RewardItemPool } from '../../../../common/types/reward-item-pool.enum.js';
+import { poolLabel, rewardItemLabel } from '../../mechanics/reward-label.js';
 
 const fixedItemSchema = z
   .object({

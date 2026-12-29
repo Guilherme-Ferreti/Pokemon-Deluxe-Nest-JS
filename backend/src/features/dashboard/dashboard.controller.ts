@@ -13,8 +13,8 @@ import gameConfig from '../../config/game.config.js';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import { latestCaptureSchema } from '../captures/schemas/responses/latest-capture.schema.js';
 import { ListLatestCapturesQuery } from '../captures/queries/list-latest-captures/list-latest-captures.query.js';
-import { getDailiesResponseSchema } from '../missions/schemas/get-dailies-response.schema.js';
-import { MissionsGetDailiesService } from '../missions/services/missions-get-dailies.service.js';
+import { getDailiesResponseSchema } from '../missions/schemas/responses/get-dailies-response.schema.js';
+import { GetDailiesQuery } from '../missions/queries/get-dailies/get-dailies.query.js';
 import { recentTradeSchema } from '../trading/schemas/responses/recent-trade.schema.js';
 import { ListRecentTradesQuery } from '../trading/queries/list-recent-trades/list-recent-trades.query.js';
 import { getWaitingResponseSchema } from './schemas/get-waiting-response.schema.js';
@@ -28,7 +28,6 @@ export class DashboardController {
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
     private readonly dashboardGetWaitingService: DashboardGetWaitingService,
-    private readonly missionsGetDailiesService: MissionsGetDailiesService,
     private readonly queryBus: QueryBus,
   ) {}
 
@@ -41,7 +40,7 @@ export class DashboardController {
   @Get('daily-missions')
   @SerializeOptions({ schema: getDailiesResponseSchema })
   getDailies(@CurrentUser() user: AuthUser) {
-    return this.missionsGetDailiesService.getDailies(user);
+    return this.queryBus.execute(new GetDailiesQuery(user));
   }
 
   @Get('latest-captures')
