@@ -1,11 +1,11 @@
 import z from 'zod';
-import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { PokemonGender } from '../../../../common/types/pokemon-gender.enum.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayFrontSprite,
   displayName,
-} from '../../pokemon/mechanics/appearance.js';
-import { IncubatorStatus } from '../mechanics/incubator-status.js';
+} from '../../../pokemon/mechanics/appearance.js';
+import { IncubatorStatus } from '../../mechanics/incubator-status.js';
 
 export const getNurseryResponseSchema = z.object({
   incubators: z.array(

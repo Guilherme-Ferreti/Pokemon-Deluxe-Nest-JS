@@ -10,38 +10,36 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import { IncubatorIndexPipe } from './pipes/incubator-index.pipe.js';
 import {
   catchPokemonInputSchema,
   type CatchPokemonInput,
-} from './schemas/catch-pokemon-input.schema.js';
-import { purchaseIncubatorResponseSchema } from './schemas/purchase-incubator-response.schema.js';
-import { hatchEggResponseSchema } from './schemas/hatch-egg-response.schema.js';
-import { catchPokemonResponseSchema } from './schemas/catch-pokemon-response.schema.js';
-import { getNurseryResponseSchema } from './schemas/get-nursery-response.schema.js';
-import { NurseryCatchPokemonService } from './services/nursery-catch-pokemon.service.js';
-import { NurseryGetService } from './services/nursery-get.service.js';
-import { NurseryHatchEggService } from './services/nursery-hatch-egg.service.js';
-import { NurseryPlaceEggService } from './services/nursery-place-egg.service.js';
-import { NurseryPurchaseIncubatorService } from './services/nursery-purchase-incubator.service.js';
+} from './schemas/inputs/catch-pokemon-input.schema.js';
+import { purchaseIncubatorResponseSchema } from './schemas/responses/purchase-incubator-response.schema.js';
+import { hatchEggResponseSchema } from './schemas/responses/hatch-egg-response.schema.js';
+import { catchPokemonResponseSchema } from './schemas/responses/catch-pokemon-response.schema.js';
+import { getNurseryResponseSchema } from './schemas/responses/get-nursery-response.schema.js';
+import { CatchPokemonCommand } from './commands/catch-pokemon/catch-pokemon.command.js';
+import { GetNurseryQuery } from './queries/get-nursery/get-nursery.query.js';
+import { HatchEggCommand } from './commands/hatch-egg/hatch-egg.command.js';
+import { PlaceEggCommand } from './commands/place-egg/place-egg.command.js';
+import { PurchaseIncubatorCommand } from './commands/purchase-incubator/purchase-incubator.command.js';
 
 @Controller('nursery')
 export class NurseryController {
   constructor(
-    private readonly nurseryGetService: NurseryGetService,
-    private readonly nurseryPurchaseIncubatorService: NurseryPurchaseIncubatorService,
-    private readonly nurseryPlaceEggService: NurseryPlaceEggService,
-    private readonly nurseryHatchEggService: NurseryHatchEggService,
-    private readonly nurseryCatchPokemonService: NurseryCatchPokemonService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: getNurseryResponseSchema })
   getNursery(@CurrentUser() user: AuthUser) {
-    return this.nurseryGetService.getNursery(user);
+    return this.queryBus.execute(new GetNurseryQuery(user));
   }
 
   @Post('incubators/:index/purchase')
@@ -52,9 +50,8 @@ export class NurseryController {
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,
   ) {
-    return this.nurseryPurchaseIncubatorService.purchaseIncubator(
-      user.id,
-      index,
+    return this.commandBus.execute(
+      new PurchaseIncubatorCommand(user.id, index),
     );
   }
 
@@ -64,7 +61,7 @@ export class NurseryController {
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,
   ) {
-    await this.nurseryPlaceEggService.placeEgg(user, index);
+    await this.commandBus.execute(new PlaceEggCommand(user, index));
   }
 
   @Post('incubators/:index/hatch-egg')
@@ -75,7 +72,7 @@ export class NurseryController {
     @CurrentUser() user: AuthUser,
     @Param('index', IncubatorIndexPipe) index: number,
   ) {
-    return this.nurseryHatchEggService.hatchEgg(user.id, index);
+    return this.commandBus.execute(new HatchEggCommand(user.id, index));
   }
 
   @Post('incubators/:index/catch-pokemon')
@@ -87,10 +84,8 @@ export class NurseryController {
     @Param('index', IncubatorIndexPipe) index: number,
     @Body({ schema: catchPokemonInputSchema }) input: CatchPokemonInput,
   ) {
-    return this.nurseryCatchPokemonService.catchPokemon(
-      user.id,
-      index,
-      input.pokeballId,
+    return this.commandBus.execute(
+      new CatchPokemonCommand(user.id, index, input.pokeballId),
     );
   }
 }

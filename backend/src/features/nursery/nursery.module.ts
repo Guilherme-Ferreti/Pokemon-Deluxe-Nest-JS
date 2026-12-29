@@ -5,11 +5,11 @@ import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { NurseryController } from './nursery.controller.js';
-import { NurseryCatchPokemonService } from './services/nursery-catch-pokemon.service.js';
-import { NurseryGetService } from './services/nursery-get.service.js';
-import { NurseryHatchEggService } from './services/nursery-hatch-egg.service.js';
-import { NurseryPlaceEggService } from './services/nursery-place-egg.service.js';
-import { NurseryPurchaseIncubatorService } from './services/nursery-purchase-incubator.service.js';
+import { CatchPokemonHandler } from './commands/catch-pokemon/catch-pokemon.handler.js';
+import { GetNurseryHandler } from './queries/get-nursery/get-nursery.handler.js';
+import { HatchEggHandler } from './commands/hatch-egg/hatch-egg.handler.js';
+import { PlaceEggHandler } from './commands/place-egg/place-egg.handler.js';
+import { PurchaseIncubatorHandler } from './commands/purchase-incubator/purchase-incubator.handler.js';
 
 @Module({
   imports: [
@@ -20,11 +20,11 @@ import { NurseryPurchaseIncubatorService } from './services/nursery-purchase-inc
   ],
   controllers: [NurseryController],
   providers: [
-    NurseryGetService,
-    NurseryPurchaseIncubatorService,
-    NurseryPlaceEggService,
-    NurseryHatchEggService,
-    NurseryCatchPokemonService,
+    GetNurseryHandler,
+    PurchaseIncubatorHandler,
+    PlaceEggHandler,
+    HatchEggHandler,
+    CatchPokemonHandler,
   ],
 })
 export class NurseryModule {}

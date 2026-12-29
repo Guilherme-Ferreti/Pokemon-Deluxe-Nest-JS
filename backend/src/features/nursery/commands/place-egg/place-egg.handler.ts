@@ -1,25 +1,26 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { hours } from '@nestjs/throttler';
 import { eq, sql } from 'drizzle-orm';
-import gameConfig from '../../../config/game.config.js';
-import { incubations } from '../../../database/schemas/incubations.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
-import { rollGender } from '../../pokemon/mechanics/gender.js';
-import { IncubatorNotIdleException } from '../exceptions/incubator-not-idle.exception.js';
+import gameConfig from '../../../../config/game.config.js';
+import { incubations } from '../../../../database/schemas/incubations.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { rollGender } from '../../../pokemon/mechanics/gender.js';
+import { IncubatorNotIdleException } from '../../exceptions/incubator-not-idle.exception.js';
+import { PlaceEggCommand } from './place-egg.command.js';
 
-@Injectable()
-export class NurseryPlaceEggService {
+@CommandHandler(PlaceEggCommand)
+export class PlaceEggHandler implements ICommandHandler<PlaceEggCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
   ) {}
 
-  async placeEgg(user: AuthUser, incubatorIndex: number) {
+  async execute({ user, incubatorIndex }: PlaceEggCommand) {
     if (!user.purchasedIncubatorIndexes.includes(incubatorIndex)) {
       throw new IncubatorNotIdleException(incubatorIndex);
     }

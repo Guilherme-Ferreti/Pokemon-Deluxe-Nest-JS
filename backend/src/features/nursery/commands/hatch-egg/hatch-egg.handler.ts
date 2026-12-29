@@ -1,16 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNull, lte } from 'drizzle-orm';
-import { incubations } from '../../../database/schemas/incubations.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import { EggNotReadyToHatchException } from '../exceptions/egg-not-ready-to-hatch.exception.js';
+import { incubations } from '../../../../database/schemas/incubations.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { EggNotReadyToHatchException } from '../../exceptions/egg-not-ready-to-hatch.exception.js';
+import { HatchEggCommand } from './hatch-egg.command.js';
 
-@Injectable()
-export class NurseryHatchEggService {
+@CommandHandler(HatchEggCommand)
+export class HatchEggHandler implements ICommandHandler<HatchEggCommand> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async hatchEgg(userId: string, incubatorIndex: number) {
+  async execute({ userId, incubatorIndex }: HatchEggCommand) {
     const now = new Date();
 
     const [hatched] = await this.db

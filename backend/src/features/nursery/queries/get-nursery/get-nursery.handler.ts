@@ -1,30 +1,31 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, asc, eq, gt, isNull } from 'drizzle-orm';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { incubations } from '../../../database/schemas/incubations.schema.js';
-import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
-import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { AuthUser } from '../../auth/session-auth.provider.js';
-import { incubatorPrice } from '../mechanics/incubator-price.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { incubations } from '../../../../database/schemas/incubations.schema.js';
+import { inventoryItems } from '../../../../database/schemas/inventory-items.schema.js';
+import { pokeballs } from '../../../../database/schemas/pokeballs.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { incubatorPrice } from '../../mechanics/incubator-price.js';
 import {
   IncubatorStatus,
   incubatorStatus,
-} from '../mechanics/incubator-status.js';
+} from '../../mechanics/incubator-status.js';
+import { GetNurseryQuery } from './get-nursery.query.js';
 
-@Injectable()
-export class NurseryGetService {
+@QueryHandler(GetNurseryQuery)
+export class GetNurseryHandler implements IQueryHandler<GetNurseryQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
     private readonly game: ConfigType<typeof gameConfig>,
   ) {}
 
-  async getNursery(user: AuthUser) {
+  async execute({ user }: GetNurseryQuery) {
     const purchasedIndexes = user.purchasedIncubatorIndexes;
 
     return {
