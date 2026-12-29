@@ -37,7 +37,7 @@ export async function insertPartyData(db: Database) {
   const [otherUser] = await db
     .insert(users)
     .values({
-      name: 'Other Party',
+      username: 'Other_Party',
       email: 'other-party@example.com',
       password: 'not-a-real-hash',
     })

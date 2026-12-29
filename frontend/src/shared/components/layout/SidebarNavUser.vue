@@ -11,14 +11,14 @@
             <Avatar class="size-8 rounded-lg">
               <AvatarImage
                 :src="user.avatar"
-                :alt="user.name"
+                :alt="user.username"
               />
               <AvatarFallback class="rounded-lg">
                 {{ user.initials }}
               </AvatarFallback>
             </Avatar>
             <div class="grid flex-1 text-left text-sm leading-tight">
-              <span class="truncate font-medium">{{ user.name }}</span>
+              <span class="truncate font-medium">{{ user.username }}</span>
               <span class="truncate text-xs">{{ user.email }}</span>
             </div>
             <IconSelector class="ml-auto size-4" />
@@ -35,14 +35,14 @@
               <Avatar class="size-8 rounded-lg">
                 <AvatarImage
                   :src="user.avatar"
-                  :alt="user.name"
+                  :alt="user.username"
                 />
                 <AvatarFallback class="rounded-lg">
                   {{ user.initials }}
                 </AvatarFallback>
               </Avatar>
               <div class="grid flex-1 text-left text-sm leading-tight">
-                <span class="truncate font-semibold">{{ user.name }}</span>
+                <span class="truncate font-semibold">{{ user.username }}</span>
                 <span class="truncate text-xs">{{ user.email }}</span>
               </div>
             </div>
@@ -144,15 +144,15 @@ const sidebar = useSidebar();
 const mode = useColorMode();
 
 const user = computed(() => ({
-  name: session.user?.name ?? '',
+  username: session.user?.username ?? '',
   email: session.user?.email ?? '',
   avatar: '',
-  initials: nameInitials(session.user?.name ?? ''),
+  initials: nameInitials(session.user?.username ?? ''),
 }));
 
 const profileRoute = computed(() =>
   session.user
-    ? { name: 'player', params: { playerId: session.user.id } }
+    ? { name: 'player', params: { username: session.user.username } }
     : { name: 'players' },
 );
 

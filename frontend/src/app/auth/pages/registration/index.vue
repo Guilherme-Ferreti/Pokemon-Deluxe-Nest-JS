@@ -10,16 +10,16 @@
           description="Enter your details below to create your account"
         />
         <AppInput
-          v-model="form.values.name"
-          label="Name"
+          v-model="form.values.username"
+          label="Username"
           type="text"
-          name="name"
-          :error-message="form.errors.name"
-          :loading="form.isValidating('name')"
-          placeholder="John Doe"
+          name="username"
+          :error-message="form.errors.username"
+          :loading="form.isValidating('username')"
+          placeholder="john_doe"
           required
-          @update:model-value="form.clearError('name')"
-          @blur="form.validate('name')"
+          @update:model-value="form.clearError('username')"
+          @blur="form.validate('username')"
         />
         <AppInput
           v-model="form.values.email"

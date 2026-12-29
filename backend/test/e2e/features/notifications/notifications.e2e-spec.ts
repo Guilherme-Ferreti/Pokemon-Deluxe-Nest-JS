@@ -36,7 +36,7 @@ describe('Notifications (e2e)', () => {
   let data: Awaited<ReturnType<typeof insertBoxPokemonData>>;
   let seller: Player;
   let offerer: Player;
-  let offererName: string;
+  let offererUsername: string;
 
   const send = (
     player: Player,
@@ -121,11 +121,11 @@ describe('Notifications (e2e)', () => {
     const { cookie } = await app!.get(SessionService).create(data.otherUserId);
     offerer = { userId: data.otherUserId, cookie: cookie.split(';')[0] };
 
-    const [{ name }] = await db
-      .select({ name: users.name })
+    const [{ username }] = await db
+      .select({ username: users.username })
       .from(users)
       .where(eq(users.id, offerer.userId));
-    offererName = name;
+    offererUsername = username;
   });
 
   afterEach(async () => {
@@ -159,7 +159,7 @@ describe('Notifications (e2e)', () => {
           kind: 'offer-received',
           listingId,
           pokemonName: expect.stringMatching(/^Shiny /),
-          playerName: offererName,
+          playerUsername: offererUsername,
           createdAt: expect.any(String),
           isRead: false,
         },
@@ -172,7 +172,7 @@ describe('Notifications (e2e)', () => {
     );
 
     expect((await list(offerer)).notifications).toMatchObject([
-      { kind: 'offer-accepted', listingId, playerName: 'Signed In' },
+      { kind: 'offer-accepted', listingId, playerUsername: 'Signed_In' },
     ]);
     expect(await countUnread(seller)).toBe(1);
   });
@@ -186,7 +186,7 @@ describe('Notifications (e2e)', () => {
     );
 
     expect((await list(offerer)).notifications).toMatchObject([
-      { kind: 'offer-declined', listingId, playerName: 'Signed In' },
+      { kind: 'offer-declined', listingId, playerUsername: 'Signed_In' },
     ]);
   });
 
@@ -226,7 +226,7 @@ describe('Notifications (e2e)', () => {
       await closeListing(listingId);
 
       expect((await list(offerer)).notifications).toMatchObject([
-        { kind: 'offer-returned', listingId, playerName: 'Signed In' },
+        { kind: 'offer-returned', listingId, playerUsername: 'Signed_In' },
       ]);
     },
   );
@@ -235,7 +235,7 @@ describe('Notifications (e2e)', () => {
     const [{ id }] = await db
       .insert(users)
       .values({
-        name: 'Third Player',
+        username: 'Third_Player',
         email: 'third@notifications.test',
         password: 'not-a-real-hash',
       })

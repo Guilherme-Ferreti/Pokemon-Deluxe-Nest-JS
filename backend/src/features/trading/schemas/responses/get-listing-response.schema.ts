@@ -32,15 +32,12 @@ export const getListingResponseSchema = z
         })
         .transform(({ user, ...rest }) => ({
           ...rest,
-          offererId: user.id,
-          offererName: user.name,
+          offererUsername: user.username,
         })),
     ),
   })
   .transform(({ user, acceptedOffer, ...rest }) => ({
     ...rest,
-    sellerId: user.id,
-    sellerName: user.name,
-    tradedToId: acceptedOffer?.user.id ?? null,
-    tradedTo: acceptedOffer?.user.name ?? null,
+    sellerUsername: user.username,
+    tradedTo: acceptedOffer?.user.username ?? null,
   }));

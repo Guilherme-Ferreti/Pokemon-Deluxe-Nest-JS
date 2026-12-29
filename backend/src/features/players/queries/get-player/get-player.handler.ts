@@ -26,33 +26,38 @@ export class GetPlayerHandler implements IQueryHandler<GetPlayerQuery> {
     private readonly queryBus: QueryBus,
   ) {}
 
-  async execute({ viewerId, playerId }: GetPlayerQuery) {
-    const player = await this.findPlayer(playerId);
+  async execute({ viewerId, username }: GetPlayerQuery) {
+    const player = await this.findPlayer(username);
 
     if (!player) throw new NotFoundException('Player not found.');
 
     const [pokemonCounts, speciesCount, regionTrainers, listings] =
       await Promise.all([
-        this.countPokemon(playerId),
+        this.countPokemon(player.id),
         this.db.$count(species),
-        this.listRegionTrainers(playerId),
-        this.queryBus.execute(new ListPlayerListingsQuery(playerId)),
+        this.listRegionTrainers(player.id),
+        this.queryBus.execute(new ListPlayerListingsQuery(player.id)),
       ]);
 
     return {
       ...player,
       ...pokemonCounts,
       speciesCount,
-      isOwnProfile: playerId === viewerId,
+      isOwnProfile: player.id === viewerId,
       regions: describeRegionProgress(regionTrainers),
       listings,
     };
   }
 
-  private findPlayer(id: string) {
+  private findPlayer(username: string) {
     return this.db.query.users.findFirst({
-      columns: { id: true, name: true, createdAt: true, bestTowerFloor: true },
-      where: { id },
+      columns: {
+        id: true,
+        username: true,
+        createdAt: true,
+        bestTowerFloor: true,
+      },
+      where: { username },
     });
   }
 

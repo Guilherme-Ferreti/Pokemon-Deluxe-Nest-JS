@@ -7,13 +7,13 @@ export function describeNotification(notification: AppNotification): string {
 
   switch (notification.kind) {
     case 'offer-received':
-      return `${notification.playerName} made an offer on your ${pokemonName}.`;
+      return `${notification.playerUsername} made an offer on your ${pokemonName}.`;
     case 'offer-accepted':
-      return `${notification.playerName} accepted your offer for ${pokemonName}.`;
+      return `${notification.playerUsername} accepted your offer for ${pokemonName}.`;
     case 'offer-declined':
-      return `${notification.playerName} declined your offer for ${pokemonName}.`;
+      return `${notification.playerUsername} declined your offer for ${pokemonName}.`;
     case 'offer-returned':
-      return `${notification.playerName}'s ${pokemonName} listing closed. Your offer was returned.`;
+      return `${notification.playerUsername}'s ${pokemonName} listing closed. Your offer was returned.`;
     case 'listing-expired':
       return `Your ${pokemonName} listing expired. ${formatMoney(notification.refund)} refunded.`;
   }

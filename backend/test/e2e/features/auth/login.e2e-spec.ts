@@ -38,7 +38,7 @@ describe('POST /auth/login (e2e)', () => {
     const [user] = await db
       .insert(users)
       .values({
-        name: 'Ash',
+        username: 'Ash',
         email: 'ash@example.com',
         money: 1500,
         password: await app.get(PasswordHasher).hash('Pallet-Town-1996'),
@@ -63,7 +63,7 @@ describe('POST /auth/login (e2e)', () => {
 
     expect(body).toEqual({
       id: userId,
-      name: 'Ash',
+      username: 'Ash',
       email: 'ash@example.com',
       money: 1500,
     });

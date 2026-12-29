@@ -7,7 +7,6 @@ import {
   jsonb,
   snakeCase,
   timestamp,
-  uniqueIndex,
   varchar,
 } from 'drizzle-orm/pg-core';
 import gameConfig from '../../config/game.config.js';
@@ -22,7 +21,7 @@ export const users = snakeCase.table(
   'users',
   {
     id,
-    name: varchar({ length: 20 }).notNull(),
+    username: varchar({ length: 20 }).notNull().unique(),
     email: varchar({ length: 255 }).notNull().unique(),
     emailVerifiedAt: timestamp({ withTimezone: true }),
     password: varchar({ length: 255 }).notNull(),
@@ -37,7 +36,6 @@ export const users = snakeCase.table(
     ...timestamps,
   },
   (table) => [
-    uniqueIndex('users_name_lower_unique').on(sql`lower(${table.name})`),
     check('users_money_not_negative', sql`${table.money} >= 0`),
     check(
       'users_mission_streak_not_negative',

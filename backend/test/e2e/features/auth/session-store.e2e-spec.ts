@@ -37,7 +37,7 @@ function withContractUsers(store: SessionStore, db: Database): SessionStore {
         .insert(users)
         .values({
           id,
-          name: id.slice(-20),
+          username: id.slice(-20),
           email: `${id}@example.com`,
           password: 'not-a-real-hash',
         })

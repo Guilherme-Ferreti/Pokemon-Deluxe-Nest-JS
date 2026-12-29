@@ -63,12 +63,12 @@ describe('Trading (e2e)', () => {
     return { userId, cookie: cookie.split(';')[0] };
   };
 
-  const addUser = async (name: string) => {
+  const addUser = async (username: string) => {
     const [user] = await db
       .insert(users)
       .values({
-        name,
-        email: `${name.toLowerCase().replace(' ', '-')}@example.com`,
+        username,
+        email: `${username.toLowerCase().replace('_', '-')}@example.com`,
         password: 'not-a-real-hash',
       })
       .returning({ id: users.id });
@@ -218,7 +218,7 @@ describe('Trading (e2e)', () => {
     seller = await signInAsNewUser(app!, db);
     data = await insertBoxPokemonData(db);
     offerer = await signIn(data.otherUserId);
-    thirdPlayer = await addUser('Third Player');
+    thirdPlayer = await addUser('Third_Player');
 
     await setMoney(2000);
   });
@@ -414,8 +414,7 @@ describe('Trading (e2e)', () => {
       expect(listings[1].id).toBe(older.listingId);
       expect(listings[0]).toMatchObject({
         id: newer,
-        sellerId: seller.userId,
-        sellerName: 'Signed In',
+        sellerUsername: 'Signed_In',
         pendingOfferCount: 1,
         pokemon: {
           id: pokemonId,
@@ -429,7 +428,7 @@ describe('Trading (e2e)', () => {
             attack: expect.any(Number),
             damageTaken: expect.any(Number),
           },
-          originalTrainerName: 'Other Viewer',
+          originalTrainerUsername: 'Other_Viewer',
           activeMoves: [{ name: 'Bravo' }, { name: 'Alpha' }],
           knownMoves: [{ name: 'Alpha' }, { name: 'Bravo' }, { name: 'Delta' }],
         },
@@ -620,8 +619,7 @@ describe('Trading (e2e)', () => {
           {
             id: offerId,
             isOwn: false,
-            offererId: offerer.userId,
-            offererName: 'Other Viewer',
+            offererUsername: 'Other_Viewer',
             pokemon: [{ id: pokemonId, name: 'Viewmon' }],
             items: [],
           },
@@ -696,8 +694,7 @@ describe('Trading (e2e)', () => {
       );
       expect(trade).toMatchObject({
         status: 'traded',
-        tradedToId: offerer.userId,
-        tradedTo: 'Other Viewer',
+        tradedTo: 'Other_Viewer',
         canMakeOffer: false,
         offers: [{ id: accepted, status: 'accepted' }],
       });
@@ -707,10 +704,8 @@ describe('Trading (e2e)', () => {
         {
           id: listingId,
           tradedAt: expect.any(String),
-          sellerId: seller.userId,
-          sellerName: 'Signed In',
-          buyerId: offerer.userId,
-          buyerName: 'Other Viewer',
+          sellerUsername: 'Signed_In',
+          buyerUsername: 'Other_Viewer',
           pokemon: expect.objectContaining({ name: 'Viewmon' }),
           offered: {
             pokemon: [expect.objectContaining({ name: 'Viewmon' })],
@@ -751,7 +746,7 @@ describe('Trading (e2e)', () => {
     });
 
     it('accepts at the same time two offers that return items to each seller', async () => {
-      const fourthPlayer = await addUser('Fourth Player');
+      const fourthPlayer = await addUser('Fourth_Player');
       const players = [seller, offerer, thirdPlayer, fourthPlayer];
 
       try {
@@ -850,7 +845,7 @@ describe('Trading (e2e)', () => {
         `/offers/${offerId}/accept`,
       ).expect(HttpStatus.CONFLICT);
 
-      expect(body.message).toMatch(/^Other Viewer's Box is full/);
+      expect(body.message).toMatch(/^Other_Viewer's Box is full/);
       expect(await offerStatus(offerId)).toBe('pending');
     });
   });
@@ -956,7 +951,7 @@ describe('Trading (e2e)', () => {
           kind: 'listing',
           id: traded.listingId,
           status: 'traded',
-          tradedTo: 'Other Viewer',
+          tradedTo: 'Other_Viewer',
           pokemon: { name: 'Shiny Viewmon' },
           offered: { pokemon: [{ name: 'Viewmon' }], items: [] },
         },
@@ -967,7 +962,7 @@ describe('Trading (e2e)', () => {
       offers: [
         {
           listingId: open.listingId,
-          sellerName: 'Signed In',
+          sellerUsername: 'Signed_In',
           pokemon: { name: 'Viewmon' },
           offered: { pokemon: [{ name: 'Viewmon' }], items: [] },
         },
@@ -977,7 +972,7 @@ describe('Trading (e2e)', () => {
           kind: 'offer',
           status: 'accepted',
           listingStatus: 'traded',
-          sellerName: 'Signed In',
+          sellerUsername: 'Signed_In',
           pokemon: { name: 'Shiny Viewmon' },
         },
       ],

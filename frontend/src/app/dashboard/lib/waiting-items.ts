@@ -116,8 +116,8 @@ function describeBattle({
 const describeOffers = ({
   pokemonName,
   offerCount,
-  latestOffererName,
+  latestOffererUsername,
 }: ListingWithOffers) =>
   offerCount === 1
-    ? `${latestOffererName} made an offer on your ${pokemonName}.`
+    ? `${latestOffererUsername} made an offer on your ${pokemonName}.`
     : `${offerCount} offers on your ${pokemonName}.`;

@@ -139,9 +139,9 @@ describe('Dashboard (e2e)', () => {
     const others = await db
       .insert(users)
       .values(
-        ['Misty', 'Brock'].map((name) => ({
-          name,
-          email: `${name.toLowerCase()}@dashboard.test`,
+        ['Misty', 'Brock'].map((username) => ({
+          username,
+          email: `${username.toLowerCase()}@dashboard.test`,
           password: 'not-a-real-hash',
         })),
       )
@@ -259,13 +259,13 @@ describe('Dashboard (e2e)', () => {
           id: single,
           pokemonName: 'Shiny Battlemon',
           offerCount: 1,
-          latestOffererName: 'Misty',
+          latestOffererUsername: 'Misty',
         },
         {
           id: busy,
           pokemonName: 'Shiny Battlemon',
           offerCount: 2,
-          latestOffererName: 'Brock',
+          latestOffererUsername: 'Brock',
         },
       ]);
     });
@@ -329,7 +329,8 @@ describe('Dashboard (e2e)', () => {
 
     const listOwn = async () =>
       (await get('latest-captures')).filter(
-        ({ playerId }: { playerId: string }) => playerId === mistyId,
+        ({ playerUsername }: { playerUsername: string }) =>
+          playerUsername === 'Misty',
       );
 
     it('records only notable catches and hatches', async () => {
@@ -352,8 +353,7 @@ describe('Dashboard (e2e)', () => {
           level: 1,
           source: 'egg',
           capturedAt: expect.any(String),
-          playerId: mistyId,
-          playerName: 'Misty',
+          playerUsername: 'Misty',
           pokemonName: 'Shiny Wildmon',
           portrait: expect.any(String),
         },
@@ -398,8 +398,8 @@ describe('Dashboard (e2e)', () => {
 
     expect(trades).toHaveLength(5);
     expect(trades[0]).toMatchObject({
-      sellerName: 'Misty',
-      buyerName: 'Brock',
+      sellerUsername: 'Misty',
+      buyerUsername: 'Brock',
       pokemon: { name: 'Shiny Battlemon' },
     });
   });

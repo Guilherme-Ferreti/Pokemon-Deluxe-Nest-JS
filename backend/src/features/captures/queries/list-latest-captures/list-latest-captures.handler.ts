@@ -19,7 +19,7 @@ export class ListLatestCapturesHandler implements IQueryHandler<ListLatestCaptur
         isShiny: captureFeedEntries.isShiny,
         source: captureFeedEntries.source,
         createdAt: captureFeedEntries.createdAt,
-        user: { id: users.id, name: users.name },
+        user: { username: users.username },
         species: { name: species.name, portraits: species.portraits },
       })
       .from(captureFeedEntries)

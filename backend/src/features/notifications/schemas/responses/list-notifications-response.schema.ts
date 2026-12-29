@@ -7,7 +7,7 @@ const dataSchema = z.discriminatedUnion('kind', [
   z.object({
     kind: z.enum(NotificationKind).exclude(['ListingExpired']),
     ...aboutListing,
-    playerName: z.string(),
+    playerUsername: z.string(),
   }),
   z.object({
     kind: z.literal(NotificationKind.ListingExpired),

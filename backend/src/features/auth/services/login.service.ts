@@ -22,7 +22,7 @@ export class LoginService {
       where: { email },
       columns: {
         id: true,
-        name: true,
+        username: true,
         email: true,
         money: true,
         password: true,
@@ -40,7 +40,7 @@ export class LoginService {
 
     return {
       id: found.id,
-      name: found.name,
+      username: found.username,
       email: found.email,
       money: found.money,
     };

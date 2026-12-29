@@ -9,7 +9,8 @@ import {
 } from '../schemas/inputs/register-input.schema.js';
 import { RegistrationValidationService } from '../services/registration-validation.service.js';
 
-const { name: nameSchema, email: emailSchema } = registerFieldsSchema.shape;
+const { username: usernameSchema, email: emailSchema } =
+  registerFieldsSchema.shape;
 
 @Injectable()
 export class RegisterInputPipe implements PipeTransform {
@@ -20,7 +21,7 @@ export class RegisterInputPipe implements PipeTransform {
   ) {}
 
   async transform(body: unknown) {
-    const { name, email } = (body ?? {}) as Record<string, unknown>;
+    const { username, email } = (body ?? {}) as Record<string, unknown>;
 
     const [input] = await settleValidations([
       schemaValidationPipe.transform(body, {
@@ -28,7 +29,7 @@ export class RegisterInputPipe implements PipeTransform {
         schema: this.schema,
       }),
       this.validationService.ensureIsAvailable({
-        name: nameSchema.safeParse(name).data,
+        username: usernameSchema.safeParse(username).data,
         email: emailSchema.safeParse(email).data,
       }),
     ]);

@@ -1,6 +1,6 @@
 <template>
   <template v-if="offer.status === 'accepted'">
-    {{ offer.sellerName }} accepted your offer: you got
+    {{ offer.sellerUsername }} accepted your offer: you got
     <strong>{{ offer.pokemon.name }}</strong> for
     {{ describeOffered(offer.offered) }}
   </template>
@@ -24,12 +24,12 @@ const props = defineProps<{
 }>();
 
 const declinedText = computed(() => {
-  const { sellerName, listingStatus } = props.offer;
+  const { sellerUsername, listingStatus } = props.offer;
 
   const texts: Record<ListingStatus, { before: string; after: string }> = {
-    open: { before: `${sellerName} declined your offer for`, after: '' },
-    traded: { before: `${sellerName} traded`, after: ' for another offer' },
-    cancelled: { before: `${sellerName} cancelled the`, after: ' listing' },
+    open: { before: `${sellerUsername} declined your offer for`, after: '' },
+    traded: { before: `${sellerUsername} traded`, after: ' for another offer' },
+    cancelled: { before: `${sellerUsername} cancelled the`, after: ' listing' },
     expired: { before: 'The', after: ' listing expired' },
   };
 

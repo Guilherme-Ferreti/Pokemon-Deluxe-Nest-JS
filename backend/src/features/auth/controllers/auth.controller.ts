@@ -60,7 +60,7 @@ export class AuthController {
     return {
       user: user && {
         id: user.id,
-        name: user.name,
+        username: user.username,
         email: user.email,
         money: user.money,
       },

@@ -43,10 +43,10 @@ export class RegisterHandler implements ICommandHandler<RegisterCommand> {
       });
     } catch (error) {
       switch (violatedUniqueConstraint(error)) {
-        case 'users_name_lower_unique':
+        case 'users_username_key':
           throw FieldValidationException.field(
-            'name',
-            'The given name has already been taken.',
+            'username',
+            'The given username has already been taken.',
           );
         case 'users_email_key':
           throw FieldValidationException.field(
@@ -67,12 +67,16 @@ export class RegisterHandler implements ICommandHandler<RegisterCommand> {
     const [user] = await tx
       .insert(users)
       .values({
-        name: input.name,
+        username: input.username,
         email: input.email,
         password,
         money: this.game.economy.startingMoney,
       })
-      .returning({ id: users.id, name: users.name, email: users.email });
+      .returning({
+        id: users.id,
+        username: users.username,
+        email: users.email,
+      });
 
     return user;
   }

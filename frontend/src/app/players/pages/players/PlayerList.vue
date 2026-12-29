@@ -10,17 +10,17 @@
       >
         <RouterLink
           class="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-muted/50"
-          :to="{ name: 'player', params: { playerId: player.id } }"
+          :to="{ name: 'player', params: { username: player.username } }"
           :data-test="`player-list__player-${player.id}-link`"
         >
           <Avatar class="size-9 rounded-lg">
             <AvatarFallback class="rounded-lg text-sm font-semibold">
-              {{ nameInitials(player.name) }}
+              {{ nameInitials(player.username) }}
             </AvatarFallback>
           </Avatar>
           <span class="flex min-w-0 flex-1 flex-col">
             <span class="truncate font-semibold text-foreground">
-              {{ player.name }}
+              {{ player.username }}
             </span>
             <span class="text-xs text-muted-foreground">
               {{ formatJoinDate(player.joinedAt) }}

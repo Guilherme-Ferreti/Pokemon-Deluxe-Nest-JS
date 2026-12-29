@@ -7,6 +7,7 @@ import {
   displayName,
   displayPortrait,
 } from '../../../pokemon/mechanics/appearance.js';
+import { playerSchema } from './player.schema.js';
 
 const pokemonMoveSchema = z.object({
   slot: z.number().nullable(),
@@ -38,7 +39,7 @@ export const pokemonDetailsSchema = pokemonSchema
       damageTaken: z.number(),
     }),
     pokeball: z.object({ name: z.string(), sprite: z.string().nullable() }),
-    originalUser: z.object({ name: z.string() }).nullable(),
+    originalUser: playerSchema.nullable(),
     pokemonMoves: z.array(pokemonMoveSchema),
   })
   .transform(({ species, originalUser, pokemonMoves, ...rest }) => ({
@@ -47,7 +48,7 @@ export const pokemonDetailsSchema = pokemonSchema
     frontSprite: displayFrontSprite(species.sprites, rest.gender, rest.isShiny),
     portrait: displayPortrait(species.portraits, rest.isShiny),
     types: species.types,
-    originalTrainerName: originalUser?.name ?? null,
+    originalTrainerUsername: originalUser?.username ?? null,
     activeMoves: pokemonMoves
       .filter(({ slot }) => slot !== null)
       .toSorted((a, b) => a.slot! - b.slot!)

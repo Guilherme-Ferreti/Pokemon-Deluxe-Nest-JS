@@ -1,9 +1,9 @@
 <template>
   <RouterLink
     class="font-semibold text-foreground hover:underline"
-    :to="{ name: 'player', params: { playerId: id } }"
+    :to="{ name: 'player', params: { username } }"
   >
-    {{ name }}
+    {{ username }}
   </RouterLink>
 </template>
 
@@ -11,7 +11,6 @@
 import { RouterLink } from 'vue-router';
 
 defineProps<{
-  id: string;
-  name: string;
+  username: string;
 }>();
 </script>

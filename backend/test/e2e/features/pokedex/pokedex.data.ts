@@ -188,7 +188,7 @@ export async function insertCaughtKirlia(db: Database, userId: string) {
   const [otherUser] = await db
     .insert(users)
     .values({
-      name: 'Other Trainer',
+      username: 'Other_Trainer',
       email: 'other-trainer@example.com',
       password: 'not-a-real-hash',
     })

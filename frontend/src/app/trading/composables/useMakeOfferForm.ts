@@ -71,7 +71,7 @@ export function useMakeOfferForm(
     submit: sendOffer,
     onSuccess: () => {
       toast.success('Offer sent', {
-        description: `${listing().sellerName} will see your offer.`,
+        description: `${listing().sellerUsername} will see your offer.`,
       });
 
       return reloadListing();

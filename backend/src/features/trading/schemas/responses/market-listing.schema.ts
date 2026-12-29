@@ -12,6 +12,5 @@ export const marketListingSchema = z
   })
   .transform(({ user, ...rest }) => ({
     ...rest,
-    sellerId: user.id,
-    sellerName: user.name,
+    sellerUsername: user.username,
   }));

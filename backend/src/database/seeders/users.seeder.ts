@@ -50,7 +50,7 @@ async function createUser(db: SeedDatabase): Promise<string> {
   const [user] = await db
     .insert(users)
     .values({
-      name: 'Test User',
+      username: 'Test_User',
       email: 'test@example.com',
       emailVerifiedAt: new Date(),
       password: await new PasswordHasher().hash('password'),

@@ -63,20 +63,15 @@
       >
         Listed by
         <PlayerNameLink
-          :id="listing.sellerId"
           data-test="trade-listing-hero__seller-link"
-          :name="listing.sellerName"
+          :username="listing.sellerUsername"
         />
         <template v-if="listing.status === 'open'">
           · {{ timeLeft ? `Expires in ${timeLeft}` : 'Expiring now' }}
         </template>
         <template v-else-if="listing.tradedTo && listing.tradedAt">
           · Traded to
-          <PlayerNameLink
-            v-if="listing.tradedToId"
-            :id="listing.tradedToId"
-            :name="listing.tradedTo"
-          />
+          <PlayerNameLink :username="listing.tradedTo" />
           on {{ formatDate(listing.tradedAt) }}
         </template>
       </p>

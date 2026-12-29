@@ -13,7 +13,7 @@ export type NotificationData =
         | NotificationKind.OfferAccepted
         | NotificationKind.OfferDeclined
         | NotificationKind.OfferReturned;
-      playerName: string;
+      playerUsername: string;
     })
   | (AboutListing & {
       kind: NotificationKind.ListingExpired;

@@ -13,7 +13,7 @@ export const latestCaptureSchema = z
     isShiny: z.boolean(),
     source: z.enum(CatchSource),
     createdAt: z.date(),
-    user: z.object({ id: z.string(), name: z.string() }),
+    user: z.object({ username: z.string() }),
     species: speciesSchema.pick({ name: true, portraits: true }),
   })
   .transform(({ id, level, isShiny, source, createdAt, user, species }) => ({
@@ -21,8 +21,7 @@ export const latestCaptureSchema = z
     level,
     source,
     capturedAt: createdAt,
-    playerId: user.id,
-    playerName: user.name,
+    playerUsername: user.username,
     pokemonName: displayName(species.name, isShiny),
     portrait: displayPortrait(species.portraits, isShiny),
   }));

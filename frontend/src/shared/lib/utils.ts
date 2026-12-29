@@ -20,9 +20,9 @@ export function formatMoney(amount: number): string {
   return `₽ ${formatNumber(amount)}`;
 }
 
-export function nameInitials(name: string): string {
-  return name
-    .split(' ')
+export function nameInitials(username: string): string {
+  return username
+    .split('_')
     .filter((word) => word !== '')
     .map((word) => word[0])
     .join('')

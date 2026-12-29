@@ -41,7 +41,7 @@ describe('Signed-in state (e2e)', () => {
       expect(body).toEqual({
         user: {
           id: userId,
-          name: 'Signed In',
+          username: 'Signed_In',
           email: 'signed-in@example.com',
           money: 0,
         },

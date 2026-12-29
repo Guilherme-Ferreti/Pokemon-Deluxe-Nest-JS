@@ -9,8 +9,8 @@
       v-model="form.values.search"
       type="search"
       name="search"
-      placeholder="Search by name"
-      aria-label="Search players by name"
+      placeholder="Search by username"
+      aria-label="Search players by username"
       autocomplete="off"
       :icon="IconSearch"
     />

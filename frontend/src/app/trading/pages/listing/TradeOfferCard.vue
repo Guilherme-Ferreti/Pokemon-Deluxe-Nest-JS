@@ -5,10 +5,7 @@
   >
     <div class="flex flex-wrap items-center justify-between gap-2">
       <span class="text-sm">
-        <PlayerNameLink
-          :id="offer.offererId"
-          :name="offer.offererName"
-        />
+        <PlayerNameLink :username="offer.offererUsername" />
         <span class="text-muted-foreground">
           · {{ formatTimeAgo(offer.createdAt) }}
         </span>

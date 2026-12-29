@@ -3,7 +3,7 @@ import type { Region } from '@/shared/lib/labels';
 
 export type PlayerSummary = {
   id: string;
-  name: string;
+  username: string;
   joinedAt: string;
   pokedexPercentage: number;
 };

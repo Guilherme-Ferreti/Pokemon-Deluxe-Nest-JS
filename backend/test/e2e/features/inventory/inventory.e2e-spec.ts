@@ -162,7 +162,7 @@ describe('Inventory (e2e)', () => {
       const [other] = await db
         .insert(users)
         .values({
-          name: 'Other Player',
+          username: 'Other_Player',
           email: 'other-inventory@example.com',
           password: 'not-a-real-hash',
         })

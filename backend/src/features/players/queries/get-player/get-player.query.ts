@@ -7,7 +7,7 @@ export class GetPlayerQuery extends Query<
 > {
   constructor(
     public readonly viewerId: string,
-    public readonly playerId: string,
+    public readonly username: string,
   ) {
     super();
   }

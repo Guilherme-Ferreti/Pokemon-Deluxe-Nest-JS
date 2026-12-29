@@ -27,8 +27,8 @@ export class NotifyTraderService {
       otherPlayerId: string;
     },
   ) {
-    const [{ name: playerName }] = await this.db
-      .select({ name: users.name })
+    const [{ username: playerUsername }] = await this.db
+      .select({ username: users.username })
       .from(users)
       .where(eq(users.id, otherPlayerId));
 
@@ -36,7 +36,7 @@ export class NotifyTraderService {
       kind,
       listingId,
       pokemonName: await this.getPokemonName(listingId),
-      playerName,
+      playerUsername,
     });
   }
 

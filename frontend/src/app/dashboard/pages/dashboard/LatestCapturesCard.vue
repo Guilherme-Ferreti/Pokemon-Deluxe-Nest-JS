@@ -21,10 +21,7 @@
           :name="capture.pokemonName"
         />
         <span class="flex-1">
-          <PlayerNameLink
-            :id="capture.playerId"
-            :name="capture.playerName"
-          />
+          <PlayerNameLink :username="capture.playerUsername" />
           {{ capture.source === 'egg' ? 'hatched' : 'caught' }}
           <strong>{{ capture.pokemonName }}</strong>
           Lv {{ capture.level }}

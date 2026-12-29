@@ -48,7 +48,7 @@ export class GetMyTradesHandler implements IQueryHandler<GetMyTradesQuery> {
         listing: {
           columns: { id: true },
           with: {
-            user: { columns: { name: true } },
+            user: { columns: { username: true } },
             pokemon: POKEMON_SUMMARY,
           },
         },
@@ -97,7 +97,7 @@ export class GetMyTradesHandler implements IQueryHandler<GetMyTradesQuery> {
         acceptedOffer: {
           columns: { id: true },
           with: {
-            user: { columns: { name: true } },
+            user: { columns: { username: true } },
             pokemon: POKEMON_SUMMARY,
             items: ITEM_STACK,
           },
@@ -116,7 +116,7 @@ export class GetMyTradesHandler implements IQueryHandler<GetMyTradesQuery> {
         listing: {
           columns: { status: true },
           with: {
-            user: { columns: { name: true } },
+            user: { columns: { username: true } },
             pokemon: POKEMON_SUMMARY,
           },
         },

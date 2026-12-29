@@ -4,7 +4,7 @@ import type gameConfig from '../../../config/game.config.js';
 import { tradeOffers } from '../../../database/schemas/trade-offers.schema.js';
 import { describeStats } from '../../pokemon/mechanics/stats.js';
 
-export const PLAYER_COLUMNS = { id: true, name: true } as const;
+export const PLAYER_COLUMNS = { username: true } as const;
 
 const MOVE_COLUMNS = {
   id: true,
@@ -23,7 +23,7 @@ export const POKEMON_DETAILS = {
       columns: { name: true, types: true, sprites: true, portraits: true },
     },
     pokeball: { columns: { name: true, sprite: true } },
-    originalUser: { columns: { name: true } },
+    originalUser: { columns: PLAYER_COLUMNS },
     pokemonMoves: {
       columns: { slot: true },
       with: { move: { columns: MOVE_COLUMNS } },

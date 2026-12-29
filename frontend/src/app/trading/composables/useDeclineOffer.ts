@@ -7,7 +7,7 @@ export function useDeclineOffer(offer: () => TradeOffer) {
     send: () => apiPost(`/trading/offers/${offer().id}/decline`, {}),
     successToast: () => ({
       title: 'Offer declined',
-      description: `${offer().offererName}'s offer went back to them.`,
+      description: `${offer().offererUsername}'s offer went back to them.`,
     }),
   });
 }

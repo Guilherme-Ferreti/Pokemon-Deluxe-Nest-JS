@@ -5,7 +5,7 @@
   >
     <Avatar class="size-14 rounded-lg">
       <AvatarFallback class="rounded-lg text-lg font-semibold">
-        {{ nameInitials(player.name) }}
+        {{ nameInitials(player.username) }}
       </AvatarFallback>
     </Avatar>
     <div class="flex flex-col gap-1">
@@ -14,7 +14,7 @@
           class="text-2xl font-bold text-foreground"
           data-test="player-header-card__name"
         >
-          {{ player.name }}
+          {{ player.username }}
         </h1>
         <Badge
           v-if="player.isOwnProfile"

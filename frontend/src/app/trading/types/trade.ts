@@ -33,7 +33,7 @@ export type TradedPokemonDetails = {
   boost: number;
   stats: { hp: number; attack: number; damageTaken: number };
   pokeball: { name: string; sprite: string | null };
-  originalTrainerName: string | null;
+  originalTrainerUsername: string | null;
   activeMoves: TradedMove[];
   knownMoves: TradedMove[];
 };
@@ -75,8 +75,7 @@ export type MarketListing = {
   id: string;
   expiresAt: string;
   pendingOfferCount: number;
-  sellerId: string;
-  sellerName: string;
+  sellerUsername: string;
   pokemon: TradedPokemonDetails;
 };
 
@@ -85,8 +84,7 @@ export type TradeOffer = {
   status: OfferStatus;
   createdAt: string;
   isOwn: boolean;
-  offererId: string;
-  offererName: string;
+  offererUsername: string;
   pokemon: TradedPokemonDetails[];
   items: TradedItem[];
 };
@@ -96,7 +94,6 @@ export type TradeListing = MarketListing & {
   lookingFor: string | null;
   fee: number;
   tradedAt: string | null;
-  tradedToId: string | null;
   tradedTo: string | null;
   isSeller: boolean;
   canMakeOffer: boolean;
@@ -111,10 +108,8 @@ export type OfferContents = {
 export type RecentTrade = {
   id: string;
   tradedAt: string;
-  sellerId: string;
-  sellerName: string;
-  buyerId: string;
-  buyerName: string;
+  sellerUsername: string;
+  buyerUsername: string;
   pokemon: TradedPokemon;
   offered: OfferContents;
 };
@@ -136,7 +131,7 @@ export type FinishedOffer = {
   status: Exclude<OfferStatus, 'pending'>;
   listingStatus: ListingStatus;
   happenedAt: string;
-  sellerName: string;
+  sellerUsername: string;
   pokemon: TradedPokemon;
   offered: OfferContents;
 };
@@ -151,7 +146,7 @@ export type OpenListing = {
 export type PendingOffer = {
   id: string;
   listingId: string;
-  sellerName: string;
+  sellerUsername: string;
   pokemon: TradedPokemon;
   offered: OfferContents;
 };

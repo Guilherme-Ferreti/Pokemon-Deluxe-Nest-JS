@@ -478,7 +478,11 @@ describe('Missions (e2e)', () => {
 
       const [other] = await db
         .insert(users)
-        .values({ name: 'Other', email: 'other@example.com', password: 'x' })
+        .values({
+          username: 'Other',
+          email: 'other@example.com',
+          password: 'x',
+        })
         .returning({ id: users.id });
 
       await db

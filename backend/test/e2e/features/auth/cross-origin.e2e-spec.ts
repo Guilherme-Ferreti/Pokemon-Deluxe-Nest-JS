@@ -26,7 +26,7 @@ describe('Requests from another origin (e2e)', () => {
     ({ app, db } = await createApp());
 
     await db.insert(users).values({
-      name: 'Misty',
+      username: 'Misty',
       email: 'misty@example.com',
       password: await app.get(PasswordHasher).hash('Cerulean-City-1996'),
     });

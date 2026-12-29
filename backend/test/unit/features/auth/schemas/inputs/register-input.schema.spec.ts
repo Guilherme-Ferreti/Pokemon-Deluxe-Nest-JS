@@ -5,7 +5,7 @@ import {
 } from '../../../../../../src/features/auth/schemas/inputs/register-input.schema.js';
 
 const valid = {
-  name: 'Red_2 the-Champ',
+  username: 'Red_2_the_Champ',
   email: 'red@example.com',
   password: 'password',
   passwordConfirmation: 'password',
@@ -18,22 +18,29 @@ const errorPaths = (data: object) =>
     .error?.issues.map((issue) => issue.path.join('.'));
 
 describe('registerInputSchema', () => {
-  it('accepts valid data, trimming the name and email', () => {
+  it('accepts valid data, trimming the username and email', () => {
     expect(
       registerInputSchema.parse({
         ...valid,
-        name: ` ${valid.name} `,
+        username: ` ${valid.username} `,
         email: ` ${valid.email} `,
       }),
     ).toEqual(valid);
   });
 
-  it.each(['Al', 'a'.repeat(21), 'Ash!', "O'Brien", 'Sátoshi'])(
-    'rejects the name %s',
-    (name) => {
-      expect(errorPaths({ name })).toEqual(['name']);
-    },
-  );
+  it.each([
+    'Al',
+    'a'.repeat(21),
+    'Ash!',
+    'Sátoshi',
+    'Ash Ketchum',
+    'Ash-Ketchum',
+    '_Ash',
+    'Ash_',
+    'Ash__Ketchum',
+  ])('rejects the username %s', (username) => {
+    expect(errorPaths({ username })).toEqual(['username']);
+  });
 
   it('rejects an invalid email', () => {
     expect(errorPaths({ email: 'red' })).toEqual(['email']);
@@ -53,8 +60,8 @@ describe('registerInputSchema', () => {
 
   it('reports passwords that do not match along with other errors', () => {
     expect(
-      errorPaths({ name: 'Al', passwordConfirmation: 'different' }),
-    ).toEqual(['name', 'password']);
+      errorPaths({ username: 'Al', passwordConfirmation: 'different' }),
+    ).toEqual(['username', 'password']);
   });
 
   it.each([undefined, 'pikachu'])('rejects the starter %s', (starter) => {
@@ -70,7 +77,7 @@ describe('partialRegisterInputSchema', () => {
 
   it.each([
     {},
-    { name: valid.name },
+    { username: valid.username },
     { password: valid.password },
     { passwordConfirmation: 'different' },
   ])('ignores the fields missing from %o', (data) => {
@@ -78,7 +85,10 @@ describe('partialRegisterInputSchema', () => {
   });
 
   it('applies the registration rules to the fields sent', () => {
-    expect(errorPaths({ name: 'Al', email: 'red' })).toEqual(['name', 'email']);
+    expect(errorPaths({ username: 'Al', email: 'red' })).toEqual([
+      'username',
+      'email',
+    ]);
   });
 
   it('compares the passwords when both are sent', () => {

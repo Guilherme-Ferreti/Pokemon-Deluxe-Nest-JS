@@ -75,7 +75,7 @@ const breadcrumbs = [{ name: 'Players' }];
 
 const description = computed(() => {
   if (!filters.value.search || !players.list) {
-    return 'Find other players by name. Newest players first.';
+    return 'Find other players by username. Newest players first.';
   }
 
   const { total } = players.list;

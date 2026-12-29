@@ -6,14 +6,14 @@ export const listPlayersResponseSchema = paginated(
   z
     .object({
       id: z.string(),
-      name: z.string(),
+      username: z.string(),
       createdAt: z.date(),
       pokedexCount: z.number(),
       speciesCount: z.number(),
     })
-    .transform(({ id, name, createdAt, ...counts }) => ({
+    .transform(({ id, username, createdAt, ...counts }) => ({
       id,
-      name,
+      username,
       joinedAt: createdAt,
       pokedexPercentage: pokedexPercentage(counts),
     })),

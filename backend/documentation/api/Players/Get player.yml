@@ -5,10 +5,10 @@ info:
 
 http:
   method: GET
-  url: "{{baseUrl}}/players/:playerId"
+  url: "{{baseUrl}}/players/:username"
   params:
-    - name: playerId
-      value: 01a2bce5-e564-78c7-b938-dd8e1dc32c5d
+    - name: username
+      value: Test_User
       type: path
   auth: inherit
 

@@ -45,10 +45,7 @@
       class="text-xs text-muted-foreground"
     >
       by
-      <PlayerNameLink
-        :id="listing.sellerId"
-        :name="listing.sellerName"
-      />
+      <PlayerNameLink :username="listing.sellerUsername" />
     </span>
     <div
       class="flex w-full justify-between text-xs text-muted-foreground"

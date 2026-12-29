@@ -125,7 +125,7 @@ export class GetWaitingHandler implements IQueryHandler<GetWaitingQuery> {
         },
         offers: {
           columns: { id: true },
-          with: { user: { columns: { name: true } } },
+          with: { user: { columns: { username: true } } },
           where: { status: OfferStatus.Pending },
           orderBy: { createdAt: 'desc' },
           limit: 1,

@@ -45,7 +45,7 @@ interface Listing {
   createdAt: Date;
 }
 
-const TRADER_NAMES = [
+const TRADER_USERNAMES = [
   'Misty',
   'Brock',
   'Gary',
@@ -116,9 +116,9 @@ async function createTraders(db: SeedDatabase, boostStoneId: string) {
   const created = await db
     .insert(users)
     .values(
-      TRADER_NAMES.map((name) => ({
-        name,
-        email: `${name.toLowerCase()}@trader.test`,
+      TRADER_USERNAMES.map((username) => ({
+        username,
+        email: `${username.toLowerCase()}@trader.test`,
         emailVerifiedAt: new Date(),
         password,
         money: 50_000,

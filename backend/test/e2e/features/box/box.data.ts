@@ -87,7 +87,7 @@ export async function insertBoxData(db: Database, userId: string) {
   const [otherUser] = await db
     .insert(users)
     .values({
-      name: 'Other Owner',
+      username: 'Other_Owner',
       email: 'other-owner@example.com',
       password: 'not-a-real-hash',
     })

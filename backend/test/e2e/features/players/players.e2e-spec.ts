@@ -38,15 +38,15 @@ describe('Players (e2e)', () => {
       .set('Cookie', viewer.cookie);
 
   const addPlayers = async (
-    names: string[],
+    usernames: string[],
     attributes: Partial<typeof users.$inferInsert> = {},
   ) => {
     const added = await db
       .insert(users)
       .values(
-        names.map((name, index) => ({
-          name,
-          email: `player-${index}-${name.toLowerCase()}@players.test`,
+        usernames.map((username, index) => ({
+          username,
+          email: `player-${index}-${username.toLowerCase()}@players.test`,
           password: 'not-a-real-hash',
           ...attributes,
         })),
@@ -74,10 +74,10 @@ describe('Players (e2e)', () => {
     return listing.id;
   };
 
-  const namesFor = async (query: string) => {
+  const usernamesFor = async (query: string) => {
     const { body } = await get(`?${query}`).expect(HttpStatus.OK);
 
-    return body.data.map(({ name }: { name: string }) => name);
+    return body.data.map(({ username }: { username: string }) => username);
   };
 
   beforeAll(async () => {
@@ -102,7 +102,7 @@ describe('Players (e2e)', () => {
     await app?.close();
   });
 
-  it.each(['', `/${crypto.randomUUID()}`])(
+  it.each(['', '/Misty'])(
     'requires a session to get /players%s',
     async (path) => {
       await request(app!.getHttpServer())
@@ -121,19 +121,19 @@ describe('Players (e2e)', () => {
 
     const { body } = await get().expect(HttpStatus.OK);
 
-    expect(body.data[0].name).toBe('Brock');
+    expect(body.data[0].username).toBe('Brock');
     expect(body.data[1]).toEqual({
       id: mistyId,
-      name: 'Misty',
+      username: 'Misty',
       joinedAt: '2099-03-10T09:00:00.000Z',
       pokedexPercentage: 0,
     });
   });
 
-  it('finds players by any part of the name, sorted by name', async () => {
+  it('finds players by any part of the username, sorted by username', async () => {
     await addPlayers(['Dash_99', 'Ashley', 'ASH', 'Misty']);
 
-    expect(await namesFor('search=%20aSh%20')).toEqual([
+    expect(await usernamesFor('search=%20aSh%20')).toEqual([
       'ASH',
       'Ashley',
       'Dash_99',
@@ -143,19 +143,19 @@ describe('Players (e2e)', () => {
   it('treats wildcards in a search as plain characters', async () => {
     await addPlayers(['Dash_99', 'Dash199']);
 
-    expect(await namesFor('search=h_9')).toEqual(['Dash_99']);
-    expect(await namesFor('search=%25')).toEqual([]);
+    expect(await usernamesFor('search=h_9')).toEqual(['Dash_99']);
+    expect(await usernamesFor('search=%25')).toEqual([]);
   });
 
   it('lists 20 players per page', async () => {
     await addPlayers(
-      Array.from({ length: 21 }, (_, index) => `Paged ${index + 10}`),
+      Array.from({ length: 21 }, (_, index) => `Paged_${index + 10}`),
     );
 
     const { body } = await get('?search=paged&page=2').expect(HttpStatus.OK);
 
     expect(body).toMatchObject({ total: 21, currentPage: 2, lastPage: 2 });
-    expect(body.data).toMatchObject([{ name: 'Paged 30' }]);
+    expect(body.data).toMatchObject([{ username: 'Paged_30' }]);
   });
 
   it('counts each species of a player once in the Pokédex percentage', async () => {
@@ -179,12 +179,20 @@ describe('Players (e2e)', () => {
     },
   );
 
-  it.each([crypto.randomUUID(), 'not-an-id'])(
-    'gives 404 for the unknown player %s',
-    async (id) => {
-      await get(`/${id}`).expect(HttpStatus.NOT_FOUND);
-    },
-  );
+  it('gives 404 for an unknown player', async () => {
+    await get('/Nobody').expect(HttpStatus.NOT_FOUND);
+  });
+
+  it('tells usernames that differ only in case apart', async () => {
+    const [lowerId, upperId] = await addPlayers(['johndoe', 'Johndoe']);
+
+    const { body: lower } = await get('/johndoe').expect(HttpStatus.OK);
+    const { body: upper } = await get('/Johndoe').expect(HttpStatus.OK);
+
+    expect(lower).toMatchObject({ id: lowerId, username: 'johndoe' });
+    expect(upper).toMatchObject({ id: upperId, username: 'Johndoe' });
+    await get('/JOHNDOE').expect(HttpStatus.NOT_FOUND);
+  });
 
   it("shows another player's profile", async () => {
     const [playerId, otherId] = await addPlayers(['Misty', 'Brock'], {
@@ -223,11 +231,11 @@ describe('Players (e2e)', () => {
     ]);
 
     const speciesCount = await db.$count(species);
-    const { body } = await get(`/${playerId}`).expect(HttpStatus.OK);
+    const { body } = await get('/Misty').expect(HttpStatus.OK);
 
     expect(body).toEqual({
       id: playerId,
-      name: 'Misty',
+      username: 'Misty',
       joinedAt: '2026-03-10T09:00:00.000Z',
       isOwnProfile: false,
       pokedexCount: 1,
@@ -250,15 +258,14 @@ describe('Players (e2e)', () => {
     });
     expect(body.listings[0]).toMatchObject({
       id: open,
-      sellerId: playerId,
-      sellerName: 'Misty',
+      sellerUsername: 'Misty',
       pendingOfferCount: 0,
       pokemon: { name: 'Viewmon' },
     });
   });
 
   it('marks the own profile', async () => {
-    const { body } = await get(`/${viewer.userId}`).expect(HttpStatus.OK);
+    const { body } = await get('/Signed_In').expect(HttpStatus.OK);
 
     expect(body).toMatchObject({
       isOwnProfile: true,

@@ -8,7 +8,7 @@ export async function signInAsNewUser(app: INestApplication, db: Database) {
   const [user] = await db
     .insert(users)
     .values({
-      name: 'Signed In',
+      username: 'Signed_In',
       email: 'signed-in@example.com',
       password: 'not-a-real-hash',
     })

@@ -16,7 +16,7 @@ export async function run(db: SeedDatabase, testUserId: string) {
       listingId: tradeListings.id,
       speciesName: species.name,
       isShiny: pokemon.isShiny,
-      playerName: users.name,
+      playerUsername: users.username,
       createdAt: tradeOffers.createdAt,
     })
     .from(tradeOffers)
@@ -30,13 +30,13 @@ export async function run(db: SeedDatabase, testUserId: string) {
 
   await db.insert(notifications).values(
     received.map(
-      ({ listingId, speciesName, isShiny, playerName, createdAt }) => ({
+      ({ listingId, speciesName, isShiny, playerUsername, createdAt }) => ({
         userId: testUserId,
         data: {
           kind: NotificationKind.OfferReceived as const,
           listingId,
           pokemonName: displayName(speciesName, isShiny),
-          playerName,
+          playerUsername,
         },
         createdAt,
       }),

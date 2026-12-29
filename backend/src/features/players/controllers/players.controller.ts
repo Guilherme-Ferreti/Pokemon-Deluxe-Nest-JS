@@ -9,7 +9,6 @@ import {
 } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
 import type { AuthUser } from '../../auth/session/session-auth.provider.js';
 import { getPlayerResponseSchema } from '../schemas/responses/get-player-response.schema.js';
 import {
@@ -33,12 +32,12 @@ export class PlayersController {
     return this.queryBus.execute(new ListPlayersQuery(filters));
   }
 
-  @Get(':playerId')
+  @Get(':username')
   @SerializeOptions({ schema: getPlayerResponseSchema })
   getPlayer(
     @CurrentUser() user: AuthUser,
-    @Param('playerId', uuidParamPipe) playerId: string,
+    @Param('username') username: string,
   ) {
-    return this.queryBus.execute(new GetPlayerQuery(user.id, playerId));
+    return this.queryBus.execute(new GetPlayerQuery(user.id, username));
   }
 }

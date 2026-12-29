@@ -11,7 +11,7 @@
     <AlertDialogContent data-test="trade-offer-accept-dialog">
       <AlertDialogHeader>
         <AlertDialogTitle>
-          Trade {{ listing.pokemon.name }} to {{ offer.offererName }}?
+          Trade {{ listing.pokemon.name }} to {{ offer.offererUsername }}?
         </AlertDialogTitle>
         <AlertDialogDescription class="flex flex-col gap-2">
           <span class="text-foreground">

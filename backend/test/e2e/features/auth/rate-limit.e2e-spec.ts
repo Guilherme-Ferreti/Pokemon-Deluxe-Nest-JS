@@ -12,7 +12,7 @@ describe('Rate limits (e2e)', () => {
     request(app.getHttpServer())
       .post(path)
       .set('X-Forwarded-For', ip)
-      .send({ name: 'A!' });
+      .send({ username: 'A!' });
 
   beforeAll(async () => {
     ({ app } = await createApp());
@@ -52,7 +52,7 @@ describe('Rate limits (e2e)', () => {
       await request(restarted.getHttpServer())
         .post('/auth/register')
         .set('X-Forwarded-For', ip)
-        .send({ name: 'A!' })
+        .send({ username: 'A!' })
         .expect(HttpStatus.TOO_MANY_REQUESTS);
     } finally {
       await restarted.close();

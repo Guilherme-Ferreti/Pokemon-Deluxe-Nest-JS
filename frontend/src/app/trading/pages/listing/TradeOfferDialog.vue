@@ -16,7 +16,8 @@
         <DialogTitle>Make an offer for {{ listing.pokemon.name }}</DialogTitle>
         <DialogDescription class="wrap-anywhere">
           <template v-if="listing.lookingFor">
-            {{ listing.sellerName }} is looking for: {{ listing.lookingFor }}.
+            {{ listing.sellerUsername }} is looking for:
+            {{ listing.lookingFor }}.
           </template>
           Up to {{ rules.maxOfferPokemon }} Pokémon and
           {{ rules.maxOfferItems }} different items. They're set aside until the

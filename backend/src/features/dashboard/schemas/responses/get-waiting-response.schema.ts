@@ -29,14 +29,14 @@ export const getWaitingResponseSchema = z.object({
         pokemon: pokemonSchema,
         pendingOfferCount: z.number(),
         offers: z
-          .array(z.object({ user: z.object({ name: z.string() }) }))
+          .array(z.object({ user: z.object({ username: z.string() }) }))
           .min(1),
       })
       .transform(({ id, pokemon, pendingOfferCount, offers }) => ({
         id,
         pokemonName: pokemon,
         offerCount: pendingOfferCount,
-        latestOffererName: offers[0].user.name,
+        latestOffererUsername: offers[0].user.username,
       })),
   ),
   towerFloor: z.number().nullable(),

@@ -43,7 +43,7 @@ describe('POST /auth/register (e2e)', () => {
       .post('/auth/register')
       .set('X-Forwarded-For', ip())
       .send({
-        name: 'Ash',
+        username: 'Ash',
         email: 'ash@example.com',
         password: 'Pallet-Town-1996',
         passwordConfirmation: 'Pallet-Town-1996',
@@ -122,7 +122,7 @@ describe('POST /auth/register (e2e)', () => {
 
     expect(body).toEqual({
       id: expect.any(String),
-      name: 'Ash',
+      username: 'Ash',
       email: 'ash@example.com',
     });
 
@@ -180,8 +180,8 @@ describe('POST /auth/register (e2e)', () => {
   });
 
   it.each([
-    ['name, in any case', 'name', { name: 'ASH', email: 'gary@example.com' }],
-    ['e-mail', 'email', { name: 'Gary' }],
+    ['username', 'username', { email: 'gary@example.com' }],
+    ['e-mail', 'email', { username: 'Gary' }],
   ])('rejects a taken %s', async (_, field, overrides) => {
     await register().expect(HttpStatus.CREATED);
 
@@ -192,7 +192,15 @@ describe('POST /auth/register (e2e)', () => {
     expect(body.message).toEqual({ [field]: [expect.any(String)] });
   });
 
-  it('reports a taken name and e-mail along with the other errors', async () => {
+  it('accepts a username that differs from a taken one only in case', async () => {
+    await register().expect(HttpStatus.CREATED);
+
+    await register({ username: 'ash', email: 'gary@example.com' }).expect(
+      HttpStatus.CREATED,
+    );
+  });
+
+  it('reports a taken username and e-mail along with the other errors', async () => {
     await register().expect(HttpStatus.CREATED);
 
     const { body } = await register({
@@ -202,9 +210,9 @@ describe('POST /auth/register (e2e)', () => {
 
     expect(Object.keys(body.message).sort()).toEqual([
       'email',
-      'name',
       'password',
       'starter',
+      'username',
     ]);
   });
 
@@ -218,8 +226,8 @@ describe('POST /auth/register (e2e)', () => {
   });
 
   it.each([
-    ['name', { email: 'gary@example.com' }],
-    ['email', { name: 'Gary' }],
+    ['username', { email: 'gary@example.com' }],
+    ['email', { username: 'Gary' }],
   ])(
     'lets only one of two simultaneous sign-ups take the %s',
     async (_, overrides) => {
@@ -249,14 +257,14 @@ describe('POST /auth/register (e2e)', () => {
         .send(data);
 
     it('accepts a valid field without creating a user', async () => {
-      await validate({ name: 'Ash' }).expect(HttpStatus.NO_CONTENT);
+      await validate({ username: 'Ash' }).expect(HttpStatus.NO_CONTENT);
 
       expect(await db.$count(users)).toBe(0);
     });
 
     it.each([
-      ['invalid', { name: 'A!' }, 'name'],
-      ['taken', { name: 'ash' }, 'name'],
+      ['invalid', { username: 'A!' }, 'username'],
+      ['taken', { username: 'Ash' }, 'username'],
       ['taken', { email: 'ash@example.com' }, 'email'],
     ])('rejects an %s field: %o', async (_, data, field) => {
       await register().expect(HttpStatus.CREATED);
@@ -268,16 +276,16 @@ describe('POST /auth/register (e2e)', () => {
       expect(Object.keys(body.message)).toEqual([field]);
     });
 
-    it('reports a taken name and e-mail together', async () => {
+    it('reports a taken username and e-mail together', async () => {
       await register().expect(HttpStatus.CREATED);
 
       const { body } = await validate({
-        name: 'Ash',
+        username: 'Ash',
         email: 'ash@example.com',
       }).expect(HttpStatus.UNPROCESSABLE_ENTITY);
 
       expect(body.message).toEqual({
-        name: [expect.any(String)],
+        username: [expect.any(String)],
         email: [expect.any(String)],
       });
     });

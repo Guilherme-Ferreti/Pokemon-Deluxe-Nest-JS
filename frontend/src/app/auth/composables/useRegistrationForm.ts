@@ -4,7 +4,7 @@ import { useForm } from '@/shared/composables/useForm';
 import { apiPost } from '@/shared/lib/api';
 
 type RegistrationValues = {
-  name: string;
+  username: string;
   email: string;
   password: string;
   passwordConfirmation: string;
@@ -16,7 +16,7 @@ export function useRegistrationForm() {
 
   return useForm<RegistrationValues>({
     initialValues: {
-      name: '',
+      username: '',
       email: '',
       password: '',
       passwordConfirmation: '',

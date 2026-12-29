@@ -9,7 +9,7 @@ type AboutListing = {
 export type OfferNotification = AboutListing & {
   kind:
     'offer-received' | 'offer-accepted' | 'offer-declined' | 'offer-returned';
-  playerName: string;
+  playerUsername: string;
 };
 
 export type ExpiredListingNotification = AboutListing & {

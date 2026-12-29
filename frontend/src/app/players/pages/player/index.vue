@@ -72,11 +72,15 @@ const player = usePlayer();
 
 const breadcrumbs = computed(() => [
   { name: 'Players', to: { name: 'players' } },
-  { name: player.isNotFound ? 'Not found' : (player.data?.name ?? 'Profile') },
+  {
+    name: player.isNotFound
+      ? 'Not found'
+      : (player.data?.username ?? 'Profile'),
+  },
 ]);
 
 watch(
   () => player.data,
-  (data) => setPageTitle(data?.name),
+  (data) => setPageTitle(data?.username),
 );
 </script>

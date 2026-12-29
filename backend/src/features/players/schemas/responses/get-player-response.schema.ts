@@ -6,7 +6,7 @@ import { pokedexPercentage } from '../../mechanics/pokedex-percentage.js';
 export const getPlayerResponseSchema = z
   .object({
     id: z.string(),
-    name: z.string(),
+    username: z.string(),
     createdAt: z.date(),
     isOwnProfile: z.boolean(),
     pokedexCount: z.number(),

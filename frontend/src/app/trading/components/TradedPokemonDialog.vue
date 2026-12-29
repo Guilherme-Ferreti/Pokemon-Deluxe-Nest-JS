@@ -59,8 +59,8 @@
               />
               {{ pokemon.pokeball.name }}
             </span>
-            <template v-if="pokemon.originalTrainerName">
-              · Original trainer: {{ pokemon.originalTrainerName }}
+            <template v-if="pokemon.originalTrainerUsername">
+              · Original trainer: {{ pokemon.originalTrainerUsername }}
             </template>
           </DialogDescription>
         </div>

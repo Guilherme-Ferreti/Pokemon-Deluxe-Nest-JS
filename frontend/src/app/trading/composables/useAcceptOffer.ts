@@ -10,7 +10,7 @@ export function useAcceptOffer(
     send: () => apiPost(`/trading/offers/${offer().id}/accept`, {}),
     successToast: () => ({
       title: 'Traded!',
-      description: `You traded ${listing().pokemon.name} to ${offer().offererName}.`,
+      description: `You traded ${listing().pokemon.name} to ${offer().offererUsername}.`,
     }),
   });
 }

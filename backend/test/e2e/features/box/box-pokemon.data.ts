@@ -131,7 +131,7 @@ export async function insertBoxPokemonData(db: Database) {
   const [otherUser] = await db
     .insert(users)
     .values({
-      name: 'Other Viewer',
+      username: 'Other_Viewer',
       email: 'other-viewer@example.com',
       password: 'not-a-real-hash',
     })

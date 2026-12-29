@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import type { Database } from '../../../../../src/database/types.js';
 import { RegistrationValidationService } from '../../../../../src/features/auth/services/registration-validation.service.js';
 
-const input = { name: 'Ash', email: 'ash@example.com' };
+const input = { username: 'Ash', email: 'ash@example.com' };
 
 describe('RegistrationValidationService.ensureIsAvailable', () => {
   const $count = vi.fn();
@@ -10,18 +10,18 @@ describe('RegistrationValidationService.ensureIsAvailable', () => {
     $count,
   } as unknown as Database);
 
-  it('accepts a free name and e-mail', async () => {
+  it('accepts a free username and e-mail', async () => {
     $count.mockResolvedValue(0);
 
     await expect(service.ensureIsAvailable(input)).resolves.toBeUndefined();
   });
 
-  it('reports a taken name and e-mail together', async () => {
+  it('reports a taken username and e-mail together', async () => {
     $count.mockResolvedValue(1);
 
     await expect(service.ensureIsAvailable(input)).rejects.toMatchObject({
       errors: {
-        name: ['The given name has already been taken.'],
+        username: ['The given username has already been taken.'],
         email: ['The given e-mail address has already been taken.'],
       },
     });

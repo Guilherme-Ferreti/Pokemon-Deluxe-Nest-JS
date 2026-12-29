@@ -17,9 +17,7 @@ export const recentTradeSchema = z
   })
   .transform(({ user, acceptedOffer, ...rest }) => ({
     ...rest,
-    sellerId: user.id,
-    sellerName: user.name,
-    buyerId: acceptedOffer.user.id,
-    buyerName: acceptedOffer.user.name,
+    sellerUsername: user.username,
+    buyerUsername: acceptedOffer.user.username,
     offered: { pokemon: acceptedOffer.pokemon, items: acceptedOffer.items },
   }));

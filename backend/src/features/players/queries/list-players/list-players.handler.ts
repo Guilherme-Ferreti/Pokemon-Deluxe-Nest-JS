@@ -24,20 +24,20 @@ export class ListPlayersHandler implements IQueryHandler<ListPlayersQuery> {
 
   async execute({ filters: { search, page } }: ListPlayersQuery) {
     const perPage = this.game.social.playersPageSize;
-    const where = search ? ilike(users.name, `%${search}%`) : undefined;
+    const where = search ? ilike(users.username, `%${search}%`) : undefined;
 
     const [players, total, speciesCount] = await Promise.all([
       this.db
         .select({
           id: users.id,
-          name: users.name,
+          username: users.username,
           createdAt: users.createdAt,
         })
         .from(users)
         .where(where)
         .orderBy(
           ...(search
-            ? [asc(sql`lower(${users.name})`)]
+            ? [asc(sql`lower(${users.username})`), asc(users.username)]
             : [desc(users.createdAt), desc(users.id)]),
         )
         .limit(perPage)

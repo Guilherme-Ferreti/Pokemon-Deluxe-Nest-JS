@@ -1,10 +1,9 @@
 import z from 'zod';
 import { ListingStatus } from '../../../../common/types/listing-status.enum.js';
 import { OfferStatus } from '../../../../common/types/offer-status.enum.js';
+import { playerSchema } from './player.schema.js';
 import { tradedItemSchema } from './traded-item.schema.js';
 import { pokemonSummarySchema } from './traded-pokemon.schema.js';
-
-const playerSchema = z.object({ name: z.string() });
 
 const offerContentsSchema = z.object({
   pokemon: z.array(pokemonSummarySchema),
@@ -25,7 +24,7 @@ const finishedListingSchema = z
   })
   .transform(({ acceptedOffer, ...rest }) => ({
     ...rest,
-    tradedTo: acceptedOffer?.user.name ?? null,
+    tradedTo: acceptedOffer?.user.username ?? null,
     offered: acceptedOffer && {
       pokemon: acceptedOffer.pokemon,
       items: acceptedOffer.items,
@@ -47,7 +46,7 @@ const finishedOfferSchema = offerContentsSchema
   .transform(({ listing, pokemon, items, ...rest }) => ({
     ...rest,
     listingStatus: listing.status,
-    sellerName: listing.user.name,
+    sellerUsername: listing.user.username,
     pokemon: listing.pokemon,
     offered: { pokemon, items },
   }));
@@ -73,7 +72,7 @@ export const getMyTradesResponseSchema = z.object({
       })
       .transform(({ listing, pokemon, items, ...rest }) => ({
         ...rest,
-        sellerName: listing.user.name,
+        sellerUsername: listing.user.username,
         pokemon: listing.pokemon,
         offered: { pokemon, items },
       })),

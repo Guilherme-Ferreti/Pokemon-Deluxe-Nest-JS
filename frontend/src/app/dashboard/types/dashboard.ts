@@ -10,7 +10,7 @@ export type Waiting = {
     id: string;
     pokemonName: string;
     offerCount: number;
-    latestOffererName: string;
+    latestOffererUsername: string;
   }[];
   towerFloor: number | null;
 };
@@ -33,8 +33,7 @@ export type LatestCapture = {
   level: number;
   source: 'wild' | 'egg';
   capturedAt: string;
-  playerId: string;
-  playerName: string;
+  playerUsername: string;
   pokemonName: string;
   portrait: string | null;
 };

@@ -2,7 +2,7 @@
   <AuthenticatedLayout :breadcrumbs="breadcrumbs">
     <AppPageHeader
       description="Here's what's happening."
-      :title="`Welcome back, ${session.user?.name}!`"
+      :title="`Welcome back, ${session.user?.username}!`"
     />
     <div class="grid items-start gap-4 lg:grid-cols-2">
       <WaitingForYouCard />

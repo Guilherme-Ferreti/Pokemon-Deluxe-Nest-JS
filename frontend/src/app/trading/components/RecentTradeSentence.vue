@@ -1,16 +1,10 @@
 <template>
   <span class="contents">
-    <PlayerNameLink
-      :id="trade.sellerId"
-      :name="trade.sellerName"
-    />
+    <PlayerNameLink :username="trade.sellerUsername" />
     traded
     <TradedPokemonBadge :pokemon="trade.pokemon" />
     to
-    <PlayerNameLink
-      :id="trade.buyerId"
-      :name="trade.buyerName"
-    />
+    <PlayerNameLink :username="trade.buyerUsername" />
     for
     <template
       v-for="(pokemon, index) in trade.offered.pokemon"

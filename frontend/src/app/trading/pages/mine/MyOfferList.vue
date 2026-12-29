@@ -27,7 +27,7 @@
           <span class="flex min-w-0 flex-1 flex-col">
             <strong class="text-sm">For {{ offer.pokemon.name }}</strong>
             <span class="text-xs text-muted-foreground">
-              by {{ offer.sellerName }} · you offered
+              by {{ offer.sellerUsername }} · you offered
               {{ describeOffered(offer.offered) }}
             </span>
           </span>

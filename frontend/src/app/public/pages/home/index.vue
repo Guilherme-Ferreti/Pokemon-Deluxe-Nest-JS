@@ -25,7 +25,7 @@
               class="px-2 font-medium"
               data-test="home__header-user-name"
             >
-              {{ session.user.name }}
+              {{ session.user.username }}
             </span>
             <AppButton
               size="lg"

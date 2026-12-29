@@ -6,6 +6,6 @@ export function usePlayer() {
   const route = useRoute();
 
   return useApiData<PlayerProfile>(
-    () => `/players/${encodeURIComponent(String(route.params.playerId))}`,
+    () => `/players/${encodeURIComponent(String(route.params.username))}`,
   );
 }

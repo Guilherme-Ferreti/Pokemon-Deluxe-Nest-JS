@@ -15,12 +15,15 @@ const passwordSchema =
     : z.string().min(8);
 
 export const registerFieldsSchema = z.object({
-  name: z
+  username: z
     .string()
     .trim()
     .min(3)
     .max(20)
-    .regex(/^[A-Za-z0-9 _-]+$/, 'Use only letters, numbers, spaces, - and _.'),
+    .regex(
+      /^[A-Za-z0-9]+(_[A-Za-z0-9]+)*$/,
+      'Use only letters and numbers, with single underscores between them.',
+    ),
   email: z.string().trim().max(255).pipe(z.email()),
   password: passwordSchema,
   passwordConfirmation: z.string(),

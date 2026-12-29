@@ -101,11 +101,11 @@ export class AcceptOfferHandler implements ICommandHandler<AcceptOfferCommand> {
 
     if ((await countOwned(offererId)) + 1 - offeredCount > maxBoxSize) {
       const [offerer] = await tx
-        .select({ name: users.name })
+        .select({ username: users.username })
         .from(users)
         .where(eq(users.id, offererId));
 
-      throw new TradeBoxFullException(`${offerer.name}'s`);
+      throw new TradeBoxFullException(`${offerer.username}'s`);
     }
   }
 

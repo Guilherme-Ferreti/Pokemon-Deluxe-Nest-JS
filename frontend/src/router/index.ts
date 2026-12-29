@@ -142,7 +142,7 @@ const router = createRouter({
       meta: { title: 'Players', authOnly: true },
     },
     {
-      path: '/players/:playerId',
+      path: '/players/:username',
       name: 'player',
       component: () => import('@/app/players/pages/player/index.vue'),
       meta: { title: 'Players', authOnly: true },

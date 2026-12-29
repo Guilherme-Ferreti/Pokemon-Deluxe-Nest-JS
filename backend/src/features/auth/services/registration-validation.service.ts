@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import { eq, sql } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import { FieldValidationException } from '../../../common/exceptions/field-validation.exception.js';
 import { settleValidations } from '../../../common/utils/settle-validations.js';
 import { users } from '../../../database/schemas/users.schema.js';
@@ -10,23 +10,26 @@ import type { Database } from '../../../database/types.js';
 export class RegistrationValidationService {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async ensureIsAvailable({ name, email }: { name?: string; email?: string }) {
+  async ensureIsAvailable({
+    username,
+    email,
+  }: {
+    username?: string;
+    email?: string;
+  }) {
     await settleValidations([
-      name !== undefined && this.ensureNameIsNotTaken(name),
+      username !== undefined && this.ensureUsernameIsNotTaken(username),
       email !== undefined && this.ensureEmailIsNotTaken(email),
     ]);
   }
 
-  async ensureNameIsNotTaken(name: string) {
-    const count = await this.db.$count(
-      users,
-      eq(sql`lower(${users.name})`, name.toLowerCase()),
-    );
+  async ensureUsernameIsNotTaken(username: string) {
+    const count = await this.db.$count(users, eq(users.username, username));
 
     if (count > 0)
       throw FieldValidationException.field(
-        'name',
-        'The given name has already been taken.',
+        'username',
+        'The given username has already been taken.',
       );
   }
 
