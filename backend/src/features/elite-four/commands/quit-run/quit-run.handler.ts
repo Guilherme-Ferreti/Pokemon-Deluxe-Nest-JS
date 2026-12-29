@@ -1,22 +1,23 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
-import { EliteFourRunStatus } from '../../../common/types/elite-four-run-status.enum.js';
-import { battles } from '../../../database/schemas/battles.schema.js';
-import { eliteFourRuns } from '../../../database/schemas/elite-four-runs.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { RunBattleOngoingException } from '../exceptions/run-battle-ongoing.exception.js';
-import { EliteFourService } from './elite-four.service.js';
+import { BattleStatus } from '../../../../common/types/battle-status.enum.js';
+import { EliteFourRunStatus } from '../../../../common/types/elite-four-run-status.enum.js';
+import { battles } from '../../../../database/schemas/battles.schema.js';
+import { eliteFourRuns } from '../../../../database/schemas/elite-four-runs.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { RunBattleOngoingException } from '../../exceptions/run-battle-ongoing.exception.js';
+import { EliteFourService } from '../../services/elite-four.service.js';
+import { QuitRunCommand } from './quit-run.command.js';
 
-@Injectable()
-export class EliteFourQuitRunService {
+@CommandHandler(QuitRunCommand)
+export class QuitRunHandler implements ICommandHandler<QuitRunCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly eliteFourService: EliteFourService,
   ) {}
 
-  async quitRun(userId: string) {
+  async execute({ userId }: QuitRunCommand) {
     await this.db.transaction(async (tx) => {
       const run = await this.eliteFourService.lockActiveRun(tx, userId);
 

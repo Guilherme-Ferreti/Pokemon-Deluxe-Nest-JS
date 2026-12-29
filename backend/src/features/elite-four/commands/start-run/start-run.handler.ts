@@ -1,24 +1,25 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, isNull } from 'drizzle-orm';
-import type { Region } from '../../../common/types/region.enum.js';
-import { TrainerRole } from '../../../common/types/trainer-role.enum.js';
-import { eliteFourRuns } from '../../../database/schemas/elite-four-runs.schema.js';
-import { trainerVictories } from '../../../database/schemas/trainer-victories.schema.js';
-import { trainers } from '../../../database/schemas/trainers.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { BadgesMissingException } from '../exceptions/badges-missing.exception.js';
-import { RunAlreadyActiveException } from '../exceptions/run-already-active.exception.js';
-import { EliteFourService } from './elite-four.service.js';
+import type { Region } from '../../../../common/types/region.enum.js';
+import { TrainerRole } from '../../../../common/types/trainer-role.enum.js';
+import { eliteFourRuns } from '../../../../database/schemas/elite-four-runs.schema.js';
+import { trainerVictories } from '../../../../database/schemas/trainer-victories.schema.js';
+import { trainers } from '../../../../database/schemas/trainers.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { BadgesMissingException } from '../../exceptions/badges-missing.exception.js';
+import { RunAlreadyActiveException } from '../../exceptions/run-already-active.exception.js';
+import { EliteFourService } from '../../services/elite-four.service.js';
+import { StartRunCommand } from './start-run.command.js';
 
-@Injectable()
-export class EliteFourStartRunService {
+@CommandHandler(StartRunCommand)
+export class StartRunHandler implements ICommandHandler<StartRunCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly eliteFourService: EliteFourService,
   ) {}
 
-  async startRun(userId: string, region: Region) {
+  async execute({ userId, region }: StartRunCommand) {
     await this.db.transaction(async (tx) => {
       const activeRun = await this.eliteFourService.lockPlayerAndFindActiveRun(
         tx,

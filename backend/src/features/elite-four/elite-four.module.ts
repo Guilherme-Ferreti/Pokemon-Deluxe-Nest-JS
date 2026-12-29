@@ -3,9 +3,9 @@ import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { TrainersModule } from '../trainers/trainers.module.js';
 import { EliteFourController } from './elite-four.controller.js';
-import { EliteFourContinueRunService } from './services/elite-four-continue-run.service.js';
-import { EliteFourQuitRunService } from './services/elite-four-quit-run.service.js';
-import { EliteFourStartRunService } from './services/elite-four-start-run.service.js';
+import { ContinueRunHandler } from './commands/continue-run/continue-run.handler.js';
+import { QuitRunHandler } from './commands/quit-run/quit-run.handler.js';
+import { StartRunHandler } from './commands/start-run/start-run.handler.js';
 import { EliteFourService } from './services/elite-four.service.js';
 
 @Module({
@@ -13,9 +13,9 @@ import { EliteFourService } from './services/elite-four.service.js';
   controllers: [EliteFourController],
   providers: [
     EliteFourService,
-    EliteFourStartRunService,
-    EliteFourContinueRunService,
-    EliteFourQuitRunService,
+    StartRunHandler,
+    ContinueRunHandler,
+    QuitRunHandler,
   ],
 })
 export class EliteFourModule {}

@@ -6,23 +6,20 @@ import {
   HttpStatus,
   Post,
 } from '@nestjs/common';
+import { CommandBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import {
   startRunInputSchema,
   type StartRunInput,
-} from './schemas/start-run-input.schema.js';
-import { EliteFourContinueRunService } from './services/elite-four-continue-run.service.js';
-import { EliteFourQuitRunService } from './services/elite-four-quit-run.service.js';
-import { EliteFourStartRunService } from './services/elite-four-start-run.service.js';
+} from './schemas/inputs/start-run-input.schema.js';
+import { ContinueRunCommand } from './commands/continue-run/continue-run.command.js';
+import { QuitRunCommand } from './commands/quit-run/quit-run.command.js';
+import { StartRunCommand } from './commands/start-run/start-run.command.js';
 
 @Controller('elite-four/run')
 export class EliteFourController {
-  constructor(
-    private readonly eliteFourStartRunService: EliteFourStartRunService,
-    private readonly eliteFourContinueRunService: EliteFourContinueRunService,
-    private readonly eliteFourQuitRunService: EliteFourQuitRunService,
-  ) {}
+  constructor(private readonly commandBus: CommandBus) {}
 
   @Post()
   @HttpCode(HttpStatus.NO_CONTENT)
@@ -30,18 +27,18 @@ export class EliteFourController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: startRunInputSchema }) input: StartRunInput,
   ) {
-    await this.eliteFourStartRunService.startRun(user.id, input.region);
+    await this.commandBus.execute(new StartRunCommand(user.id, input.region));
   }
 
   @Post('continue')
   @HttpCode(HttpStatus.NO_CONTENT)
   async continueRun(@CurrentUser() user: AuthUser) {
-    await this.eliteFourContinueRunService.continueRun(user.id);
+    await this.commandBus.execute(new ContinueRunCommand(user.id));
   }
 
   @Delete()
   @HttpCode(HttpStatus.NO_CONTENT)
   async quitRun(@CurrentUser() user: AuthUser) {
-    await this.eliteFourQuitRunService.quitRun(user.id);
+    await this.commandBus.execute(new QuitRunCommand(user.id));
   }
 }
