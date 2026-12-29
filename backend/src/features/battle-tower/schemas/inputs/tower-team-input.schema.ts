@@ -1,5 +1,5 @@
 import z from 'zod';
-import gameConfig from '../../../config/game.config.js';
+import gameConfig from '../../../../config/game.config.js';
 
 const { playerTeamSize } = gameConfig().battleTower;
 

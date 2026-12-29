@@ -1,13 +1,14 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { Database } from '../../../database/types.js';
-import { EventsService } from '../../../events/events.service.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
-import { PokemonLevelledUpEvent } from '../../pokemon/events/pokemon-levelled-up.event.js';
-import { BattleTowerService } from './battle-tower.service.js';
+import type { Database } from '../../../../database/types.js';
+import { EventsService } from '../../../../events/events.service.js';
+import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { PokemonLevelledUpEvent } from '../../../pokemon/events/pokemon-levelled-up.event.js';
+import { BattleTowerService } from '../../services/battle-tower.service.js';
+import { QuitRunCommand } from './quit-run.command.js';
 
-@Injectable()
-export class BattleTowerQuitRunService {
+@CommandHandler(QuitRunCommand)
+export class QuitRunHandler implements ICommandHandler<QuitRunCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly battleTowerService: BattleTowerService,
@@ -15,7 +16,7 @@ export class BattleTowerQuitRunService {
     private readonly eventsService: EventsService,
   ) {}
 
-  async quitRun(userId: string) {
+  async execute({ userId }: QuitRunCommand) {
     const team = await this.db.transaction(async (tx) => {
       const run = await this.battleTowerService.lockActiveRunOutsideBattle(
         tx,

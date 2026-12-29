@@ -1,24 +1,26 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { minutes } from '@nestjs/throttler';
 import { and, desc, eq, gte, inArray } from 'drizzle-orm';
-import { TowerRunStatus } from '../../../common/types/tower-run-status.enum.js';
-import type { TowerTeamMember } from '../../../common/types/tower-team-member.js';
-import gameConfig from '../../../config/game.config.js';
-import { species } from '../../../database/schemas/species.schema.js';
+import { TowerRunStatus } from '../../../../common/types/tower-run-status.enum.js';
+import type { TowerTeamMember } from '../../../../common/types/tower-team-member.js';
+import gameConfig from '../../../../config/game.config.js';
+import { species } from '../../../../database/schemas/species.schema.js';
 import {
   type TowerRun,
   towerRuns,
-} from '../../../database/schemas/tower-runs.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database } from '../../../database/types.js';
-import { describeFloor } from '../../battle/mechanics/tower-floor.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
+} from '../../../../database/schemas/tower-runs.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { describeFloor } from '../../../battle/mechanics/tower-floor.js';
+import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { GetTowerQuery } from './get-tower.query.js';
 
-@Injectable()
-export class BattleTowerGetService {
+@QueryHandler(GetTowerQuery)
+export class GetTowerHandler implements IQueryHandler<GetTowerQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -27,7 +29,7 @@ export class BattleTowerGetService {
     private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
-  async getTower(userId: string) {
+  async execute({ userId }: GetTowerQuery) {
     const [[player], activeRun, ongoingBattleId] = await Promise.all([
       this.db
         .select({
@@ -129,7 +131,8 @@ export class BattleTowerGetService {
 
     return team.map((member) => ({
       ...member,
-      species: loaded.find(({ id }) => id === member.speciesId),
+      // Always found: species are never deleted.
+      species: loaded.find(({ id }) => id === member.speciesId)!,
     }));
   }
 }

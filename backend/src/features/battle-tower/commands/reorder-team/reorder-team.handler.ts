@@ -1,19 +1,20 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
-import type { Database } from '../../../database/types.js';
-import { TowerTeamMismatchException } from '../exceptions/tower-team-mismatch.exception.js';
-import { BattleTowerService } from './battle-tower.service.js';
+import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { TowerTeamMismatchException } from '../../exceptions/tower-team-mismatch.exception.js';
+import { BattleTowerService } from '../../services/battle-tower.service.js';
+import { ReorderTeamCommand } from './reorder-team.command.js';
 
-@Injectable()
-export class BattleTowerReorderTeamService {
+@CommandHandler(ReorderTeamCommand)
+export class ReorderTeamHandler implements ICommandHandler<ReorderTeamCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly battleTowerService: BattleTowerService,
   ) {}
 
-  async reorderTeam(userId: string, pokemonIds: string[]) {
+  async execute({ userId, pokemonIds }: ReorderTeamCommand) {
     await this.db.transaction(async (tx) => {
       const run = await this.battleTowerService.lockActiveRunOutsideBattle(
         tx,

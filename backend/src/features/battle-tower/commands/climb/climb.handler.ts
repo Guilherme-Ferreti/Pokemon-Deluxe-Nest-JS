@@ -1,5 +1,6 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import {
   and,
@@ -10,26 +11,27 @@ import {
   not,
   sql,
 } from 'drizzle-orm';
-import { BattleType } from '../../../common/types/battle-type.enum.js';
-import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
-import { random } from '../../../common/utils/random.js';
-import gameConfig from '../../../config/game.config.js';
-import { speciesBaseMoves } from '../../../database/schemas/species-base-moves.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { describeFloor } from '../../battle/mechanics/tower-floor.js';
-import { towerCombatants } from '../../battle/mechanics/tower-team.js';
-import { BattleStartTrainerService } from '../../battle/services/battle-start-trainer.service.js';
-import type { Opponent } from '../../battle/services/battle-start.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { rollTowerOpponent } from '../mechanics/tower-opponent-roll.js';
-import { BattleTowerService } from './battle-tower.service.js';
+import { BattleType } from '../../../../common/types/battle-type.enum.js';
+import { SpeciesTrait } from '../../../../common/types/species-trait.enum.js';
+import { random } from '../../../../common/utils/random.js';
+import gameConfig from '../../../../config/game.config.js';
+import { speciesBaseMoves } from '../../../../database/schemas/species-base-moves.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { describeFloor } from '../../../battle/mechanics/tower-floor.js';
+import { towerCombatants } from '../../../battle/mechanics/tower-team.js';
+import { BattleStartTrainerService } from '../../../battle/services/battle-start-trainer.service.js';
+import type { Opponent } from '../../../battle/services/battle-start.service.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { rollTowerOpponent } from '../../mechanics/tower-opponent-roll.js';
+import { BattleTowerService } from '../../services/battle-tower.service.js';
+import { ClimbCommand } from './climb.command.js';
 
 const LEGENDARY_TRAITS = [SpeciesTrait.Legendary, SpeciesTrait.Mythical];
 
-@Injectable()
-export class BattleTowerClimbService {
+@CommandHandler(ClimbCommand)
+export class ClimbHandler implements ICommandHandler<ClimbCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -39,7 +41,7 @@ export class BattleTowerClimbService {
     private readonly battleTowerService: BattleTowerService,
   ) {}
 
-  async climb(userId: string) {
+  async execute({ userId }: ClimbCommand) {
     await this.db.transaction(async (tx) => {
       const run = await this.battleTowerService.lockActiveRun(tx, userId);
       const opponent = await this.rollOpponent(tx, run.floor);

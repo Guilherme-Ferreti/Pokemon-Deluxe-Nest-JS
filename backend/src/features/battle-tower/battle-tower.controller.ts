@@ -11,41 +11,38 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
-import { getTowerResponseSchema } from './schemas/get-tower-response.schema.js';
+import { getTowerResponseSchema } from './schemas/responses/get-tower-response.schema.js';
 import {
-  listTowerPokemonQuerySchema,
-  type ListTowerPokemonQuery,
-} from './schemas/list-tower-pokemon-query.schema.js';
-import { towerPokemonSchema } from './schemas/tower-pokemon.schema.js';
+  listPokemonFiltersSchema,
+  type ListPokemonFilters,
+} from './schemas/filters/list-pokemon-filters.schema.js';
+import { towerPokemonSchema } from './schemas/responses/tower-pokemon.schema.js';
 import {
   towerTeamInputSchema,
   type TowerTeamInput,
-} from './schemas/tower-team-input.schema.js';
-import { BattleTowerClimbService } from './services/battle-tower-climb.service.js';
-import { BattleTowerGetService } from './services/battle-tower-get.service.js';
-import { BattleTowerListPokemonService } from './services/battle-tower-list-pokemon.service.js';
-import { BattleTowerQuitRunService } from './services/battle-tower-quit-run.service.js';
-import { BattleTowerReorderTeamService } from './services/battle-tower-reorder-team.service.js';
-import { BattleTowerStartRunService } from './services/battle-tower-start-run.service.js';
+} from './schemas/inputs/tower-team-input.schema.js';
+import { ClimbCommand } from './commands/climb/climb.command.js';
+import { GetTowerQuery } from './queries/get-tower/get-tower.query.js';
+import { ListPokemonQuery } from './queries/list-pokemon/list-pokemon.query.js';
+import { QuitRunCommand } from './commands/quit-run/quit-run.command.js';
+import { ReorderTeamCommand } from './commands/reorder-team/reorder-team.command.js';
+import { StartRunCommand } from './commands/start-run/start-run.command.js';
 
 @Controller('battle-tower')
 export class BattleTowerController {
   constructor(
-    private readonly battleTowerGetService: BattleTowerGetService,
-    private readonly battleTowerListPokemonService: BattleTowerListPokemonService,
-    private readonly battleTowerStartRunService: BattleTowerStartRunService,
-    private readonly battleTowerClimbService: BattleTowerClimbService,
-    private readonly battleTowerReorderTeamService: BattleTowerReorderTeamService,
-    private readonly battleTowerQuitRunService: BattleTowerQuitRunService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: getTowerResponseSchema })
   getTower(@CurrentUser() user: AuthUser) {
-    return this.battleTowerGetService.getTower(user.id);
+    return this.queryBus.execute(new GetTowerQuery(user.id));
   }
 
   @Get('pokemon')
@@ -53,10 +50,10 @@ export class BattleTowerController {
   @SerializeOptions({ schema: towerPokemonSchema })
   listPokemon(
     @CurrentUser() user: AuthUser,
-    @Query({ schema: listTowerPokemonQuerySchema })
-    query: ListTowerPokemonQuery,
+    @Query({ schema: listPokemonFiltersSchema })
+    filters: ListPokemonFilters,
   ) {
-    return this.battleTowerListPokemonService.listPokemon(user.id, query);
+    return this.queryBus.execute(new ListPokemonQuery(user.id, filters));
   }
 
   @Post('run')
@@ -65,13 +62,15 @@ export class BattleTowerController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: towerTeamInputSchema }) input: TowerTeamInput,
   ) {
-    await this.battleTowerStartRunService.startRun(user.id, input.pokemonIds);
+    await this.commandBus.execute(
+      new StartRunCommand(user.id, input.pokemonIds),
+    );
   }
 
   @Post('run/climb')
   @HttpCode(HttpStatus.NO_CONTENT)
   async climb(@CurrentUser() user: AuthUser) {
-    await this.battleTowerClimbService.climb(user.id);
+    await this.commandBus.execute(new ClimbCommand(user.id));
   }
 
   @Post('run/order')
@@ -80,15 +79,14 @@ export class BattleTowerController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: towerTeamInputSchema }) input: TowerTeamInput,
   ) {
-    await this.battleTowerReorderTeamService.reorderTeam(
-      user.id,
-      input.pokemonIds,
+    await this.commandBus.execute(
+      new ReorderTeamCommand(user.id, input.pokemonIds),
     );
   }
 
   @Delete('run')
   @HttpCode(HttpStatus.NO_CONTENT)
   async quitRun(@CurrentUser() user: AuthUser) {
-    await this.battleTowerQuitRunService.quitRun(user.id);
+    await this.commandBus.execute(new QuitRunCommand(user.id));
   }
 }

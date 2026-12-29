@@ -1,9 +1,9 @@
-import { pokemonSchema } from '../../../database/schemas/pokemon.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { pokemonSchema } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 export const towerPokemonSchema = pokemonSchema
   .pick({ id: true, gender: true, isShiny: true, level: true })

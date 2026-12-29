@@ -1,23 +1,25 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { TowerTeamMember } from '../../../common/types/tower-team-member.js';
-import gameConfig from '../../../config/game.config.js';
-import { towerRuns } from '../../../database/schemas/tower-runs.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { BattleTowerRunService } from '../../battle/services/battle-tower-run.service.js';
-import { PokemonOnTradeHoldException } from '../../pokemon/exceptions/pokemon-on-trade-hold.exception.js';
-import { displayName } from '../../pokemon/mechanics/appearance.js';
-import { calculateStats } from '../../pokemon/mechanics/stats.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { TowerRunAlreadyActiveException } from '../exceptions/tower-run-already-active.exception.js';
+import type { TowerTeamMember } from '../../../../common/types/tower-team-member.js';
+import gameConfig from '../../../../config/game.config.js';
+import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
+import { PokemonOnTradeHoldException } from '../../../pokemon/exceptions/pokemon-on-trade-hold.exception.js';
+import { displayName } from '../../../pokemon/mechanics/appearance.js';
+import { calculateStats } from '../../../pokemon/mechanics/stats.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { TowerRunAlreadyActiveException } from '../../exceptions/tower-run-already-active.exception.js';
+import { StartRunCommand } from './start-run.command.js';
 
 type ChosenPokemon = Awaited<
-  ReturnType<BattleTowerStartRunService['listChosenPokemon']>
+  ReturnType<StartRunHandler['listChosenPokemon']>
 >[number];
 
-@Injectable()
-export class BattleTowerStartRunService {
+@CommandHandler(StartRunCommand)
+export class StartRunHandler implements ICommandHandler<StartRunCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -26,7 +28,7 @@ export class BattleTowerStartRunService {
     private readonly battleTowerRunService: BattleTowerRunService,
   ) {}
 
-  async startRun(userId: string, pokemonIds: string[]) {
+  async execute({ userId, pokemonIds }: StartRunCommand) {
     await this.db.transaction(async (tx) => {
       await this.pokemonService.lockOwner(tx, userId);
 

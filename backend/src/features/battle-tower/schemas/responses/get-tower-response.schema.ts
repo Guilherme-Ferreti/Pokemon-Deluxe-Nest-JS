@@ -1,10 +1,10 @@
 import z from 'zod';
-import { combatantSchema } from '../../../common/schemas/battle-state.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { combatantSchema } from '../../../../common/schemas/battle-state.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 const { gender, isShiny, level, boost, currentHp, maxHp } =
   combatantSchema.shape;
