@@ -6,7 +6,7 @@ import {
   registerFieldsSchema,
   registerInputSchema,
   partialRegisterInputSchema,
-} from '../schemas/register-input.schema.js';
+} from '../schemas/inputs/register-input.schema.js';
 import { RegistrationValidationService } from '../services/registration-validation.service.js';
 
 const { name: nameSchema, email: emailSchema } = registerFieldsSchema.shape;

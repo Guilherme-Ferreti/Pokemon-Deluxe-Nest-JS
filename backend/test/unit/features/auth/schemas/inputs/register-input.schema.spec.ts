@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   registerInputSchema,
   partialRegisterInputSchema,
-} from '../../../../../src/features/auth/schemas/register-input.schema.js';
+} from '../../../../../../src/features/auth/schemas/inputs/register-input.schema.js';
 
 const valid = {
   name: 'Red_2 the-Champ',

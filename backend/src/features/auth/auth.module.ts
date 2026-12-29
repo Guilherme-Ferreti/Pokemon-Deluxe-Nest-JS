@@ -3,11 +3,12 @@ import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { AuthPagesService } from './services/auth-pages.service.js';
+import { RegisterHandler } from './commands/register/register.handler.js';
+import { ListLayoutSpritesHandler } from './queries/list-layout-sprites/list-layout-sprites.handler.js';
+import { ListStarterRegionsHandler } from './queries/list-starter-regions/list-starter-regions.handler.js';
 import { AuthController } from './auth.controller.js';
 import { DrizzleSessionStore } from './drizzle-session.store.js';
 import { LoginService } from './services/login.service.js';
-import { RegistrationService } from './services/registration.service.js';
 import { RegistrationValidationService } from './services/registration-validation.service.js';
 import { SessionAuth } from './session-auth.provider.js';
 
@@ -19,9 +20,10 @@ import { SessionAuth } from './session-auth.provider.js';
   ],
   controllers: [AuthController],
   providers: [
-    AuthPagesService,
+    ListStarterRegionsHandler,
+    ListLayoutSpritesHandler,
     LoginService,
-    RegistrationService,
+    RegisterHandler,
     RegistrationValidationService,
     SessionAuth,
     DrizzleSessionStore,

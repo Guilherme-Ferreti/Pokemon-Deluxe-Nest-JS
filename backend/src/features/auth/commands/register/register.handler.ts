@@ -1,23 +1,25 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import { PasswordHasher } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq, inArray } from 'drizzle-orm';
-import { FieldValidationException } from '../../../common/exceptions/field-validation.exception.js';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import { violatedUniqueConstraint } from '../../../common/utils/unique-violation.js';
-import gameConfig from '../../../config/game.config.js';
-import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { InventoryService } from '../../inventory/services/inventory.service.js';
-import { rollGender } from '../../pokemon/mechanics/gender.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import type { RegisterInput } from '../schemas/register-input.schema.js';
+import { FieldValidationException } from '../../../../common/exceptions/field-validation.exception.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import { violatedUniqueConstraint } from '../../../../common/utils/unique-violation.js';
+import gameConfig from '../../../../config/game.config.js';
+import { pokeballs } from '../../../../database/schemas/pokeballs.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { InventoryService } from '../../../inventory/services/inventory.service.js';
+import { rollGender } from '../../../pokemon/mechanics/gender.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import type { RegisterInput } from '../../schemas/inputs/register-input.schema.js';
+import { RegisterCommand } from './register.command.js';
 
-@Injectable()
-export class RegistrationService {
+@CommandHandler(RegisterCommand)
+export class RegisterHandler implements ICommandHandler<RegisterCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -27,7 +29,7 @@ export class RegistrationService {
     private readonly inventoryService: InventoryService,
   ) {}
 
-  async register(input: RegisterInput) {
+  async execute({ input }: RegisterCommand) {
     const password = await this.passwordHasher.hash(input.password);
 
     try {

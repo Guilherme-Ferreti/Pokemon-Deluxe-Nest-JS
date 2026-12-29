@@ -7,6 +7,7 @@ import {
   Post,
   Res,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import {
   Authenticate,
   CurrentUser,
@@ -17,9 +18,10 @@ import type { Response } from 'express';
 import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
 import { GuestOnly } from './decorators/guest-only.decorator.js';
 import { LoginRateLimit } from './decorators/login-rate-limit.decorator.js';
-import { AuthPagesService } from './services/auth-pages.service.js';
+import { RegisterCommand } from './commands/register/register.command.js';
+import { ListLayoutSpritesQuery } from './queries/list-layout-sprites/list-layout-sprites.query.js';
+import { ListStarterRegionsQuery } from './queries/list-starter-regions/list-starter-regions.query.js';
 import { LoginService } from './services/login.service.js';
-import { RegistrationService } from './services/registration.service.js';
 import {
   RegisterInputPipe,
   PartialRegisterInputPipe,
@@ -27,29 +29,29 @@ import {
 import {
   loginInputSchema,
   type LoginInput,
-} from './schemas/login-input.schema.js';
-import type { RegisterInput } from './schemas/register-input.schema.js';
+} from './schemas/inputs/login-input.schema.js';
+import type { RegisterInput } from './schemas/inputs/register-input.schema.js';
 import type { AuthUser } from './session-auth.provider.js';
 
 @Controller('auth')
 export class AuthController {
   constructor(
-    private readonly authPagesService: AuthPagesService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
     private readonly loginService: LoginService,
-    private readonly registrationService: RegistrationService,
     private readonly signInService: SignInService,
   ) {}
 
   @Get('starters')
   @Public()
   listStarterRegions() {
-    return this.authPagesService.listStarterRegions();
+    return this.queryBus.execute(new ListStarterRegionsQuery());
   }
 
   @Get('layout-sprites')
   @Public()
   listLayoutSprites() {
-    return this.authPagesService.listLayoutSprites();
+    return this.queryBus.execute(new ListLayoutSpritesQuery());
   }
 
   @Get('session')
@@ -91,7 +93,7 @@ export class AuthController {
   @GuestOnly()
   @StrictRateLimit()
   register(@Body(RegisterInputPipe) input: RegisterInput) {
-    return this.registrationService.register(input);
+    return this.commandBus.execute(new RegisterCommand(input));
   }
 
   @Post('register/validate')

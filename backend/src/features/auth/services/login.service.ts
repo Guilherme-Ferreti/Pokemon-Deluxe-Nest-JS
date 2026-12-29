@@ -4,7 +4,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import type { Response } from 'express';
 import { FieldValidationException } from '../../../common/exceptions/field-validation.exception.js';
 import type { Database } from '../../../database/types.js';
-import type { LoginInput } from '../schemas/login-input.schema.js';
+import type { LoginInput } from '../schemas/inputs/login-input.schema.js';
 
 @Injectable()
 export class LoginService {
