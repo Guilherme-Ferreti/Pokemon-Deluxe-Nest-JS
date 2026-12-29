@@ -1,5 +1,5 @@
-import { paginated } from '../../../common/schemas/paginated.schema.js';
-import { moveSchema } from '../../../database/schemas/moves.schema.js';
+import { paginated } from '../../../../common/schemas/paginated.schema.js';
+import { moveSchema } from '../../../../database/schemas/moves.schema.js';
 
 export const listMovesResponseSchema = paginated(
   moveSchema.pick({

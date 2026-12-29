@@ -6,19 +6,24 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
-import { listMovesQuerySchema } from './schemas/list-moves-query.schema.js';
-import type { ListMovesQuery } from './schemas/list-moves-query.schema.js';
-import { listMovesResponseSchema } from './schemas/list-moves-response.schema.js';
-import { AttackdexListService } from './services/attackdex-list.service.js';
+import { QueryBus } from '@nestjs/cqrs';
+import { ListMovesQuery } from './queries/list-moves/list-moves.query.js';
+import {
+  listMovesFiltersSchema,
+  type ListMovesFilters,
+} from './schemas/filters/list-moves-filters.schema.js';
+import { listMovesResponseSchema } from './schemas/responses/list-moves-response.schema.js';
 
 @Controller('attackdex')
 @UseInterceptors(StandardSchemaSerializerInterceptor)
 export class AttackdexController {
-  constructor(private readonly attackdexListService: AttackdexListService) {}
+  constructor(private readonly queryBus: QueryBus) {}
 
   @Get('moves')
   @SerializeOptions({ schema: listMovesResponseSchema })
-  listMoves(@Query({ schema: listMovesQuerySchema }) query: ListMovesQuery) {
-    return this.attackdexListService.listMoves(query);
+  listMoves(
+    @Query({ schema: listMovesFiltersSchema }) filters: ListMovesFilters,
+  ) {
+    return this.queryBus.execute(new ListMovesQuery(filters));
   }
 }

@@ -1,9 +1,9 @@
 import { Module } from '@nestjs/common';
 import { AttackdexController } from './attackdex.controller.js';
-import { AttackdexListService } from './services/attackdex-list.service.js';
+import { ListMovesHandler } from './queries/list-moves/list-moves.handler.js';
 
 @Module({
   controllers: [AttackdexController],
-  providers: [AttackdexListService],
+  providers: [ListMovesHandler],
 })
 export class AttackdexModule {}

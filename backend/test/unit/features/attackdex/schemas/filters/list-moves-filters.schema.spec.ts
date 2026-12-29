@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { listMovesQuerySchema } from '../../../../../src/features/attackdex/schemas/list-moves-query.schema.js';
+import { listMovesFiltersSchema } from '../../../../../../src/features/attackdex/schemas/filters/list-moves-filters.schema.js';
 
-describe('listMovesQuerySchema', () => {
+describe('listMovesFiltersSchema', () => {
   it('applies the defaults', () => {
-    expect(listMovesQuerySchema.parse({})).toEqual({
+    expect(listMovesFiltersSchema.parse({})).toEqual({
       sort: 'name',
       dir: 'asc',
       page: 1,
@@ -12,7 +12,7 @@ describe('listMovesQuerySchema', () => {
 
   it('parses every filter', () => {
     expect(
-      listMovesQuerySchema.parse({
+      listMovesFiltersSchema.parse({
         search: ' 5% ',
         types: 'fire,water,grass',
         ailments: 'burn,sleep',
@@ -41,7 +41,7 @@ describe('listMovesQuerySchema', () => {
     ['dir', 'up'],
     ['page', '0'],
   ])('rejects %s set to "%s"', (key, value) => {
-    const { error } = listMovesQuerySchema.safeParse({ [key]: value });
+    const { error } = listMovesFiltersSchema.safeParse({ [key]: value });
 
     expect(error?.issues[0]?.path[0]).toBe(key);
   });
