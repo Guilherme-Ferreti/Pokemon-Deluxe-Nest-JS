@@ -2,9 +2,10 @@ import { NotFoundException } from '@nestjs/common';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import type { Pool } from 'pg';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { relations } from '../../../../../src/database/relations.js';
-import { PokedexGetService } from '../../../../../src/features/pokedex/services/pokedex-get.service.js';
-import type { CacheService } from '../../../../../src/cache/cache.service.js';
+import { relations } from '../../../../../../src/database/relations.js';
+import { GetSpeciesHandler } from '../../../../../../src/features/pokedex/queries/get-species/get-species.handler.js';
+import { GetSpeciesQuery } from '../../../../../../src/features/pokedex/queries/get-species/get-species.query.js';
+import type { CacheService } from '../../../../../../src/cache/cache.service.js';
 
 const USER_ID = '01980000-0000-7000-8000-000000000009';
 
@@ -27,18 +28,18 @@ const cache = {
   remember: (_key: string, _ttl: number, callback: () => unknown) => callback(),
 } as unknown as CacheService;
 
-describe('PokedexGetService', () => {
-  let service: PokedexGetService;
+describe('GetSpeciesHandler', () => {
+  let handler: GetSpeciesHandler;
 
   beforeEach(() => {
     query.mockReset().mockResolvedValue({ rows: [] });
-    service = new PokedexGetService(
+    handler = new GetSpeciesHandler(
       drizzle({ client: { query } as unknown as Pool, relations }),
       cache,
     );
   });
 
-  describe('getSpecies', () => {
+  describe('execute', () => {
     it('finds the species by slug', async () => {
       const sprites = { frontDefault: 'front.png' };
       const portraits = { regular: 'regular.png', shiny: null };
@@ -69,7 +70,9 @@ describe('PokedexGetService', () => {
         ],
       });
 
-      await expect(service.getSpecies(USER_ID, 'mew')).resolves.toMatchObject({
+      await expect(
+        handler.execute(new GetSpeciesQuery(USER_ID, 'mew')),
+      ).resolves.toMatchObject({
         slug: 'mew',
         types: ['psychic'],
         portraits,
@@ -92,9 +95,9 @@ describe('PokedexGetService', () => {
     });
 
     it('throws when the species does not exist', async () => {
-      await expect(service.getSpecies(USER_ID, 'missingno')).rejects.toThrow(
-        NotFoundException,
-      );
+      await expect(
+        handler.execute(new GetSpeciesQuery(USER_ID, 'missingno')),
+      ).rejects.toThrow(NotFoundException);
     });
   });
 });

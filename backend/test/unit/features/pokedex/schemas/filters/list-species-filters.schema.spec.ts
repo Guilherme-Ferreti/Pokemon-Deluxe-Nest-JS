@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { listSpeciesQuerySchema } from '../../../../../src/features/pokedex/schemas/list-species-query.schema.js';
+import { listSpeciesFiltersSchema } from '../../../../../../src/features/pokedex/schemas/filters/list-species-filters.schema.js';
 
-describe('listSpeciesQuerySchema', () => {
+describe('listSpeciesFiltersSchema', () => {
   it('applies the defaults', () => {
-    expect(listSpeciesQuerySchema.parse({})).toEqual({
+    expect(listSpeciesFiltersSchema.parse({})).toEqual({
       sort: 'pokedexOrder',
       dir: 'asc',
       page: 1,
@@ -12,7 +12,7 @@ describe('listSpeciesQuerySchema', () => {
 
   it('parses every filter', () => {
     expect(
-      listSpeciesQuerySchema.parse({
+      listSpeciesFiltersSchema.parse({
         search: ' char ',
         types: 'fire,flying',
         traits: 'mega,gmax',
@@ -33,7 +33,7 @@ describe('listSpeciesQuerySchema', () => {
   });
 
   it('escapes LIKE wildcards in the search', () => {
-    expect(listSpeciesQuerySchema.parse({ search: '5%_\\' }).search).toBe(
+    expect(listSpeciesFiltersSchema.parse({ search: '5%_\\' }).search).toBe(
       '5\\%\\_\\\\',
     );
   });
@@ -51,7 +51,7 @@ describe('listSpeciesQuerySchema', () => {
     ['page', '1.5'],
     ['page', 'abc'],
   ])('rejects %s set to "%s"', (key, value) => {
-    const { error } = listSpeciesQuerySchema.safeParse({ [key]: value });
+    const { error } = listSpeciesFiltersSchema.safeParse({ [key]: value });
 
     expect(error?.issues[0]?.path[0]).toBe(key);
   });

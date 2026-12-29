@@ -1,23 +1,25 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+import { NotFoundException } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { hours } from '@nestjs/throttler';
 import { and, count, eq, sql } from 'drizzle-orm';
-import { CacheService } from '../../../cache/cache.service.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import { wildCatchRatePercentage } from '../../pokemon/mechanics/catch-rate.js';
-import { genderRatio } from '../../pokemon/mechanics/gender.js';
-import { damageTakenByType } from '../../pokemon/mechanics/type-effectiveness.js';
+import { CacheService } from '../../../../cache/cache.service.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { wildCatchRatePercentage } from '../../../pokemon/mechanics/catch-rate.js';
+import { genderRatio } from '../../../pokemon/mechanics/gender.js';
+import { damageTakenByType } from '../../../pokemon/mechanics/type-effectiveness.js';
+import { GetSpeciesQuery } from './get-species.query.js';
 
-@Injectable()
-export class PokedexGetService {
+@QueryHandler(GetSpeciesQuery)
+export class GetSpeciesHandler implements IQueryHandler<GetSpeciesQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly cache: CacheService,
   ) {}
 
-  async getSpecies(userId: string, slug: string) {
+  async execute({ userId, slug }: GetSpeciesQuery) {
     const record = await this.findSpecies(slug);
 
     if (!record) {

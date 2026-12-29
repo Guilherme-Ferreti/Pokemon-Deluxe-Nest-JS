@@ -1,15 +1,15 @@
 import { Module } from '@nestjs/common';
 import { PokedexController } from './pokedex.controller.js';
-import { PokedexAutocompleteService } from './services/pokedex-autocomplete.service.js';
-import { PokedexGetService } from './services/pokedex-get.service.js';
-import { PokedexListService } from './services/pokedex-list.service.js';
+import { AutocompleteSpeciesHandler } from './queries/autocomplete-species/autocomplete-species.handler.js';
+import { GetSpeciesHandler } from './queries/get-species/get-species.handler.js';
+import { ListSpeciesHandler } from './queries/list-species/list-species.handler.js';
 
 @Module({
   controllers: [PokedexController],
   providers: [
-    PokedexAutocompleteService,
-    PokedexGetService,
-    PokedexListService,
+    AutocompleteSpeciesHandler,
+    GetSpeciesHandler,
+    ListSpeciesHandler,
   ],
 })
 export class PokedexModule {}

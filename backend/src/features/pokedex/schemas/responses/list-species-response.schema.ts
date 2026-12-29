@@ -1,6 +1,6 @@
 import z from 'zod';
-import { paginated } from '../../../common/schemas/paginated.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { paginated } from '../../../../common/schemas/paginated.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 
 export const listSpeciesResponseSchema = paginated(
   speciesSchema

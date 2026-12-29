@@ -1,9 +1,9 @@
 import z from 'zod';
-import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
-import { evolutionItemSchema } from '../../../database/schemas/evolutions-items.schema.js';
-import { moveSchema } from '../../../database/schemas/moves.schema.js';
-import { speciesEvolutionSchema } from '../../../database/schemas/species-evolutions.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { PokemonType } from '../../../../common/types/pokemon-type.enum.js';
+import { evolutionItemSchema } from '../../../../database/schemas/evolutions-items.schema.js';
+import { moveSchema } from '../../../../database/schemas/moves.schema.js';
+import { speciesEvolutionSchema } from '../../../../database/schemas/species-evolutions.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import { speciesSummarySchema } from './species-summary.schema.js';
 
 const evolutionSpeciesSchema = speciesSchema

@@ -1,24 +1,25 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, arrayContains, asc, desc, eq, ilike, inArray } from 'drizzle-orm';
 import {
   buildPaginationData,
   paginationOffset,
-} from '../../../common/utils/pagination.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { ListSpeciesQuery } from '../schemas/list-species-query.schema.js';
+} from '../../../../common/utils/pagination.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import type { ListSpeciesFilters } from '../../schemas/filters/list-species-filters.schema.js';
+import { ListSpeciesQuery } from './list-species.query.js';
 
 const PER_PAGE = 50;
 
-@Injectable()
-export class PokedexListService {
+@QueryHandler(ListSpeciesQuery)
+export class ListSpeciesHandler implements IQueryHandler<ListSpeciesQuery> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async listSpecies(userId: string, query: ListSpeciesQuery) {
-    const where = this.buildFilters(query);
-    const direction = query.dir === 'desc' ? desc : asc;
+  async execute({ userId, filters }: ListSpeciesQuery) {
+    const where = this.buildFilters(filters);
+    const direction = filters.dir === 'desc' ? desc : asc;
 
     const rows = await this.db
       .select({
@@ -33,12 +34,12 @@ export class PokedexListService {
       .from(species)
       .where(where)
       .orderBy(
-        ...(query.sort === 'name'
+        ...(filters.sort === 'name'
           ? [direction(species.name), asc(species.pokedexOrder)]
           : [direction(species.pokedexOrder)]),
       )
       .limit(PER_PAGE)
-      .offset(paginationOffset({ page: query.page, perPage: PER_PAGE }));
+      .offset(paginationOffset({ page: filters.page, perPage: PER_PAGE }));
 
     const total = await this.db.$count(species, where);
 
@@ -53,7 +54,7 @@ export class PokedexListService {
       );
 
     return buildPaginationData({
-      page: query.page,
+      page: filters.page,
       perPage: PER_PAGE,
       total,
       rows: rows.map((row) => ({
@@ -64,17 +65,17 @@ export class PokedexListService {
     });
   }
 
-  private buildFilters(query: ListSpeciesQuery) {
+  private buildFilters(filters: ListSpeciesFilters) {
     return and(
-      query.search ? ilike(species.name, `%${query.search}%`) : undefined,
-      query.types?.length
-        ? arrayContains(species.types, query.types)
+      filters.search ? ilike(species.name, `%${filters.search}%`) : undefined,
+      filters.types?.length
+        ? arrayContains(species.types, filters.types)
         : undefined,
-      query.generations?.length
-        ? inArray(species.generation, query.generations)
+      filters.generations?.length
+        ? inArray(species.generation, filters.generations)
         : undefined,
-      query.traits?.length
-        ? arrayContains(species.traits, query.traits)
+      filters.traits?.length
+        ? arrayContains(species.traits, filters.traits)
         : undefined,
     );
   }

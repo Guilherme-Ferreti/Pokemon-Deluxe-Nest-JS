@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { PokemonType } from '../../../../../src/common/types/pokemon-type.enum.js';
-import { damageTakenByType } from '../../../../../src/features/pokemon/mechanics/type-effectiveness.js';
-import { getSpeciesResponseSchema } from '../../../../../src/features/pokedex/schemas/get-species-response.schema.js';
+import { PokemonType } from '../../../../../../src/common/types/pokemon-type.enum.js';
+import { damageTakenByType } from '../../../../../../src/features/pokemon/mechanics/type-effectiveness.js';
+import { getSpeciesResponseSchema } from '../../../../../../src/features/pokedex/schemas/responses/get-species-response.schema.js';
 
 const portraits = { regular: 'regular.png', shiny: null };
 

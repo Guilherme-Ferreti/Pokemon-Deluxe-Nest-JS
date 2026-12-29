@@ -1,17 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { asc, ilike } from 'drizzle-orm';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import type { AutocompleteSpeciesQuery } from '../schemas/autocomplete-species-query.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { AutocompleteSpeciesQuery } from './autocomplete-species.query.js';
 
 const MAX_OPTIONS = 5;
 
-@Injectable()
-export class PokedexAutocompleteService {
+@QueryHandler(AutocompleteSpeciesQuery)
+export class AutocompleteSpeciesHandler implements IQueryHandler<AutocompleteSpeciesQuery> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  async autocompleteSpecies({ search }: AutocompleteSpeciesQuery) {
+  async execute({ filters: { search } }: AutocompleteSpeciesQuery) {
     if (!search) return [];
 
     return this.db
