@@ -4,7 +4,7 @@ import gameConfig from '../../config/game.config.js';
 import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { NurseryController } from './nursery.controller.js';
+import { NurseryController } from './controllers/nursery.controller.js';
 import { CatchPokemonHandler } from './commands/catch-pokemon/catch-pokemon.handler.js';
 import { GetNurseryHandler } from './queries/get-nursery/get-nursery.handler.js';
 import { HatchEggHandler } from './commands/hatch-egg/hatch-egg.handler.js';

@@ -8,14 +8,14 @@ import {
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
 import {
   startRunInputSchema,
   type StartRunInput,
-} from './schemas/inputs/start-run-input.schema.js';
-import { ContinueRunCommand } from './commands/continue-run/continue-run.command.js';
-import { QuitRunCommand } from './commands/quit-run/quit-run.command.js';
-import { StartRunCommand } from './commands/start-run/start-run.command.js';
+} from '../schemas/inputs/start-run-input.schema.js';
+import { ContinueRunCommand } from '../commands/continue-run/continue-run.command.js';
+import { QuitRunCommand } from '../commands/quit-run/quit-run.command.js';
+import { StartRunCommand } from '../commands/start-run/start-run.command.js';
 
 @Controller('elite-four/run')
 export class EliteFourController {

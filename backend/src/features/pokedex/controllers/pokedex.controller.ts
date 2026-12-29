@@ -9,17 +9,17 @@ import {
 } from '@nestjs/common';
 import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { autocompleteSpeciesFiltersSchema } from './schemas/filters/autocomplete-species-filters.schema.js';
-import type { AutocompleteSpeciesFilters } from './schemas/filters/autocomplete-species-filters.schema.js';
-import { getSpeciesResponseSchema } from './schemas/responses/get-species-response.schema.js';
-import { listSpeciesFiltersSchema } from './schemas/filters/list-species-filters.schema.js';
-import type { ListSpeciesFilters } from './schemas/filters/list-species-filters.schema.js';
-import { listSpeciesResponseSchema } from './schemas/responses/list-species-response.schema.js';
-import { speciesSummarySchema } from './schemas/responses/species-summary.schema.js';
-import { AutocompleteSpeciesQuery } from './queries/autocomplete-species/autocomplete-species.query.js';
-import { GetSpeciesQuery } from './queries/get-species/get-species.query.js';
-import { ListSpeciesQuery } from './queries/list-species/list-species.query.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { autocompleteSpeciesFiltersSchema } from '../schemas/filters/autocomplete-species-filters.schema.js';
+import type { AutocompleteSpeciesFilters } from '../schemas/filters/autocomplete-species-filters.schema.js';
+import { getSpeciesResponseSchema } from '../schemas/responses/get-species-response.schema.js';
+import { listSpeciesFiltersSchema } from '../schemas/filters/list-species-filters.schema.js';
+import type { ListSpeciesFilters } from '../schemas/filters/list-species-filters.schema.js';
+import { listSpeciesResponseSchema } from '../schemas/responses/list-species-response.schema.js';
+import { speciesSummarySchema } from '../schemas/responses/species-summary.schema.js';
+import { AutocompleteSpeciesQuery } from '../queries/autocomplete-species/autocomplete-species.query.js';
+import { GetSpeciesQuery } from '../queries/get-species/get-species.query.js';
+import { ListSpeciesQuery } from '../queries/list-species/list-species.query.js';
 
 @Controller('pokedex')
 @UseInterceptors(StandardSchemaSerializerInterceptor)

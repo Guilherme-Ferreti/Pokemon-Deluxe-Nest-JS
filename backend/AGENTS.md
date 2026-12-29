@@ -35,8 +35,9 @@ Each folder in `src/features/` is organized around `@nestjs/cqrs`. The controlle
 
 ```
 src/features/gyms/
-├── gyms.controller.ts
 ├── gyms.module.ts                      # lists the handlers in `providers`
+├── controllers/
+│   └── gyms.controller.ts
 ├── commands/challenge-gym/             # one folder per write
 │   ├── challenge-gym.command.ts
 │   └── challenge-gym.handler.ts

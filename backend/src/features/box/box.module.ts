@@ -5,7 +5,7 @@ import { BattleModule } from '../battle/battle.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PartyModule } from '../party/party.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { BoxController } from './box.controller.js';
+import { BoxController } from './controllers/box.controller.js';
 import { ListPokemonHandler } from './queries/list-pokemon/list-pokemon.handler.js';
 import { GetPokemonHandler } from './queries/get-pokemon/get-pokemon.handler.js';
 import { SetActiveMoveHandler } from './commands/set-active-move/set-active-move.handler.js';

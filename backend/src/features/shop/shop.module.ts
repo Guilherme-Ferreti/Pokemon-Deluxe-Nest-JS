@@ -6,7 +6,7 @@ import { InventoryModule } from '../inventory/inventory.module.js';
 import { BuyItemHandler } from './commands/buy-item/buy-item.handler.js';
 import { GetShopHandler } from './queries/get-shop/get-shop.handler.js';
 import { TmRotationService } from './services/tm-rotation.service.js';
-import { ShopController } from './shop.controller.js';
+import { ShopController } from './controllers/shop.controller.js';
 
 @Module({
   imports: [

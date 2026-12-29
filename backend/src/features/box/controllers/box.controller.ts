@@ -15,49 +15,49 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import { getPokemonResponseSchema } from './schemas/responses/get-pokemon-response.schema.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
+import { getPokemonResponseSchema } from '../schemas/responses/get-pokemon-response.schema.js';
 import {
   listPokemonFiltersSchema,
   type ListPokemonFilters,
-} from './schemas/filters/list-pokemon-filters.schema.js';
-import { listPokemonResponseSchema } from './schemas/responses/list-pokemon-response.schema.js';
-import { ActiveMoveSlotPipe } from './pipes/active-move-slot.pipe.js';
+} from '../schemas/filters/list-pokemon-filters.schema.js';
+import { listPokemonResponseSchema } from '../schemas/responses/list-pokemon-response.schema.js';
+import { ActiveMoveSlotPipe } from '../pipes/active-move-slot.pipe.js';
 import {
   evolvePokemonInputSchema,
   type EvolvePokemonInput,
-} from './schemas/inputs/evolve-pokemon-input.schema.js';
+} from '../schemas/inputs/evolve-pokemon-input.schema.js';
 import {
   reorderActiveMovesInputSchema,
   type ReorderActiveMovesInput,
-} from './schemas/inputs/reorder-active-moves-input.schema.js';
+} from '../schemas/inputs/reorder-active-moves-input.schema.js';
 import {
   setActiveMoveInputSchema,
   type SetActiveMoveInput,
-} from './schemas/inputs/set-active-move-input.schema.js';
+} from '../schemas/inputs/set-active-move-input.schema.js';
 import {
   setLockInputSchema,
   type SetLockInput,
-} from './schemas/inputs/set-lock-input.schema.js';
+} from '../schemas/inputs/set-lock-input.schema.js';
 import {
   teachTmInputSchema,
   type TeachTmInput,
-} from './schemas/inputs/teach-tm-input.schema.js';
+} from '../schemas/inputs/teach-tm-input.schema.js';
 import {
   useBoostStonesInputSchema,
   type UseBoostStonesInput,
-} from './schemas/inputs/use-boost-stones-input.schema.js';
-import { useBoostStonesResponseSchema } from './schemas/responses/use-boost-stones-response.schema.js';
-import { EvolvePokemonCommand } from './commands/evolve-pokemon/evolve-pokemon.command.js';
-import { GetPokemonQuery } from './queries/get-pokemon/get-pokemon.query.js';
-import { ListPokemonQuery } from './queries/list-pokemon/list-pokemon.query.js';
-import { ReleasePokemonCommand } from './commands/release-pokemon/release-pokemon.command.js';
-import { ReorderActiveMovesCommand } from './commands/reorder-active-moves/reorder-active-moves.command.js';
-import { SetActiveMoveCommand } from './commands/set-active-move/set-active-move.command.js';
-import { SetLockCommand } from './commands/set-lock/set-lock.command.js';
-import { TeachTmCommand } from './commands/teach-tm/teach-tm.command.js';
-import { UseBoostStonesCommand } from './commands/use-boost-stones/use-boost-stones.command.js';
+} from '../schemas/inputs/use-boost-stones-input.schema.js';
+import { useBoostStonesResponseSchema } from '../schemas/responses/use-boost-stones-response.schema.js';
+import { EvolvePokemonCommand } from '../commands/evolve-pokemon/evolve-pokemon.command.js';
+import { GetPokemonQuery } from '../queries/get-pokemon/get-pokemon.query.js';
+import { ListPokemonQuery } from '../queries/list-pokemon/list-pokemon.query.js';
+import { ReleasePokemonCommand } from '../commands/release-pokemon/release-pokemon.command.js';
+import { ReorderActiveMovesCommand } from '../commands/reorder-active-moves/reorder-active-moves.command.js';
+import { SetActiveMoveCommand } from '../commands/set-active-move/set-active-move.command.js';
+import { SetLockCommand } from '../commands/set-lock/set-lock.command.js';
+import { TeachTmCommand } from '../commands/teach-tm/teach-tm.command.js';
+import { UseBoostStonesCommand } from '../commands/use-boost-stones/use-boost-stones.command.js';
 
 @Controller('box')
 export class BoxController {

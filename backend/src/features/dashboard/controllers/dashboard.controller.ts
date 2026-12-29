@@ -9,16 +9,16 @@ import {
 import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
-import gameConfig from '../../config/game.config.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { latestCaptureSchema } from '../captures/schemas/responses/latest-capture.schema.js';
-import { ListLatestCapturesQuery } from '../captures/queries/list-latest-captures/list-latest-captures.query.js';
-import { getDailiesResponseSchema } from '../missions/schemas/responses/get-dailies-response.schema.js';
-import { GetDailiesQuery } from '../missions/queries/get-dailies/get-dailies.query.js';
-import { recentTradeSchema } from '../trading/schemas/responses/recent-trade.schema.js';
-import { ListRecentTradesQuery } from '../trading/queries/list-recent-trades/list-recent-trades.query.js';
-import { getWaitingResponseSchema } from './schemas/responses/get-waiting-response.schema.js';
-import { GetWaitingQuery } from './queries/get-waiting/get-waiting.query.js';
+import gameConfig from '../../../config/game.config.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { latestCaptureSchema } from '../../captures/schemas/responses/latest-capture.schema.js';
+import { ListLatestCapturesQuery } from '../../captures/queries/list-latest-captures/list-latest-captures.query.js';
+import { getDailiesResponseSchema } from '../../missions/schemas/responses/get-dailies-response.schema.js';
+import { GetDailiesQuery } from '../../missions/queries/get-dailies/get-dailies.query.js';
+import { recentTradeSchema } from '../../trading/schemas/responses/recent-trade.schema.js';
+import { ListRecentTradesQuery } from '../../trading/queries/list-recent-trades/list-recent-trades.query.js';
+import { getWaitingResponseSchema } from '../schemas/responses/get-waiting-response.schema.js';
+import { GetWaitingQuery } from '../queries/get-waiting/get-waiting.query.js';
 
 /** One endpoint per card, so each one loads by itself. */
 @Controller('dashboard')

@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { BattleTowerController } from './battle-tower.controller.js';
+import { BattleTowerController } from './controllers/battle-tower.controller.js';
 import { ClimbHandler } from './commands/climb/climb.handler.js';
 import { GetTowerHandler } from './queries/get-tower/get-tower.handler.js';
 import { ListPokemonHandler } from './queries/list-pokemon/list-pokemon.handler.js';

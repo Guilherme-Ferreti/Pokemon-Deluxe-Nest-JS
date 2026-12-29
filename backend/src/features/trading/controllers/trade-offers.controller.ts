@@ -8,11 +8,11 @@ import {
 } from '@nestjs/common';
 import { CommandBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { AcceptOfferCommand } from './commands/accept-offer/accept-offer.command.js';
-import { DeclineOfferCommand } from './commands/decline-offer/decline-offer.command.js';
-import { WithdrawOfferCommand } from './commands/withdraw-offer/withdraw-offer.command.js';
+import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { AcceptOfferCommand } from '../commands/accept-offer/accept-offer.command.js';
+import { DeclineOfferCommand } from '../commands/decline-offer/decline-offer.command.js';
+import { WithdrawOfferCommand } from '../commands/withdraw-offer/withdraw-offer.command.js';
 
 @Controller('trading/offers')
 export class TradeOffersController {

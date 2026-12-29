@@ -4,7 +4,7 @@ import gameConfig from '../../config/game.config.js';
 import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { BattleController } from './battle.controller.js';
+import { BattleController } from './controllers/battle.controller.js';
 import { ForfeitBattleHandler } from './commands/forfeit-battle/forfeit-battle.handler.js';
 import { SendOutPokemonHandler } from './commands/send-out-pokemon/send-out-pokemon.handler.js';
 import { BattleEliteFourRunService } from './services/battle-elite-four-run.service.js';

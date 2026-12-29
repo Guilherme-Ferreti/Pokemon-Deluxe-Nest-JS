@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { PartyController } from './party.controller.js';
+import { PartyController } from './controllers/party.controller.js';
 import { AddPokemonHandler } from './commands/add-pokemon/add-pokemon.handler.js';
 import { GetPartyHandler } from './queries/get-party/get-party.handler.js';
 import { RemovePokemonHandler } from './commands/remove-pokemon/remove-pokemon.handler.js';

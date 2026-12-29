@@ -11,14 +11,14 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { getInventoryResponseSchema } from './schemas/responses/get-inventory-response.schema.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { getInventoryResponseSchema } from '../schemas/responses/get-inventory-response.schema.js';
 import {
   setXpShareInputSchema,
   type SetXpShareInput,
-} from './schemas/inputs/set-xp-share-input.schema.js';
-import { SetXpShareCommand } from './commands/set-xp-share/set-xp-share.command.js';
-import { GetInventoryQuery } from './queries/get-inventory/get-inventory.query.js';
+} from '../schemas/inputs/set-xp-share-input.schema.js';
+import { SetXpShareCommand } from '../commands/set-xp-share/set-xp-share.command.js';
+import { GetInventoryQuery } from '../queries/get-inventory/get-inventory.query.js';
 
 @Controller('inventory')
 export class InventoryController {

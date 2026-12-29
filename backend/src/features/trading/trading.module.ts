@@ -21,9 +21,9 @@ import { ListTradeablePokemonHandler } from './queries/list-tradeable-pokemon/li
 import { MakeOfferHandler } from './commands/make-offer/make-offer.handler.js';
 import { WithdrawOfferHandler } from './commands/withdraw-offer/withdraw-offer.handler.js';
 import { TradingService } from './services/trading.service.js';
-import { TradeListingsController } from './trade-listings.controller.js';
-import { TradeOffersController } from './trade-offers.controller.js';
-import { TradingController } from './trading.controller.js';
+import { TradeListingsController } from './controllers/trade-listings.controller.js';
+import { TradeOffersController } from './controllers/trade-offers.controller.js';
+import { TradingController } from './controllers/trading.controller.js';
 
 @Module({
   imports: [

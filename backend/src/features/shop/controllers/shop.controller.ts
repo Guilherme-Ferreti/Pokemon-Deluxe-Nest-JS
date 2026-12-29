@@ -11,15 +11,15 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
 import {
   buyItemInputSchema,
   type BuyItemInput,
-} from './schemas/inputs/buy-item-input.schema.js';
-import { buyItemResponseSchema } from './schemas/responses/buy-item-response.schema.js';
-import { getShopResponseSchema } from './schemas/responses/get-shop-response.schema.js';
-import { BuyItemCommand } from './commands/buy-item/buy-item.command.js';
-import { GetShopQuery } from './queries/get-shop/get-shop.query.js';
+} from '../schemas/inputs/buy-item-input.schema.js';
+import { buyItemResponseSchema } from '../schemas/responses/buy-item-response.schema.js';
+import { getShopResponseSchema } from '../schemas/responses/get-shop-response.schema.js';
+import { BuyItemCommand } from '../commands/buy-item/buy-item.command.js';
+import { GetShopQuery } from '../queries/get-shop/get-shop.query.js';
 
 @Controller('shop')
 export class ShopController {

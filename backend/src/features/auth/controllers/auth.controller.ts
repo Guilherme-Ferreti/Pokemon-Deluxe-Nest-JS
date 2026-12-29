@@ -15,23 +15,23 @@ import {
   SignInService,
 } from '@nestjs/authentication';
 import type { Response } from 'express';
-import { StrictRateLimit } from '../../common/decorators/strict-rate-limit.decorator.js';
-import { GuestOnly } from './decorators/guest-only.decorator.js';
-import { LoginRateLimit } from './decorators/login-rate-limit.decorator.js';
-import { RegisterCommand } from './commands/register/register.command.js';
-import { ListLayoutSpritesQuery } from './queries/list-layout-sprites/list-layout-sprites.query.js';
-import { ListStarterRegionsQuery } from './queries/list-starter-regions/list-starter-regions.query.js';
-import { LoginService } from './services/login.service.js';
+import { StrictRateLimit } from '../../../common/decorators/strict-rate-limit.decorator.js';
+import { GuestOnly } from '../decorators/guest-only.decorator.js';
+import { LoginRateLimit } from '../decorators/login-rate-limit.decorator.js';
+import { RegisterCommand } from '../commands/register/register.command.js';
+import { ListLayoutSpritesQuery } from '../queries/list-layout-sprites/list-layout-sprites.query.js';
+import { ListStarterRegionsQuery } from '../queries/list-starter-regions/list-starter-regions.query.js';
+import { LoginService } from '../services/login.service.js';
 import {
   RegisterInputPipe,
   PartialRegisterInputPipe,
-} from './pipes/register-input.pipe.js';
+} from '../pipes/register-input.pipe.js';
 import {
   loginInputSchema,
   type LoginInput,
-} from './schemas/inputs/login-input.schema.js';
-import type { RegisterInput } from './schemas/inputs/register-input.schema.js';
-import type { AuthUser } from './session-auth.provider.js';
+} from '../schemas/inputs/login-input.schema.js';
+import type { RegisterInput } from '../schemas/inputs/register-input.schema.js';
+import type { AuthUser } from '../session-auth.provider.js';
 
 @Controller('auth')
 export class AuthController {

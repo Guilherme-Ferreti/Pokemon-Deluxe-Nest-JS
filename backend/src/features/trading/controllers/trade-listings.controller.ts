@@ -14,28 +14,28 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
+import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
 import {
   createListingInputSchema,
   type CreateListingInput,
-} from './schemas/inputs/create-listing-input.schema.js';
-import { createListingResponseSchema } from './schemas/responses/create-listing-response.schema.js';
-import { getListingResponseSchema } from './schemas/responses/get-listing-response.schema.js';
+} from '../schemas/inputs/create-listing-input.schema.js';
+import { createListingResponseSchema } from '../schemas/responses/create-listing-response.schema.js';
+import { getListingResponseSchema } from '../schemas/responses/get-listing-response.schema.js';
 import {
   listListingsFiltersSchema,
   type ListListingsFilters,
-} from './schemas/filters/list-listings-filters.schema.js';
-import { listListingsResponseSchema } from './schemas/responses/list-listings-response.schema.js';
+} from '../schemas/filters/list-listings-filters.schema.js';
+import { listListingsResponseSchema } from '../schemas/responses/list-listings-response.schema.js';
 import {
   makeOfferInputSchema,
   type MakeOfferInput,
-} from './schemas/inputs/make-offer-input.schema.js';
-import { CancelListingCommand } from './commands/cancel-listing/cancel-listing.command.js';
-import { CreateListingCommand } from './commands/create-listing/create-listing.command.js';
-import { GetListingQuery } from './queries/get-listing/get-listing.query.js';
-import { ListListingsQuery } from './queries/list-listings/list-listings.query.js';
-import { MakeOfferCommand } from './commands/make-offer/make-offer.command.js';
+} from '../schemas/inputs/make-offer-input.schema.js';
+import { CancelListingCommand } from '../commands/cancel-listing/cancel-listing.command.js';
+import { CreateListingCommand } from '../commands/create-listing/create-listing.command.js';
+import { GetListingQuery } from '../queries/get-listing/get-listing.query.js';
+import { ListListingsQuery } from '../queries/list-listings/list-listings.query.js';
+import { MakeOfferCommand } from '../commands/make-offer/make-offer.command.js';
 
 @Controller('trading/listings')
 export class TradeListingsController {

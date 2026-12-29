@@ -12,17 +12,17 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import type { Region } from '../../common/types/region.enum.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { regionPipe } from './pipes/region.pipe.js';
+import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
+import type { Region } from '../../../common/types/region.enum.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { regionPipe } from '../pipes/region.pipe.js';
 import {
   challengeGymInputSchema,
   type ChallengeGymInput,
-} from './schemas/inputs/challenge-gym-input.schema.js';
-import { getRegionResponseSchema } from './schemas/responses/get-region-response.schema.js';
-import { ChallengeGymCommand } from './commands/challenge-gym/challenge-gym.command.js';
-import { GetRegionQuery } from './queries/get-region/get-region.query.js';
+} from '../schemas/inputs/challenge-gym-input.schema.js';
+import { getRegionResponseSchema } from '../schemas/responses/get-region-response.schema.js';
+import { ChallengeGymCommand } from '../commands/challenge-gym/challenge-gym.command.js';
+import { GetRegionQuery } from '../queries/get-region/get-region.query.js';
 
 @Controller('gyms')
 export class GymsController {

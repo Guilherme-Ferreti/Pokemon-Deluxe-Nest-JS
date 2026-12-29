@@ -3,7 +3,7 @@ import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
-import { ExplorationController } from './exploration.controller.js';
+import { ExplorationController } from './controllers/exploration.controller.js';
 import { BattleEncounterHandler } from './commands/battle-encounter/battle-encounter.handler.js';
 import { ExploreAreaHandler } from './commands/explore-area/explore-area.handler.js';
 import { GetAreaHandler } from './queries/get-area/get-area.handler.js';

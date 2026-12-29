@@ -10,12 +10,12 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { countUnreadResponseSchema } from './schemas/responses/count-unread-response.schema.js';
-import { listNotificationsResponseSchema } from './schemas/responses/list-notifications-response.schema.js';
-import { CountUnreadQuery } from './queries/count-unread/count-unread.query.js';
-import { ListNotificationsQuery } from './queries/list-notifications/list-notifications.query.js';
-import { MarkAllAsReadCommand } from './commands/mark-all-as-read/mark-all-as-read.command.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { countUnreadResponseSchema } from '../schemas/responses/count-unread-response.schema.js';
+import { listNotificationsResponseSchema } from '../schemas/responses/list-notifications-response.schema.js';
+import { CountUnreadQuery } from '../queries/count-unread/count-unread.query.js';
+import { ListNotificationsQuery } from '../queries/list-notifications/list-notifications.query.js';
+import { MarkAllAsReadCommand } from '../commands/mark-all-as-read/mark-all-as-read.command.js';
 
 @Controller('notifications')
 export class NotificationsController {

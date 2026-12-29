@@ -5,7 +5,7 @@ import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { MissionsListener } from './listeners/missions.listener.js';
-import { MissionsController } from './missions.controller.js';
+import { MissionsController } from './controllers/missions.controller.js';
 import { MissionsAdvanceService } from './services/missions-advance.service.js';
 import { MissionsAssignService } from './services/missions-assign.service.js';
 import { ClaimMissionHandler } from './commands/claim-mission/claim-mission.handler.js';

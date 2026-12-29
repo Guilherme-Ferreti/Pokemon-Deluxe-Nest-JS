@@ -12,20 +12,20 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
+import { uuidParamPipe } from '../../../common/pipes/uuid-param.pipe.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
 import {
   claimMissionInputSchema,
   type ClaimMissionInput,
-} from './schemas/inputs/claim-mission-input.schema.js';
-import { claimMissionResponseSchema } from './schemas/responses/claim-mission-response.schema.js';
-import { countClaimableResponseSchema } from './schemas/responses/count-claimable-response.schema.js';
-import { getMissionsResponseSchema } from './schemas/responses/get-missions-response.schema.js';
-import { rerollMissionResponseSchema } from './schemas/responses/reroll-mission-response.schema.js';
-import { ClaimMissionCommand } from './commands/claim-mission/claim-mission.command.js';
-import { CountClaimableQuery } from './queries/count-claimable/count-claimable.query.js';
-import { GetMissionsQuery } from './queries/get-missions/get-missions.query.js';
-import { RerollMissionCommand } from './commands/reroll-mission/reroll-mission.command.js';
+} from '../schemas/inputs/claim-mission-input.schema.js';
+import { claimMissionResponseSchema } from '../schemas/responses/claim-mission-response.schema.js';
+import { countClaimableResponseSchema } from '../schemas/responses/count-claimable-response.schema.js';
+import { getMissionsResponseSchema } from '../schemas/responses/get-missions-response.schema.js';
+import { rerollMissionResponseSchema } from '../schemas/responses/reroll-mission-response.schema.js';
+import { ClaimMissionCommand } from '../commands/claim-mission/claim-mission.command.js';
+import { CountClaimableQuery } from '../queries/count-claimable/count-claimable.query.js';
+import { GetMissionsQuery } from '../queries/get-missions/get-missions.query.js';
+import { RerollMissionCommand } from '../commands/reroll-mission/reroll-mission.command.js';
 
 @Controller('missions')
 @UseInterceptors(StandardSchemaSerializerInterceptor)

@@ -9,11 +9,11 @@ import { Test } from '@nestjs/testing';
 import type { Server } from 'node:http';
 import request from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { PokemonType } from '../../../../src/common/types/pokemon-type.enum.js';
-import { damageTakenByType } from '../../../../src/features/pokemon/mechanics/type-effectiveness.js';
-import { PokedexController } from '../../../../src/features/pokedex/pokedex.controller.js';
-import { GetSpeciesQuery } from '../../../../src/features/pokedex/queries/get-species/get-species.query.js';
-import { ListSpeciesQuery } from '../../../../src/features/pokedex/queries/list-species/list-species.query.js';
+import { PokemonType } from '../../../../../src/common/types/pokemon-type.enum.js';
+import { damageTakenByType } from '../../../../../src/features/pokemon/mechanics/type-effectiveness.js';
+import { PokedexController } from '../../../../../src/features/pokedex/controllers/pokedex.controller.js';
+import { GetSpeciesQuery } from '../../../../../src/features/pokedex/queries/get-species/get-species.query.js';
+import { ListSpeciesQuery } from '../../../../../src/features/pokedex/queries/list-species/list-species.query.js';
 
 const USER_ID = '01980000-0000-7000-8000-000000000009';
 

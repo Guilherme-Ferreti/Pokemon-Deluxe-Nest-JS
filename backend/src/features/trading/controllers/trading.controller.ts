@@ -10,21 +10,21 @@ import {
 import { QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { ConfigType } from '@nestjs/config';
-import gameConfig from '../../config/game.config.js';
-import type { AuthUser } from '../auth/session-auth.provider.js';
-import { getMyTradesResponseSchema } from './schemas/responses/get-my-trades-response.schema.js';
-import { getRulesResponseSchema } from './schemas/responses/get-rules-response.schema.js';
+import gameConfig from '../../../config/game.config.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
+import { getMyTradesResponseSchema } from '../schemas/responses/get-my-trades-response.schema.js';
+import { getRulesResponseSchema } from '../schemas/responses/get-rules-response.schema.js';
 import {
   listTradeablePokemonFiltersSchema,
   type ListTradeablePokemonFilters,
-} from './schemas/filters/list-tradeable-pokemon-filters.schema.js';
-import { recentTradeSchema } from './schemas/responses/recent-trade.schema.js';
-import { tradeablePokemonSchema } from './schemas/responses/tradeable-pokemon.schema.js';
-import { tradedItemSchema } from './schemas/responses/traded-item.schema.js';
-import { GetMyTradesQuery } from './queries/get-my-trades/get-my-trades.query.js';
-import { ListRecentTradesQuery } from './queries/list-recent-trades/list-recent-trades.query.js';
-import { ListTradeableItemsQuery } from './queries/list-tradeable-items/list-tradeable-items.query.js';
-import { ListTradeablePokemonQuery } from './queries/list-tradeable-pokemon/list-tradeable-pokemon.query.js';
+} from '../schemas/filters/list-tradeable-pokemon-filters.schema.js';
+import { recentTradeSchema } from '../schemas/responses/recent-trade.schema.js';
+import { tradeablePokemonSchema } from '../schemas/responses/tradeable-pokemon.schema.js';
+import { tradedItemSchema } from '../schemas/responses/traded-item.schema.js';
+import { GetMyTradesQuery } from '../queries/get-my-trades/get-my-trades.query.js';
+import { ListRecentTradesQuery } from '../queries/list-recent-trades/list-recent-trades.query.js';
+import { ListTradeableItemsQuery } from '../queries/list-tradeable-items/list-tradeable-items.query.js';
+import { ListTradeablePokemonQuery } from '../queries/list-tradeable-pokemon/list-tradeable-pokemon.query.js';
 
 @Controller('trading')
 @UseInterceptors(StandardSchemaSerializerInterceptor)

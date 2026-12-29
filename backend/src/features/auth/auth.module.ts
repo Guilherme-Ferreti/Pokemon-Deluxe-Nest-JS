@@ -6,7 +6,7 @@ import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { RegisterHandler } from './commands/register/register.handler.js';
 import { ListLayoutSpritesHandler } from './queries/list-layout-sprites/list-layout-sprites.handler.js';
 import { ListStarterRegionsHandler } from './queries/list-starter-regions/list-starter-regions.handler.js';
-import { AuthController } from './auth.controller.js';
+import { AuthController } from './controllers/auth.controller.js';
 import { DrizzleSessionStore } from './drizzle-session.store.js';
 import { LoginService } from './services/login.service.js';
 import { RegistrationValidationService } from './services/registration-validation.service.js';

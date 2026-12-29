@@ -11,26 +11,26 @@ import {
 } from '@nestjs/common';
 import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
-import type { AuthUser } from '../auth/session-auth.provider.js';
+import type { AuthUser } from '../../auth/session-auth.provider.js';
 import {
   chooseCombatantInputSchema,
   type ChooseCombatantInput,
-} from './schemas/inputs/choose-combatant-input.schema.js';
-import { getBattleResponseSchema } from './schemas/responses/get-battle-response.schema.js';
+} from '../schemas/inputs/choose-combatant-input.schema.js';
+import { getBattleResponseSchema } from '../schemas/responses/get-battle-response.schema.js';
 import {
   takeTurnInputSchema,
   type TakeTurnInput,
-} from './schemas/inputs/take-turn-input.schema.js';
+} from '../schemas/inputs/take-turn-input.schema.js';
 import {
   throwBallInputSchema,
   type ThrowBallInput,
-} from './schemas/inputs/throw-ball-input.schema.js';
-import { ForfeitBattleCommand } from './commands/forfeit-battle/forfeit-battle.command.js';
-import { GetBattleQuery } from './queries/get-battle/get-battle.query.js';
-import { SendOutPokemonCommand } from './commands/send-out-pokemon/send-out-pokemon.command.js';
-import { SwitchPokemonCommand } from './commands/switch-pokemon/switch-pokemon.command.js';
-import { TakeTurnCommand } from './commands/take-turn/take-turn.command.js';
-import { ThrowBallCommand } from './commands/throw-ball/throw-ball.command.js';
+} from '../schemas/inputs/throw-ball-input.schema.js';
+import { ForfeitBattleCommand } from '../commands/forfeit-battle/forfeit-battle.command.js';
+import { GetBattleQuery } from '../queries/get-battle/get-battle.query.js';
+import { SendOutPokemonCommand } from '../commands/send-out-pokemon/send-out-pokemon.command.js';
+import { SwitchPokemonCommand } from '../commands/switch-pokemon/switch-pokemon.command.js';
+import { TakeTurnCommand } from '../commands/take-turn/take-turn.command.js';
+import { ThrowBallCommand } from '../commands/throw-ball/throw-ball.command.js';
 
 @Controller('battle')
 export class BattleController {
