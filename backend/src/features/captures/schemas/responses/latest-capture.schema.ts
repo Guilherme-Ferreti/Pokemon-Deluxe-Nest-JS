@@ -1,10 +1,10 @@
 import z from 'zod';
-import { CatchSource } from '../../../common/types/catch-source.enum.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { CatchSource } from '../../../../common/types/catch-source.enum.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 export const latestCaptureSchema = z
   .object({

@@ -1,16 +1,17 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { desc, eq } from 'drizzle-orm';
-import { captureFeedEntries } from '../../../database/schemas/capture-feed-entries.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import { users } from '../../../database/schemas/users.schema.js';
-import type { Database } from '../../../database/types.js';
+import { captureFeedEntries } from '../../../../database/schemas/capture-feed-entries.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import { users } from '../../../../database/schemas/users.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { ListLatestCapturesQuery } from './list-latest-captures.query.js';
 
-@Injectable()
-export class CapturesListLatestService {
+@QueryHandler(ListLatestCapturesQuery)
+export class ListLatestCapturesHandler implements IQueryHandler<ListLatestCapturesQuery> {
   constructor(@InjectDrizzle() private readonly db: Database) {}
 
-  listLatestCaptures(limit: number) {
+  async execute({ limit }: ListLatestCapturesQuery) {
     return this.db
       .select({
         id: captureFeedEntries.id,

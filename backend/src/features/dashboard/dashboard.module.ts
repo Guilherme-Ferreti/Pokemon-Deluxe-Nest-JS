@@ -1,17 +1,12 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import gameConfig from '../../config/game.config.js';
-import { CapturesModule } from '../captures/captures.module.js';
 import { MissionsModule } from '../missions/missions.module.js';
 import { DashboardController } from './dashboard.controller.js';
 import { DashboardGetWaitingService } from './services/dashboard-get-waiting.service.js';
 
 @Module({
-  imports: [
-    ConfigModule.forFeature(gameConfig),
-    CapturesModule,
-    MissionsModule,
-  ],
+  imports: [ConfigModule.forFeature(gameConfig), MissionsModule],
   controllers: [DashboardController],
   providers: [DashboardGetWaitingService],
 })
