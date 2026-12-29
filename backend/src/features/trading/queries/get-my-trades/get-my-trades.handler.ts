@@ -10,7 +10,7 @@ import {
   countPendingOffers,
   ITEM_STACK,
   POKEMON_SUMMARY,
-} from '../../trade-queries.js';
+} from '../../utils/trade-queries.js';
 import { GetMyTradesQuery } from './get-my-trades.query.js';
 
 @QueryHandler(GetMyTradesQuery)

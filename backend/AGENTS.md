@@ -45,6 +45,7 @@ src/features/gyms/
 │   ├── get-region.query.ts
 │   └── get-region.handler.ts
 ├── services/                           # only shared or internal code
+├── utils/                              # helper functions and constants, when there are any
 └── schemas/
     ├── inputs/                         # request bodies
     ├── filters/                        # URL query strings

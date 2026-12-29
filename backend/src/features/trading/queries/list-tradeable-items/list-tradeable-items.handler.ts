@@ -2,7 +2,7 @@ import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { SpecialItemCategory } from '../../../../common/types/special-item-category.enum.js';
 import type { Database } from '../../../../database/types.js';
-import { ITEM_STACK } from '../../trade-queries.js';
+import { ITEM_STACK } from '../../utils/trade-queries.js';
 import { ListTradeableItemsQuery } from './list-tradeable-items.query.js';
 
 interface ItemStack {

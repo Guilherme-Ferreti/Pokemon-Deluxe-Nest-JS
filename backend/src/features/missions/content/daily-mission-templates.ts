@@ -3,7 +3,7 @@ import { MissionDifficulty } from '../../../common/types/mission-difficulty.enum
 import { MissionGoal } from '../../../common/types/mission-goal.enum.js';
 import type { MissionReward } from '../../../common/types/mission-reward.js';
 import { RewardItemPool } from '../../../common/types/reward-item-pool.enum.js';
-import { BOOST_STONE_SLUG } from '../../inventory/special-item-slugs.js';
+import { BOOST_STONE_SLUG } from '../../inventory/utils/special-item-slugs.js';
 
 type Range = [min: number, max: number];
 

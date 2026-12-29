@@ -5,7 +5,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { ListingStatus } from '../../../../common/types/listing-status.enum.js';
 import gameConfig from '../../../../config/game.config.js';
 import type { Database } from '../../../../database/types.js';
-import { MARKET_LISTING, withStats } from '../../trade-queries.js';
+import { MARKET_LISTING, withStats } from '../../utils/trade-queries.js';
 import { ListPlayerListingsQuery } from './list-player-listings.query.js';
 
 @QueryHandler(ListPlayerListingsQuery)

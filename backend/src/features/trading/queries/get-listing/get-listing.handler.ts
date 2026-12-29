@@ -12,7 +12,7 @@ import {
   PLAYER_COLUMNS,
   POKEMON_DETAILS,
   withStats,
-} from '../../trade-queries.js';
+} from '../../utils/trade-queries.js';
 import { GetListingQuery } from './get-listing.query.js';
 
 @QueryHandler(GetListingQuery)

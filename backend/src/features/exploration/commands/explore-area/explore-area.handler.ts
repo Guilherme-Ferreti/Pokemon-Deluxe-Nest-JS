@@ -15,7 +15,7 @@ import {
   rollEncounter,
 } from '../../mechanics/encounter-roll.js';
 import { rollTrainer } from '../../mechanics/trainer-roll.js';
-import { livesInArea } from '../../lives-in-area.js';
+import { livesInArea } from '../../utils/lives-in-area.js';
 import { ExploreAreaCommand } from './explore-area.command.js';
 
 @CommandHandler(ExploreAreaCommand)

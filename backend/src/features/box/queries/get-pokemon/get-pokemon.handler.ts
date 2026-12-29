@@ -8,7 +8,7 @@ import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { BattleTowerRunService } from '../../../battle/services/battle-tower-run.service.js';
 import { tmName } from '../../../inventory/mechanics/tm.js';
-import { BOOST_STONE_SLUG } from '../../../inventory/special-item-slugs.js';
+import { BOOST_STONE_SLUG } from '../../../inventory/utils/special-item-slugs.js';
 import { boostFailureChance } from '../../../pokemon/mechanics/boost-stones.js';
 import { unmetEvolutionRequirement } from '../../../pokemon/mechanics/evolution.js';
 import { experienceProgress } from '../../../pokemon/mechanics/experience.js';

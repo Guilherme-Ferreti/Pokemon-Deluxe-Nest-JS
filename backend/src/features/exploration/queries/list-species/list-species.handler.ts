@@ -3,7 +3,7 @@ import { InjectDrizzle } from '@nestjs/drizzle';
 import { asc } from 'drizzle-orm';
 import { species } from '../../../../database/schemas/species.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { livesInArea } from '../../lives-in-area.js';
+import { livesInArea } from '../../utils/lives-in-area.js';
 import { ListSpeciesQuery } from './list-species.query.js';
 
 @QueryHandler(ListSpeciesQuery)

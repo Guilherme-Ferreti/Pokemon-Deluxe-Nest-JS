@@ -5,7 +5,7 @@ import { RewardItemPool } from '../../../common/types/reward-item-pool.enum.js';
 import {
   BOOST_STONE_SLUG,
   XP_SHARE_SLUG,
-} from '../../inventory/special-item-slugs.js';
+} from '../../inventory/utils/special-item-slugs.js';
 
 export enum AchievementCategory {
   Catching = 'catching',

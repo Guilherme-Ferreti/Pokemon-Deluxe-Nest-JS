@@ -7,7 +7,7 @@ import { specialItems } from '../../../../database/schemas/special-items.schema.
 import { users } from '../../../../database/schemas/users.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { XpShareNotOwnedException } from '../../exceptions/xp-share-not-owned.exception.js';
-import { XP_SHARE_SLUG } from '../../special-item-slugs.js';
+import { XP_SHARE_SLUG } from '../../utils/special-item-slugs.js';
 import { SetXpShareCommand } from './set-xp-share.command.js';
 
 @CommandHandler(SetXpShareCommand)

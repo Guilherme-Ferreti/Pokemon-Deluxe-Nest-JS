@@ -12,7 +12,7 @@ import type { Database, Transaction } from '../../../../database/types.js';
 import { EventsService } from '../../../../events/events.service.js';
 import { InsufficientInventoryException } from '../../../inventory/exceptions/insufficient-inventory.exception.js';
 import { InventoryService } from '../../../inventory/services/inventory.service.js';
-import { BOOST_STONE_SLUG } from '../../../inventory/special-item-slugs.js';
+import { BOOST_STONE_SLUG } from '../../../inventory/utils/special-item-slugs.js';
 import { rollBoostStones } from '../../../pokemon/mechanics/boost-stones.js';
 import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import { PokemonBoostedEvent } from '../../events/pokemon-boosted.event.js';

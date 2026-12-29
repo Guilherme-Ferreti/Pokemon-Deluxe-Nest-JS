@@ -9,7 +9,7 @@ import {
   ITEM_STACK,
   PLAYER_COLUMNS,
   POKEMON_SUMMARY,
-} from '../../trade-queries.js';
+} from '../../utils/trade-queries.js';
 import { ListRecentTradesQuery } from './list-recent-trades.query.js';
 
 @QueryHandler(ListRecentTradesQuery)

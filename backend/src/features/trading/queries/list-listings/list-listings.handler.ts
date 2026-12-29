@@ -23,7 +23,7 @@ import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
 import { species } from '../../../../database/schemas/species.schema.js';
 import { tradeListings } from '../../../../database/schemas/trade-listings.schema.js';
 import type { Database } from '../../../../database/types.js';
-import { MARKET_LISTING, withStats } from '../../trade-queries.js';
+import { MARKET_LISTING, withStats } from '../../utils/trade-queries.js';
 import type { ListListingsFilters } from '../../schemas/filters/list-listings-filters.schema.js';
 import { ListListingsQuery } from './list-listings.query.js';
 

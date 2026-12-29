@@ -13,7 +13,7 @@ import { species } from '../../../../database/schemas/species.schema.js';
 import { towerRuns } from '../../../../database/schemas/tower-runs.schema.js';
 import type { Database } from '../../../../database/types.js';
 import { CountClaimableQuery } from '../../../missions/queries/count-claimable/count-claimable.query.js';
-import { countPendingOffers } from '../../../trading/trade-queries.js';
+import { countPendingOffers } from '../../../trading/utils/trade-queries.js';
 import { GetWaitingQuery } from './get-waiting.query.js';
 
 /** Everything that waits for the player to do something. */
