@@ -46,6 +46,9 @@ describe('Elite Four (e2e)', () => {
 
   const quitRun = () => send('delete', '/elite-four/run');
 
+  const getRegion = async (of: string = region) =>
+    (await send('get', `/elite-four/regions/${of}`).expect(HttpStatus.OK)).body;
+
   const getBattle = async () =>
     (await send('get', '/battle').expect(HttpStatus.OK)).body;
 
@@ -154,11 +157,41 @@ describe('Elite Four (e2e)', () => {
     const server = app!.getHttpServer();
 
     await request(server)
+      .get(`/elite-four/regions/${region}`)
+      .expect(HttpStatus.UNAUTHORIZED);
+    await request(server)
       .post('/elite-four/run')
       .expect(HttpStatus.UNAUTHORIZED);
     await request(server)
       .delete('/elite-four/run')
       .expect(HttpStatus.UNAUTHORIZED);
+  });
+
+  it('shows the members of a region in order, with the Champion last', async () => {
+    const body = await getRegion();
+
+    expect(body).toEqual({
+      region,
+      members: expect.any(Array),
+      isChampionBeaten: false,
+      championPrize: 30_000,
+      activeRun: null,
+    });
+    expect(body.members.map(({ name }: { name: string }) => name)).toEqual([
+      'Ann',
+      'Ben',
+      'Cal',
+      'Dee',
+      'Eve',
+    ]);
+    expect(body.members[4]).toEqual({
+      id: expect.any(String),
+      name: 'Eve',
+      fullName: 'Champion Eve',
+      sprite: null,
+      role: 'champion',
+    });
+    await send('get', '/elite-four/regions/orre').expect(HttpStatus.NOT_FOUND);
   });
 
   it('needs every badge of the region', async () => {
@@ -229,9 +262,11 @@ describe('Elite Four (e2e)', () => {
       },
     });
 
-    const { body } = await send('get', `/gyms/regions/${region}`);
-
-    expect(body.eliteFour.activeRun).toEqual({ region, stage: 2 });
+    expect((await getRegion()).activeRun).toEqual({ region, stage: 2 });
+    expect(await getRegion(Region.Alola)).toMatchObject({
+      region: Region.Alola,
+      activeRun: { region, stage: 2 },
+    });
 
     await continueRun().expect(HttpStatus.NO_CONTENT);
     expect(await getBattle()).toMatchObject({
@@ -286,9 +321,7 @@ describe('Elite Four (e2e)', () => {
     });
     expect(await getMoney()).toBe(moneyBefore + 30_000);
 
-    const { body } = await send('get', `/gyms/regions/${region}`);
-
-    expect(body.eliteFour).toMatchObject({
+    expect(await getRegion()).toMatchObject({
       isChampionBeaten: true,
       activeRun: null,
     });

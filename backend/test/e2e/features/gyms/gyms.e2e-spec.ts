@@ -147,9 +147,9 @@ describe('Gyms (e2e)', () => {
     expect(body).toMatchObject({
       region: 'alola',
       party: [{ id: pokemonId, name: 'Battlemon', level: 40 }],
-      eliteFour: { championPrize: 30_000, activeRun: null },
       isBattleOngoing: false,
     });
+    expect(body).not.toHaveProperty('eliteFour');
     await get('/gyms/regions/orre').expect(HttpStatus.NOT_FOUND);
   });
 

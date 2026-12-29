@@ -12,7 +12,7 @@ import { useRouter } from 'vue-router';
 import { useApiData } from '@/shared/composables/useApiData';
 import { ApiConflictError, apiPost } from '@/shared/lib/api';
 import type { Region } from '@/shared/lib/labels';
-import type { GymPartyPokemon, GymRegion } from '../types/gym';
+import type { EliteFourRegion, GymPartyPokemon, GymRegion } from '../types/gym';
 import { useEliteFourRun } from './useEliteFourRun';
 
 type GymActions = Reactive<{
@@ -31,12 +31,22 @@ const actionsKey: InjectionKey<GymActions> = Symbol('gym-actions');
 export function useGyms(region: () => Region) {
   const router = useRouter();
   const gyms = useApiData<GymRegion>(() => `/gyms/regions/${region()}`);
-  const eliteFour = useEliteFourRun({ onConflict: gyms.reload });
+  const eliteFourRegion = useApiData<EliteFourRegion>(
+    () => `/elite-four/regions/${region()}`,
+  );
+  const eliteFour = useEliteFourRun({
+    onConflict: () => Promise.all([gyms.reload(), eliteFourRegion.reload()]),
+  });
   const isChallenging = ref(false);
 
   // Until its own gyms are loaded, a region shows no gyms of another one.
   const data = computed(() =>
     gyms.data?.region === region() ? gyms.data : undefined,
+  );
+  const eliteFourData = computed(() =>
+    eliteFourRegion.data?.region === region()
+      ? eliteFourRegion.data
+      : undefined,
   );
 
   async function challenge(leaderId: string, pokemonIds: string[]) {
@@ -79,6 +89,11 @@ export function useGyms(region: () => Region) {
     data,
     hasFailed: toRef(gyms, 'hasFailed'),
     reload: gyms.reload,
+    eliteFour: {
+      data: eliteFourData,
+      hasFailed: toRef(eliteFourRegion, 'hasFailed'),
+      reload: eliteFourRegion.reload,
+    },
   });
 }
 

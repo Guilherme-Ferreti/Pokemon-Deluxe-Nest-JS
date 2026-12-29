@@ -44,14 +44,29 @@
           :key="region"
           :gyms="gyms.data.gyms"
         />
-        <EliteFourCard
-          v-if="gyms.data.eliteFour.members.length > 0"
-          :region="region"
-          :elite-four="gyms.data.eliteFour"
-          :gym-count="gyms.data.gyms.length"
-          :badge-count="badgeCount"
-          @quit="gyms.reload"
+        <AppErrorState
+          v-if="gyms.eliteFour.hasFailed"
+          title="We couldn't load the Elite Four"
+          data-test="elite-four__error-state"
+          :icon="IconAward"
+          @retry="gyms.eliteFour.reload"
         />
+        <template v-else-if="gyms.eliteFour.data">
+          <EliteFourCard
+            v-if="gyms.eliteFour.data.members.length > 0"
+            :region="region"
+            :elite-four="gyms.eliteFour.data"
+            :gym-count="gyms.data.gyms.length"
+            :badge-count="badgeCount"
+            @quit="gyms.eliteFour.reload"
+          />
+        </template>
+        <AppSkeletonGroup
+          v-else
+          label="Loading the Elite Four"
+        >
+          <Skeleton class="h-32 rounded-xl" />
+        </AppSkeletonGroup>
       </template>
       <AppSkeletonGroup
         v-else

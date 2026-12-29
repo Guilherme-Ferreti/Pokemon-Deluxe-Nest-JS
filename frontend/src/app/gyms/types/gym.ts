@@ -29,7 +29,8 @@ export type EliteFourMember = {
   role: 'elite-four' | 'champion';
 };
 
-export type EliteFour = {
+export type EliteFourRegion = {
+  region: Region;
   members: EliteFourMember[];
   isChampionBeaten: boolean;
   championPrize: number;
@@ -41,7 +42,6 @@ export type GymPartyPokemon = GymTeamMember & { gender: PokemonGender };
 export type GymRegion = {
   region: Region;
   gyms: Gym[];
-  eliteFour: EliteFour;
   party: GymPartyPokemon[];
   isBattleOngoing: boolean;
 };

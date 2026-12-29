@@ -48,24 +48,9 @@ const gymSchema = createSelectSchema(trainers)
     fullName: displayTrainerName({ name: rest.name, trainerClass }),
   }));
 
-const eliteFourMemberSchema = createSelectSchema(trainers)
-  .pick({ id: true, name: true, trainerClass: true, sprite: true, role: true })
-  .transform(({ trainerClass, ...rest }) => ({
-    ...rest,
-    fullName: displayTrainerName({ name: rest.name, trainerClass }),
-  }));
-
 export const getRegionResponseSchema = z.object({
   region: z.enum(Region),
   gyms: z.array(gymSchema),
-  eliteFour: z.object({
-    members: z.array(eliteFourMemberSchema),
-    isChampionBeaten: z.boolean(),
-    championPrize: z.number(),
-    activeRun: z
-      .object({ region: z.enum(Region), stage: z.number() })
-      .nullable(),
-  }),
   party: z.array(partyMemberSchema),
   isBattleOngoing: z.boolean(),
 });

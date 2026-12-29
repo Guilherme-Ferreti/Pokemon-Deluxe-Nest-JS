@@ -95,12 +95,12 @@ import { regionLabels, type Region } from '@/shared/lib/labels';
 import { formatMoney } from '@/shared/lib/utils';
 import EliteFourQuitDialog from '../../components/EliteFourQuitDialog.vue';
 import { useGymActions } from '../../composables/useGyms';
-import type { EliteFour } from '../../types/gym';
+import type { EliteFourRegion } from '../../types/gym';
 import EliteFourMembers from './EliteFourMembers.vue';
 
 const props = defineProps<{
   region: Region;
-  eliteFour: EliteFour;
+  eliteFour: EliteFourRegion;
   gymCount: number;
   badgeCount: number;
 }>();
