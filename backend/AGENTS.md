@@ -29,6 +29,43 @@ In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by de
 
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
 
+## Features and CQRS
+
+Each folder in `src/features/` is organized around `@nestjs/cqrs`. The controller only turns the request into a command or a query and sends it through `CommandBus` or `QueryBus`:
+
+```
+src/features/gyms/
+├── gyms.controller.ts
+├── gyms.module.ts                      # lists the handlers in `providers`
+├── commands/challenge-gym/             # one folder per write
+│   ├── challenge-gym.command.ts
+│   └── challenge-gym.handler.ts
+├── queries/get-region/                 # one folder per read
+│   ├── get-region.query.ts
+│   └── get-region.handler.ts
+├── services/                           # only shared or internal code
+└── schemas/
+    ├── inputs/                         # request bodies
+    ├── filters/                        # URL query strings
+    └── responses/                      # responses, and the parts they share
+```
+
+Commands and queries:
+
+- Name them after the controller method, without the feature's name: `ListPokemonQuery` in `box`, not `ListBoxPokemonQuery`. Two features can use the same name.
+- Name a schema after its command or query (`challenge-gym-input`, `list-pokemon-filters`, `get-region-response`), unless several share it.
+- The class declares the handler's result: `extends Query<z.input<typeof getRegionResponseSchema>>`, with `[]` when the schema describes one item of a list. It is `z.input` because the controller's serializer applies the schema's transforms afterwards. Use `Command<void>` when nothing is returned.
+- Pass `userId`, and the whole `AuthUser` only when the handler needs more of it. Pass a body with one field as that field, and a larger one as `input`.
+- To read another feature's data, send its query through `QueryBus` instead of importing its module. Don't send a command from another command's handler: it can't join the transaction.
+
+Keep these as services:
+
+- Code that several handlers or features share, above all methods that take the caller's transaction (`tx`), such as `PokemonService` and `BattleStartTrainerService`.
+- Scheduled jobs, and what only listeners or pipes use.
+- Work on the HTTP response itself, such as the sign-in cookie in `LoginService`.
+
+Domain events go through `EventsService` and `@OnEvent` listeners, not through the `EventBus` of `@nestjs/cqrs`, which doesn't wait for its handlers.
+
 ## Production data: NestJS Observe
 
 This app's production telemetry - traces, errors, logs and metrics - goes to [NestJS Observe](https://observe.nestjs.com). Until `ObserveModule` is registered in `src/app.module.ts`, nothing is sent: `npx @nestjs/observe link` sets it up in one step - it installs `@nestjs/observe`, wires it into the app, and writes the key pair (`OBSERVE_APP_KEY`, `OBSERVE_APP_SECRET`) to `.env`.
