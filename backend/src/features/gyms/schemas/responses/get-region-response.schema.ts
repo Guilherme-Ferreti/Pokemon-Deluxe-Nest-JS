@@ -1,15 +1,15 @@
 import { createSelectSchema } from 'drizzle-orm/zod';
 import z from 'zod';
-import { Region } from '../../../common/types/region.enum.js';
-import { pokemon } from '../../../database/schemas/pokemon.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
-import { trainerPokemon } from '../../../database/schemas/trainer-pokemon.schema.js';
-import { trainers } from '../../../database/schemas/trainers.schema.js';
+import { Region } from '../../../../common/types/region.enum.js';
+import { pokemon } from '../../../../database/schemas/pokemon.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
+import { trainerPokemon } from '../../../../database/schemas/trainer-pokemon.schema.js';
+import { trainers } from '../../../../database/schemas/trainers.schema.js';
 import {
   displayName,
   displayPortrait,
   displayTrainerName,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 const shownSpeciesSchema = speciesSchema.pick({ name: true, portraits: true });
 

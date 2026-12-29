@@ -4,12 +4,12 @@ import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { TrainersModule } from '../trainers/trainers.module.js';
 import { GymsController } from './gyms.controller.js';
-import { GymsChallengeService } from './services/gyms-challenge.service.js';
-import { GymsGetRegionService } from './services/gyms-get-region.service.js';
+import { ChallengeGymHandler } from './commands/challenge-gym/challenge-gym.handler.js';
+import { GetRegionHandler } from './queries/get-region/get-region.handler.js';
 
 @Module({
   imports: [ConfigModule.forFeature(gameConfig), BattleModule, TrainersModule],
   controllers: [GymsController],
-  providers: [GymsGetRegionService, GymsChallengeService],
+  providers: [GetRegionHandler, ChallengeGymHandler],
 })
 export class GymsModule {}

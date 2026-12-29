@@ -10,6 +10,7 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import { uuidParamPipe } from '../../common/pipes/uuid-param.pipe.js';
 import type { Region } from '../../common/types/region.enum.js';
@@ -18,16 +19,16 @@ import { regionPipe } from './pipes/region.pipe.js';
 import {
   challengeGymInputSchema,
   type ChallengeGymInput,
-} from './schemas/challenge-gym-input.schema.js';
-import { getRegionResponseSchema } from './schemas/get-region-response.schema.js';
-import { GymsChallengeService } from './services/gyms-challenge.service.js';
-import { GymsGetRegionService } from './services/gyms-get-region.service.js';
+} from './schemas/inputs/challenge-gym-input.schema.js';
+import { getRegionResponseSchema } from './schemas/responses/get-region-response.schema.js';
+import { ChallengeGymCommand } from './commands/challenge-gym/challenge-gym.command.js';
+import { GetRegionQuery } from './queries/get-region/get-region.query.js';
 
 @Controller('gyms')
 export class GymsController {
   constructor(
-    private readonly gymsGetRegionService: GymsGetRegionService,
-    private readonly gymsChallengeService: GymsChallengeService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get('regions/:region')
@@ -37,7 +38,7 @@ export class GymsController {
     @CurrentUser() user: AuthUser,
     @Param('region', regionPipe) region: Region,
   ) {
-    return this.gymsGetRegionService.getRegion(user.id, region);
+    return this.queryBus.execute(new GetRegionQuery(user.id, region));
   }
 
   @Post(':leaderId/challenge')
@@ -47,10 +48,8 @@ export class GymsController {
     @Param('leaderId', uuidParamPipe) leaderId: string,
     @Body({ schema: challengeGymInputSchema }) input: ChallengeGymInput,
   ) {
-    await this.gymsChallengeService.challengeGym(
-      user.id,
-      leaderId,
-      input.pokemonIds,
+    await this.commandBus.execute(
+      new ChallengeGymCommand(user.id, leaderId, input.pokemonIds),
     );
   }
 }

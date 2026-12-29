@@ -1,20 +1,22 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { and, eq, inArray } from 'drizzle-orm';
-import { EliteFourRunStatus } from '../../../common/types/elite-four-run-status.enum.js';
-import type { Region } from '../../../common/types/region.enum.js';
-import { TrainerRole } from '../../../common/types/trainer-role.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { eliteFourRuns } from '../../../database/schemas/elite-four-runs.schema.js';
-import { trainerVictories } from '../../../database/schemas/trainer-victories.schema.js';
-import { trainers } from '../../../database/schemas/trainers.schema.js';
-import type { Database } from '../../../database/types.js';
-import { stageOf } from '../../battle/mechanics/elite-four.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
+import { EliteFourRunStatus } from '../../../../common/types/elite-four-run-status.enum.js';
+import type { Region } from '../../../../common/types/region.enum.js';
+import { TrainerRole } from '../../../../common/types/trainer-role.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { eliteFourRuns } from '../../../../database/schemas/elite-four-runs.schema.js';
+import { trainerVictories } from '../../../../database/schemas/trainer-victories.schema.js';
+import { trainers } from '../../../../database/schemas/trainers.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { stageOf } from '../../../battle/mechanics/elite-four.js';
+import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { GetRegionQuery } from './get-region.query.js';
 
-@Injectable()
-export class GymsGetRegionService {
+@QueryHandler(GetRegionQuery)
+export class GetRegionHandler implements IQueryHandler<GetRegionQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -22,7 +24,7 @@ export class GymsGetRegionService {
     private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
-  async getRegion(userId: string, region: Region) {
+  async execute({ userId, region }: GetRegionQuery) {
     const [leaders, members, beatenIds, activeRun, party, isBattleOngoing] =
       await Promise.all([
         this.listLeaders(region),
