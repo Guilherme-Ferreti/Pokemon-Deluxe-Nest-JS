@@ -1,21 +1,22 @@
-import { Injectable } from '@nestjs/common';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { inArray } from 'drizzle-orm';
-import type { Area } from '../../../common/types/area.enum.js';
-import type { EncounterTrainer } from '../../../common/types/encounter-trainer.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
-import { AREA_TYPES } from '../mechanics/area-types.js';
+import type { Area } from '../../../../common/types/area.enum.js';
+import type { EncounterTrainer } from '../../../../common/types/encounter-trainer.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { AREA_TYPES } from '../../mechanics/area-types.js';
+import { GetAreaQuery } from './get-area.query.js';
 
-@Injectable()
-export class ExplorationGetAreaService {
+@QueryHandler(GetAreaQuery)
+export class GetAreaHandler implements IQueryHandler<GetAreaQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly battleOngoingService: BattleOngoingService,
   ) {}
 
-  async getArea(userId: string, area: Area) {
+  async execute({ userId, area }: GetAreaQuery) {
     const [encounter, isBattleOngoing] = await Promise.all([
       this.findEncounter(userId, area),
       this.battleOngoingService.isBattleOngoing(this.db, userId),
@@ -37,11 +38,18 @@ export class ExplorationGetAreaService {
 
     if (!encounter) return null;
 
-    const { trainer, ...wildPokemon } = encounter;
+    const { trainer, species, level, gender, isShiny } = encounter;
 
-    return trainer
-      ? this.describeTrainer(trainer)
-      : { kind: 'pokemon', ...wildPokemon };
+    if (trainer) return this.describeTrainer(trainer);
+
+    // The database makes sure that an encounter without a trainer has these.
+    return {
+      kind: 'pokemon' as const,
+      species: species!,
+      level: level!,
+      gender: gender!,
+      isShiny,
+    };
   }
 
   private async describeTrainer({ team, ...trainer }: EncounterTrainer) {
@@ -60,11 +68,12 @@ export class ExplorationGetAreaService {
       );
 
     return {
-      kind: 'trainer',
+      kind: 'trainer' as const,
       ...trainer,
       team: team.map(({ speciesId, ...member }) => ({
         ...member,
-        species: teamSpecies.find(({ id }) => id === speciesId),
+        // Always found: species are never deleted.
+        species: teamSpecies.find(({ id }) => id === speciesId)!,
       })),
     };
   }

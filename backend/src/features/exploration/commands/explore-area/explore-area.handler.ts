@@ -1,23 +1,25 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
-import type { Area } from '../../../common/types/area.enum.js';
-import { random } from '../../../common/utils/random.js';
-import gameConfig from '../../../config/game.config.js';
-import { encounters } from '../../../database/schemas/encounters.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import { BattleOngoingService } from '../../battle/services/battle-ongoing.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
+import type { Area } from '../../../../common/types/area.enum.js';
+import { random } from '../../../../common/utils/random.js';
+import gameConfig from '../../../../config/game.config.js';
+import { encounters } from '../../../../database/schemas/encounters.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { BattleOngoingService } from '../../../battle/services/battle-ongoing.service.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
 import {
   type AreaSpecies,
   rollEncounter,
-} from '../mechanics/encounter-roll.js';
-import { rollTrainer } from '../mechanics/trainer-roll.js';
-import { livesInArea } from '../queries/lives-in-area.js';
+} from '../../mechanics/encounter-roll.js';
+import { rollTrainer } from '../../mechanics/trainer-roll.js';
+import { livesInArea } from '../../lives-in-area.js';
+import { ExploreAreaCommand } from './explore-area.command.js';
 
-@Injectable()
-export class ExplorationExploreAreaService {
+@CommandHandler(ExploreAreaCommand)
+export class ExploreAreaHandler implements ICommandHandler<ExploreAreaCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -27,7 +29,7 @@ export class ExplorationExploreAreaService {
   ) {}
 
   /** A player has one encounter at a time, so the new one replaces the last. */
-  async exploreArea(userId: string, area: Area) {
+  async execute({ userId, area }: ExploreAreaCommand) {
     const areaSpecies = await this.listAreaSpecies(area);
 
     await this.db.transaction(async (tx) => {

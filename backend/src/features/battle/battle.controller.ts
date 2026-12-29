@@ -9,44 +9,41 @@ import {
   StandardSchemaSerializerInterceptor,
   UseInterceptors,
 } from '@nestjs/common';
+import { CommandBus, QueryBus } from '@nestjs/cqrs';
 import { CurrentUser } from '@nestjs/authentication';
 import type { AuthUser } from '../auth/session-auth.provider.js';
 import {
   chooseCombatantInputSchema,
   type ChooseCombatantInput,
-} from './schemas/choose-combatant-input.schema.js';
-import { getBattleResponseSchema } from './schemas/get-battle-response.schema.js';
+} from './schemas/inputs/choose-combatant-input.schema.js';
+import { getBattleResponseSchema } from './schemas/responses/get-battle-response.schema.js';
 import {
   takeTurnInputSchema,
   type TakeTurnInput,
-} from './schemas/take-turn-input.schema.js';
+} from './schemas/inputs/take-turn-input.schema.js';
 import {
   throwBallInputSchema,
   type ThrowBallInput,
-} from './schemas/throw-ball-input.schema.js';
-import { BattleForfeitService } from './services/battle-forfeit.service.js';
-import { BattleGetService } from './services/battle-get.service.js';
-import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.service.js';
-import { BattleSwitchPokemonService } from './services/battle-switch-pokemon.service.js';
-import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
-import { BattleThrowBallService } from './services/battle-throw-ball.service.js';
+} from './schemas/inputs/throw-ball-input.schema.js';
+import { ForfeitBattleCommand } from './commands/forfeit-battle/forfeit-battle.command.js';
+import { GetBattleQuery } from './queries/get-battle/get-battle.query.js';
+import { SendOutPokemonCommand } from './commands/send-out-pokemon/send-out-pokemon.command.js';
+import { SwitchPokemonCommand } from './commands/switch-pokemon/switch-pokemon.command.js';
+import { TakeTurnCommand } from './commands/take-turn/take-turn.command.js';
+import { ThrowBallCommand } from './commands/throw-ball/throw-ball.command.js';
 
 @Controller('battle')
 export class BattleController {
   constructor(
-    private readonly battleGetService: BattleGetService,
-    private readonly battleTakeTurnService: BattleTakeTurnService,
-    private readonly battleSwitchPokemonService: BattleSwitchPokemonService,
-    private readonly battleSendOutPokemonService: BattleSendOutPokemonService,
-    private readonly battleThrowBallService: BattleThrowBallService,
-    private readonly battleForfeitService: BattleForfeitService,
+    private readonly commandBus: CommandBus,
+    private readonly queryBus: QueryBus,
   ) {}
 
   @Get()
   @UseInterceptors(StandardSchemaSerializerInterceptor)
   @SerializeOptions({ schema: getBattleResponseSchema })
   getBattle(@CurrentUser() user: AuthUser) {
-    return this.battleGetService.getBattle(user.id);
+    return this.queryBus.execute(new GetBattleQuery(user.id));
   }
 
   @Post('turn')
@@ -55,7 +52,7 @@ export class BattleController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: takeTurnInputSchema }) input: TakeTurnInput,
   ) {
-    await this.battleTakeTurnService.takeTurn(user.id, input.moveSlot);
+    await this.commandBus.execute(new TakeTurnCommand(user.id, input.moveSlot));
   }
 
   @Post('switch')
@@ -64,9 +61,8 @@ export class BattleController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: chooseCombatantInputSchema }) input: ChooseCombatantInput,
   ) {
-    await this.battleSwitchPokemonService.switchPokemon(
-      user.id,
-      input.combatantIndex,
+    await this.commandBus.execute(
+      new SwitchPokemonCommand(user.id, input.combatantIndex),
     );
   }
 
@@ -76,9 +72,8 @@ export class BattleController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: chooseCombatantInputSchema }) input: ChooseCombatantInput,
   ) {
-    await this.battleSendOutPokemonService.sendOutPokemon(
-      user.id,
-      input.combatantIndex,
+    await this.commandBus.execute(
+      new SendOutPokemonCommand(user.id, input.combatantIndex),
     );
   }
 
@@ -88,12 +83,14 @@ export class BattleController {
     @CurrentUser() user: AuthUser,
     @Body({ schema: throwBallInputSchema }) input: ThrowBallInput,
   ) {
-    await this.battleThrowBallService.throwBall(user.id, input.pokeballId);
+    await this.commandBus.execute(
+      new ThrowBallCommand(user.id, input.pokeballId),
+    );
   }
 
   @Post('forfeit')
   @HttpCode(HttpStatus.NO_CONTENT)
   async forfeitBattle(@CurrentUser() user: AuthUser) {
-    await this.battleForfeitService.forfeitBattle(user.id);
+    await this.commandBus.execute(new ForfeitBattleCommand(user.id));
   }
 }

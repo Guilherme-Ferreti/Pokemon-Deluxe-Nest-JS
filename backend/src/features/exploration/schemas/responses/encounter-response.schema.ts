@@ -1,13 +1,13 @@
 import z from 'zod';
-import { PokemonGender } from '../../../common/types/pokemon-gender.enum.js';
-import { SpeciesTrait } from '../../../common/types/species-trait.enum.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+import { PokemonGender } from '../../../../common/types/pokemon-gender.enum.js';
+import { SpeciesTrait } from '../../../../common/types/species-trait.enum.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayFrontSprite,
   displayLevelRange,
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 const RARE_TRAITS = [SpeciesTrait.Mythical, SpeciesTrait.Legendary];
 

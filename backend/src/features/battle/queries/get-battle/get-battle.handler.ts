@@ -1,39 +1,41 @@
-import { Inject, Injectable, NotFoundException } from '@nestjs/common';
+import { Inject, NotFoundException } from '@nestjs/common';
 import type { ConfigType } from '@nestjs/config';
+import { QueryHandler, type IQueryHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { minutes } from '@nestjs/throttler';
 import { and, desc, eq, gt, gte, inArray, or } from 'drizzle-orm';
 import type {
   BattleState,
   Combatant,
-} from '../../../common/schemas/battle-state.schema.js';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
-import { BattleType } from '../../../common/types/battle-type.enum.js';
-import { InventoryItemType } from '../../../common/types/inventory-item-type.enum.js';
-import gameConfig from '../../../config/game.config.js';
-import { battles } from '../../../database/schemas/battles.schema.js';
-import { inventoryItems } from '../../../database/schemas/inventory-items.schema.js';
-import { moves } from '../../../database/schemas/moves.schema.js';
-import { pokeballs } from '../../../database/schemas/pokeballs.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database } from '../../../database/types.js';
-import { statMultipliers } from '../../pokemon/mechanics/stats.js';
-import { ballMultiplier } from '../mechanics/ball-multiplier.js';
-import { isFainted } from '../mechanics/combatants.js';
-import { isOpponentRevealed } from '../mechanics/opponent-reveal.js';
-import { battlePayout } from '../mechanics/trainer-payout.js';
-import { BattleCatchContextService } from './battle-catch-context.service.js';
-import { BattleTowerDetailsService } from './battle-tower-details.service.js';
-import { BattleTrainerDetailsService } from './battle-trainer-details.service.js';
+} from '../../../../common/schemas/battle-state.schema.js';
+import { BattleStatus } from '../../../../common/types/battle-status.enum.js';
+import { BattleType } from '../../../../common/types/battle-type.enum.js';
+import { InventoryItemType } from '../../../../common/types/inventory-item-type.enum.js';
+import gameConfig from '../../../../config/game.config.js';
+import { battles } from '../../../../database/schemas/battles.schema.js';
+import { inventoryItems } from '../../../../database/schemas/inventory-items.schema.js';
+import { moves } from '../../../../database/schemas/moves.schema.js';
+import { pokeballs } from '../../../../database/schemas/pokeballs.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database } from '../../../../database/types.js';
+import { statMultipliers } from '../../../pokemon/mechanics/stats.js';
+import { ballMultiplier } from '../../mechanics/ball-multiplier.js';
+import { isFainted } from '../../mechanics/combatants.js';
+import { isOpponentRevealed } from '../../mechanics/opponent-reveal.js';
+import { battlePayout } from '../../mechanics/trainer-payout.js';
+import { BattleCatchContextService } from '../../services/battle-catch-context.service.js';
+import { BattleTowerDetailsService } from '../../services/battle-tower-details.service.js';
+import { BattleTrainerDetailsService } from '../../services/battle-trainer-details.service.js';
+import { GetBattleQuery } from './get-battle.query.js';
 
-type LoadedMove = Awaited<ReturnType<BattleGetService['listMoves']>>[number];
+type LoadedMove = Awaited<ReturnType<GetBattleHandler['listMoves']>>[number];
 
 type LoadedSpecies = Awaited<
-  ReturnType<BattleGetService['listSpecies']>
+  ReturnType<GetBattleHandler['listSpecies']>
 >[number];
 
-@Injectable()
-export class BattleGetService {
+@QueryHandler(GetBattleQuery)
+export class GetBattleHandler implements IQueryHandler<GetBattleQuery> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     @Inject(gameConfig.KEY)
@@ -43,7 +45,7 @@ export class BattleGetService {
     private readonly battleTowerDetailsService: BattleTowerDetailsService,
   ) {}
 
-  async getBattle(userId: string) {
+  async execute({ userId }: GetBattleQuery) {
     const battle = await this.findOngoingOrJustEnded(userId);
 
     if (!battle) throw new NotFoundException('Battle not found.');

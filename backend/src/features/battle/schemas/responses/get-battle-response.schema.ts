@@ -3,20 +3,20 @@ import {
   battleStateSchema,
   type BattleLogEntry,
   combatantSchema,
-} from '../../../common/schemas/battle-state.schema.js';
-import { BattleStatus } from '../../../common/types/battle-status.enum.js';
-import { BattleType } from '../../../common/types/battle-type.enum.js';
-import { EliteFourRunStatus } from '../../../common/types/elite-four-run-status.enum.js';
-import { PokemonType } from '../../../common/types/pokemon-type.enum.js';
-import { Region } from '../../../common/types/region.enum.js';
-import { moveSchema } from '../../../database/schemas/moves.schema.js';
-import { speciesSchema } from '../../../database/schemas/species.schema.js';
+} from '../../../../common/schemas/battle-state.schema.js';
+import { BattleStatus } from '../../../../common/types/battle-status.enum.js';
+import { BattleType } from '../../../../common/types/battle-type.enum.js';
+import { EliteFourRunStatus } from '../../../../common/types/elite-four-run-status.enum.js';
+import { PokemonType } from '../../../../common/types/pokemon-type.enum.js';
+import { Region } from '../../../../common/types/region.enum.js';
+import { moveSchema } from '../../../../database/schemas/moves.schema.js';
+import { speciesSchema } from '../../../../database/schemas/species.schema.js';
 import {
   displayBackSprite,
   displayFrontSprite,
   displayName,
   displayPortrait,
-} from '../../pokemon/mechanics/appearance.js';
+} from '../../../pokemon/mechanics/appearance.js';
 
 const { gender, isShiny, level, types, ailment, currentHp, maxHp } =
   combatantSchema.shape;

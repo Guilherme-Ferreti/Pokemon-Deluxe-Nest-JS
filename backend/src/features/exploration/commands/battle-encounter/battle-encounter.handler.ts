@@ -1,23 +1,22 @@
-import { Injectable } from '@nestjs/common';
+import { CommandHandler, type ICommandHandler } from '@nestjs/cqrs';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import { eq } from 'drizzle-orm';
-import type { Area } from '../../../common/types/area.enum.js';
-import type { EncounterTrainer } from '../../../common/types/encounter-trainer.js';
-import { encounters } from '../../../database/schemas/encounters.schema.js';
-import { species } from '../../../database/schemas/species.schema.js';
-import type { Database, Transaction } from '../../../database/types.js';
-import { BattleStartTrainerService } from '../../battle/services/battle-start-trainer.service.js';
-import type { Opponent } from '../../battle/services/battle-start.service.js';
-import { BattleStartWildService } from '../../battle/services/battle-start-wild.service.js';
-import { PokemonService } from '../../pokemon/services/pokemon.service.js';
-import { NoEncounterException } from '../exceptions/no-encounter.exception.js';
+import type { Area } from '../../../../common/types/area.enum.js';
+import type { EncounterTrainer } from '../../../../common/types/encounter-trainer.js';
+import { encounters } from '../../../../database/schemas/encounters.schema.js';
+import { species } from '../../../../database/schemas/species.schema.js';
+import type { Database, Transaction } from '../../../../database/types.js';
+import { BattleStartTrainerService } from '../../../battle/services/battle-start-trainer.service.js';
+import type { Opponent } from '../../../battle/services/battle-start.service.js';
+import { BattleStartWildService } from '../../../battle/services/battle-start-wild.service.js';
+import { PokemonService } from '../../../pokemon/services/pokemon.service.js';
+import { NoEncounterException } from '../../exceptions/no-encounter.exception.js';
+import { BattleEncounterCommand } from './battle-encounter.command.js';
 
-type Encounter = Awaited<
-  ReturnType<ExplorationBattleEncounterService['getEncounter']>
->;
+type Encounter = Awaited<ReturnType<BattleEncounterHandler['getEncounter']>>;
 
-@Injectable()
-export class ExplorationBattleEncounterService {
+@CommandHandler(BattleEncounterCommand)
+export class BattleEncounterHandler implements ICommandHandler<BattleEncounterCommand> {
   constructor(
     @InjectDrizzle() private readonly db: Database,
     private readonly pokemonService: PokemonService,
@@ -25,7 +24,7 @@ export class ExplorationBattleEncounterService {
     private readonly battleStartTrainerService: BattleStartTrainerService,
   ) {}
 
-  async battleEncounter(userId: string) {
+  async execute({ userId }: BattleEncounterCommand) {
     await this.db.transaction(async (tx) => {
       await this.pokemonService.lockOwner(tx, userId);
 

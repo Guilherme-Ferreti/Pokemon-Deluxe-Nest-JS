@@ -4,21 +4,21 @@ import gameConfig from '../../config/game.config.js';
 import { BattleModule } from '../battle/battle.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { ExplorationController } from './exploration.controller.js';
-import { ExplorationBattleEncounterService } from './services/exploration-battle-encounter.service.js';
-import { ExplorationExploreAreaService } from './services/exploration-explore-area.service.js';
-import { ExplorationGetAreaService } from './services/exploration-get-area.service.js';
-import { ExplorationListAreasService } from './services/exploration-list-areas.service.js';
-import { ExplorationListSpeciesService } from './services/exploration-list-species.service.js';
+import { BattleEncounterHandler } from './commands/battle-encounter/battle-encounter.handler.js';
+import { ExploreAreaHandler } from './commands/explore-area/explore-area.handler.js';
+import { GetAreaHandler } from './queries/get-area/get-area.handler.js';
+import { ListAreasHandler } from './queries/list-areas/list-areas.handler.js';
+import { ListSpeciesHandler } from './queries/list-species/list-species.handler.js';
 
 @Module({
   imports: [ConfigModule.forFeature(gameConfig), BattleModule, PokemonModule],
   controllers: [ExplorationController],
   providers: [
-    ExplorationListAreasService,
-    ExplorationGetAreaService,
-    ExplorationListSpeciesService,
-    ExplorationExploreAreaService,
-    ExplorationBattleEncounterService,
+    ListAreasHandler,
+    GetAreaHandler,
+    ListSpeciesHandler,
+    ExploreAreaHandler,
+    BattleEncounterHandler,
   ],
 })
 export class ExplorationModule {}

@@ -5,8 +5,8 @@ import { EconomyModule } from '../economy/economy.module.js';
 import { InventoryModule } from '../inventory/inventory.module.js';
 import { PokemonModule } from '../pokemon/pokemon.module.js';
 import { BattleController } from './battle.controller.js';
-import { BattleForfeitService } from './services/battle-forfeit.service.js';
-import { BattleSendOutPokemonService } from './services/battle-send-out-pokemon.service.js';
+import { ForfeitBattleHandler } from './commands/forfeit-battle/forfeit-battle.handler.js';
+import { SendOutPokemonHandler } from './commands/send-out-pokemon/send-out-pokemon.handler.js';
 import { BattleEliteFourRunService } from './services/battle-elite-four-run.service.js';
 import { BattleTowerDetailsService } from './services/battle-tower-details.service.js';
 import { BattleTowerRunService } from './services/battle-tower-run.service.js';
@@ -16,15 +16,15 @@ import { BattlePayoutService } from './services/battle-payout.service.js';
 import { BattleStartService } from './services/battle-start.service.js';
 import { BattleStartTrainerService } from './services/battle-start-trainer.service.js';
 import { BattleStartWildService } from './services/battle-start-wild.service.js';
-import { BattleSwitchPokemonService } from './services/battle-switch-pokemon.service.js';
-import { BattleTakeTurnService } from './services/battle-take-turn.service.js';
+import { SwitchPokemonHandler } from './commands/switch-pokemon/switch-pokemon.handler.js';
+import { TakeTurnHandler } from './commands/take-turn/take-turn.handler.js';
 import { BattleCatchContextService } from './services/battle-catch-context.service.js';
-import { BattleGetService } from './services/battle-get.service.js';
+import { GetBattleHandler } from './queries/get-battle/get-battle.handler.js';
 import { BattleDeleteEndedService } from './services/battle-delete-ended.service.js';
 import { BattleEventsService } from './services/battle-events.service.js';
 import { BattleExperienceService } from './services/battle-experience.service.js';
 import { BattleOngoingService } from './services/battle-ongoing.service.js';
-import { BattleThrowBallService } from './services/battle-throw-ball.service.js';
+import { ThrowBallHandler } from './commands/throw-ball/throw-ball.handler.js';
 import { BattleService } from './services/battle.service.js';
 
 @Module({
@@ -37,16 +37,16 @@ import { BattleService } from './services/battle.service.js';
   controllers: [BattleController],
   providers: [
     BattleService,
-    BattleGetService,
+    GetBattleHandler,
     BattleCatchContextService,
     BattleStartService,
     BattleStartWildService,
     BattleStartTrainerService,
-    BattleTakeTurnService,
-    BattleSwitchPokemonService,
-    BattleSendOutPokemonService,
-    BattleForfeitService,
-    BattleThrowBallService,
+    TakeTurnHandler,
+    SwitchPokemonHandler,
+    SendOutPokemonHandler,
+    ForfeitBattleHandler,
+    ThrowBallHandler,
     BattleOngoingService,
     BattleExperienceService,
     BattleEventsService,
